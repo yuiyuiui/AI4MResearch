@@ -1,0 +1,111 @@
+\subsection{The comparison at eight sides}\label{sec:EIGHTH}
+
+This is an extension of Section~\ref{sec:NINTH}. Consider a nonregular competing simple bounded octagon in the pinned convention. Nonpositive turns have already been excluded in Section~\ref{sec:CONVOLUTION}. Use the normalization and all definitions of \eqref{eq:169}–\eqref{eq:186}, now with $h=1/8$, $n=8$, $0<E$ and $\bar q=.3945$. We retain the argument for \eqref{eq:181}, changing its constants and several of the square estimates below.
+
+\subsubsection{Spectral and phase inputs}
+
+The initial part of Section~\ref{sec:CONVOLUTION} before the projection estimates is independent of the turn condition. Thus $d^2\le M-A\le12h^5$ and $M<.174$. We have $0<q-\rho<8h^5$ by the regular comparison and $.393<q<\bar q$, which gives $A-qM>.1045$. Use the regular trials in \texttt{eighth.json} for all calculations here. They have 18 pairs of shifted orders and use the same normalization and error control as in \eqref{eq:140}, with truncation 2400 at 320 bits. In particular $T_n<1.17$ and the regular derivative distance squared is below $2h^5$. Use \eqref{eq:169} with $b=3.9$. Initially take $a=13.69$ and $A'_k>9$ on $k\ge128$. After the five preliminary steps of \eqref{eq:169} use the current bound $y$ on $d^2/h^5$ to set
+\begin{equation*}
+\fitmath{a=\frac{1-4.34(.84)^2 y h^5/.018}{B+y h^5}>14.2,\quad A'_k>10\quad(k\ge128).}
+\end{equation*}
+This follows directly by the pivot estimate of \eqref{eq:169}. Use the row $d=.40$ of \eqref{eq:114} for the first bound on $\mathfrak E$.
+
+For \eqref{eq:182} replace .60 by .538 and .00051 by .00067. Indeed take the same piecewise multiplier and $\alpha=.30$. The two sufficient tests are
+\begin{equation*}
+\fitmath{.35(7-4h-.7b-1-.35)>(2h/.30)^2,\qquad \sinh^2(.35n)>4/.30^2.}
+\end{equation*}
+Then $(1-\alpha)/(1+\alpha)>.538$. The primitive quotient in \texttt{eighth\_\allowbreak{}excess.py}, with the mesh and endpoint rules of \eqref{eq:182}, gives a lower bound exceeding .0006701 including the factor four. Use the same six updates and Volterra bounds as in \eqref{eq:183}. The run of \texttt{eighth\_\allowbreak{}stronger.py} gives
+\begin{equation*}
+\fitmath{d/H_*<1.486,\quad w>.583,\quad C>.690,\quad
+ \mathfrak E<.1955,\quad E<.572,\quad 8(E_D+E_O)<3.3,\quad
+ (v,\beta,e_*)=(1.704,.747,.0323).}\tag{187}\label{eq:187}
+\end{equation*}
+The $e_*$ entry will not be needed in the joint volume estimate. All density envelopes below use $\mathfrak E\le.1955$ as in Section~\ref{sec:NINTH}.
+
+Apply Section~\ref{sec:frob_eight} with \eqref{eq:187} to supply \eqref{eq:171} with
+\begin{equation*}
+\fitmath{(A_*,a,b,J_*,L_*)=(6.988,.0625,.049,.500,.250),\quad
+ j=\min\{\sqrt{.20X+.50Y+Z},\sqrt{.0125X+.093Y}+\sqrt Z\}.}\tag{188}\label{eq:188}
+\end{equation*}
+The first three terms in \eqref{eq:171} are used here. The fourth follows below from \eqref{eq:175}. The regular calculations \eqref{eq:139}–\eqref{eq:140} give the bounds in \texttt{eighth\_\allowbreak{}data.py} on the mode norms and errors via \texttt{eighth\_\allowbreak{}regular.py}. For the first norm alone of \eqref{eq:178} the bound is .071. Replace the second and subsequent norms there by \eqref{eq:185} as at nine. The upper bound on \eqref{eq:185} is 16.62 from \texttt{eighth\_\allowbreak{}residual.py}, using the loose radial constants .90 and 2.25. We improve these for the other terms next.
+
+\subsubsection{Joint enclosure of the regular means}
+
+Write $\phi_i$ for the angular mean of the stripped regular mode of \eqref{eq:173}, $a=(\phi_0-U)/(h^3 U)$ and $b=(\phi_1-V)/(h^3 U)$ locally. Then
+\begin{equation*}
+\fitmath{|a|\le.603,\quad |b|\le1.561,\quad -.104\le Gb-a\le.973,\qquad
+ -.207\le\Delta=b(2G+h^3 b)-q a(2+h^3 a)\le2.67 .}\tag{189}\label{eq:189}
+\end{equation*}
+Indeed in the exact equation $\phi_i=\lambda\mathcal G_i[(W_R Z)_0]$ first replace the regular eigenvalue by the midpoint of its interval. The cost in units of $h^3U$ is at most $2n^3\operatorname{rad}(\lambda)$, since $\phi_i/U$ is bounded by $1+2.25h^3$ using \eqref{eq:173} first with the loose constants evaluated in \texttt{eighth\_\allowbreak{}regular.py}. Replace $Z$ by $T$ and expand the weight as at \eqref{eq:173}, here including $m=0$ also for the constant order. Keep all terms through 80 in the input polynomial
+\begin{equation*}
+\fitmath{\lambda_{\rm mid}\sum_{k,m} c_m^{\rm bin} c_{m+|k|/n}^{\rm bin} r^{2mn+|k|} T_k(r)-Z_d/A_i.}
+\end{equation*}
+Apply the same polynomial Green formula to the entire sum, and the same error formula with $w$ set to zero because the finite part has been included. For $y=r^2$ use cells of width $1/1024$. Translate the polynomial factors to a multiple of $1/32$ near each cell and divide out $(1-y)$ before evaluating each quotient by $U$. Use the interval for $G$ on that same cell. Taking extrema gives \eqref{eq:189}, as checked in \texttt{eighth\_\allowbreak{}radial.py}. The normalization respects the positive disk projection for both trials.
+
+\subsubsection{Localized comparison}
+
+For \eqref{eq:174} and \eqref{eq:184} use $\alpha=m_0-h$ with $m_0=\sqrt{(1-h)^2-15h^2}$. In the direct sum through 12 the term of order $l=1$ and index $1$ with the negative shift can have $m+2h<l$. Its exact denominator is retained. Above 12 the old bounds apply unchanged. This gives $H_b=1.666$. Use \eqref{eq:188} in the proof of \eqref{eq:175}, weakening .0625 to .063 there. Put $z=e^{-t}$, $W_{0,\pm}=(1\mp z)^{-4h}$. Write $w,l$ locally for the upper and lower envelopes of $W$ in \eqref{eq:167}, using also the cap in \eqref{eq:187}. Thus $w\ge W_{0,+}$ and $l\le W_{0,-}$ by $N=n-1$ and the proof of \eqref{eq:167}, including the derivation of the cap.
+
+First take
+\begin{equation*}
+\fitmath{w_1=\max\{(w+W_{0,+})/2-1,\ 1-\sqrt{l W_{0,-}}\}.}
+\end{equation*}
+For the exponential segment estimate of $\|U(p-p_0)\|$ in \eqref{eq:165}, the squared multiplier is bounded by the mean of $W^sW_0^{1-s}$, at most $(W+W_0)/2$. For the mean error after \eqref{eq:131} the coefficient of $2h^2p^2$ in the real Taylor remainder is
+\begin{equation*}
+\fitmath{T=2\int_0^1(1-s) W^s W_0^{1-s}ds,\quad
+ (W W_0^2)^{1/3}\le T\le (W+2W_0)/3}
+\end{equation*}
+by Jensen and convexity. In particular $|T-1|\le w_1$ by the ordering of the envelopes. Here the $p$ in the Taylor expansion denotes the real logarithmic discrepancy as in \eqref{eq:176}.
+
+On each interior radial cell use \eqref{eq:184} with the 18 cosine coefficients $z_{i,k}$. Write $c_k=\cos(k\beta)$ locally, $A_k=Gz_{1,k}-qz_{0,k}$ and $B_k=Gz_{1,k}-z_{0,k}$. In the expression for $D$ after \eqref{eq:184} start the tail at four. In the notation of that formula take $H_i=\bar\lambda_i H$, with $\bar\lambda_i=6,15$. Use the following upper bounds, maximized in the angular variable.
+\begin{equation*}
+\fitmath{\begin{aligned}
+ w_2&=2\left(D-\sum_{k=1}^3 A_k c_k\right)_+(2W_0+w)/3,\\
+ w_3&=\sup\left|\bar W\,b_*-(\bar W-1)D_0/h^3\right|^2,\\
+ b_*&\in[-.104,.973]+\sum_{k=1}^3 B_k c_k+[-g,g],\qquad
+ g=E_1+E_0+\sum_{k=4}^{18}|B_k|,\quad
+ \sqrt{l W_0}\le\bar W\le(w+W_0)/2 .
+\end{aligned}}\tag{190}\label{eq:190}
+\end{equation*}
+Indeed $w_2$ retains three cosines instead of one in the negative part calculation following \eqref{eq:184}. For the last expression $b_*$ encloses $(\sigma-\sigma_d)/(h^3 U)$ by \eqref{eq:189}, and $\bar W$ is the logarithmic mean. The nonlinear volume term in \eqref{eq:163} uses $\bar W\sigma-\sigma_d$, so this squared bound combines both volume contributions including their relative sign. It replaces $e_*\gamma+h^3\sqrt{B_3}$ in \eqref{eq:180} by $h^3\sqrt{B_3}$.
+
+Use 32 equal cells for $\cos\beta\in[-1,1]$. Evaluate each of the first three Chebyshev polynomials at both endpoints since every turning point is a grid point. Bound $W_0$ by separate endpoints of $(1-z)^2+2z(1-\cos\beta)$ before raising to $-2h$. On the first and final radial cells revert to \eqref{eq:174} and the half-circle bound preceding \eqref{eq:175}, replacing $c_0+c_1$ in $b_\sigma$ by .973 by \eqref{eq:189}. For $w_3$ square the sum $w b_\sigma+(w-1)/h^3$ in the final cell and thereafter. In the initial cell ending at $u$ take $\{v[b_\sigma+2.64u^2/h]\}^2 t^{-2\beta}$ by \eqref{eq:121}, here with $\beta$ the density exponent. The initial values for $w_1,w_2$ also use \eqref{eq:175}'s power estimates. The endpoint convention, suffix bounds and integration are those of Section~\ref{sec:CYLINDER}. The resulting constants in \texttt{eighth\_\allowbreak{}paired.py} are
+\begin{equation*}
+\fitmath{(X_1,X_2,X_3,Y_0,Y_1,Y_2,Y_3)=(.474,18.94,343,.321,.152,5.72,197).}\tag{191}\label{eq:191}
+\end{equation*}
+
+\subsubsection{The mass and the square}
+
+For $m=-\log(1-e^{-t})$ and $Y=\Re H^0$ use
+\begin{equation*}
+\fitmath{\|W_R-1-2hY\|_{\rm ang}\le
+ \frac{e^{4hm}-1-4hm}{2m}\sqrt{2\operatorname{Li}_2(e^{-2t})} .}
+\end{equation*}
+Indeed $|Y|\le2m$, so use the exponential series term by term with one factor left in angular norm. The norm of this right side in $d\mu$ is at most $8h^2(.335)$. In \texttt{eighth\_\allowbreak{}mean.py} use cells of width $1/256$ through 12 and monotonicity of the two factors. On the first cell bound the original angular norm directly by $(2/t)^{4h}$ by $1-e^{-t}\ge t/2$. On $t\ge12$ use the pointwise bound $8h^2m^2e^{4hm}\le e^{-2t}$ by $m\le e^{-t}/(1-e^{-12})$. The calculation uses $\mu'\le2t^2$ at both ends. Thus use .335 in place of $\sqrt{V_m}$ in $m_b$ and retain \eqref{eq:191} in $B_i$.
+
+For the first loss in \eqref{eq:179} use
+\begin{equation*}
+\fitmath{h^3[.207+2.67(m_b-1)]+8h^5 m_b}
+\end{equation*}
+since the leading density discrepancy is $e_t\ge0$ of integral $E$, the absolute error integrates to at most $(m_b-1)E$, and \eqref{eq:189} bounds the signed change. In the term with $R_*$ replace $j\gamma\mathcal A$ by
+\begin{equation*}
+\fitmath{\min\left\{.210j\gamma,\ .328+
+ \frac{.0185j^2-.320-.0045X-.079Y}{1.312}+.00445j\gamma\right\}}
+\end{equation*}
+where $X,Y$ are again fractions. This is \eqref{eq:E} of Section~\ref{sec:adj9_eight} from Section~\ref{sec:ADJOINT9}, with the phase hypothesis supplied by \eqref{eq:188} and the bound on $\gamma$ by \eqref{eq:191}. The smaller upper bound on the phase in \eqref{eq:188} suffices throughout.
+
+Use \eqref{eq:180} with cutoff 5, $\alpha=.35$ and the changes after \eqref{eq:185} and \eqref{eq:190}, including the term $j\sqrt{J_*}h(.071+16.62h^2)$. By orthogonality of the low and high orders in the energy of the real test, replace the low square $D=d'_2 X+d'_3Y$ inside the root by $(\sqrt D+I j)^2$ and omit the outside $I j$. For the low charges in the high square of \eqref{eq:164}, use $w(k+1)/L_0(k)$ at $k=2$ and the maximum for $3\le k\le5$. In fact the contribution to $e_t$ of each such $k$ is at most the corresponding square in $H_t$ by the proof of \eqref{eq:164}. After subtracting the fraction $1-\alpha$ it is therefore bounded by $\alpha$ times the latter square. This allows the extra factor $r^2$ in the exact shifted moment. For the last group, replace the polynomial $P(y)^2$ defining the charge by $P(y)^2[y+.09(1-y)^8]$. This majorizes $r^2D_0^2$ for $y=r^2$ and decreases on $[0,1]$, checked by cells of width $1/512$ after factoring $(1-y)^3(1-.34y)$ out of its derivative. Hence \eqref{eq:111} still applies beginning at six.
+
+In the global prerequisites of \eqref{eq:165} use $j=1$ as before. In the pairings involving $Z_*,Y_*$ and $v_*$ take
+\begin{equation*}
+\fitmath{K^2=\gamma^2+B_1,\qquad
+ c^2=\frac Z{2A_*}\left(1+\sqrt{E_b/439}+\sqrt{E_b/A_*}\right).}
+\end{equation*}
+Indeed $|C'(0)|=n\sinh(ht)|m_1^0|/\sinh t$. Project $m_1^0=-\sum_i(a_i-1)e^{i\theta_i}/n$ on its real direction. The mean of the squared real cosines is bounded by $(1+|m_2^0|)/2$. Use $\sum_i(a_i-1)^2/n\le ZE/A_*$ and $|m_2^0|\le|m_2|+\sqrt{E_b/A_*}$, where $n^5L_0(2)>439$ gives $|m_2|^2\le E_b/439$. For the perturbation cost $\omega$ in \eqref{eq:165} retain the actual multiplier $1-qG^2\le1-.393 e^{-2ht}$, since $G/r$ decreases to one as in \eqref{eq:130}. In the term proportional to $D H_*$ take the supremum of this last multiplier times $1+\sqrt{W_+}$ from $t=.25$ onward using separate endpoints on cells of width $1/128$, dropping the multiplier beyond 12. Multiply the small-t cost at cutoff .25 by the bound on the multiplier at that cutoff.
+
+All terms of \eqref{eq:181} are now specified. On the closed triangle use cells of side $1/256$ and the endpoints of \eqref{eq:186}, with lower endpoints of $X,Y$ for their savings in the signed term. The projection denominator exceeds .03585. The least computed lower bound exceeds .00979, giving
+\begin{equation*}
+\fitmath{0\ge \mathcal P-p_*-(\bar q\ell+b_*)^2/d_*>.009.}\tag{192}\label{eq:192}
+\end{equation*}
+
+Consequently no nonregular octagon is competitive.

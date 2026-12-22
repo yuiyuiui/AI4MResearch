@@ -1,0 +1,71 @@
+\subsection{Using the total spacing cost in a Poisson row}\label{sec:ROW}
+
+Here $n=17$, $h=1/17$ with the notation of \eqref{eq:135}–\eqref{eq:138}. Suppose a competitive nonregular polygon. Then we get
+\begin{equation*}
+\fitmath{\begin{gathered}W\ge .627,\quad \mathfrak M\ge .656\mathfrak E,\quad
+ nE<3.59,\quad n(E_D+E_O)<2.14,\\r_0(t)\le\min(.068t,.088),\quad
+ 4r_0(t)\coth(t/2)\le .538,\quad 4r_0(t)\coth t\le .352 .\end{gathered}}\tag{155}\label{eq:155}
+\end{equation*}
+Here $r_0(t)=\|R_t^0\|^2/E$ as in Section~\ref{sec:SHARED}. This is a preliminary phase estimate only.
+
+Use Section~\ref{sec:BALANCE} through \eqref{eq:136}. All initial bounds on $M,L$ and $q-\rho$ hold by Section~\ref{sec:RADIUS}. For \eqref{eq:135} the initial density lower bound .40 is available as before. The trial is \texttt{trial\_\allowbreak{}17\_\allowbreak{}7\_\allowbreak{}9.json} at 240 bits with $P$ equal to 400. Check $T_n<1.17$ and iterate as in \eqref{eq:136}, obtaining $d\le1.833h^{5/2}$. The resulting $W$ lower envelope permits $c_n=4.05$ by the finite rate and tail checks there. All these tests including the final conversions with moment ratios .328 and .55 are in \texttt{row\_\allowbreak{}spectral.py}. They give the first four estimates of \eqref{eq:155}.
+
+Write $A_*=8.21,\ B_*=2.14$, $a_i=nw_i$, $b=\sum_i(a_i-1)^2$. As in \eqref{eq:137} we have $nE_D\ge A_* b$ and all gaps $g_i=n(\theta_{i+1}-\theta_i)/(2\pi)$ exceed $.60$. For the gap check in \texttt{row\_\allowbreak{}certificate.py} use the lower bound for the pair integral from \eqref{eq:137} with the right endpoint on $s^2$ in the denominator. The row code uses $\delta=(.994\pi d)^2$ there with $d=.60$, so include an extra factor .98 in the numerator of the two-term cost test since $(s^2+\delta)/(s^2+\pi^2d^2)>.98$. As $b<.5$, every distinct pair satisfies $a_i a_j\ge(1-\sqrt{b/2})^2$, by minimizing the product on the circle of squared deviation $b$. In particular the product exceeds .40.
+
+Each gap $g_i<1$ contributes at least $a_i a_{i+1}F(g_i)(g_i^{-1}-1)^2$ to $nE_O$, where
+\begin{equation*}
+\fitmath{F(v)=\left(\frac{\sin(\pi(1-v))}{\pi(1-v)}\right)^2
+ \int_0^{10}\frac{8s^7\max(1-1.2hs,e^{-2.4hs})}{3\sinh^2s(s^2+\pi^2v^2)}\,ds .}
+\end{equation*}
+This is the same pair calculation retaining the actual gap. Use a mesh of .01 in $v$ and $1/256$ in $s$, taking the sine quotient at the left endpoint and the $v$ in the denominator at the right. The lower bound is 5.817. It follows that
+\begin{equation*}
+\fitmath{\sum_i (g_i^{-1}-1)_+^2\le
+ \max_{0\le b\le B_*/A_*}
+ \frac{B_*-A_* b}{5.817(1-\sqrt{b/2})^2}
+ =\frac{B_*}{5.817(1-B_*/(2A_*))}<Q_*=.43 .}
+\end{equation*}
+
+For a fixed row, let $s_{k,\pm}$ be the normalized distances to the $k$th lifted neighbor in the two directions. Put $u_{k,\pm}=(k/s_{k,\pm}-1)_+$. By Jensen, $u_{k,\pm}^2$ is at most the sum of the squared reciprocal excesses along the arc divided by $k$. For $k\le8$ the arcs are disjoint. For $k\ge17$ strip whole cycles of length 17, leaving a remainder of length $j$. The bound $u_{k,\pm}\le(j/k)u_{j,\pm}$ holds for $j>0$ by the distance formula, with zero excess for $j=0$. Thus
+\begin{equation*}
+\fitmath{\sum_\pm(2u_{k,\pm}+u_{k,\pm}^2)\le H_k=
+ \begin{cases}2\sqrt{2Q_*/k}+Q_*/k&k\le8,\\
+ 4\sqrt{Q_*/k}+2Q_*/k&k\ge9.\end{cases}}
+\end{equation*}
+The function $tz/(t^2 z+\pi^2k^2)$ is increasing and concave in $z$. Evaluate at $z=(1+u_{k,\pm})^2$, using the tangent at one. Summing the periodic partial fractions of \eqref{eq:48}, the full Poisson row divided by $2n$ is bounded by
+\begin{equation*}
+\fitmath{\tfrac12\coth t + t D(t),\qquad
+ D(t)=\tfrac12\sum_{k\ge1}\frac{\pi^2 k^2 H_k}{(t^2+\pi^2k^2)^2}.}
+\end{equation*}
+In \eqref{eq:125} subtract $t/(2\sinh^2 t)$ as before and divide by $A_*$. From $t=8$ onward one may instead use the full row at 8 without subtracting anything, since the $p$ coefficients in \eqref{eq:32} are bounded by the corresponding Poisson coefficients, decreasing with $t$. Truncate $D$ after 128 and bound the remaining powers by integrals from 128.
+
+For $0<t\le4$ apply the rest of the row test of \eqref{eq:137} as written, with the new $C$ term and product bound. Through eight use a mesh of $1/64$ in $t$ as in \eqref{eq:125}, with $D(t)$ at the left endpoint and
+$(\coth t-t/\sinh^2t)/(2t)\le1/3$ also available from \eqref{eq:125}. At $t\ge4$ use $2/\int_3^4 k_0(s)ds$ for each of the low and pair estimates before the diagonal row bound and product adjustment, by Section~\ref{sec:CORE} with $m\ge9,\ 1-2h>2/3$. The integral exceeds 310. More precisely, let $C_*$ be the positive lower bound for this integral, $w_*$ the positive lower bound for the product of two distinct weights $a_i a_j$, and $c_*$ the cell upper bound on the diagonal row contribution divided by $t$. On $4\le u\le t\le v\le8$ bound $r_0(t)/t$ by $\max(c_*+2/(C_*u),2/(C_*w_*u))$. Multiply this bound by $v$, $4v\coth(v/2)$ or $4v\coth v$ for the other three estimates, using monotonicity of $t\coth(at)$ for $a>0$. From eight onward bound $r_0$ itself by the larger of the full row estimate plus $2/C_*$ and $2/(C_* w_*)$, then use the decreasing factors at eight. These estimates give the last three bounds in \eqref{eq:155}. The scalar script \texttt{row\_\allowbreak{}certificate.py} and \texttt{row\_\allowbreak{}spectral.py} run without arguments in the one-thread environment in the computation protocol.
+
+\subsubsection{A real conditional estimate}
+
+There is a further exact refinement at any count. Fix $t$, use the notation of \eqref{eq:41}–\eqref{eq:49} and let $N=\|R_t^0\|^2$, $\eta=\int(R_t^0)^2\bar B$ in normalized angle. Then $|\eta|\le N$ and
+\begin{equation*}
+\fitmath{\mathbb E[(J-1)^2\mid C]=\frac{2}{q}\big[N+\Re(\eta B)\big] .}\tag{156}\label{eq:156}
+\end{equation*}
+In fact the pushforward of $(R_t^0)^2$ by $B$ has just the Fourier coefficient $\eta$ in order one. For nonpositive orders this follows from analyticity and the zero at zero. For orders at least two use analyticity and vanishing at zero of $B\overline{R_t^0}$ as in \eqref{eq:115}. The probability law of $B$ has density $1/q$ relative to uniform angle, by the change from $C$, hence $\mathbb E[(R_t^0)^2\mid C]=q\eta B$. Combine with \eqref{eq:49} and $J-1=2\Re R_t^0/q$.
+
+For any real, even, centered $\Phi(\beta)$ with $\beta=\arg C$, let $\nu=\overline{\cos(\beta)\Phi^2}/\|\Phi\|^2$, assuming the norm is positive. Thus
+\begin{equation*}
+\fitmath{\overline{(J-1)^2\Phi^2}\le
+ 2N\|\Phi\|^2\max\{\coth(t/2)(1-\nu),\tanh(t/2)(1+\nu)\}.}
+\end{equation*}
+Indeed $1/q=\coth t-\cos(\beta)/\sinh t$ and $\Re(B/q)=1/\sinh t-\coth t\cos(\beta)$. The imaginary term integrates to zero, so the extremes are $\Re\eta=\pm N$. This controls the factor required in \eqref{eq:42} directly. At 17, for $\nu\ge0$ the first entry in the maximum contributes at most $.269E$ times the squared norm by \eqref{eq:155}. The second is at most $.176(1+\nu)E$ times the squared norm. The earlier angular mass test would have used $.352E$.
+
+Apply this next to the centered real part of $W_R Q$ in \eqref{eq:142}. Its Fourier coefficients away from zero are nonnegative by \eqref{eq:112}, so $\nu\ge0$.
+
+The following integrated estimate is sufficient.
+\begin{equation*}
+\fitmath{\max\{.269(1-\nu),.176(1+\nu)\}\le.269+.084\nu^2\qquad (0\le\nu\le1).}
+\end{equation*}
+For the centered real part $\Phi$ of $W_R Q$, handle the zero function by zero cost. In the other cases $\nu^2\|\Phi\|^2$ is at most the squared norm outside its first pair by Fourier Cauchy as above. By positivity of the coefficients of the actual regular mode, the first pair has norm at least that of the first pair of $\Re Q$ itself, since the angular average of the weight is at least one. With measure $r^2 dt$ and normalized angle, integrate \eqref{eq:156} to get
+\begin{equation*}
+\fitmath{\int r^2\overline{(J-1)^2\Phi^2}\,dt
+ \le E h^8[.269(1.018)^2+.084((1.018)^2-(.915)^2)]
+ <.286(1.018)^2 E h^8 .}
+\end{equation*}
+Here \texttt{first\_\allowbreak{}pair.py} computes the upper norm of $r W_R Q$ exactly as in \texttt{balance\_\allowbreak{}trials.py} and the lower norm of the first pair of $r\Re Q$ by retaining just orders $1\pm n$, removing the carrier, taking the real part of the trial, integrating its square in disk measure times $n$ and subtracting the scaled derivative error divided by $1-h$. The script uses the same inputs as \texttt{row\_\allowbreak{}spectral.py}. Its two norms after dividing by $h^4$ exceed .915 for the lower and lie below 1.018 for the upper.

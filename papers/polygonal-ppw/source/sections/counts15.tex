@@ -1,0 +1,213 @@
+\subsection{Three counts, 15 through 17}\label{sec:LOG}
+
+Assume competitiveness and nonregularity as in Section~\ref{sec:SHARED}, Section~\ref{sec:BALANCE}, Section~\ref{sec:TWOCOUNTS} and Section~\ref{sec:ROW}. By Section~\ref{sec:RADIUS} all turns are positive, $d^2\le12h^5$, $M-A\le12h^5$, $M<.174$, $A-L>.1045$, $q=L_R/M_R\in(.393,.394)$ and $q-\rho<8h^5$. Here $X=E_2/E$, $Y=(E_3+E_4+E_5)/E$ and $Z=1-X-Y$. Equations \eqref{eq:122} and \eqref{eq:123} are unchanged.
+
+\subsubsection{The loss in the radial test}
+
+We first obtain
+\begin{equation*}
+\fitmath{d\le1.415H_*,\quad W\ge.622,\quad \mathfrak M\ge .640\mathfrak E,\quad E<.262,\quad n(E_D+E_O)<2.34,\qquad H_*=h^{5/2}.}\tag{157}\label{eq:157}
+\end{equation*}
+Use \eqref{eq:135} with the constants on its right unchanged. For the initial bound use $w_*=.25$ from the reference radius 6 and $d\le\sqrt{15}H_*$. The log argument in $B(6)$ is positive. The program \texttt{counts15\_\allowbreak{}spectral.py} checks positivity of the rate by the finite and tail criterion of \texttt{balance\_\allowbreak{}repair.py}. Six steps of the map in \eqref{eq:136} give $y=d^2/h^5<3.5$.
+
+At each such upper bound $y$ evaluate the envelope, minimum density $w_*$ and lower factor $C$ in $\mathfrak M\ge C\mathfrak E$ as in \eqref{eq:136}. Subtract the same regular sums as before with the minimum rate at $w_*$ in \eqref{eq:135}. Write the upper bound on $\mathfrak M$ as $\epsilon C$ (er times $C$ in the code). Then $E\le \epsilon/c_2$ and $E_D+E_O\le \epsilon/c_d$, where $c_2,c_d$ are the moment gaps at $k=2,n-2$, subtracting .394. For $p=F-1,\ hH_t=\log F$, we have
+\begin{equation*}
+\fitmath{D_0|p|^2\le D_0 h^2 |H_t|^2+\sqrt{12}\,d |p|^2.}\tag{158}\label{eq:158}
+\end{equation*}
+Indeed $|p|\le e^{|hH_t|}-1$, $1-1/(1+u/2)^2\le u$, $\log(1+u)\ge u/(1+u/2)$ for $u\ge0$, and $D_0|p|\le\sqrt{12}d$ by \eqref{eq:121} and \eqref{eq:23}.
+Consequently using $I_1=I_0-\int D_0U^2|p|^2dA$ in \eqref{eq:135}, replace $y$ by the upper bound
+\begin{equation*}
+\fitmath{\frac{T_n+C(y)h^5+4n^3\sum_{l\ge1}[\mu_0(nl)-\mu_1(nl)]/l^2+(1-\rho-c_2)\epsilon/c_2}
+ {1-\rho-\sqrt{12y}H_*}.}
+\end{equation*}
+Here $C(y)$ is the cost in \eqref{eq:135}. The sum comes from $S(t)$ and its tail after 100 is at most $2\sum_{l>100}l^{-5}\le5\cdot10^{-9}$. The $e_t$ part uses $(1-\rho)E-\mathfrak E$. Two updates and one final evaluation give \eqref{eq:157}. All regular enclosures use $P$ equal to 400 at 240 bits with \texttt{trial\_\allowbreak{}n\_\allowbreak{}7\_\allowbreak{}9.json}. In particular $(M_R-A)/h^5,(L_R-B)/h^5<2$, hence $d_R=\|U(F_R-1)\|_2\le1.415 H_*$.
+
+\subsubsection{Phase bounds}
+
+Take $A_*=7.92,B_*=2.34,d_*=.58$ in \eqref{eq:155} and $\delta=(.993\pi d_*)^2$. The cost test uses the same .98. We get $nB_a\le2.34/7.92,\ a_i\le1.55$, distinct products above .379 and gaps above .58. Use the squared reciprocal excess bound .512, disjoint arcs through 7 and the full row in $t$ from 8 onward. On $[4,8]$ use the left endpoint for the reciprocal of $t$ in both additive bounds as in Section~\ref{sec:ROW}. In the tail argument of \eqref{eq:125}, $m\ge8$ suffices. In fact for $k\le n/2$, $y=2ms/n\ge3$, $s\in[3,4]$ and $m=n-k$, the relative numerator of $p_k$ after extraction of $e^{-2ks/n}$ is $1-2m\sinh(y/m)e^{-y}-e^{-2y}$. It exceeds .68 by monotonicity in $y$ and $m$. For larger $k$ or the pair term $1-2h\ge13/15$. The program \texttt{counts15\_\allowbreak{}rows.py} uses $\int_3^4 k_0(s)ds>296$.
+
+Put $j=\min(1,\sqrt{.0015X+.062Y}+\sqrt Z)$ and $b(t)=\max(1,(1.31/1.54)t^{-.395})$ as in Section~\ref{sec:INTERPOLATION}. The common row bounds are
+\begin{equation*}
+\fitmath{r_0(t)\le\min(.080t,.094)j^2,\quad 4r_0(t)\coth(t/2)\le .634j^2,\qquad 4r_0(t)\coth t\le .375j^2.}\tag{159}\label{eq:159}
+\end{equation*}
+For $j=1$ the common calculation including the off-diagonal weight uses \eqref{eq:155} with the parameters just specified and the worst $h=1/15$. To recover $j$ apply \eqref{eq:137}, separating the first four frequencies. With $z_k=k^2/(4n^5 L_0(k))$, each contributes at most $p_0(t)z_k E_k$. Besides $p_0\le\min(1,2t/3)$ one has $4p_0\coth(t/2)\le16/3$. Indeed $p_0\le\coth t-t/\sinh^2t$ and $\frac12\sinh(2t)-4\sinh t+3t\ge0$ by its series. The tests for $z_k$ in \texttt{counts15\_\allowbreak{}scalar.py} give the bounds with $.0015X+.062Y$ in place of $j^2$ on the separated part. Apply the original row proof with $ZE$ on the rest, adding square roots as in \eqref{eq:137}.
+
+In \eqref{eq:138} replace the bounds by
+\begin{equation*}
+\fitmath{\gamma=.482j+\sqrt{1+(.482j)^2},\quad T=1.29+1.10j,\quad
+ b_2^2=\gamma^2+T^2(2/2.28-2/3),\quad b_1^*=\gamma^2+T^2(2/2.64-2/3).}
+\end{equation*}
+For the primitive in \eqref{eq:126} use $A_\mu^2/\mu'\le (2t^4/9)F^2$ with
+\begin{equation*}
+\fitmath{F\le e^x \frac{3\int_0^1 u^2e^{-2xu}\,du}{\max(e^{-x},1-x^2)},\qquad x=ht .}
+\end{equation*}
+The denominator follows as in \eqref{eq:126}. On each cell $[u,v]$ through 8 use $x=v/15$ outside the integral and the fourth Taylor polynomial of the exponential at $x=u/17$ inside. Integrate $2t^4 b_1(t) F^2 r_0(t)$ with $t b_1(t)$ at $u$, other powers at $v$ and the row bound on the cell. Above 8 take $F^2\le e^{4ht}$ and the tail estimate of \eqref{eq:126}. The result for $j=1$ is below .130, giving the stated .482 since $(4/3)\sqrt{.130}<.482$.
+To retain $j$, again use the separated estimates and the triangle inequality. Here $\int 2t^4 b_1 F^2dt<1.85$ by the cutoff in \eqref{eq:138}, $F\le1$ through $t=45/8$ and the exponential tail bounded by $2.01(45/8)^4 e^{-(2-4/15)45/8}/(2-4/15-32/45)$. Use $1.85 z_k\le.130(.0015)$ at two and $1.85 z_k\le.130(.062)$ through five thereafter. For $T$ the first term is from $\sqrt{8I_2/7.92}$ and the second from $4\sqrt{2(.080)}(1-e^{-1/2})+4\sqrt{.094}\arcsin(e^{-1})$ in \eqref{eq:126}.
+
+Use \eqref{eq:167}–\eqref{eq:168} in Section~\ref{sec:INTERPOLATION} with \eqref{eq:157} for $W,W_0\le1.54 b$ and the squared excess bounds used above. Put $c=\sqrt{12}(1.415)h^{5/2}$.
+
+Use $\bar W=\int_0^1 W^v W_0^{1-v}dv$ for the logarithmic mean here. We obtain
+\begin{equation*}
+\fitmath{D_0|W-1|\le .0133,\qquad D_0|\bar W-1|\le .0083.}\tag{160}\label{eq:160}
+\end{equation*}
+Through one use $D_0\le2.64 h^2t^2$ and $W\ge.622$, then $2c+c^2/(1-e^{-2h})^2$ from \eqref{eq:126}. Since $D_0|W_0-1|\le 10.56 h^3$ by \eqref{eq:76} or the sup estimate of Section~\ref{sec:UNIFORM} using $t^2\le e^t-1$, the upper bound for the mean follows by $\bar W\le(W+W_0)/2$. For its lower bound use $\bar W\ge\sqrt{W W_0}$, $D_0(1-\sqrt W)\le c$ and $1-\sqrt{W_0}\le2he^{-t}$. The sum of the positive-part costs is bounded by $c+5.28h^3(4/e^2)$.
+
+\subsubsection{Regular estimates and the leading mass}
+
+Use \eqref{eq:139} and \eqref{eq:140} with bounds
+\begin{equation*}
+\fitmath{1.122,\quad1.37,\quad1.116,\quad1.018,\quad.080,\qquad
+ .038,\quad 2.38,\quad 8.95.}
+\end{equation*}
+The first three for the ground can use $1.10,1.35,1.094$. The shifted error in \eqref{eq:140} for the ground can use .028. The regular distances in energy and radial energy in units $h^{7/2}$ are at most $(7.76,20)$ and $(.54,1.56)$. Also $\|t D_a\|\le .019 h^4$ for the difference of the two approximants, and the first pair of $r\Re Q$ has norm at least $.882h^4$. These use \texttt{counts15\_\allowbreak{}spectral.py} by the methods of \eqref{eq:139} and \eqref{eq:156}, where the two trials have positive mean integral after the same sign choice as for the disk overlap. The radial constants in \eqref{eq:141} may be taken as 1.9 and 5 using these inputs and $4e^{4h}\zeta(2-4h)$ instead of 11 in the four costs. Hence $|Z_0|\le1.42x$.
+
+For the high sectors use the mixture of \eqref{eq:146} with $m_*=\sqrt{(1-h)^2-15h^2}$ at $h=1/15$, $m\ge l-1+m_*,\ m+p\ge 2l,\ m-h\ge l(m_*-h)$. In the kernel estimate use $b_*=e^{m_*-h-1}/(m_*-h)$ in place of 1.012. Use $A_1=2$, $A_l=2e^{2h}l^{2h-1}$ for $l\ge2$ and the exact sums of the two zeta tails in \texttt{counts15\_\allowbreak{}scalar.py}. In units $\lambda h^3 U$ the direct bound is 1.503, with 1.111 and .195 from pairs one and two. The feedback norm is at most $120h^3/m_*$ as in \eqref{eq:146} and its contribution at most .063. In particular the overall bound is 1.57. For the real part of the direct contribution put $u=\cos\beta$. In the positive mixture the cosine kernel is $(u-s)/(1-2su+s^2)$ with $s\in[0,1]$ by Abel limits. For $u\le0$ it lies in $[-1,0]$ and for $u\ge0$ it is at least $-s$. The negative part of the latter is therefore controlled by the second pair.
+
+With $p=\Re P$ and $\delta$ from \eqref{eq:131}, the two half-circle estimates give
+\begin{equation*}
+\fitmath{\delta/h^3\ge -36\quad(u\le0),\qquad
+ \delta/h^3\ge -16\quad(u\ge0),\qquad
+ |\sigma-\sigma_d|\le33 h^3 U.}\tag{161}\label{eq:161}
+\end{equation*}
+For the first two, drop the dipole square and use $2(1+5h^3)15$ times $1.111+.063$ or $.195+.063$. Add the ground cost $.394[2(1+1.9h^3)6d+ h^3(6\cdot1.57)^2]$ with $d=.063,1.57$ respectively. For $\sigma$ the radial charge is 6.9 and the feedback costs $21(.063)$. On the first half the two direct terms have the same sign, giving $15(1.111)$. On the other use the larger of $15(1.503)+6(.195)$ and $6(1.503)+15(.195)$.
+
+Put $J_*=.634,L_*=.375$, omitting $j^2$ in these constants. For the left of \eqref{eq:131} in units of $E$ we have the lower bound
+\begin{equation*}
+\fitmath{.640(.503-.175X-.102Y)-.0001-c_0-c_1-c_2 j-c_3 j^2.}\tag{162}\label{eq:162}
+\end{equation*}
+The leading term uses \eqref{eq:111}, \eqref{eq:157} at $k=2,3,6$. In the notation of \eqref{eq:142}, take
+\begin{equation*}
+\fitmath{m_*=1+1.54 b_1^*-\gamma^2+8h\sqrt{2J_*}\gamma(1.08),\quad
+ c_0=12m_*h^3,\qquad c_1=36h^3 b_1^*(2+1.54)/3.}
+\end{equation*}
+The mean estimate uses the split of \eqref{eq:142} with $8/15$ for .4, giving $\int m^4e^{8hm}d\mu<1.08^2$. Thus $m_*<4.3$, $8h^5 m_*<.0001$. The radial change costs at most $12h^3$. For the Taylor defect use convexity inside the integral remainder to obtain
+\begin{equation*}
+\fitmath{0\le W-W_0-2hpW_0\le 2h^2p^2(2W_0+W)/3.}
+\end{equation*}
+When $u\le0$ use $W_0\le1$ and when $u\ge0$ use the smaller negative part in \eqref{eq:161}. This gives $c_1$ by the real-part isometry. The same estimates with absolute values and $|U_R^2-(U_R)_0^2|\le24h^3 U^2$ give $|\int (W-W_0) f^2 dA|\le6 h^5 E$ as after \eqref{eq:142}.
+
+Next take
+\begin{equation*}
+\fitmath{\begin{aligned}
+ c_2&=\sqrt2\gamma h^2[2\sqrt{.332}(.847)(14.69)(1.02)
+ +\sqrt{J_*}(2(.394)(6)(1.14)(.080)+h^3(1.02)(34\cdot15+.394\cdot14\cdot6))],\\
+ c_3&=.069 L_*(14.69\cdot1.122)^2h^2 .
+\end{aligned}}
+\end{equation*}
+Indeed $\sqrt{1+64h^2}<1.14$ and $2(5)+1.57(15)<34$, $2(1.9)+1.57(6)<14$. In \eqref{eq:156} use
+$\max\{.317(1-\nu),.188(1+\nu)\}\le.317+.059\nu^2$ for $0\le\nu\le1$. The first pair estimate gives $.317+.059(1-(.882/1.018)^2)<.332$ after integration as in Section~\ref{sec:ROW}. These are the only changes in the two last estimates in \eqref{eq:142}.
+
+\subsubsection{The residual by direct subtraction}
+
+The bound in \eqref{eq:132} is now
+\begin{equation*}
+\fitmath{\ell=\sqrt{.089^2X+.055^2Y+.0195^2Z+\mathcal H}+.00576j+v_*+(f_*+a_*)j.}\tag{163}\label{eq:163}
+\end{equation*}
+For the flux take
+\begin{equation*}
+\fitmath{f_*=\sqrt{J_*} h[.080+6.65 h^2(8.95)+2.5(.038)/(1-h)].}
+\end{equation*}
+In the notation after \eqref{eq:130}, $-(c+2yc')'\le1.33+.52(1-y)$ on the 4096 cells of \texttt{counts15\_\allowbreak{}scalar.py}. Integrating from 1 gives $|G_x|\le r(1-y)(1.33+.26(1-y))\le1.33(1-y)\le2.66x$, hence $1-G\le1.33x^2$. Also $t|G_t|\le 2x e^{-x}\le.75$ by \eqref{eq:130}, so the shifted norm error uses $1+2(.75)=2.5$ as in \eqref{eq:143}.
+For the two nonlinear volume terms use \eqref{eq:160} and \eqref{eq:161} with $W-W_0=2hp\bar W$, then retain the cancellation $G\Re V_R^\circ-U_R^\circ=(\lambda_1G-\lambda_0)\Re Q-\lambda_0 D$, where $\lambda_i$ are the two regular eigenvalues from \eqref{eq:129}, $|\lambda_1G-\lambda_0|\le9$. Thus
+\begin{equation*}
+\fitmath{\begin{aligned}
+ v_*&=.42\sqrt2[.0083\gamma+33h^3(1.54)b_2],\\
+ Q_*&=2.38+4h(1.12)+4(.038),\qquad D_*=.019+4h(.080)+4(.028+.038),\\
+ a_*&=2\sqrt{J_*}h^3[\sqrt2 h(8\cdot2.64+4\cdot7\cdot1.05)+9Q_*+6D_*+2.38+15(.038)] .
+\end{aligned}}
+\end{equation*}
+These are \eqref{eq:143}'s estimates using the norms of $tD_a$ and $tQ_a$, with $\sup t r^2/(1-h)<4$ and $\sup tG/(1-h)<15$. The first two scalar integrals in the angular term use $8h\le8/15$ and the old zeta calculation.
+
+Here is a sharper high-frequency bound for the remaining linear volume density, $2h\sigma_d\Re D'$, $D'=H_t-JH^0$. This $D^{\prime}$ is analytic of zero mean since $JC^\ell=\mathscr L C^\ell/\ell$ for $\mathscr L=-i\partial_\theta/n$. We have exactly
+\begin{equation*}
+\fitmath{\|D'\|^2=e_t+\overline{(J-1)^2|H^0|^2}
+ \le e_t+ L_* j^2 E S(t).}\tag{164}\label{eq:164}
+\end{equation*}
+In fact $\langle H_t,JH^0\rangle=\|H^0\|^2$ by \eqref{eq:41}, and the linear term in $J-1$ paired with $|H^0|^2$ vanishes. Use \eqref{eq:49} on the latter squared modulus with its nonnegative first cosine coefficient.
+
+Split at $k=9$. The low part of $H_t$ costs the first three squared coefficients inside the root of \eqref{eq:163} by \eqref{eq:132} with $n$ itself in the moment calculation. Let $P(y)=(1-y)^2(1-.34y)$ and $w(k)=\int U^2 P(r^2)^2 r^{2k}dA$. On the low frequencies $\mathscr L^{-1}JC^\ell$ is bounded in norm by $\|(J-1)C^\ell\|/(\ell-9/n)$, by the multiplier identity. Pair the real part with a real test and integrate by parts in angle. With the same normalization as \eqref{eq:132} the cost of the low part of $JH^0$ is therefore at most
+\begin{equation*}
+\fitmath{I j,\qquad I=.00576\ \ge\
+ 2\sqrt{2L_*}\,h\sum_{\ell\ge1}\frac{\sqrt{n^3w(n\ell+1)}}{\ell(\ell-9/n)}.}
+\end{equation*}
+Here $\|J-1\|^2\le L_*j^2 E$ and we retain $r^2$ in the integral against $d\mu$ because the energy uses $dx$ rather than $e^{-2x}dx$. Similarly $\int r^2D_0^2 S\,d\mu\le 4n^3\sum w(n\ell+1)/\ell^2\le.001535$. For both sums after 20 use $w(k)\le180/(k+1)^7$ by $U^2\le2x^2,\ P^2\le16 x^4$, and the integral test.
+
+Subtract from \eqref{eq:164} at least
+\begin{equation*}
+\fitmath{(1-\alpha)\|(H_t)_{\le9}\|^2-(1/\alpha-1)\|(JH^0)_{\le9}\|^2,\qquad\alpha=.12}
+\end{equation*}
+for the low part. The positive square being subtracted dominates the corresponding component of $e_t$ before multiplication by $1-\alpha$ since $p_k\le e^{-2kt/n}$. Hence by angular Poincaré on the remaining orders we may take
+\begin{equation*}
+\fitmath{\mathcal H=
+ \frac{2}{100}[\alpha(.117X+.068Y)+.0075 Z+L_*(.001535)j^2]+(1/\alpha-1)(9Ij/10)^2 .}
+\end{equation*}
+Indeed the squared cost is at most $2/(100E)$ times the integral of the high squared angular norm against $r^2D_0^2 d\mu$. On $e_t$ we majorize $r^2 D_0^2$ by $P^2$. As $P(e^{-2x})^2$ increases in $x$, the likelihood ratio argument \eqref{eq:111} gives upper bounds $.117,.068,.020,.0075$ on the weighted ratios for orders starting at $2,3,6,10$. The product $.020\alpha$ is below .0075. For the check use $w(k)$ in place of each disk moment in $L_0(k)$ and divide by $L_0(k)$ itself. For the negative weight multiplying the low-frequency subtraction, the cost of $JH^0$ before angular inversion is at most 9 times the bound after inversion in physical frequencies, as in the calculation of I. The low $H_t$ and high $D'$ parts are orthogonal. This proves \eqref{eq:163}.
+
+\subsubsection{A different projection and the final square}
+
+The transported errors are bounded by $9h^{7/2},23h^{7/2}$ as after \eqref{eq:143}, using \eqref{eq:44}, \eqref{eq:159} and $E<.262$. Thus $|M-M_R|\le 8h^5 E+Mz^2$ and $Q_f\ge M_R-8h^5$ by \eqref{eq:122} and the ground bound after \eqref{eq:162}. In particular $Q_f-qM>.104$ and $z<.017$ by $M-Q_f\le20h^5$. Also $\|Hy\|\le1.30z$, $\|H(f-U)\|\le1.60\|f-U\|$ by \eqref{eq:23}.
+
+We give two improvements. First,
+\begin{equation*}
+\fitmath{\|\mathcal T-T_0\|\le .0048 .}
+\end{equation*}
+First take real $y\in C^\infty_c(\mathbb D)$ and put $\delta=1-r^2$, $I=\int y^2/\delta^2$. The plane inequality $\|\phi\|_2\le\|\nabla\phi\|_1/\sqrt2$ in normalized measure was proved in Section~\ref{sec:auxbounds}. For the position vector $X$, $\operatorname{div}(X/\delta)=2/\delta^2$. Hence $\|\nabla y+Xy/\delta\|_2^2\le z^2-I$. Since $\nabla(y^2/\delta)=2(y/\delta)(\nabla y+Xy/\delta)$, Cauchy and the plane bound give
+\begin{equation*}
+\fitmath{\|y^2/U\|_2\le\sqrt2\|y^2/\delta\|_2\le2\sqrt{I(z^2-I)}\le z^2 .}
+\end{equation*}
+For general real $y$ take compact smooth approximants in energy. They converge in $L^2$ and a subsequence converges almost everywhere, by selecting squared $L^2$ errors with finite sum. Apply Fatou to the squared leftmost norm and use convergence of energies in the rightmost bound. For $t\ge .1$, \eqref{eq:168} gives $W\le \max(1.54,1.31\cdot10^{.395})<1.54\cdot10^{.36}$. Use $|W-1|\le |F-1|(1+\sqrt{1.54}\,10^{.18})$ and Cauchy with the bound for $y^2/U$. For $t<.1$ use $\overline{y^2}\le ht z^2$ and $|W-1|\le1.31t^{-.395}$. This part costs at most
+\[
+ h^2 z^2\,\frac{1.31(.1)^{1.605}}{1.605}
+ <h^2 z^2\,\frac{1.54(.1)^{1.64}}{1.64}.
+\]
+The sum bounds $\int |W-1|y^2$ by $.0048z^2$ and gives the stated operator norm by self-adjointness and real symmetry.
+
+Writing $y=U\psi$ and applying the disk ground identity to $U$ and the dipole identity to $v$ (real multiplier), we get
+\begin{equation*}
+\fitmath{\|Hy\|^2=\int V^2|\nabla\psi|^2+b_{\rm disk}^2\int G^2 y^2\le z^2-a_{\rm disk}^2\int y^2+b_{\rm disk}^2\int G^2 y^2.}
+\end{equation*}
+First work on smooth compact support, then pass to the inequality by density. Use $1-q^2Ma_{\rm disk}^2+q(qM b_{\rm disk}^2-1)G^2\le .85$ by the two endpoints. With $a=\langle v,y\rangle$, \eqref{eq:147}'s disk spectral estimate and $|\langle U,y\rangle|\le 9h^{7/2}z$ give
+\begin{equation*}
+\fitmath{q s+q^2\langle\mathcal B Hy,Hy\rangle\ge
+ q[M(1-q^2)z^2-.0048z^2-.85\int y^2]\ge .0426z^2-.024|a|^2 .}\tag{165}\label{eq:165}
+\end{equation*}
+For the first inequality the perturbation has the factor $1-q G^2$, bounded by one, in the absolute value estimate just proved.
+
+Second, since $\mathcal B=\mathcal T-qM$ has at most one positive eigenvalue, and is positive on $f$, the upper bound for \eqref{eq:122} can be replaced by $|\langle\mathcal B b,f\rangle|^2/[(Q_f-qM)\|f\|^2]$ with $b=g+qHy$ as in \eqref{eq:122}. By the exact ground equation with $f+y$ and the disk identity $\langle Hy,U\rangle=\rho a$ (pairings linear in the first argument),
+\begin{equation*}
+\fitmath{\langle\mathcal B b,f\rangle=
+ (1-q)\langle\mathcal T g,f\rangle+qM(1-q\rho)a
+ +qM\langle g-v,y\rangle-q\langle\mathcal T(g-Hf),y\rangle-q^2 M\langle Hy,f-U\rangle .}
+\end{equation*}
+
+Here are details of the small pairings used with this identity. Set $p=F-1$ as in \eqref{eq:158}, $p_0=\widehat F_R-1$, $D=1.415,\ c=.356,\ K=2.2,\ F_*=1.015,\ L_f=6.6,\ L_g=16.8$. We have
+\begin{equation*}
+\fitmath{\|U(p-p_0)\|_2\le K H_* \sqrt E,\qquad
+ |f|,|g|\le F_*U,\qquad \|U_R^\circ\|_2,\|V_R^\circ\|_2\le (L_f,L_g)h^{9/2}}
+\end{equation*}
+in area norms. For the first use the complex exponential difference along the log segment and $1.54 b_1^*<K^2$. As in \eqref{eq:61}, $|C'(0)|\le c\sqrt E\min(1,t e^{ht}/\sinh t)$. Set $Z_*=2DK+c D^2,\ Y_*=K+cD$. In units $H_*\sqrt E$,
+\begin{equation*}
+\fitmath{\begin{aligned}
+ |\langle S v,f\rangle|&\le s_*=F_*H_*Z_*+2 L_f h^{9/2}Y_*,\\
+ |\langle\mathcal T g,f\rangle|&\le t_*=F_*^2H_*Z_*+
+ F_*(L_f+L_g)[2h^{9/2}Y_*+\sqrt{6.5}\,c h^{7/2}],\\
+ |\langle v,f\rangle|&\le v_*=c\sqrt{6.5}L_f h^{7/2}/.068 .
+\end{aligned}}
+\end{equation*}
+Indeed, in $W=1+p+\bar p+|p|^2$ split off the transported $|p_0|^2$ for the last term. The first harmonic of that regular product costs $|C'(0)|$ times its angular $L^1$ norm. For the difference apply Cauchy with $U(p-p_0)$ and the separate norms of $Up,Up_0$. These give $Z_*$. In the linear terms the radial product vanishes on pairing, by the missing first harmonic of $p$. In the rest split off $p_0$ and apply the same argument with at least one high mode, giving $Y_*$. In the term 1 use the sharper $|C'(0)|$, $U,V\le\sqrt2 ht$ and $I_4<3.25$ as after \eqref{eq:143}. The last pairing uses also the disk equation.
+
+Pair the ground equation with $v$. As in \eqref{eq:119}'s preliminary projection calculation, $|\langle S v,y\rangle|\le .43 d z$, now using $\int W y^2\le(M-Q_f+L)z^2$ from \eqref{eq:122}. This gives $|a|\le(v_*+s_*/.104)H_*\sqrt E+.43 D H_*z/.104$. Therefore
+\begin{equation*}
+\fitmath{|a|\le.106H_*\sqrt E+.007z,\quad
+ |\langle\mathcal B b,f\rangle|\le .014H_*\sqrt E+.00075z .}
+\end{equation*}
+The program uses the unrounded bounds. Apply Young with weights $(1.2,6)$ for the last pairing and $(2,2)$ for the $|a|^2$ cost of \eqref{eq:165}. For the cross term of \eqref{eq:122}, use
+$|\langle g,Hy\rangle|\le(.295+(9+1.30\cdot23)h^{7/2})z\le.30z$ by Section~\ref{sec:SIX}, retaining the possible component of $y$ along $U$. Its cost is at most $2(.394)^2(.174)(.017)(.30) z^2+.75h^5 E z$. Split the latter with $.0002z^2$. In total the losses are bounded by $.0035h^5 E+.00059 z^2$.
+
+Thus by \eqref{eq:122}, \eqref{eq:162}, \eqref{eq:163}, \eqref{eq:165}, after completing the square and taking $h=1/15$ in increasing positive costs,
+\begin{equation*}
+\fitmath{0\ge .640(.503-.175X-.102Y)-.0001-c_0-c_1-c_2j-c_3j^2-.0035-\frac{.395^2}{.042}\ell^2>.02 .}\tag{166}\label{eq:166}
+\end{equation*}
+The last test covers the closed triangle by cells of side $1/192$ using upper endpoints separately for $X,Y,Z$. The program \texttt{counts15\_\allowbreak{}scalar.py} runs the scalar checks, including the shifted disk moments, row splitting constants, the flux speed, radial estimates, projection and \eqref{eq:166}, at 164 bits. Run this, \texttt{counts15\_\allowbreak{}spectral.py} and \texttt{counts15\_\allowbreak{}rows.py} without arguments in the single-thread environment in the computation protocol. All case assumptions and normalizations are those at the start of this subsection.
+
+This proves the strict comparison for 15 through 17 sides.

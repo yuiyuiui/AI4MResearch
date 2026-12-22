@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={Finite-time blow-up in a quadratic stochastic reaction-diffusion system with mass conservation},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\diag}{diag}
+\title{Finite-time blow-up in a quadratic stochastic reaction--diffusion system with mass conservation}
+\author{Kaiwen Jin\thanks{Correspondence to \texttt{yui.ui.siki@gmail.com}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a mass-conserving stochastic reaction--diffusion system on the eight-dimensional torus whose solution from smooth nonnegative data blows up in finite time with positive probability. All species have the same scalar diffusivity and constant divergence-free transport fields with a strict stochastic parabolicity margin. The reaction is autonomous, quasipositive and satisfies the quadratic Lipschitz bound in AIM Problem 456. A finite-label diffusion first concentrates conditional mass around a moving Brownian center. Splitting each of two reservoir species using bounded time and trigonometric weights allows the reaction to recover time and the periodic displacement from the center using the local state. The reservoir lower bounds allow this dependence while preserving the quadratic Lipschitz bound.
+\end{abstract}
+
+\section{Introduction and statement}
+
+Mass control bounds the spatial integral of a nonnegative reaction--diffusion system. The question is whether this prevents concentration in the supremum norm. Global classical solutions are known for deterministic quasipositive quadratic systems with scalar diffusion and mass control in Euclidean space and on smooth bounded domains with homogeneous Neumann conditions \cite[Theorem~1.1]{FMT}. Agresti and Veraar pose the corresponding stochastic question in \cite[Problem 8]{AV}. AIM Problem 456 \cite{AIM} asks for almost-sure continuation on the torus for arbitrary admissible species-dependent transport fields and face-vanishing Lipschitz reaction noise.
+
+We show that the universal assertion in AIM Problem 456 fails even with constant transports and equal diffusivities. The transport matrices include scaled orthogonal reflections of a reference matrix. Their differences from the transport of the reference label give a large radial covariance around a Brownian center. This allows a conservative switching law to concentrate conditional mass. To obtain an autonomous reaction, we recover the time and the periodic displacement from that center through ratios of additional species. Those species have explicitly chosen zeroth-order noise and obey the same parabolicity bound as the original labels.
+
+\begin{theorem}\label{thm:main}
+There exist a finite number \(N\ge2\) of species on \(\T^8=(\R/\mathbb Z)^8\), a standard eight-dimensional Brownian motion \(W\), smooth deterministic nonnegative data \(u(0,\cdot)\), and coefficients of the Itô system
+\begin{equation}\label{eq:spde}
+ \dd u_i=\bigl(\tfrac12\Delta u_i+f_i(u)\bigr)\dd t
+  +\sum_{k=1}^8\bigl[b_{ki}\cdot\nabla u_i+g_{ki}(u)\bigr]\dd W^k_t
+\end{equation}
+with the following properties.
+\begin{enumerate}
+\item The \(b_{ki}\) are constant and \(\frac12 I-\frac12\sum_k b_{ki}\otimes b_{ki}\succeq bI\) for a fixed \(b>0\).
+\item The functions \(g_i:\R^N\to\R^8\) are smooth and globally Lipschitz. They vanish when \(u\ge0\) and \(u_i=0\), and \(\sum_i g_i=0\).
+\item The reaction \(f:\R^N\to\R^N\) is locally Lipschitz. For \(u,v\ge0\) it satisfies
+\[
+ f_i(u)\ge0\ \text{if }u_i=0,\qquad
+ \sum_i f_i(u)=0,\qquad
+ |f(u)-f(v)|\le C(1+|u|+|v|)|u-v|.
+\]
+\end{enumerate}
+For some deterministic \(T>0\), the maximal local parabolic strong solution of \eqref{eq:spde} has lifetime \(T\) with positive probability and its spatial supremum diverges along a sequence of times increasing to \(T\).
+\end{theorem}
+
+We use space-time continuous representatives in the integral SPDE, as in \cite{AIM}. The construction gives the solution on each compact interval before \(T\) on the explosion event. A continuation past \(T\) would have bounded spatial supremum on the compact time interval through \(T\).
+
+\section{A conservative switching system with concentration}\label{sec:switching}
+
+Write \(d=8\). A constant matrix \(B_i\) in this section is the \emph{particle} common-noise coefficient for label \(i\). Its SPDE transport columns are those of \(-B_i\). Fix a small rational \(b>0\), to be chosen below, and write
+\[
+ \eta=\sqrt b,\qquad h=\sqrt{1-2b},\qquad
+ B_0=hI,\qquad B_v=h(I-2vv^{\mathsf T})\quad (v\in\R^d,\ |v|=1).
+\]
+In all labels the particle has private covariance \(2bI\). Accordingly the Itô drift diffusion in the density equation is \(\frac12\Delta\). Every matrix \(B_i/h\) is orthogonal. The reference center is \(Z_t=hW_t\). A particle with label \(B_v\) has relative half-covariance \(bI+2h^2vv^{\mathsf T}\) around \(Z_t\), and a particle with label \(B_0\) has relative half-covariance \(bI\).
+
+For a deterministic horizon \(T>0\), introduce
+\begin{equation}\label{eq:scaling}
+ \delta_t=T-t,\qquad s=\log(T/\delta_t),\qquad
+ z_s=\frac{X_t-Z_t}{\eta\sqrt{\delta_t}} .
+\end{equation}
+While the particle stays in the local torus chart, these are Euclidean relative coordinates. In the time \(s\) its drift is \(z_s/2\) and its half-covariance is its relative physical half-covariance divided by \(\eta^2\). For example the common driver in the new time is obtained from \(\int_0^t(T-u)^{-1/2}\dd W_u\), which has bracket \(sI\). The transformed private driver is independent of it.
+
+\subsection{A finite switching law for one interval}\label{sec:block}
+
+We first describe a smooth averaged diffusion in the variable \(z\). Let \(\chi\) take values in \([0,1]\), with \(\chi(r)=0\) for \(r\le1\) and \(\chi(r)=1\) for \(r\ge5/4\). Write \(\widehat z=z/|z|\) for \(z\ne0\). Give the diffusion the half-covariance \(I+2h^2\eta^{-2}\chi(|z|)\widehat z\widehat z^{\mathsf T}\), where the second term is zero at \(z=0\). On radial tests the generator is
+\begin{equation}\label{eq:radial}
+ \mathcal L_\eta=
+ \bigl(1+2h^2\eta^{-2}\chi(r)\bigr)\partial_r^2
+ +\left(\frac{d-1}{r}+\frac r2\right)\partial_r,\qquad r=|z|.
+\end{equation}
+The factor \(\eta^{-2}\) appears in the radial diffusion and leaves the tangential drift contribution \((d-1)/r\) unchanged.
+
+Take \(R>6\) and let \(\zeta\) be the first hit of \(R/2\). Choose a smooth nonnegative radial test equal to \(r\) for \(r\ge1/2\). Its second derivative is zero wherever the large radial diffusion is active and \(\mathcal L_\eta\phi\le C(1+\phi)\) with \(C\) independent of \(\eta,R\). Thus for starts \(r_0\le3\), Itô's formula and Gronwall give
+\begin{equation}\label{eq:exit}
+ \Pp_{r_0}(\zeta\le2)\le C/R .
+\end{equation}
+On the other hand, \(\mathcal L_\eta(r^2)=2d+r^2+4h^2\eta^{-2}\chi(r)\). The stopped radius is bounded by \(R/2\), so
+\begin{equation}\label{eq:occupation}
+ \E_3\int_0^{2\wedge\zeta}\1_{\{r_s\ge 5/4\}}\dd s\le C\eta^2 R^2.
+\end{equation}
+The one-dimensional radius processes, absorbed at \(R/2\), can be coupled in order for positive starts by using the same Brownian driver. Their coefficients are locally Lipschitz at positive radii, so paths cannot cross. To rule out a hit of zero, apply the stopped formula to a positive smooth test agreeing with \(1/r\) near zero. Its generator there is \((3-d)r^{-3}-(2r)^{-1}\le0\). The generator is bounded above on the stopped domain away from zero. The probability of reaching \(\epsilon\) before the upper stop and time 2 is bounded by \(C\epsilon\) for each positive starting radius. Letting \(\epsilon\downarrow0\) gives the claim. The probability that the absorbed radius at time \(H\) is at least \(4/3\) is therefore bounded by the corresponding probability from 3. From radius 3 this probability is bounded by
+\[
+ \Pp_3(\zeta\le H)+\Pp_3(\zeta>H,\ r_H\ge4/3).
+\]
+Apply \eqref{eq:exit} to the first term and average the second over \([1,2]\) in \eqref{eq:occupation}. This selects one \(H\) with error at most \(C/R+C\eta^2R^2\). The resulting lower bound for the closed event \(\sup_{s\le H}r_s\le R/2,\ r_H\le4/3\) extends to start zero by continuous dependence of the vector diffusion on its initial condition. Thus for all starts \(|z_0|\le3\) the open event
+\begin{equation}\label{eq:open}
+ \sup_{0\le s\le H}|z_s|<R,\qquad |z_H|<3/2
+\end{equation}
+has probability at least \(1-C/R-C\eta^2R^2\).
+
+Let \(p\in(0,1/4)\) be a small number. Choose \(R\) large and then rational \(b=\eta^2>0\) small so that the error just obtained is less than \(p/4\). Next approximate \(\widehat z\widehat z^{\mathsf T}\) uniformly on angular directions by \(\sum_j\omega_j(\widehat z)v_jv_j^{\mathsf T}\) for a finite smooth spherical partition of unity \((\omega_j)_j\) with \(v_j\) chosen inside its supports. Take probabilities \(\pi_0(z)=1-\chi(|z|)\) and \(\pi_j(z)=\chi(|z|)\omega_j(\widehat z)\) for the reflecting labels. At a fixed mesh use the log-time jump rates \(c\pi_j(z)\) from active label \(i\) to \(j\ne i\). With sufficiently fine mesh and then sufficiently large finite \(c\), the probability of \eqref{eq:open} is at least \(1-p\), uniformly for \(|z_0|\le3\) and every initial active label.
+
+Here are details of the approximation. For fixed \(\eta\) the drift is linear and the half-covariance is bounded uniformly in the mesh and switching parameter. The fourth moments of increments on \([0,H]\) are bounded by \(C|s-s'|^2\) for bounded initial points, by the bounded stochastic brackets and the linear drift formula. A dyadic grid bound followed by chaining gives tightness in continuous path space. For fixed mesh let \(A_i\) be the log-time half-covariance in label \(i\) and \(\bar A(z)=\sum_j\pi_j(z)A_j\). For a smooth compactly supported \(\varphi\) use
+\[
+ \varphi_i^c(z)=\varphi(z)+c^{-1}(A_i-\bar A(z)):D^2\varphi(z).
+\]
+The jump contribution of the corrector is \(-(A_i-\bar A):D^2\varphi\). All remaining corrector contributions are bounded by \(C_\varphi/c\). Weak limits thus solve the martingale problem with second-order coefficient \(\bar A\) and drift \(z/2\). To pass the martingale identities, multiply the corrected increments by bounded continuous functions of finitely many past coordinates and pass to the weak limit. The coefficients of the averaged operator are smooth, uniformly elliptic and bounded, with linear drift. Uniqueness follows from the locally Lipschitz positive square root of \(2\bar A\) and SDE uniqueness. Equivalently the coordinate and product tests identify the bracket, and the inverse square root transforms the martingale part to Brownian motion by Lévy's characterization \cite[Ch.~3, \S3]{KS}. The angular-mesh limit follows by the same martingale argument, now with uniform convergence of the coefficients and no label corrector. Both limits apply along every convergent sequence of starts in \(\overline B_3\), also for a sequence of initial labels in the finite-label step. The open-set weak convergence bound and compactness of the starting set give the asserted uniform probability \cite[\S\S2 and 5]{Billingsley}. Fix these choices for the rest of the proof.
+
+\subsection{Repeated intervals and conditional mass}\label{sec:cycle}
+
+In addition to the active center and reflecting labels, use a starting label, a fallback label and a receiving label, all with \(B_0\). A cycle consists of the following three intervals in log time and has total duration \(L\in[1,3]\).
+\begin{enumerate}
+\item During a short initial interval, the starting label jumps either to the active center label with probability \(1-p\) or to the fallback label with probability \(p\), conditional on a jump. Choose the interval short and the total rate large. Starting from \(|z|\le2\), the probability of staying in \(|z|<3\) and making the jump is at least \(1-2p\). The covariance is \(2I\) and the relative motion is independent of the common Brownian motion here.
+\item During the interval of length \(H\) use the active rates of Section~\ref{sec:block}. The fallback label has no departures. Count paths satisfying \eqref{eq:open} during this interval.
+\item During a short final interval the active or fallback label jumps to the starting label with probability \(1-p\) or to the receiving label with probability \(p\), conditional on a jump. If the phase starts in \(|z|<3/2\), the probability of leaving \(|z|<2\) can be made at most \(p\) by choosing the interval short. The drift is bounded up to that exit, and the relative bracket is bounded by a fixed constant times the interval length for all labels. Choose the total jump rate large enough that the holding-time failure contributes at most \(p\).
+\end{enumerate}
+All rates have a smooth spatial cutoff equal to one on \(|z|\le R\), zero for \(|z|\ge2R\). A successful cycle starts with \(|z|\le2\) in the starting label, satisfies the spatial restrictions and both jumps, and returns to the starting label. The annealed probability of success is at least \(1-Cp\) from each allowed start, by counting the active branch and using \eqref{eq:open} with its finite switching law.
+
+There is also a lower bound after conditioning on the common Brownian path in this interval. If the jump in the first interval goes to the fallback label and the last one returns to the starting label, the relative motion throughout is the private Ornstein--Uhlenbeck diffusion \(\dd z=\frac12 z\,\dd s+\sqrt2\,\dd\beta\). The probability of fulfilling the spatial restrictions is bounded below uniformly from \(|z|\le2\), for \(H\in[1,2]\) and the two short intervals. One can require a private path staying in \(B_3\) and ending the middle interval in \(B_1\), an event of uniformly positive probability by the explicit Gaussian OU law and a Brownian small tube event about a linear path into \(B_1\). The drift and maximal bound over the short end intervals preserve the positive lower estimate. The two jumps have private clocks, and the fallback mark costs a factor \(p\). Thus the conditional success probability \(Q\) and its annealed mean satisfy
+\begin{equation}\label{eq:fallback}
+ Q\ge c_*p,\qquad \E(1-Q)\le Cp
+\end{equation}
+from any initial distribution in the starting ball and label, with \(c_*>0\) independent of sufficiently small \(p\). In the first bound the counted trajectories stay in the region where the spatial cutoff is one.
+
+The phase rates may be taken smooth in log time by varying their envelopes only near the ends of the three intervals, leaving the same relative probabilities for both reset marks. At fixed parameters the total of the time integrals of the suprema of the rate changes can be made less than \(p\). Couple the two finite-rate chains with the same noises and dominating marked Poisson process until the first discrepancy. Its probability is bounded by that integral. The fixed private fallback still applies because the integrated pre- and postphase hazards are still large. Thus \eqref{eq:fallback} holds, with at most a change of the constants, for smooth envelopes that are zero near the two ends of a cycle.
+
+Set \(t_n=T(1-e^{-nL})\) and \(\mathcal G_n=\mathcal F^W_{t_n}\), the common Brownian history through the physical time corresponding to \(s_n=nL\). With initial mass one in the starting ball and label, let \(E_n\) be success through cycle \(n\) and put \(p_n=\Pp(E_n\mid\mathcal G_n)\). The new common increments are independent of the full past, so \(\Pp(E_{j-1}\mid\mathcal G_j)=p_{j-1}\). Thus \(Q_j=p_j/p_{j-1}\) is the conditional probability of the next success given the previous successes and \(\mathcal G_j\). On \(E_{j-1}\) the endpoint lies in the permitted starting ball and label. The fallback bound applies even after conditioning on the full past and the current common increments, so \(Q_j\ge c_*p\), with positive denominators by induction. Before revealing the current common increments, the success probability is at least \(1-Cp\). Equivalently
+\[
+ \E[Q_j\mid\mathcal G_{j-1}]
+ =\frac{\Pp(E_j\mid\mathcal G_{j-1})}{p_{j-1}}\ge1-Cp .
+\]
+It follows that \(\E[-\log Q_j\mid\mathcal G_{j-1}]\) is at most
+\[
+ Cp\,\frac{|\log(c_*p)|}{1-c_*p}.
+\]
+This uses the chord bound for \(-\log x\) on \([c_*p,1]\) and \eqref{eq:fallback}. For fixed \(p\) the martingale of centered log increments has bounded increments, and hence variance \(O(n)\) at step \(n\). Doob's maximal inequality on each dyadic horizon and Borel--Cantelli imply that this martingale divided by \(n\) tends to zero almost surely \cite[Theorems 4.4.2 and 2.3.1]{Durrett}. Choose \(p\) so small that the displayed upper bound is below \(\lambda\), with a fixed \(0<\lambda<1/2\). For all sufficiently large \(n\), almost surely,
+\begin{equation}\label{eq:p_n}
+ p_n(W)\ge e^{-\lambda n}.
+\end{equation}
+At \(t_n\) these paths lie within distance \(2\eta\sqrt{T-t_n}\) of \(Z_{t_n}\) and are in the starting label.
+
+\section{Two reservoir densities}\label{sec:reservoirs}
+
+In the final jump of a successful path, use the receiving-label mark in place of the return mark. Both labels have identical position dynamics for the rest of the interval. Thus a conditional mass at least \(p\,p_n/(1-p)\), supported in the same ball, can be sent to the receiving label at the \(n\)-th boundary. Denote this reservoir by \(+\). Its matrix is \(B_+=hI\). Introduce a second reservoir \(-\) with \(B_-=-hI\), and let \(+\) leak into \(-\) at constant physical rate 1. Both have strictly positive constant initial densities. No departure from \(-\) is permitted. The leak only reduces the retained mass of each newly sent group in \(+\) by a factor bounded below by \(e^{-T}\).
+
+We will reconstruct the periodic displacement \(m(x-hW_t)\) from the state. Choose \(m\in\mathbb N\) such that \(mb\) is an integer and put translated copies of the moving cutoff and rates at the torus centers \(Z_t+\ell/m\), \(\ell\in\{0,\ldots,m-1\}^d\). Choose \(T>0\) sufficiently small that \(2mR\eta\sqrt T<1/4\). The support balls of radii \(2R\eta\sqrt{\delta_t}\) are disjoint in the torus. Repeated smooth starter bumps in the smaller starting balls are the initial data, with total starter mass one. For one cell the law up to a successful event is unchanged, and translation symmetry gives the same bounds in every cell with a fixed mass factor \(m^{-d}\).
+
+Let \(R_\pm(t,x)\) be the densities in the two reservoir labels conditional on \(W\) up to time \(t\). On the support tubes, for some deterministic \(c>0\) and all sufficiently late \(t<T\) almost surely,
+\begin{equation}\label{eq:plus}
+ R_+(t,x)\ge c\,\delta_t^{-d/2+\sigma},\qquad \sigma=\lambda/L<1/2.
+\end{equation}
+To prove this uniformly within each interval \(s\in[nL,(n+1)L]\), use the receiving mass at \(s_{n-1}\) from \eqref{eq:p_n}. Its log-time lag is between \(L\) and \(2L\). Relative to the center, its scaled evolution in \(+\) is the private OU diffusion with covariance \(2I\). Its Gaussian density is bounded below on the fixed ball of radius \(2R\), uniformly for these lags and starting positions in the ball of radius 2. The input mass factor satisfies \(e^{-\lambda(n-1)}\ge(\delta_t/T)^\sigma\), and the density Jacobian is \((\eta\sqrt{\delta_t})^{-d}\). The survival factor for the leak and the fixed cell mass factor are included in \(c\).
+
+For the \(-\) reservoir, integrate its source \(R_+\) over input times \(u\in[t-\delta_t,t-\delta_t/2]\) and an input ball of radius \(\eta\sqrt{\delta_t}\) about the corresponding center at \(u\). Its translated private heat kernel is the Gaussian of diffusivity \(b\) shifted by \(B_-(W_t-W_u)\), periodized on the torus. Almost surely, eventually as \(t\uparrow T\),
+\begin{equation}\label{eq:commonmax}
+ \sup_{u\in[t-\delta_t,t]}|W_t-W_u|
+     \le C\sqrt{\delta_t\log(2+|\log\delta_t|)}.
+\end{equation}
+For a proof, on each terminal window of length \(2^{1-n}\) use the Gaussian reflection bound for reversed Brownian increments with threshold \(A\sqrt{2^{-n}\log(2+n)}\). With sufficiently large \(A\) the resulting probabilities are summable. Brownian reversal here follows directly from the increment covariances at the deterministic time \(T\). This estimate controls the extra shift \((hI-B_-)(W_t-W_u)\) in the kernel. For all \(x\) in the support tube its exponent is therefore bounded below by \(-C\log(2+|\log\delta_t|)\). The heat kernel prefactor and integration volume cancel up to a constant. Using \eqref{eq:plus} and the input time length gives
+\begin{equation}\label{eq:minus}
+ R_-(t,x)\ge
+ c\,\delta_t^{1-d/2+\sigma}(1+|\log\delta_t|)^{-C}.
+\end{equation}
+Both \(\delta_t^2 R_a(t,x)\), \(a\in\{+,-\}\), tend uniformly to infinity on the tubes as \(t\uparrow T\). This uses \(d=8\). On compact earlier time intervals the initial constant contributions stay positive, with the \(+\) contribution multiplied by \(e^{-t}\). It follows that
+\begin{equation}\label{eq:I}
+ \mathcal I(W):=\inf_{\substack{0\le t<T\\ x\ {\rm in\ the\ closed\ support\ tubes}}}
+       \delta_t^2 \min(R_+(t,x),R_-(t,x))>0\quad\text{a.s.}
+\end{equation}
+
+To identify the conditional density equation, construct the particles with independent private Brownian drivers and marked Poisson clocks for the bounded rates on each compact pre-\(T\) interval. If \(J_u\) is a predictable step value at time \(u\), then, for \(u<v\le t\),
+\[
+\E[J_u(W_v-W_u)\mid\mathcal F^W_t]
+ =\E[J_u\mid\mathcal F^W_u](W_v-W_u).
+\]
+The private Brownian and compensated Poisson increments have zero conditional expectation given the full past at \(u\) together with \(\mathcal F^W_t\). Hence the two private stochastic integrals have zero projection, even though their integrands depend on the common noise. Step approximation and the respective \(L^2\) isometries give the identities for the actual integrands.
+
+Write \(r_{ij}(t,x)\) for the full reference rate from \(i\) to \(j\), including the leak. Testing the particle law with a periodic position test in a specified label and using these projections gives the conditional density system
+\[
+ \dd U_i=\left[\tfrac12\Delta U_i+
+       \sum_{j\ne i}(r_{ji} U_j-r_{ij}U_i)\right]\dd t
+       -\nabla U_i\cdot B_i\,\dd W_t .
+\]
+Translate by writing \(\widetilde U_i(t,x)=U_i(t,x+B_iW_t)\). Itô in each Fourier mode cancels the transport and gives diffusion coefficient \(\frac12+\frac12h^2-h^2=b\). The translated equation is
+\[
+\begin{split}
+\partial_t\widetilde U_i(t,x)=b\Delta\widetilde U_i(t,x)
+  +\sum_{j\ne i}\big[&
+ r_{ji}(t,x+B_iW_t)\widetilde U_j(t,x+(B_i-B_j)W_t)\\
+ &-r_{ij}(t,x+B_iW_t)\widetilde U_i(t,x)\big].
+\end{split}
+\]
+Heat-semigroup iteration produces the positive density solution on compact pre-\(T\) intervals. In finite measures the same mild formula is unique by the heat contraction and a total-variation Gronwall bound. The rates and their spatial derivatives are bounded on those intervals, so differentiating the iteration gives smooth spatial regularity. Translation back verifies the integral Itô equation.
+
+Let \(\theta=m(x-hW_t)\) on the unit torus. Write \(\widehat q_{ij}(t,\theta)\) for the prescribed rates excluding the fixed leak. On the phase chart their formula is
+\[
+ \widehat q_{ij}(t,\theta)=\delta_t^{-1}
+     q^{\rm log}_{ij}\!\left(s,\theta/(m\eta\sqrt{\delta_t})\right),
+\]
+where \(q^{\rm log}_{ij}\) is smooth, is \(L\)-periodic in \(s\) at a fixed scaled position, and vanishes for \(|z|\ge2R\). Extend the physical rates by zero for \(t<0\), using the quiet initial interval. On \(0\le t<T\),
+\begin{equation}\label{eq:der_q}
+ |\widehat q|\le C\delta_t^{-1},\qquad
+ |\partial_t\widehat q|\le C\delta_t^{-2},\qquad
+ |\nabla_\theta\widehat q|\le C\delta_t^{-3/2}.
+\end{equation}
+Here the derivative in \(t\) is at fixed \(\theta\). The factors come from \(\dd s/\dd t=\delta_t^{-1}\) and the derivative of the scaled argument \(\theta/(m\eta\sqrt{\delta_t})\), which stays bounded on the support.
+
+\section{Realizing the switching rates with an autonomous reaction}\label{sec:realization}
+
+We will replace the two reference reservoir densities \(R_a\) by two groups of species, retaining all other labels as species. Each new species in the group \(a\in\{+,-\}\) has the same \(\nu=\frac12\) and \(B_a\) as its reference reservoir. The desired identities along the reference solution are
+\begin{equation}\label{eq:markerdef}
+ V_{a,k}(t,x)=R_a(t,x)A_{a,k}(t,x),\qquad
+ A_{a,k}(t,x)=a_k(t,x-D_aW_t),\qquad D_\pm=\pm h^{-1}I .
+\end{equation}
+The functions \(a_k\) are strictly positive and add to one. Their local ratios encode time and torus phases, and \(B_aD_a^{\mathsf T}=2\nu I\) is the identity that makes the products admissible.
+
+\subsection{Marker equations}\label{sec:markers}
+
+Set \(M=4d+2\) and \(\epsilon_0=1/4\). For each \(j=1,\ldots,d\) use the two pairs of weights
+\[
+ a_{j,c,\pm}(t,y)=\frac{1\pm\epsilon_0\cos(2\pi y_j)}{M},
+ \qquad
+ a_{j,s,\pm}(t,y)=\frac{1\pm\epsilon_0\sin(2\pi y_j)}{M},
+\]
+and add the time pair \(a_{0,\pm}(t,y)=(1\pm\epsilon_0 t/(T+1))/M\). These have the stated positivity and normalization for \(0\le t<T\).
+
+Let \(\widehat f_a\) denote the transfer drift of the reference reservoir, including the leak. Apply Itô's product rule in \eqref{eq:markerdef}. With the derivatives of \(a_k\) evaluated at \((t,x-D_aW_t)\), the result is
+\begin{align}\label{eq:marker_product}
+ \dd V_{a,k}={}&
+ \left[\nu\Delta V_{a,k}+A_{a,k}\widehat f_a
+       +R_a\left(\partial_t a_k+
+         (\tfrac12D_aD_a^{\mathsf T}-\nu I):D^2a_k\right)\right]\dd t\\
+ &-\nabla V_{a,k}\cdot B_a\,\dd W_t
+     +R_a (B_a-D_a)^{\mathsf T}\nabla a_k\cdot\dd W_t .\notag
+\end{align}
+For the drift, the covariation of the two transport terms is
+\(\nabla R_a^{\mathsf T} B_aD_a^{\mathsf T}\nabla A_{a,k}=2\nu\nabla R_a\cdot\nabla A_{a,k}\), precisely the cross-gradient term of the Laplacian of the product. This leaves no derivative of \(R_a\) in the reaction or the zeroth-order noise. The two terms in \eqref{eq:marker_product} containing \(R_a\) without \(\widehat f_a\) are linear forms of the marker tuple. First spatial derivatives exchange the sine and cosine entries, second derivatives multiply them, and the derivative of the time pair is a constant times the tuple sum. Within each pair these linear forms are opposite. Write \(L_{a,k}\) and \(G_{a,k}\) for the corresponding scalar and vector forms.
+
+For an arbitrary tuple \(v\in\R^M\), multiply these forms by a smooth cutoff
+\[
+ \Xi_a(v)=\prod_{k=1}^M \xi\!\left(\frac{v_k}{\sqrt{1+|v|^2}}\right).
+\]
+Here \(\xi=0\) on \((-\infty,c_0]\) and \(\xi=1\) on \([2c_0,\infty)\), with a fixed small \(c_0>0\). Every reference tuple lies in the cutoff-one region, since \(R_a\) has a uniformly positive constant contribution and all \(a_k\) have a positive lower bound. The cutoff gradient is \(O((1+|v|^2)^{-1/2})\), so \(\Xi_a L_{a,k}\) and \(\Xi_a G_{a,k}\) are globally Lipschitz on all real tuples. The former defines an internal conservative drift and the latter gives the smooth zeroth-order noise. Both vanish on the nonnegative faces of the tuple. The zeroth-order noise on all ordinary species is zero.
+
+\subsection{Autonomous transfer rates}\label{sec:rates}
+
+For a nonnegative state write \(s_a=\sum_k v_{a,k}\) for the pointwise total density of marker group \(a\). Where \(s_a>0\), the difference of each cosine or sine pair, multiplied by \(M/(2\epsilon_0 s_a)\), gives its decoded cosine or sine value. Combine them into \(w_{a,j}\in\mathbb C\). Along \eqref{eq:markerdef} they equal \(e^{2\pi i(x_j-(D_aW_t)_j)}\). The difference of the time pair in the plus group, multiplied by \(M(T+1)/(2\epsilon_0 s_+)\), gives a decoded time \(t_*\) which equals \(t\) on the reference. All these ratios are bounded on the nonnegative orthant, and their state derivatives are \(O(1/s_a)\) for the group used.
+
+Use smooth cutoffs of \(|w_{a,j}|\) that are zero for \(|w_{a,j}|\le1/2\) and one near 1. On their nonzero region take the torus phase specified by
+\begin{equation}\label{eq:decode}
+ \left(\frac{w_{+,j}}{|w_{+,j}|}\right)^{m(1-b)}
+ \left(\frac{w_{-,j}}{|w_{-,j}|}\right)^{mb},
+ \qquad 1\le j\le d .
+\end{equation}
+The powers are integers. Since \((1-b)D_++bD_-=hI\), the phase in \eqref{eq:decode} is exactly \(m(x-hW_t)\) on the reference process. This reconstruction takes place on the torus and needs no choice of argument for a phase.
+
+Recall that \(\mathcal I\) is the infimum of \(\delta_t^2\min(R_+,R_-)\) over the support tubes up to \(T\). Choose \(\gamma>0\) deterministic with \(\Pp(\mathcal I>2\gamma)>0\), using \eqref{eq:I}. Let \(\psi\) be smooth, zero for arguments at most 1 and one for arguments at least 2, with values in \([0,1]\). For \(t_*<T\) put \(\delta_*=T-\max(0,t_*)\). Define \(q_{ij}(u)\) by evaluating \(\widehat q_{ij}\) at the decoded time and phase, then multiplying by all the phase cutoffs and by
+\begin{equation}\label{eq:cutoffs}
+ \psi(\delta_*^2 s_+/\gamma)\,\psi(\delta_*^2 s_-/\gamma).
+\end{equation}
+Take this rate to be zero if a required phase or marker-group density vanishes, or if \(t_*\ge T\). This is an autonomous function of \(u\). The only unbounded factors in its definition come from the prescribed rate profiles near decoded time \(T\).
+
+The rates are globally Lipschitz on nonnegative states. Indeed, if a term in the rate or its derivative survives the two cutoffs, both sums satisfy \(s_a\ge \gamma\delta_*^{-2}\). On this region the magnitudes of the derivatives of the prescribed rate with respect to the decoded time and phase are bounded by \(C\delta_*^{-2}\) and \(C\delta_*^{-3/2}\) by \eqref{eq:der_q}. Multiplying by the ratio derivatives bounds the resulting state derivatives. A derivative in \(t_*\) of a transitioning factor in \eqref{eq:cutoffs} is \(O(\delta_*^{-1})\), and its direct derivative in \(s_a\) is \(O(\delta_*^2)\). After multiplication by the rate \(O(\delta_*^{-1})\), the time derivative term costs \(O(\delta_*^{-2}/s_+)\), even for the minus factor, since the plus group decodes \(t_*\). The direct derivative term costs \(O(\delta_*)\). Phase-cutoff derivatives cost \(O(s_a^{-1})\). The rates are locally zero at each finite state with \(t_*=T\) or a vanishing marker-group density. The phase cutoffs also vanish before normalization becomes singular. Thus the derivative bounds extend to a uniform Lipschitz bound by restricting the formula to line segments in the orthant. On the nonzero region one also has
+\begin{equation}\label{eq:q_bounds}
+ q_{ij}(u)\le C(1+|u|),\qquad
+ q_{ij}(u)/(1+s_a)\le C\quad(a=+,-),
+\end{equation}
+since \(\delta_*^{-1}\le\sqrt{s_a/\gamma}\).
+
+To realize the transfer \(i\to j\), remove rate times mass from each donor component. If \(j\) is ordinary, add the collected amount to that species. If \(j\) is a marker group, distribute the amount among its components according to nonnegative weights of sum one. Choose the weights to equal \(v_{j,k}/s_j\) above a fixed positive threshold smaller than the minimum reference carrier density, and interpolate smoothly to uniform weights below it. The weights have derivative bounded by \(C/(1+s_j)\). For the constant leak use the same donor and receiver rules at rate 1. By \eqref{eq:q_bounds}, the scheduled rate times any receiving weight remains uniformly Lipschitz and has at most linear growth. An outgoing term vanishes on its donor's zero face, while each incoming term is nonnegative. The transfers sum to zero.
+
+Define \(f\) as these transfers plus the internal drift in Section~\ref{sec:markers}. It is quasipositive and conserves mass. The product of a donor coordinate and a uniformly Lipschitz rate of linear growth satisfies the quadratic Lipschitz bound by subtracting one factor at a time. Finite summation and the globally Lipschitz internal drift give item 3 of Theorem~\ref{thm:main}. Positive-part extension in the transfer formula gives a locally Lipschitz function on all real states. The noise from Section~\ref{sec:markers} gives item 2.
+
+\section{Agreement up to the explosion time}\label{sec:final}
+
+Take the reference data for the ordinary labels and \eqref{eq:markerdef} at \(t=0\) for the marker groups. The data are smooth, nonnegative and deterministic. Their finite collection of transport fields satisfies item 1 of Theorem~\ref{thm:main} with the same margin \(b\).
+
+The reference process gives the exact decoded time and phase. If \(\delta_t^2\min(R_+,R_-)>2\gamma\) throughout the tubes, the scheduled rates agree with the prescribed rates on their supports. The reference receiver proportions are \(A_{a,k}\) everywhere, including for the constant leak. The internal drift and noise agree with the product terms of \eqref{eq:marker_product}. Let \(\tau_{\mathrm{cut}}\) be the first time before \(T\) that the minimum over the moving closed tubes is at most \(2\gamma\), with value \(T\) if it is never reached. This is a stopping time by continuity and adaptedness. The initial minimum is deterministic and exceeds \(2\gamma\), since it bounds \(\mathcal I\) from above and \(\Pp(\mathcal I>2\gamma)>0\). The decorated reference process therefore solves the autonomous equation before \(\tau_{\mathrm{cut}}\).
+
+Pathwise uniqueness up to amplitude stops follows from the Itô energy of the squared \(L^2\) difference. The original margin absorbs the noise gradient term and its cross term with the Lipschitz zeroth-order noise. On bounded states the remaining drift and noise terms are bounded by a constant times the squared difference, and Gronwall gives equality. On \(\{\mathcal I>2\gamma\}\), one has \(\tau_{\mathrm{cut}}=T\). For each \(S<T\), the reference process is bounded on \([0,S]\), so stopped uniqueness and the supremum continuation criterion give survival and agreement through \(S\). This proves \(\tau_*\ge T\) on that event. By \eqref{eq:p_n} the ordinary starting species has at least a fixed multiple of \(e^{-\lambda n}\) mass in a ball of volume \(C(T-t_n)^{d/2}\) at \(t_n\). Its spatial supremum diverges since \(dL/2>\lambda\). A continuation past \(T\) would have bounded spatial supremum on the compact interval through \(T\). Thus \(\tau_*=T\) on the stated event of positive probability. This proves Theorem~\ref{thm:main}.
+
+\paragraph{AI-use disclosure.} The construction, manuscript drafting and technical checks were developed with OpenAI Codex in Kaiwen Jin's research workflow.
+
+\begin{thebibliography}{9}
+\bibitem{AIM}
+AIM problem catalogue, Problem 456, \emph{Global quadratic reaction--diffusion systems with general transport noise}.
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/456-quadratic-mass-controlled-rd-transport-noise.md}{Frozen problem statement}.
+\bibitem{AV}
+A. Agresti and M. Veraar, \emph{Nonlinear SPDEs and maximal regularity: an extended survey},
+NoDEA Nonlinear Differential Equations Appl. \textbf{32} (2025), article 123.
+\href{https://doi.org/10.1007/s00030-025-01090-2}{doi:10.1007/s00030-025-01090-2}.
+\bibitem{Billingsley}
+P. Billingsley, \emph{Convergence of Probability Measures}, 2nd ed., Wiley, 1999.
+\href{https://doi.org/10.1002/9780470316962}{Publisher's edition}.
+\bibitem{Durrett}
+R. Durrett, \emph{Probability: Theory and Examples}, 5th ed., Cambridge University Press, 2019.
+\href{https://sites.math.duke.edu/~rtd/PTE/pte.html}{Author's resource page}.
+\bibitem{FMT}
+K. Fellner, J. Morgan and B. Q. Tang, \emph{Global classical solutions to quadratic systems with mass control in arbitrary dimensions},
+Ann. Inst. H. Poincaré C Anal. Non Linéaire \textbf{37} (2020), 281--307.
+\href{https://www.numdam.org/item/AIHPC_2020__37_2_281_0/}{Article}.
+\bibitem{KS}
+I. Karatzas and S. E. Shreve, \emph{Brownian Motion and Stochastic Calculus}, 2nd ed., Springer, 1991.
+\href{https://doi.org/10.1007/978-1-4612-0949-2}{doi:10.1007/978-1-4612-0949-2}.
+\end{thebibliography}
+\end{document}

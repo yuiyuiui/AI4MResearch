@@ -1,0 +1,218 @@
+\subsection{A direct six-point comparison for the unweighted phase}\label{sec:phase6geo_proof}
+
+We now bound the unweighted phase residual using the geometry of six points.
+
+\subsubsection{Statement and input}
+
+Let $n=6$ and use Section~\ref{sec:FROBENIUS} with strictly positive normalized weights $a_i/6$ in cyclic order, $\sum a_i=6$, $m_1=0$. Here $m_k=\sum a_i e^{ik\theta_i}/6$ and a superscript zero replaces all $a_i$ by one. Put $W=E_D+E_O$, $v=E_O/W$ with value zero if $W=0$, $S=6E$. Assume
+\begin{equation*}
+\fitmath{0<E\le .568,\qquad 6W\le3.6.}
+\end{equation*}
+Then for the rows below
+\begin{equation*}
+\fitmath{\|R_t^0\|^2\le E\,\Phi(t),\qquad \Phi(t)=\min\{\alpha\tanh t,\beta\},\qquad t>0.}
+\end{equation*}
+At zero this is understood by continuity. No low-frequency discount is included.
+
+
+\begin{center}
+\small\fittable{\begin{tabular}{@{}llll@{}}
+\toprule
+upper bound on $v$ & $\alpha$ & $\beta$ & boxes visited \\\midrule
+1 & .043 & .028 & 146549 \\
+1 & .040 & .027 & 181235 \\
+.55 & .040 & .025 & 203987 \\
+.50 & .035 & .024 & 189663 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+The ratio $v$ is defined using the true integrated quantities. In particular the last row needs $E_O\le E_D$. That inequality is an additional condition, with no deduction here from the spectral budget. The condition $6W\le3.6$ follows from $W\le E$, and is kept explicit for the preliminary tests. The input does not require bounds on $\mathfrak E$ or $d/H_*$.
+
+For the normalization, let $U$ be the disk ground profile of Section~\ref{sec:MIXTURE} at logarithmic radius $x=-\log r$, with Dirichlet energy one for normalized angular measure. Put
+\begin{equation*}
+\fitmath{K(s)=16\int_0^s(s-t)36U(t/6)^2e^{-t/3}\,dt,\qquad
+ E=\int_0^\infty K(s)\|R_s\|^2\,ds .}
+\end{equation*}
+The weighted residual power is the Poisson excess $\sum_{k\ge1}e^{-kt/3}(|m_k|^2-\mathbf1_{6\mid k})$. Let $X(t)=\sinh^2(t/6)$, $D(t)=6\sinh(t/3)/(4\sinh^2t)$ and $d(s)=\sin^2(\pi s/6)$ for arc length $s$ in units of $\pi/3$. In the exact decomposition of Section~\ref{sec:FROBENIUS}, $6E_D$ is $\sum_i(a_i-1)^2$ times $\int K(t)D(t)dt$. Each unordered pair contributes to $6E_O$ the quantity
+\begin{equation*}
+\fitmath{a_i a_j\frac{\sin^2(\pi s_{ij})}{18d(s_{ij})}
+ \int_0^\infty K(t)D(t)\frac{X(t)}{X(t)+d(s_{ij})}\,dt.}
+\end{equation*}
+The remaining contributions to $E$ are $|m_k|^2\int K(t)p_k(t)dt$ for $k=2,3,4$, with $p_k(t)=[\sinh((6-k)t/3)-(6-k)\sinh(t/3)]/(2\sinh^2 t)$. All of these terms are nonnegative. The use of $D(t)$ for a kernel is distinct from the scalar $D=6E_D$ below.
+
+Use $T=\pi/3$. All normalized gaps are at least $g_*=939/2048$ by the $B=4$ row of Section~\ref{sec:frob_six}, whose hypotheses hold since $6W\le3.6<4$. For $x_i=a_i-1$, $V_{ki}=\exp(ik\theta_i)$,
+\begin{equation*}
+\fitmath{\begin{aligned}
+ D=6E_D&\ge A\sum x_i^2,\qquad A=6.31,\\
+ O=6E_O&\ge\sum_{\{i,j\}} a_i a_j F(s_{ij}),\\
+ S&\ge D+O+\sum_{k=2}^4\frac{P_k}6 \left|\sum_i a_i V_{ki}\right|^2,\qquad (P_2,P_3,P_4)=(98.5,15.9,2.41).
+\end{aligned}}
+\end{equation*}
+Here $s_{ij}$ is the increasing arc length in units of $T$. For completeness set $b(k)=k^{-2}\int_0^\infty U(x)^2e^{-2(k+1)x}\,dx$. The transform of $K$ at $k/3$ is $4\cdot 6^5 b(k)$ by integrating first in the outer variable. Expanding $1/\sinh^2 t$ into positive exponentials in $D(t)$ and keeping 32 differences bounds the diagonal integral below by
+\begin{equation*}
+\fitmath{2\cdot6^6\sum_{j=1}^{32} j[b(6j-1)-b(6j+1)]>A.}
+\end{equation*}
+For $p_k$ use $(1-e^{-2t})^2p_k\le p_k$. Integrating the four resulting exponentials gives the lower bound
+\begin{equation*}
+\fitmath{4\cdot6^5[b(k)-(6-k)(b(5)-b(7))-b(12-k)]>P_k .}
+\end{equation*}
+These checks in \texttt{phase6geo\_\allowbreak{}table.py} use the enclosed disk moments of \texttt{short\_\allowbreak{}radial.py} and \texttt{ab\_\allowbreak{}weights.py} through \texttt{frob\_\allowbreak{}phase.py}, as detailed in Section~\ref{sec:FROBENIUS}. They are also checked directly when regenerating the table. For the off-diagonal lower bound use
+\begin{equation*}
+\fitmath{F(s)=\frac{\sin^2(\pi s)}{18d(s)} I_0(d(s)),\qquad
+ I_0(y)=\sum_r f_r X_r/(X_r+y).}
+\end{equation*}
+The sum uses the same step-function construction as Section~\ref{sec:FROBENIUS}, with mesh $1/1024$ to 12. On $[a,b]$ take the ground profile at $a$ and exponential at $b$ in the density. Integrate that lower density twice with factor 16 to obtain $K_-(a)$, with zero initial data. Use $X_r=\sinh^2(a/6)$ and $f_r=6K_-(a)\sinh(a/3)/(4\cdot1024\sinh^2 b)$. Omit zero terms. The sum of $f_r$ is below seven. At evaluations of $I_0$ use the tangent at a selected multiple of $1/128$ between zero and one. Convexity makes any such choice valid. The table generator encloses the computations with Arb and the inherited disk bounds. The $f_r$ are kept fixed in the derivative estimates, which apply to the smooth $F$ before the use of those tangents.
+
+\subsubsection{Five displacement variables and a one-dimensional phase majorant}
+
+Set $\theta_i=T(i+u_i)$ up to rotation. Choose a smallest displacement as index zero, rotate and subtract the smallest value. Then $u_0=0$ and $0\le u_i\le5(1-g_*)<4$, since the drop over every forward step is at most $1-g_*$. For each $k=1,2$ use the six oriented pairs $i\to j=i+k$ modulo six. For $k=3$ use $i=0,1,2$ only. Each unordered pair occurs once. The arc $s=k+\delta$, $\delta=u_j-u_i$, satisfies $kg_*\le s\le6-(6-k)g_*$.
+
+Write $X=\sinh^2(t/6)$ and $d_k=d(k)$. The unweighted Poisson identity from \eqref{eq:32} reads
+\begin{equation*}
+\fitmath{2\|R_t^0\|^2=\frac1{36}\sum_{i,j}\frac{\sinh(t/3)}{2[X+\sin^2((\theta_i-\theta_j)/2)]}-\coth t.}
+\end{equation*}
+The last term equals the same average on the regular grid. Diagonal terms cancel. Adding a linear term at each lag costs zero, since the differences sum to zero at lags one and two and $d'_3=0$. Therefore
+\begin{equation*}
+\fitmath{\frac{6\|R_t^0\|^2}{\Phi(t)}=\sum_{\{i,j\}} H_k(s,t),
+ \quad H_k(s,t)=\frac{\sinh(t/3)}{12\Phi(t)}
+ \left(\frac1{X+d(s)}-\frac1{X+d_k}
+       +\frac{d'_k\delta}{(X+d_k)^2}\right).}
+\end{equation*}
+This identity is useful because each summand vanishes to second order at the regular arc. Put $z=e^{-t/3}$, $J_y(z)=(1-z)^2+4zy$, $B_k(s)=d'_k\delta-(d(s)-d_k)$, $C_k(s)=(d(s)-d_k)^2$. Exactly,
+\begin{equation*}
+\fitmath{H_k=G_k(z)\left(B_k(s)+C_k(s)\frac{4z}{J_{d(s)}(z)}\right),\qquad
+ G_k(z)=\frac{2z}{3J_{d_k}(z)^2}
+ \max\left\{\frac{1+z^6}{\alpha(1+z^2+z^4)},\frac{1-z^2}{\beta}\right\}.}
+\end{equation*}
+In particular the first factor is regular at $z=1$. Divide $[0,1]$ into $L=2048$ equal cells. On $[l,r]$ use upper numerator and lower denominator endpoints separately. The minimum of $J_{d_k}$ is at $1-2d_k$ clipped to the cell. The fraction $4z/J_y(z)$ is increasing. Use $r$ there and replace negative upper estimates on the parentheses by zero before multiplying by the upper bound on $G_k$. The cell indices are grouped through the successive endpoints
+\begin{equation*}
+\fitmath{700,940,1080,1180,1240,1290,1335,1380,1425,1470,1530,1610,1730,1870,1970,2048.}
+\end{equation*}
+Within each group, take the largest such upper estimate individually at each arc. The $S$ comparison is then required for each of the 16 groups.
+
+\subsubsection{The central box}
+
+Handle $\max_i u_i\le h=1/128$ analytically. Let $w_i=u_i-\bar u$ and let $w_k^*$ denote the real orthogonal projections onto the regular Fourier classes $\{\pm k\}$ for $k=1,2,3$ (the last class has one real dimension). Use the same notation for $x$. The following coarse bounds work even for $\alpha=.035,\beta=.024$.
+\begin{equation*}
+\fitmath{H_k(s,t)\le B_k^*\delta^2,\quad F(s)\ge F_k^*\delta^2,\qquad
+ B^*=(9.98,1.36,.75),\quad F^*=(5.9,1.05,.65).}
+\end{equation*}
+To check $F^*$ take the largest possible $d(s)$ in the denominator and in $I_0$, with $|\sin\pi s|\ge\pi|\delta|(1-(\pi h)^2/6)$. For $H_k$ use
+\begin{equation*}
+\fitmath{B_k(s)/\delta^2\le-d''_k/2+hT^3/12,\qquad
+ C_k(s)/\delta^2\le (|d'_k|+h(|d''_k|/2+hT^3/12))^2}
+\end{equation*}
+from $|d'''|\le T^3/2$. Use the least possible $d(s)$ in the last denominator and the preceding $z$ cells. The limiting values at $\delta=0$ follow by continuity. The function local in \texttt{phase6geo\_\allowbreak{}table.py} performs these checks. For the three lags its respective lower coefficients exceed $5.9748,1.0805,.6696$ and upper coefficients are below $9.929,1.347,.737$.
+
+For coefficients $b=(b_1,b_2,b_3)$ the sum of $b_k(u_j-u_i)^2$ over our 15 pairs has eigenvalues on the three real classes
+\begin{equation*}
+\fitmath{\Lambda(b)=(b_1+3b_2+2b_3,\quad3(b_1+b_2),\quad4b_1+2b_3).}
+\end{equation*}
+Suppose the proposed comparison fails. Then $S<41.5\|w\|^2\le41.5(6h^2/4)$ by the variance bound. Thus $a_i a_j\ge.97$ for every pair by the zero-sum product bound from Section~\ref{sec:frob_six} with $\|x\|^2\le41.5(6h^2/4)/A$. Subtracting the lower bound on $O$ gives
+\begin{equation*}
+\fitmath{A\|x\|^2+\sum_{k=2}^4 P_k|M_k|^2
+ <\sum_{k=1}^3 q_k\|w_k^*\|^2,\quad
+ M_k=6^{-1/2}\sum_i a_i V_{ki},\qquad
+ q=\Lambda(B^*-.97 F^*)=(5.5205,13.7955,17.267).}
+\end{equation*}
+In particular $\|x\|<1.67\|w\|$. The projections use the unitary six-point transform, so the modulus of a scalar coefficient in class $k$ is the norm of that class projection divided by the square root of its real dimension.
+
+Let $d_1^*=d_2^*=2$, $d_3^*=1$. Multiplying $M_k$ by a unit phase centers the variables at $h/2$. Compared with the sum of the discrete Fourier coefficient of $x$ and $ikT$ times that of $w$, the error is at most
+\begin{equation*}
+\fitmath{\frac h2(kT\|x\|+(kT)^2\|w\|).}
+\end{equation*}
+Indeed the product with $x$ uses $|e^{ikT(u_i-h/2)}-1|\le kTh/2$. The remainder after constant and linear terms has Lipschitz constant $(kT)^2h/2$ on this interval. Subtracting its mean costs at most that constant times $\|w\|$ by the pairwise variance formula. Projection onto a nonconstant Fourier vector removes the mean. Parseval and the triangle inequality give, for $k=1,2,3$,
+\begin{equation*}
+\fitmath{kT\|w_k^*\|\le\|x_k^*\|+\sqrt{d_k^*}|M_k|+
+ \epsilon_k\|w\|,\qquad
+ \epsilon_k=\frac h2\sqrt{d_k^*}(1.67kT+(kT)^2).}
+\end{equation*}
+Here $M_1=0$. Let $c_k^{-1}=1/A+d_k^*/P_k$, with the second term omitted at one. Cauchy applied to the first two terms gives a lower bound on the left side of the previous energy inequality by $\sum c_k(kT\|w_k^*\|-\epsilon_k\|w\|)_+^2$.
+
+For explicit verification define $Z_k=\sqrt{c_k}k\|w_k^*\|$. Since $k^2c_k\ge A$ for $k=1,2,3$ and $c_k\le A$, the Euclidean norm of $(\sqrt{c_k}\epsilon_k\|w\|)_k$ is at most $\|\epsilon\|\|Z\|$. Hence the energy is at least $(T-\|\epsilon\|)^2\|Z\|^2$. The checks give $(T-\|\epsilon\|)^2>.90$ and $q_k/(k^2 c_k)<.90$, a contradiction.
+
+\subsubsection{Affine bounds on an angular box}
+
+The remaining calculation uses boxes in the five free $u_i$. The arc grid is in units $1/N$ with $N=8192$. Endpoints of all boxes, all induced arc intervals and all spacing cuts are on this grid. On an arc interval $[l,r]$, take the following affine minorant $f_{ij}$ of $F$ and, in each $z$ group, affine majorant $h_{ij}$ of $H_k$. For a partially allowed interval, write $[a,b]$ for its intersection with $[kg_*,6-(6-k)g_*]$. If empty, exclude the box. Start with the line on $[l,r]$ whose endpoint values are the tabulated bounds at $a,b$ respectively. Shift down for $F$ by the maximum positive excess of this line above the lower data at all knots in $[a,b]$, plus $2000/(8N^2)$. Shift up for $H_k$ by the maximum positive excess of the upper data over the line, plus $750/(8N^2)$. The $F$ minorant may be replaced by zero if both of its shifted endpoint values are nonpositive.
+
+The correction terms are linear interpolation errors. Let $d_*=d(7/16)$, which is below the minimum permitted value of $d(s)$. For $J(y)=I_0(y)/y$, the positive fractions defining it give $|J^{(i)}(y)|\le7(i+1)!/y^{1+i}$ through order two. Since $|d'|\le T\sqrt d$ and $|d''|\le T^2/2$,
+\begin{equation*}
+\fitmath{|F''|\le\frac7{18d_*}
+ \left(2\pi^2+\frac{4\pi T}{\sqrt{d_*}}+\frac{7T^2}{d_*}\right)<2000 .}
+\end{equation*}
+For $H_k$ only a lower second-derivative bound is needed. The negative part is at most
+\begin{equation*}
+\fitmath{\frac{T^2}{2}\frac{\sinh(t/3)}{12\Phi(t)(X+d(s))^2}
+ \le\frac{T^2}{2\cdot12\cdot.024\,d_*^2}<750.}
+\end{equation*}
+Indeed $\tanh t\ge\tanh(t/3)$, $\cosh(t/3)=1+2X$ and $(1+2X)/(X+d)^2\le1/d^2$ for $0<d\le1$. Apply this to each fixed $t$ before using the common upper data. No smoothness of a maximum or of a selected lower tangent is required.
+
+\subsubsection{A dual bound uniform in all six weights}
+
+Write $v_0$ for the permitted upper bound on $v$. If $\lambda\ge0$ and $r_D=1-\lambda v_0>0$, $r_O=1+\lambda(1-v_0)$, then
+\begin{equation*}
+\fitmath{D+O\ge r_D D+r_O O,}
+\end{equation*}
+because $(1-v_0)O-v_0D\le0$. Use $A_0$ rounded down from $r_D A$ and an affine minorant $f$ of $r_O F$ obtained by multiplying the preceding minorant by $r_O$ and rounding both endpoints down. This step is valid also for a negative endpoint. For arbitrary complex $y_k$, $1\le k\le4$, the moment terms are bounded below by
+\begin{equation*}
+\fitmath{\sum_i a_i b_i(u_i)-C,\quad
+ b_i(u_i)=2\Re\sum_{k=1}^4\bar y_k V_{ki},\qquad
+ C=6\sum_{k=2}^4|y_k|^2/P_k .}
+\end{equation*}
+This follows by completing the square, since the $k=1$ summand is exactly zero after summing over $i$. For each $i$ replace $b_i$ by its line through lower endpoint bounds shifted down by
+\begin{equation*}
+\fitmath{\frac{11}{40}\operatorname{width}(u_i)^2
+ \sum_{k=1}^4 k^2(|\Re y_k|+|\Im y_k|).}
+\end{equation*}
+This dominates the interpolation error since $T^2/4<11/40$. Write $b$ for the resulting affine vector. With $C$ rounded up, positivity of the actual $a_i$ gives
+\begin{equation*}
+\fitmath{S\ge L(a,u)=A_0\sum_i(a_i-1)^2+
+ \sum_{\{i,j\}} f_{ij}(u)a_i a_j+\sum_i b_i(u_i)a_i-C .}
+\end{equation*}
+
+Choose any real vector $a^*$ with sum six. It may have negative components. Use centered box coordinates $\xi_i\in[-1,1]$, so all coefficients $f,b$ are affine in $\xi$. Put $p_i=(\partial_{a_i}L)(a^*,u_{\rm center})$. The variation of that derivative over the full box is at most
+\begin{equation*}
+\fitmath{R_i=\operatorname{rad}(b_i)+\sum_{j\ne i}|a_j^*|\operatorname{rad}(f_{ij}),
+ \qquad \ell=A_0-\tfrac12\max_i\sum_{j\ne i}\sup|f_{ij}|.}
+\end{equation*}
+The radius of each affine function is half the absolute difference of its endpoint values. If $\ell>0$, the quadratic part of $L$ in $a-a^*$ dominates $\ell\|a-a^*\|^2$ by $2|xy|\le x^2+y^2$. The sum of $a-a^*$ vanishes. Hence for any common scalar $p$,
+\begin{equation*}
+\fitmath{S\ge L(a^*,u)-\frac{\sum_i(|p_i-p|+R_i)^2}{4\ell}=:Q(u).}
+\end{equation*}
+This eliminates the weights uniformly. The lower bound is affine in five variables, so its minimum on a box can be taken exactly even though the original lower expression was quadratic in the weights.
+
+For each group set $U(u)=\sum h_{ij}(s_{ij})$. A violating configuration in this group would have $Q\le S\le3.408$ and $S<U$. It suffices to find any $0\le\gamma\le1$ such that
+\begin{equation*}
+\fitmath{Q-\gamma U-(1-\gamma)3.408>0}
+\end{equation*}
+on the box, tested by subtracting the sum of the absolute linear coefficients from the center value. The choices of $\gamma$ are the endpoints and rational approximations of the zeros of individual linear coefficients as functions of $\gamma$. Different groups can use different certificates. The code first tries $\lambda=0$. For $v_0<1$ it may then try multiples of $.2$ up to $1.8$ when $r_D>0$. A failed choice is only a reason to refine the box or try another certificate.
+
+\subsubsection{Finite search and integer accounting}
+
+In \texttt{phase6geo\_\allowbreak{}exact.cpp} the root is $[0,4]^5$ with $u_0=0$. Bisect a longest side, keeping both closed children. A branch exits successfully only when the full box has passed a test. The branch stops unsuccessfully if subdivision cannot continue, or if the visit or time limit intervenes. Widths in a box are powers of two in grid units and differ by at most a factor two among the free coordinates. Each pair interval therefore has length one, two, three or four times the smallest width. The tables in setup include all such intervals on the corresponding grid intersecting the physical range. A negative test on just one point is never used to discard a box.
+
+The fast geometric exclusions test impossible arc lengths and two necessary raw sums. Write $Z_j=\sum_i V_{ji}$ and $\delta=3.6/A$. Then
+\begin{equation*}
+\fitmath{|Z_2|\le \sqrt{6\delta}+\sqrt{6(3.66)/P_2}<2.34,\qquad
+ |Z_1|^2(1+\delta/6)\le\delta(3+|Z_2|/2).}
+\end{equation*}
+The first follows from $\|x\|^2\le\delta$, Cauchy and the moment term even at the looser bound $S\le3.66$. For the second project the unweighted sum onto its own direction. The first moment condition gives $|Z_1|=-\sum_i x_i c_i$, with $c_i$ the projected unit vectors. Their sum is $|Z_1|$, and their sum of squares is at most $3+|Z_2|/2$. Subtract their mean and apply Cauchy. This proves $|Z_1|<1.48$. In the code evaluate these sums at the rounded-down grid midpoints, adding a tolerance for the distance to the farthest endpoint via $kT<1.048k$, and twelve units of trigonometric rounding error.
+
+The integer scale for the tables is $M=2^{36}$. All floors and ceilings from the table generator use the lower and upper Arb endpoints respectively. The table supplies enclosures of $d'_k$, upper bounds for both separate parts of $G_k$ before division by $\alpha,\beta$, trigonometric values and $d$ rounded down, and $F$ lower data. In setup, use the endpoint of $d'_k$ appropriate for the sign of $\delta$, the lower $d$ for subtraction and denominators, and the larger distance from $d_k$ to the endpoints of the $d$ interval for the square. At $r=j/L$ the denominator for the last fraction is represented by $(L-j)^2 M+4jL d_{\rm lo}$, where $d_{\rm lo}$ is the stored lower integer for $d(s)$. The integer rounding functions over and under give ceilings and floors with positive denominator, including signed inputs. All trigonometric and $d$ intervals used with one unit of width have the following convention. If a rounded lower endpoint is within one unit of the exact value, add one unit for the upper endpoint. The separate check for this property is specified below.
+
+The proposal stage in propose uses a floating solution of a constrained quadratic problem at the box center to choose $a^*$ and $y$. Only the resulting integers enter the verification, with scale $J=2^{14}$. The equality $\sum J a_i^*=6J$ and the size restrictions are checked. The verifier does not assume the proposed vector solves any equation. A failed proposal does not certify the box. The provisional quadratic uses the diagonal and pair terms and the three full squared moments, with the three linear constraints on mass and first moment. Its multipliers for the two first-harmonic components propose $y_1$. The other $y_k$ are proposed from $P_k\sum_i a_i^* V_{ki}/6$ before rounding. The signs of these guesses affect the efficiency only, since the completed-square bound holds for every $y$.
+
+For each affine edge, store the sum and the difference of its two endpoint integers. They represent its center and signed radius at scale $2M$. To distribute that radius to two coordinates multiply by the fractions of their widths in the full interval, with opposite signs. The fractions have denominators dividing six. The center of a scalar Cut is stored at scale $B=2MJ^2$ and its linear coefficients at scale $6B$. In support the uncorrected center is the rounded lower value of $L(a^*,u_{\rm center})$. In particular the deduction for moment $k$ is the ceiling of $1200M|Jy_k|^2/(100P_k)$. The derivative center and radius vectors are at scale $2MJ$. The integer ell is $4M\ell$, with $A_0$ rounded down as above. Consequently the correction at scale $B$ is the ceiling of the sum of the squares of the scaled $|p_i-p|+R_i$ divided by twice the integer ell. The common $p$ is a rounded mean and can be arbitrary. A size guard rejects overly large correction inputs before squaring. The final sign tests multiply by $6BJ$ with $\gamma$ a multiple of $1/J$. The budget is rounded upward. They use signed integer arithmetic including 128-bit intermediates, signed-overflow traps, and checked narrowing. The floating solver and the elapsed-time check do not enter any successful inequality.
+
+More explicitly, for an integer $j$ in $[0,J]$ let $c_Q,c_U$ denote the stored centers, $g_Q,g_U$ the stored coefficient vectors, and $b=\lceil 3.408 B\rceil$. The test in bound is
+\begin{equation*}
+\fitmath{6[Jc_Q-jc_U-(J-j)b]>\sum_{i=1}^5|J(g_Q)_i-j(g_U)_i|.}
+\end{equation*}
+It is the preceding affine comparison with $\gamma=j/J$. For $j=0$ it clears every group by the energy budget alone. Otherwise it clears only the tested group. The 16-bit mask in support records precisely the unresolved groups. Thus a zero mask implies that the whole box is covered. No speculative representation of the candidate's actual weights is imposed.
+
+\subsubsection{Verification of the trigonometric rounding}
+
+The trigonometric entries at all 49,152 nodes are checked separately by \texttt{phase6geo\_\allowbreak{}round.py} using exact half-integers at elementary angles. The checks of both derivative endpoints and of the bounds on $F$ and $G_k$ use directed rounding. The group phase in \texttt{replay.sh} compares the regenerated table with \texttt{phase6geo\_\allowbreak{}data2.dat} and verifies the four rows with signed overflow traps enabled.
+\textbf{Conditional result.} Let six distinct counterclockwise angular nodes have positive masses $a_i/6$ of sum one, vanishing first moment, and $0<E\le.568$ in the notation of Section~\ref{sec:FROBENIUS}. Then the unweighted squared residual divided by $E$ is at most $\min(.040\tanh t,.027)$ for every $t>0$. When $v=E_O/(E_D+E_O)\le.50$ it is at most $\min(.035\tanh t,.024)$. Here $E_O$ and $E_D$ are the integrated weighted off-diagonal and diagonal terms in \eqref{eq:32}, with $v=0$ if both vanish. The proof uses the geometric and radial inputs stated above.

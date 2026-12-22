@@ -1,0 +1,248 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Slow Mixing on Vertex-Transitive Graphs of Bounded Diameter},
+  pdfauthor={Kaiwen Jin}
+}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\tmix}{t_{\mathrm{mix}}}
+
+\title[Slow mixing on graphs of bounded diameter]{Slow Mixing on Vertex-Transitive Graphs of Bounded Diameter}
+\author{Kaiwen Jin}
+\email{yui.ui.siki@gmail.com}
+\date{}
+\keywords{mixing time, vertex-transitive graph, graph diameter, graph truncation}
+
+\begin{document}
+
+\begin{abstract}
+We construct connected vertex-transitive simple graphs of degree \(d=2^r\)
+and diameter at most five whose lazy simple random walk has total variation
+mixing time at least a constant times \(d\log r\) for large \(r\). This gives
+a negative answer to a question of Levin and Peres on a universal upper bound by degree
+times diameter squared. The graphs consist of cliques joined by a matching.
+Conditional on the sequence of update types, the first of the two words
+labeling a vertex evolves by simultaneous three-state coordinate updates.
+A two-sided test on the frequency of one letter distinguishes the walk
+from stationarity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let \(G\) be a connected finite vertex-transitive simple graph with at least
+two vertices, degree \(d\), and diameter \(D\). Write \(A_G\) for its
+adjacency matrix. The lazy simple random walk has transition matrix
+\(P=\tfrac12I+\tfrac{1}{2d}A_G\) and stationary distribution
+\(\pi=\Unif(V(G))\). We write
+\[
+  \tmix(G)=\min\bigl\{t\in\mathbb Z_{\ge0}\colon
+  \max_{v\in V(G)}\|P^t(v,\cdot)-\pi\|_{\TV}\le\tfrac14\bigr\},
+\]
+where \(\|\mu-\nu\|_{\TV}=\tfrac12\sum_{v\in V(G)}|\mu(v)-\nu(v)|\).
+Levin and Peres ask whether \(\tmix(G)\le CdD^2\) for a universal
+constant \(C\) \cite[Chapter~26, Question~8]{LPW}. The same book proves
+\((1-\lambda_2(Q))^{-1}\le2dD^2\) for the simple walk \(Q=A_G/d\),
+where \(\lambda_2\) is the second-largest eigenvalue
+\cite[Theorem~13.26]{LPW}. Since \(P=(I+Q)/2\), it follows that
+\((1-\lambda_2(P))^{-1}\le4dD^2\).
+
+\begin{theorem}\label{thm:main}
+There exists a family \((G_r)_{r\ge1}\) of connected vertex-transitive
+simple graphs. For each integer \(r\ge1\), the graph \(G_r\) has \(6^r\)
+vertices, degree \(d_r=2^r\), and diameter \(D_r\le5\). The family satisfies
+\[
+  \lim_{r\to\infty}\frac{\tmix(G_r)}{d_rD_r^2}=+\infty.
+\]
+\end{theorem}
+
+Each vertex of \(G_r\) is an ordered pair of ternary words. All but one
+of its edges keep the first word fixed, and the remaining edge reverses
+the pair. The first word is uniform at equilibrium. Starting from a
+constant first word, its letter frequencies can distinguish the walk
+from equilibrium even after there have been several reversals. We
+quantify this in the original time of the walk by conditioning on
+which steps are reversals, refreshes, or holds.
+
+\section{The graph}\label{sec:graph}
+
+Fix \(r\ge1\), and let \(F=\{0,1,2\}^r\). For \(x\in F\), let
+\(N(x)=\{y\in F:y_i\ne x_i\text{ for every }i\}\).
+Take the vertex set \(\{(x,y):x\in F,\ y\in N(x)\}\). Join distinct
+vertices that have the same first word, and join each \((x,y)\) to
+\((y,x)\). In the base graph on \(F\) with neighborhoods \(N(x)\) these
+vertices are the oriented edges. The construction is the clique
+truncation of the base graph \cite[Section~2]{EJS}. It is also a
+replacement product with a complete graph \cite[Section~6.2]{RVW}.
+
+Each first-word class is a clique of size \(d=2^r\). The reversal is a
+fixed-point-free involution and each reversal edge joins distinct
+cliques. Thus \(G_r\) is simple, with \(6^r\) vertices and degree
+\((d-1)+1=d\). In each coordinate any permutation of the three letters,
+applied to both words, preserves both kinds of edges. As any ordered
+pair of distinct letters can be sent to any other, these permutations
+act transitively on the vertices of \(G_r\).
+
+For two vertices \((x,y)\) and \((x',y')\), choose \(z_i\) outside
+\(\{x_i,x'_i\}\) in each coordinate. Then
+\[
+  (x,y),\ (x,z),\ (z,x),\ (z,x'),\ (x',z),\ (x',y')
+\]
+gives a walk of length at most five after omitting consecutive
+repetitions. In particular \(G_r\) is connected. At stationarity the
+first word is uniform on \(F\) because every clique has size \(d\).
+
+The mixing bounds of Guo \cite[Section~1 and Corollary~6.4(i)]{Guo}
+depend on constants \(A,s\) of moderate growth. For a ball \(B(v,1)\)
+of radius one, the growth condition gives
+\(\lvert B(v,1)\rvert/\lvert V(G)\rvert\ge A^{-1}D^{-s}\).
+On \(G_r\) this fraction is \((2^r+1)/6^r\),
+which tends to zero while \(D_r\le5\). Thus no fixed pair \(A,s\)
+works for the whole family.
+
+\section{The first word conditional on the updates}\label{sec:updates}
+
+We realize \(P\) by choosing the type of each step independently.
+A refresh, of probability \(1/2\), keeps the first word \(x\) and
+resamples the second word uniformly from \(N(x)\) using fresh randomness.
+A swap, of probability \(1/(2d)\), exchanges the words. A hold, of
+probability \((d-1)/(2d)\), leaves both words unchanged. The refresh
+gives probability \(1/(2d)\) to each distinct neighbor in the same
+clique and contributes \(1/(2d)\) to the self-loop. The swap gives
+probability \(1/(2d)\) to the reversal neighbor. Including the hold,
+the total self-loop probability is \(1/2\), as required by \(P\).
+
+Start the walk at \(o=(0^r,1^r)\), where \(a^r\) denotes the word
+with every letter equal to \(a\). Condition on the full sequence of
+types up to time \(t\). Delete the holds, and write the remaining
+sequence as \(S^{a_0}R S^{a_1}\cdots R S^{a_m}\), with \(m\) refreshes
+\(R\) and \(a_j\ge0\) swaps \(S\) in the indicated runs. The initial
+run leaves the first word at \(b^r\), with \(b=0\) for even \(a_0\)
+and \(b=1\) for odd \(a_0\). This is also the terminal first word if
+there is no refresh.
+
+At each refresh, the pair becomes \((u,Y)\), where \(u\) is its first
+word just before the refresh and \(Y\) is uniform on \(N(u)\). After
+the next swap run the first word is \(u\) for even parity and \(Y\)
+for odd parity. If there is a further refresh, it uses only this
+first word. The same rule gives the terminal first word after the
+last refresh, including when its swap run is empty.
+
+The draw from \(N(u)\) independently chooses one of the two letters
+other than \(u_i\) in every coordinate \(i\). Let
+\(K(a,c)=\tfrac12\mathbf 1_{\{a\ne c\}}\) be this one-coordinate
+kernel, for \(a,c\in\{0,1,2\}\). Given the sequence of types, each
+odd swap run after a refresh applies \(K\) independently to all
+coordinates, while each even run keeps the first word. Thus, if
+\(J=\#\{1\le j\le m:a_j\text{ is odd}\}\), the terminal first word
+has independent coordinates with common law \(K^J(b,\cdot)\).
+For every sequence, \(J\le N_t\), where \(N_t\) is the total number
+of swaps. Before conditioning on the types,
+\(N_t\) has the binomial law with parameters \(t\) and \(1/(2d)\).
+
+\section{A test for the original walk}\label{sec:test}
+
+We first bound the probability of having many swaps. Put
+\[
+  k_r=\left\lfloor\tfrac14\log_2 r\right\rfloor,\qquad
+  t_r=\left\lfloor\tfrac14 d(k_r+1)\right\rfloor.
+\]
+By Markov's inequality,
+\[
+  \Pr(N_{t_r}>k_r)\le \frac{t_r}{2d(k_r+1)}\le\frac18.
+\]
+For a coordinate started at \(b\), the probability \(p_j\) of being
+zero after \(j\) updates by \(K\) satisfies \(p_{j+1}=(1-p_j)/2\).
+Consequently
+\begin{equation}\label{eq:bias}
+  K^j(b,0)
+  =\tfrac13+(-\tfrac12)^j\bigl(\mathbf 1_{\{b=0\}}-\tfrac13\bigr).
+\end{equation}
+For any type sequence with \(N_{t_r}\le k_r\), its conditional bias
+in the probability of a zero has magnitude at least
+\(\delta_r=\tfrac13\,2^{-k_r}\), since \(J\le k_r\) and
+\(b\in\{0,1\}\). The sign can vary with the sequence. The magnitude
+bound is at least \(\tfrac13 r^{-1/4}\), larger in scale than the
+\(r^{-1/2}\) fluctuations of the frequency of zeros.
+
+For a vertex \((x,y)\) let \(Z(x,y)=r^{-1}\sum_{i=1}^r
+\mathbf1_{\{x_i=0\}}\) be the frequency of zero in its first word.
+Consider the single event
+\[
+  E_r=\{(x,y): |Z(x,y)-\tfrac13|\ge\tfrac12\delta_r\}.
+\]
+Given any type sequence with \(N_{t_r}\le k_r\), write \(p=K^J(b,0)\).
+The conditional mean of \(Z\) is \(p\), and its variance is
+\(p(1-p)/r\le1/(4r)\). On \(E_r^c\) the distance from \(p\) is at least
+\(\delta_r/2\), by \eqref{eq:bias} and the triangle inequality.
+Chebyshev's inequality bounds the conditional probability of \(E_r^c\)
+by \(q_r=1/(r\delta_r^2)\). Under \(\pi\), the letters are independent
+uniform ternary variables, so \(Z\) has mean \(1/3\) and variance at
+most \(1/(4r)\). Thus \(\pi(E_r)\le q_r\).
+
+Since \(r\delta_r^2\ge\sqrt r/9\), we have \(q_r\to0\).
+For all sufficiently large \(r\), we have \(q_r\le1\), so averaging
+over the type sequences gives
+\[
+  P^{t_r}(o,E_r)
+  \ge (1-q_r)\Pr(N_{t_r}\le k_r)\ge \tfrac78(1-q_r).
+\]
+Subtracting the stationary event probability gives
+\begin{equation}\label{eq:lower}
+  \|P^{t_r}(o,\cdot)-\pi\|_{\TV}
+    \ge P^{t_r}(o,E_r)-\pi(E_r)
+    \ge \tfrac78(1-q_r)-q_r.
+\end{equation}
+The last expression eventually exceeds \(1/4\).
+Contraction in total variation under \(P\) shows that the worst-start
+distance is nonincreasing in time, so \(\tmix(G_r)>t_r\) for all
+sufficiently large \(r\). Using \(D_r\le5\) and the floor in the
+definition of \(t_r\) gives
+\[
+  \frac{\tmix(G_r)}{d_rD_r^2}>
+  \frac{t_r}{25d_r}
+  \ge\frac{k_r+1}{100}-\frac{1}{25d_r}
+  \longrightarrow+\infty.
+\]
+The time \(t_r\) is of order \(d_r\log r\), giving the lower bound
+stated above and completing the proof of Theorem~\ref{thm:main}.
+
+\smallskip
+\noindent\textit{AI use.}
+OpenAI Codex assisted with finding the construction, developing the proof,
+drafting the manuscript, and reviewing the draft.
+
+\begin{thebibliography}{9}
+
+\bibitem{EJS}
+E. Eiben, R. Jajcay, and P. \v{S}parl,
+\emph{Symmetry properties of generalized graph truncations},
+J. Combin. Theory Ser. B \textbf{137} (2019), 291--315.
+\href{https://doi.org/10.1016/j.jctb.2019.01.002}{doi:10.1016/j.jctb.2019.01.002}.
+
+\bibitem{Guo}
+D. Guo, \emph{Random walks on vertex-transitive graphs with moderate growth},
+preprint (2026), \href{https://arxiv.org/abs/2611.41534v1}{arXiv:2611.41534v1}.
+
+\bibitem{LPW}
+D. A. Levin and Y. Peres, with contributions by E. L. Wilmer,
+\emph{Markov chains and mixing times}, 2nd ed.,
+American Mathematical Society, Providence, RI, 2017.
+\href{https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf}{Author's PDF}.
+
+\bibitem{RVW}
+O. Reingold, S. Vadhan, and A. Wigderson,
+\emph{Entropy waves, the zig-zag graph product, and new constant-degree expanders},
+Ann. of Math. (2) \textbf{155} (2002), 157--187.
+\href{https://doi.org/10.2307/3062153}{doi:10.2307/3062153}.
+
+\end{thebibliography}
+\end{document}

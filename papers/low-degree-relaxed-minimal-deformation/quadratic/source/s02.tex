@@ -1,0 +1,75 @@
+\section{A stationary surface and a family of quadratic meshes}\label{sec:data}
+
+\subsection{The reference surface}
+Let $\alpha=\sqrt3/2$. Take a smooth embedded torus of revolution with a cylindrical collar. For example, join two vertical segments at radii $1/2$ and $1$ in the open radial half-plane by two smooth convex caps to make a simple closed meridian. The tangent angle on a cap can turn through $\pi$ with derivative positive inside, symmetric about the midpoint and flat at the ends. The two caps are related by reflection. Revolve about the vertical axis. Choose an interior point of the outer segment as origin in the parameter chart. Use angular arclength $x$ at its radius and an axial coordinate $y$ for which the physical axial length is $\alpha y$ on the collar. Extend $y$ along the meridian with smooth positive speed. We may prescribe its period sufficiently large by changing speed away from the collar. Thus the two coordinate periods can be taken commensurate. Write $Y$ for the embedding. The two normalized coordinate tangents and the unit normal $m$ give a smooth orthonormal frame. The reflection $x\mapsto-x$ is an ambient isometry.
+
+All the velocities prescribed below are smooth and tangent to the cylinder on its surface. They vanish outside a smaller collar. With $X=\mathrm{id}$, $v=0$ and $\kappa=m\cdot(-\Delta_{\Gamma^0}\mathrm{id})$, the exact evolution is stationary. In particular there is no restriction on its duration. The velocity may still enter the discrete normal constraint, since a tangent to the cylinder need not be tangent to a quadratic interpolant.
+
+\subsection{The triangulation}
+In units of a parameter length $h$, use vertices
+\[
+ (x,y)=(j+k/2,k),\qquad (j,k)\in\mathbb Z^2 .
+\]
+We distinguish these \emph{cell coordinates} from physical parameter coordinates by the factor $h$. The physical metric on the collar, after division by $h^2$, is $dx^2+\alpha^2dy^2$. Subdivide each elementary equilateral triangle by joining its barycenter to its three vertices. Use all vertices and edge midpoints as the nodes of the continuous quadratic space. The ordinary infinite mesh will also be used separately. Its translation cell has twelve scalar degrees of freedom. Choose a sequence $h\downarrow0$ with integral horizontal and even integral vertical periods in cells.
+
+At the origin the two incident axial edges end at $(0,\pm2/3)$. Replace the origin by $(\pm\varepsilon/2,0)$ and give each incident triangle its vertex on the same side of the axis as its interior. Fill the two openings by triangles with common short edge and opposite vertices $(0,\pm2/3)$. Here $0<\varepsilon\ll1$ is \emph{fixed before refinement}. Reflection exchanges the endpoints of the new edge. The other affected triangles have nondegenerate limits as $\varepsilon\to0$. Call this straight parameter triangulation the baseline mesh.
+
+We allow one further change, supported in two small open sets of the collar at positive distance from the axis. In one set move the parameter nodes by $h^2\xi_i v_0$ in physical parameter coordinates, where $v_0=(1/2,1)$ and $\sup_i|\xi_i|\le C$. Reflect the changes to the other set. Section~\ref{sec:code} constructs the real values $\xi_i$ with support strictly inside these sets. Evaluate the new nodes on $Y$ and use quadratic interpolation. In particular it is the positions of the \emph{initial} interpolation nodes that vary with $h$. A quadratic perturbation of the parameter mesh allows tangential shifts of its mid-edge nodes.
+
+\begin{lemma}\label{lem:mesh}
+For each sufficiently small fixed $\varepsilon>0$ these nodal surface meshes are admissible and quasi-uniform. Their element maps from the physical flat vertex triangles and their inverses satisfy the bounds in Theorem~\ref{thm:main}.
+\end{lemma}
+\begin{proof}
+On the baseline triangles the parameter displacement has size $O(h^2)$, first derivative $O(h)$ and bounded second derivative, by scaling the six shape functions. It is continuous. Its lift to the periodic cover is a Lipschitz perturbation of the identity with perturbation constant below one, hence bijective by contraction. The composition with $Y$ has uniformly bounded broken third derivatives since the parameter change is quadratic. Subtracting the Taylor polynomial of degree two on each element gives interpolation errors $O_\varepsilon(h^3)$ in value and $O_\varepsilon(h^2)$ in derivative. The affine map to the triangle formed by the three physical vertex values and its inverse on its image have bounded derivatives by uniform immersion of $Y$ and shape regularity at fixed $\varepsilon$. The derivative of the interpolant differs by $O_\varepsilon(h)$ from the derivative of this affine map. These facts give shape regularity, both asserted parametrization bounds and the diameter comparison with $h$. The closest-point projection followed by $Y^{-1}$ is again a continuous perturbation of the identity with derivative difference $O_\varepsilon(h)$ on the periodic cover. This proves the required bijection, also across edges.
+\end{proof}
+
+\subsection{Cell equations}\label{sec:frame}
+Put $n=1/h$, $\ell=1+\log n$. We use the time variables
+\[
+ t=t_{\rm phys}/h^2,\qquad \tau=h t .
+\]
+Thus derivatives in $t$ measure relaxation on the mesh scale, and $\tau$ measures motion through cells at unit imposed speed. An overdot in this section and Section~\ref{sec:early} denotes $\partial_\tau$. We specify a further travel parameter $\sigma$ when the axial translation of the numerical mesh must be taken into account. The following conventions will be useful when comparing the estimates.
+\[
+\begin{array}{lll}
+\text{variable}&\text{meaning}&\text{sections}\\ \hline
+t'&\text{imposed travel in physical units}&\ref{sec:code}\\
+t& t_{\rm phys}/h^2\ \text{up to a choice of origin}&
+      \ref{sec:middle}\text{--}\ref{sec:last}\\
+\tau& t_{\rm phys}/h &\ref{sec:early},\ \ref{sec:fast}\\
+\sigma=1-R&\text{travel relative to the axial mean in cells}&
+    \ref{sec:middle},\ \ref{sec:transfer},\ \ref{sec:last}\\
+\tau=1-R&\text{packet travel in cells}&
+    \ref{sec:tools},\ \ref{sec:near}
+\end{array}
+\]
+In Section~\ref{sec:fast} the derivative $D=h^{-1}\partial_t$ equals $q\partial_\sigma$ with $q=\sigma_t/h$. Bounds in travel can hold even when $q$ has no uniform upper bound.
+
+Let $M$ be the scalar mass on the actual initial interpolant divided by $h^2$, $K$ the unscaled stiffness and $\varphi_i$ the scalar nodal basis. Denote the vector of physical nodal reference positions by $Y_h$. Write the physical position as
+\[
+ X_i=Y_{h,i}+h(T_i z_i+m_i g_i),\qquad g_i=f_i+hH_i(z_i),
+\]
+where $T_i$ has the two unit tangents at the reference node as columns. The true graph height above its tangent plane at displacement $h z_i$ is $h^2 H_i(z_i)$. Thus $H_i=O(|z_i|^2)$ and $H'_i=O(|z_i|)$. The choice of $f$ removes the normal motion due to a uniform local change of surface coordinates. In the rotating frame on the cylinder $H_i$ is independent of the axial coordinate and of the node. We use $T,m$ also for the nodal injection matrices and $M,K$ componentwise.
+
+Let $\mathcal N$ pair a vector with the current geometric unit normal $N$ against each scalar test using the scaled reference measure. In particular this operator is computed before any mass inversion. Put
+\[
+ P=-(\mathcal N m)^{-1}\mathcal N T,\quad
+ G=(\mathcal N m)^{-1}\big[(N\cdot u(X),\varphi_i)\big]_i,\quad
+ \mathcal T=T+mP .
+\]
+Whenever the indicated inverse exists, the exact equations for $W=\dot z$ are
+\begin{align}
+ \dot f&=G+(P-hH')W, \label{eq:kin}\\
+ h\mathcal T^*M\mathcal T W
+   &=-\mathcal T^*K(Y_h/h+Tz+mg)-h\mathcal T^*M mG. \label{eq:mom}
+\end{align}
+Here the star denotes the transpose in coefficient coordinates. Indeed the velocity is $\mathcal T W+mG$, and the columns of $\mathcal T$ span $\ker\mathcal N$. The pressure can then be recovered uniquely. Equivalently, with cell positions $\mathcal X=X/h$ and pressure $\lambda=h\kappa_h$, the vector momentum equation is
+\[
+ M\mathcal X_t+K\mathcal X=\mathcal N^*\lambda,
+ \qquad \mathcal N\mathcal X_t=h\big[(N\cdot u(X),\varphi_i)\big]_i.
+\]
+The multiplier and the last equation have different powers of $h$ because of the change of time. Near the original positions $\mathcal N m$ is close to $M$. The finite-dimensional velocity equation is smooth for positive element Jacobians and invertible normal mass. While these conditions persist, local uniqueness preserves reflection symmetry. For a putative unique global solution symmetry also follows directly from equivariance.
+
+The basic norms are coefficient $\ell^p$ norms counting cells, with the finite list of nodal species included, or the equivalent element norms with scaled area. At the short edge we will specify the area weights when estimates must be uniform in $\varepsilon$. Write $d$ for the differences along all pairs of nodes on each triangle and put
+$Z(z)=\|dz\|_2+h\|z\|_2$. On the baseline mesh one may equivalently use the stiffness seminorm for $\|dz\|_2$, with shape constants at fixed $\varepsilon$.
+
+We use local bounds with exponentially decreasing tails. A bounded range matrix with singular values bounded above and away from zero has an exponentially decreasing inverse by the geometric series on its scaled normal equations. This estimate persists for small perturbations with exponentially decreasing entries, by convolution in a slightly weaker exponential norm. Balls in these graphs have uniformly at most quadratic growth. In a local product estimate we can replace an entry by an envelope, the sum of its absolute values weighted by $Ce^{-c\,\mathrm{dist}}$ about that node. To multiply kernels, keep half the exponential on each path for summation and divide the other half among the finitely many factors carried to the output. Any fixed polynomial weight may be moved across the resulting kernel. We always use the relevant mass scaling before applying this argument.

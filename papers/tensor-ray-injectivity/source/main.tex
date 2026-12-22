@@ -1,0 +1,1374 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\setlength{\parskip}{0.15em}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ds}{d^s}
+\newcommand{\nv}{\nabla^{\mathrm v}}
+\newcommand{\nh}{\nabla^{\mathrm h}}
+\newcommand{\dv}{\diver^{\mathrm v}}
+\newcommand{\vh}{D_v^m}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\title{The Pestov--Sharafutdinov conjecture for tensors of arbitrary order on simple manifolds in dimensions three and higher}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 22, 2026}
+\maketitle
+
+\begin{abstract}
+On a smooth compact simple Riemannian manifold of dimension at
+least three, we prove that the kernel of the geodesic ray transform
+on smooth symmetric tensors of any order $m\ge2$ consists precisely
+of symmetrized covariant derivatives of tensors vanishing at the
+boundary. This is the Pestov--Sharafutdinov conjecture in tensor tomography for $n\ge3$ and $m\ge2$. We study the $m$th velocity derivative of a homogeneous
+transport primitive. If its support is nonempty, a supporting ball
+in the space of geodesics selects a chord with only one possible
+contact time. On a short segment about that time a differential
+identity on the velocity spheres and a weighted estimate give
+angular analyticity. We then continue the primitive, after a
+polynomial subtraction, in a complex velocity parameter. The first
+negative Laurent coefficient recovers the derivative in question
+and rules out the contact. The argument requires no curvature
+bound beyond simplicity and no analyticity of the metric.
+\end{abstract}
+
+\section{Introduction}
+
+A symmetric covariant $m$-tensor $f$ assigns to a velocity $v$ at
+$x$ the homogeneous polynomial $f_x[v^m]=f_x(v,\ldots,v)$. The
+geodesic ray transform measures the integral
+\[
+ I_m f(\gamma)=\int_0^{\ell_\gamma}
+          f_{\gamma(t)}[\dot\gamma(t)^m]\,\dd t
+\]
+on every maximal unit speed geodesic joining boundary points, in
+either orientation. We call these geodesics chords. One would like
+to know which part of the tensor these measurements determine.
+
+There is a natural ambiguity. For a symmetric $(m-1)$-tensor $c$
+let $\ds c$ denote the symmetrized Levi-Civita derivative,
+\[
+ (\ds c)_{i_1\ldots i_m}
+   =\frac1m\sum_{j=1}^m \nabla_{i_j}
+                    c_{i_1\ldots\widehat{i_j}\ldots i_m}.
+\]
+Its integrand is the derivative of $c_{\gamma(t)}[\dot\gamma(t)^{m-1}]$.
+Thus a potential tensor $\ds c$ with $c$ zero at the boundary is
+invisible. The assertion that these tensors exhaust the kernel
+is called solenoidal injectivity.
+
+We call a compact Riemannian manifold with smooth nonempty boundary
+simple if the boundary is strictly convex and each pair of points
+is joined in the manifold by a unique geodesic segment depending
+smoothly on the endpoints. We use affine parametrization on $[0,1]$,
+including the constant segment on the diagonal. Strict convexity
+means that the inward distance has negative definite tangential
+Hessian at the boundary.
+
+\begin{theorem}\label{thm:main}
+Let $(M,g)$ be a smooth compact simple Riemannian manifold of
+dimension $n\ge3$. For every integer $m\ge2$ and every
+$f\in C^\infty(M,S^m T^*M)$,
+\[
+ I_m f=0 \quad\Longleftrightarrow\quad
+ f=\ds c\quad\text{for some } c\in C^\infty(M,S^{m-1}T^*M)
+                   \text{ with }c_x=0\ \text{for all }x\in\partial M .
+\]
+Here $S^j T^*M$ denotes the bundle of symmetric covariant $j$-tensors.
+The boundary value includes every component with a normal slot.
+\end{theorem}
+
+Smoothness is understood up to the boundary. We work with real
+tensors, since real and imaginary parts can be treated separately.
+The statement concerns uniqueness for the linear transform. The
+estimates below may depend on $m$ and on the metric.
+
+On simple surfaces Paternain, Salo and Uhlmann
+\cite[Theorem 1.1]{surface} proved solenoidal injectivity in every
+order. In higher dimensions their Theorem~1.6 in \cite{higher}
+gives the conclusion for $m\ge2$ under a quantitative condition
+on conjugate points for a rescaled Jacobi equation. Angular
+frequencies also enter the Carleman estimates of Paternain and
+Salo \cite{carleman} for the geodesic vector field under curvature
+conditions. Here the estimate that handles curvature will be used
+only along sufficiently short segments. We explain how to reduce
+to these segments without a foliation by convex hypersurfaces.
+
+The proof extends the approach of the author's two-tensor
+manuscript \cite{two}. Its angular multiplier already gives a
+cancellation at each output degree before specialization to
+degree two. We derive this cancellation directly by commuting
+differential operators and apply it to the full space of polynomial
+data of bounded degree. We include the common weighted estimates
+and continuation argument in full, so the proof works directly
+for each $m$, including $m=2$.
+
+Integrating from the incoming
+endpoint to a variable point gives a primitive $u$ homogeneous
+of degree $m-1$ in the velocity. Homogeneity alone allows an
+arbitrary smooth dependence on direction. We need to show that
+$u$ is a polynomial, or equivalently that its full velocity
+derivative $D_v^m u$ vanishes.
+
+In Section~\ref{sec:geometry} we project the support of this
+derivative to the space of oriented geodesics. An exterior ball
+touching the projection selects a chord. Absence of conjugate
+points leaves at most one time on this chord where polynomiality
+can fail locally. We can therefore take a segment as short as
+needed with polynomial behavior near both ends.
+
+Section~\ref{sec:angle} uses these end conditions to obtain
+analyticity in velocity near the remaining point. The differential
+identity \eqref{eq:mult} transfers repeated angular derivatives
+to the polynomial data while preserving the end conditions for the
+unknown. A weighted estimate on the segment then gives factorial
+bounds.
+
+The exterior ball also gives a side on which the primitive is
+locally polynomial. After subtraction of a suitable polynomial,
+we can continue the resulting velocity germ along complex lines
+by a weighted transport argument in Section~\ref{sec:continuation}.
+The coefficient of $z^{-1}$ in the expansion at infinity extracts
+exactly the derivative $D_v^m u$ tested in a variable direction.
+Its vanishing excludes the contact. Section~\ref{sec:finish}
+recovers the potential on $M$.
+
+\section{A primitive and a supporting geodesic}\label{sec:geometry}
+
+Write $k=m-1$ and denote the tensor with zero data by $f^o$.
+Let $SM$ be the unit tangent bundle. On the tangent bundle off
+the zero section the geodesic vector field and its restriction
+to unit vectors are
+\[
+ \cX=v^i\partial_{x^i}-\Gamma^i_{jl}v^jv^l\partial_{v^i},
+ \qquad X=\cX|_{SM}.
+\]
+We use the same notation on extensions of $M$. The velocity of a
+geodesic is parallel, so every smooth symmetric $k$-tensor $c$
+satisfies
+\begin{equation}\label{eq:gradient}
+ \cX(c_x[v^k])=(\ds c)_x[v^m].
+\end{equation}
+We shall integrate the transport equation on a slightly larger
+manifold. This lets us take all our velocity derivatives in the
+interior, even at directions tangent to $\partial M$.
+
+\subsection{Extension of the metric}
+
+Use inward normal coordinates $(r,y)$ near $\partial M$, with metric
+$\dd r^2+g_r$. Indeed, the normal exponential map has invertible
+differential at the boundary and is one-to-one on a short uniform
+collar by compactness and local inversion. The mixed metric terms
+vanish since $\partial_r g(\partial_r,\partial_{y^\alpha})=
+g(\partial_r,\nabla_{\partial_{y^\alpha}}\partial_r)=0$.
+Extend $g_r$ smoothly to small negative $r$ in boundary charts
+and combine the extensions with a partition of unity in $y$.
+Positive definiteness and the strict inequality $\nabla^2 r<0$
+in directions tangent to the levels persist near $r=0$.
+
+We record why a sufficiently small enlargement $M_1$ with boundary
+$r=-\epsilon_0$ is nontrapping and has no conjugate pairs.
+On $M$ the initial velocity $V(x,y)$ of the joining geodesic on
+$[0,1]$ is smooth. Its norm tends to zero on the diagonal, as can
+also be seen by local inversion of the exponential map. A short
+ambient joining geodesic near a boundary point stays in $M$ for
+endpoints in $M$, since a negative interior minimum of $r$ is
+impossible by strict convexity of the levels. Thus the lengths are
+bounded by compactness. A nonconstant geodesic cannot loop back to
+its starting point inside $M$, since truncating just before the
+return would contradict the small length for nearby endpoints.
+Uniqueness now bounds the length of every segment in $M$.
+
+For distinct endpoints, differentiating $\exp_x V(x,y)=y$ in $y$
+gives a right inverse for the velocity differential of $\exp_x$,
+also at boundary pairs by continuity. This excludes conjugate
+points. Indeed variations of position and velocity give the Jacobi
+equation $J''+R_{\dot\gamma}J=0$ by commuting covariant derivatives
+in the geodesic equation, with $R_vJ=R(J,v)v$ and
+$R(A,B)=[\nabla_A,\nabla_B]-\nabla_{[A,B]}$. Fields vanishing at
+both ends correspond to the kernel of that differential.
+
+If the segment lengths were unbounded on enlargements shrinking to
+$M$, convergent initial data of longer and longer unit segments
+would give a trajectory in $M$ on every fixed time interval.
+Here the geodesic ODE is taken in a common larger extension.
+This contradicts the length bound. Likewise, conjugate segments on
+shrinking enlargements would have a convergent subsequence of initial
+data and lengths. The lengths stay away from zero by uniform local
+inversion near the zero section. A singular velocity differential
+would persist at the limit in $M$, which is impossible. Fix such
+an $M_1$. We need no uniqueness assertion for pairs in $M_1$.
+
+\subsection{Removal of normal components and boundary jets}
+
+We first subtract $\ds c^{\rm bd}$ with $c^{\rm bd}=0$ on $\partial M$,
+so that $f=f^o-\ds c^{\rm bd}$ has only tangential components in a
+collar. Equation~\eqref{eq:gradient} preserves the zero data under
+this subtraction. To construct $c^{\rm bd}$, write $v=(s,w)$ in
+normal and tangential components and seek a local tensor $c$ using
+\[
+ f^o_x[v^m]=\sum_{j=0}^m s^{m-j} f_j(r,y,w),\qquad
+ c_x[v^k]=\sum_{j=0}^k s^{k-j} c_j(r,y,w).
+\]
+The coefficients are homogeneous polynomials of degree $j$ in $w$,
+with multiplicities included. In these variables
+\begin{align*}
+ \cX&=s(\partial_r-2\Gamma^\alpha_{r\beta} w^\beta
+                 \partial_{w^\alpha})+L
+       -\Gamma^r_{\alpha\beta}w^\alpha w^\beta\partial_s,\\
+ L&=w^\alpha\partial_{y^\alpha}
+     -\Gamma^\alpha_{\beta\gamma}w^\beta w^\gamma\partial_{w^\alpha}.
+\end{align*}
+For $0\le j<m$ match the coefficient of $s^{m-j}$ by solving
+\begin{equation}\label{eq:normal}
+ (\partial_r-2\Gamma^\alpha_{r\beta} w^\beta\partial_{w^\alpha})c_j
+   = f_j-Lc_{j-1}
+      +(m+1-j)\Gamma^r_{\alpha\beta} w^\alpha w^\beta c_{j-2}
+\end{equation}
+with zero initial values at $r=0$. Negative subscripts give zero.
+The factor $m+1-j$ comes from differentiating $s^{k-(j-2)}$.
+At step $j$ the tangential derivatives involve only earlier terms.
+Thus these are ordinary linear systems in $r$ on finite arrays
+of coefficients with smooth dependence on $y$. Tangential chart
+changes preserve the matching condition and the initial values,
+so uniqueness gives a smooth tensor on a uniform collar. Cutting
+it off away from the boundary gives $c^{\rm bd}$.
+
+In fact $f$ is flat at $\partial M$. Suppose $f=r^j F$ in the collar,
+with $F$ tangential and smooth, starting at $j=0$. Fix a boundary
+point $y$ and a unit tangent $e$ there. Use the chord with initial
+velocity $\epsilon\partial_r+\sqrt{1-\epsilon^2}\,e$ and write
+$\kappa=-\nabla^2 r(e,e)>0$. Taylor expansion in the extended
+metric gives
+\[
+ \epsilon^{-2}r(\gamma(\epsilon t))\longrightarrow
+              t-\kappa t^2/2
+\]
+in $C^1$ on bounded intervals. The scaled first return time tends
+to $2/\kappa$ since the limiting profile has simple zeros at the
+two ends and is positive in between. The tangential velocity tends
+uniformly to $e$ along the scaled chord. Dividing its integral by
+$\epsilon^{2j+1}$ and taking the limit gives
+\[
+ 0=F_y[e^m]\int_0^{2/\kappa}(t-\kappa t^2/2)^j\,\dd t.
+\]
+The scalar integral is positive. Polarization gives $F_y=0$ for
+every $y$, and integrating $\partial_r F$ gives divisibility by one
+more power of $r$. This proves flatness to all orders.
+
+\subsection{The transport equation and its polynomial solutions}
+
+Extend $f$ by zero to $M_1$. The extension is smooth by flatness.
+At an interior unit vector integrate $f$ along the oriented geodesic
+from the past entrance at $\partial M_1$ up to that vector and
+call the result $u$. This entrance is transverse by strict convexity.
+Its time is smooth by the implicit function theorem, since on a
+compact subarc away from the entrance the trajectory stays interior.
+Thus $u$ is smooth.
+
+Any finite arc intersects $\partial M$ in finitely many points.
+Otherwise there would be a limiting hit which is not isolated,
+whereas each hit is transverse or has strictly negative second
+normal derivative. A past segment ending outside $M^\circ$ therefore
+meets $M^\circ$ in whole chords. Each contributes zero. Hence $u$
+vanishes over $M_1\setminus M^\circ$, including a collar of the outer
+boundary. The total integral on any enlarged chord is zero by the
+same argument, so reversal gives $u(x,-v)=(-1)^k u(x,v)$.
+
+For $v\ne0$ extend $u$ by $|v|_g^k u(x,v/|v|_g)$. Reparametrizing
+the geodesic scales its time derivative by one more power of speed.
+We obtain
+\begin{equation}\label{eq:primitive}
+ \cX u=f_x[v^m],\qquad u(x,\lambda v)=\lambda^k u(x,v)
+                         \quad(\lambda>0).
+\end{equation}
+Let $D_v$ denote ordinary differentiation in the full vector space
+and put
+\begin{equation}\label{eq:support}
+ B=\vh u,\qquad \cK=\supp_{SM_1}(B|_{SM_1}).
+\end{equation}
+The set $\cK$ is compact in the interior. The tensor $B$ has
+homogeneity $-1$, so vanishing on a cap gives vanishing on its cone.
+
+On a connected open cone where $B=0$, the derivative $D_v^k u$ is
+constant in $v$. Differentiating the dilation identity $k$ times at
+$\lambda=1$ gives $D_v^k u(x,v)[v^k]=k!u(x,v)$. Thus on a base
+neighborhood with such cones and a smooth section $e(x)$ inside them,
+\begin{equation}\label{eq:polynomial}
+ c_x=\frac{D_v^k u(x,e(x))}{k!},\qquad u(x,v)=c_x[v^k].
+\end{equation}
+Here we use open families of cones, for instance products in smooth
+angular coordinates depending on $x$. By \eqref{eq:gradient} and
+\eqref{eq:primitive} the polynomials for $f$ and $\ds c$ agree on
+open sets of velocities. Hence $f=\ds c$ over the entire base
+neighborhood. Subtracting a polynomial of degree $k$ leaves $B$
+unchanged.
+
+\subsection{Contact in the space of geodesics}
+
+\begin{lemma}\label{lem:contact}
+If $\cK$ is nonempty, some lifted oriented chord of $M_1$ meets
+$\cK$ at exactly one time $t_0$. Near this chord there is a smooth
+function $\rho$ with $X\rho=0$, $\dd\rho\ne0$, zero on the chord
+and with $B=0$ on $\rho<0$. Its vertical differential vanishes at
+$t_0$.
+\end{lemma}
+
+\begin{proof}
+Use the strictly inward unit vectors on $\partial M_1$ as the
+space $\cG$ of oriented chords. Mapping an interior vector to its
+past entrance gives a smooth submersion onto $\cG$, since together
+with time from entrance this map is inverted locally by the flow.
+The image of $\cK$ is compact. Every component of $\cG$ contains
+chords missing $\cK$, since at a fixed foot one can approach a
+tangent direction in the inward hemisphere and the chord lengths
+then tend to zero.
+
+At a frontier point of the image take a closed coordinate ball
+about that point. A point outside the image sufficiently close to
+the center has positive Euclidean distance to the image in this
+ball, attained away from the rim and smaller than its distance to
+the rim. Subtract that squared distance from squared distance to
+the exterior point. Pulling the result back along the submersion
+gives $\rho$ with the asserted properties near a touching chord,
+apart from the conclusions about time.
+
+The tangent space of $\cG$ at this chord identifies with the normal
+Jacobi fields along it. Indeed a unit speed variation has constant
+tangential component, which is removed by changing time origin.
+All normal initial positions and derivatives arise by varying the
+unit initial data. Varying just the direction at time $t$ gives the
+$(n-1)$-dimensional subspace of normal fields with $J(t)=0$.
+For distinct times these subspaces are complementary, since their
+intersection is zero by absence of conjugate points. The same
+nonzero covector on $\cG$ cannot annihilate both. Thus at most one
+time has zero vertical differential of $\rho$.
+
+Among the other times, vanishing of $B$ on a neighborhood of the
+lifted point is open. To see closedness there, at a limit time take
+a product chart with $\rho$ as first angular coordinate, ranging
+over an interval about zero. Its negative part determines a smooth
+$c$ by \eqref{eq:polynomial}, with $f=\ds c$ on the whole base
+box. Choose a nearby time of neighborhood vanishing so the intervening
+arc stays inside the chart. In a smaller product about that time
+the polynomial given by \eqref{eq:polynomial} agrees with $c$ by
+overlap on negative directions over every base point of the smaller
+product. Hence $u-c_x[v^k]$ vanishes there. It solves homogeneous
+transport in the original box. Shrinking the starting neighborhood
+so its flow stays inside that box gives vanishing on an open
+neighborhood at the limit time.
+
+Each interval left after removing the possible exceptional time
+reaches an end where $u$ vanishes on a neighborhood. Thus all
+these intervals miss $\cK$. The chord was chosen in the image of
+$\cK$, so the exceptional time exists and is its only contact.
+\end{proof}
+
+In particular the primitive is polynomial in velocity near the
+two ends of arbitrarily short segments about the contact. The
+two polynomials may initially be different. We next derive angular
+analyticity between the ends.
+
+\section{Angular analyticity on short segments}\label{sec:angle}
+
+In this section the metric is only required to be smooth. We use a
+flow box in the unit bundle, parametrized by a transverse section
+and flow time $-s<t<s$. Its end faces are the slices $t=\pm s$.
+All boxes will have compact closure in a coordinate neighborhood
+of the base, with the flow coordinates defined a little beyond
+the closure.
+
+\begin{proposition}\label{prop:angle}
+Let $u$ satisfy \eqref{eq:primitive} smoothly in all nonzero velocities
+over a coordinate neighborhood. Suppose that $B=0$ in neighborhoods
+of the two ends of a sufficiently short geodesic segment in the unit
+bundle. Near its midpoint $u$ extends holomorphically in the vector
+variable to a fixed complex neighborhood of the midpoint velocity,
+with $C^1$ dependence on $x$. The required shortness depends only on
+the local geometry.
+\end{proposition}
+
+Take a short flow box around the segment. The two base endpoints are
+distinct by local inversion of the exponential map. At either end,
+\eqref{eq:polynomial} represents $u$ on a neighborhood by a smooth
+symmetric $k$-tensor. Multiply the two tensors by disjoint base
+cutoffs equal to one near the respective endpoints and subtract
+their sum evaluated on $v^k$. Denote the resulting function on the
+unit bundle by $w$. Then $Xw$ is a polynomial restriction of degree
+at most $m$ on every whole sphere. By shrinking the transverse
+section, $w$ vanishes near both end faces.
+
+Write $\nv$ and $\dv$ for gradient and divergence on the unit spheres,
+$\Delta=\dv\nv$ for the nonpositive spherical Laplacian and $\nh$ for
+the horizontal gradient projected to $v^\perp$. The horizontal
+derivative in a base direction moves $v$ by parallel transport.
+In particular the full horizontal gradient is $\nh w+v Xw$. Set
+$D=\dv\nh$. We first build high derivatives of $w$ whose transport
+equation can be estimated within the box.
+
+\subsection{A differential identity for polynomial data}
+
+Throughout this section take $L^2$ with Riemannian volume times
+spherical measure. Constants may depend on the metric, tensor
+order, solution and fixed box. We need estimates independent of
+a large even integer $p$.
+
+In orthonormal frame components let $d=n-1$ and write
+$L_{ij}=v_i\partial_{v_j}-v_j\partial_{v_i}$ for the rotations.
+They are skew-adjoint and commute with $\Delta$ by rotation
+invariance. Expanding squares gives
+$\sum_{i<j}|L_{ij}h|^2=|\nv h|^2$ and hence
+$\sum_{i<j}L_{ij}^2=\Delta$ by integration by parts.
+Consequently
+\[
+ \sum_{i<j}\norm{\nv L_{ij}h}^2=\norm{\Delta h}^2,\qquad
+ \norm{(\nv)^2h}\le C(\norm{\Delta h}+\norm h).
+\]
+For the second estimate, the pointwise sum of squares expresses
+every tangent field as a linear combination of the generators
+with smooth coefficients given by its scalar products with them.
+Differentiate once and use
+$\norm{\nv h}^2\le\norm h\norm{\Delta h}$.
+
+We shall use
+\begin{equation}\label{eq:comm}
+ [\Delta,X]=2D+dX,\qquad [\Delta,D]=-2\Delta X+(2-d)D.
+\end{equation}
+To verify them, take normal coordinates and a frame parallel to
+first order at the base point. There, on the whole fiber,
+\[
+ X=\sum_i v_i\partial_{x^i},\qquad
+ D=\sum_i Q_i\partial_{x^i}-dX,\qquad
+ Q_i h=\ip{\nv v_i}{\nv h}.
+\]
+Indeed the projection of the $i$-th coordinate vector is $\nv v_i$
+and $\Delta v_i=-d v_i$. In these components $\Delta$ is independent
+of $x$. In polar coordinates $v=r\theta$,
+\[
+ \Delta_{\R^n}(r^\alpha H(\theta))
+       =r^{\alpha-2}(\Delta+\alpha(\alpha+n-2))H.
+\]
+This proves the coordinate formula at $\alpha=1$. The $i$-th
+Euclidean derivative of the degree-zero extension of $H$ is
+$r^{-1}Q_i H$. Commuting this derivative with $\Delta_{\R^n}$ gives
+\[
+ (\Delta-(n-3))Q_i H=Q_i\Delta H-2v_i\Delta H
+\]
+on the sphere. Now $[\Delta,v_i]=2Q_i-dv_i$ gives the first
+identity in \eqref{eq:comm}, and the second follows from
+\[
+ [\Delta,D]=(d-2)(D+dX)-2X\Delta-d[\Delta,X].
+\]
+
+For even $p\ge0$ set $P_p=\Delta X+pD$. The useful consequence of
+\eqref{eq:comm} is
+\begin{equation}\label{eq:mult}
+ P_p(-\Delta+c_p)=(-\Delta+p(d-1-p))P_{p-2},
+ \qquad c_p=(p-1)(d-p),\quad p\ge2 .
+\end{equation}
+Indeed add $[\Delta,P_p]=2\Delta D+(d-2p)\Delta X+p(2-d)D$
+to $(-\Delta+c_p)P_p$. The leading terms give $-\Delta P_{p-2}$,
+and $c_p+d-2p=p(d-1-p)$, $p(c_p+2-d)=p(p-2)(d-1-p)$.
+
+Define
+\begin{equation}\label{eq:recur}
+ w_0=w,\qquad w_p=(-\Delta+c_p)w_{p-2}\quad(p=2,4,\ldots).
+\end{equation}
+Since the operators are differential, $w_p$ still vanishes near
+both end faces. On the other hand,
+\[
+ P_p w_p=\left(\prod_{j=1}^{p/2}(-\Delta+2j(d-1-2j))\right)\Delta Xw.
+\]
+The space of restrictions to the sphere of polynomials of degree
+at most $m$ is finite dimensional and invariant under $\Delta$
+by the polar formula. It contains $\Delta Xw$ at each base point.
+Every factor in the product has norm at most $C_{n,m}p^2$ there.
+Estimating on whole spheres over the compact base patch and then
+restricting to the flow box gives
+\begin{equation}\label{eq:force}
+                     \norm{P_p w_p}\le (Cp)^p\qquad(p\ge2).
+\end{equation}
+This argument applies to all degrees present simultaneously.
+It requires no division by the eigenvalues of any factor in
+\eqref{eq:mult}.
+
+\subsection{A weighted estimate}
+
+Let $R_v$ be the curvature endomorphism on $v^\perp$ in the Jacobi
+equation $J''+R_vJ=0$. Choose $\lambda>0$ so that
+$R_v\le(\lambda^2-1)\id$ on the neighborhood. Take $s$ small enough
+that $\cos(\lambda t)>0$ on the closed box. Write
+$\sigma=X\log\cos(\lambda t)$. Then
+\begin{equation}\label{eq:sign}
+ W=-R_v-(X\sigma+\sigma^2)\id=-R_v+\lambda^2\id\ \geq\ \id .
+\end{equation}
+Choose a nonnegative smooth cutoff $\chi$ supported in the interior
+of the transverse section, positive near its center, and extend it
+constantly along the flow. After scaling $\chi$ we may assume
+\[
+             0\le b=\chi^{32}/\cos(\lambda t)\le1,\qquad 0\le\chi\le1.
+\]
+On $b>0$ let $\phi=-\log b$, so $X\phi=\sigma$ is smooth even up to
+the edge. Other derivatives of $\phi$ of order $j\ge1$ cost at most
+$C_j\chi^{-j}$. The power $32$ will allow these singular coefficients
+to be estimated by $C b^{-1}$.
+
+Use a smooth orthonormal frame to write the sphere bundle as a
+product. Denote by $\partial$ the list of first derivatives and by
+$\partial_2$ the second derivatives having at least one angular
+derivative, using a fixed finite atlas on the sphere. Put
+\[
+ E_1(U)=\norm{U}+\norm{\partial U},\qquad
+ E_2(U)=E_1(U)+\norm{\partial_2 U},
+\]
+where norms are $L^2$. Using horizontal derivatives in place of base
+derivatives gives equivalent norms since the difference is vertical.
+For brevity write
+\[
+ F_1(U)=\norm{b^{-1}U}+\norm{b^{-1}\partial U},
+ \qquad F_0(U)=\norm{b^{-2}U}.
+\]
+
+\begin{lemma}\label{lem:estimate}
+For $p$ sufficiently large and $U=b^p w_p$,
+\begin{equation}\label{eq:car}
+ p E_2(U)^2\le C\left(\norm{b^p P_p w_p}^2+
+                  p^3 F_1(U)^2+p^5 F_0(U)^2\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take $U$ smooth with compact support inside the box where $b>0$
+and put $Q=e^{-p\phi}P_p e^{p\phi}$. We prove \eqref{eq:car} with
+$QU$ in the first norm. Split $Q=S+L$ into its formally self-adjoint
+and skew-adjoint parts. Then
+\begin{equation}\label{eq:sl}
+ \norm{QU}^2=\norm{LU}^2+\norm{SU}^2+([S,L]U,U).
+\end{equation}
+
+\paragraph{The fourth-order terms.}
+We use the symbol convention $\partial\mapsto i\xi$ with
+$\{f,g\}=f_\xi g_x-f_x g_\xi$ in canonical coordinates, summed over
+all variables. In the horizontal and vertical splitting write $\xi$
+for the full horizontal covector and $\eta$ for the vertical one,
+identified with a vector in $v^\perp$. Put
+\[
+ H=v\cdot\xi,\quad a=|\eta|^2,\quad
+ \beta=\xi_\perp\cdot\eta,\quad \mu=\nv\phi\cdot\eta,\quad
+ T=\beta+\sigma a+2\mu H.
+\]
+The principal symbols of $L$ in order three and $S$ in order two are
+$-iaH$ and $-pT-\beta$, respectively. In fact $X$ is skew-adjoint
+and $\Delta$ is self-adjoint. To see the first assertion, use
+normal coordinates and a frame parallel to first order at each
+base point. The base divergence and the vertical coefficients
+of $X$ vanish there on the whole fiber.
+The symmetric part of $\Delta X$ is $[\Delta,X]/2$, with symbol
+$-\beta$, as is seen in a frame parallel to first order. Conjugating
+$X$ adds $p\sigma$ and conjugating $\Delta$ adds
+$2p\nv\phi\cdot\nv$ and terms of order zero. Together with $pD$
+these give $-pT$.
+
+Differentiating a leading coefficient once in the product rule
+gives the Poisson bracket of the two leading symbols divided by
+$i$ for the top commutator symbol. Thus the fourth-order symbol is
+$p\{T,aH\}+\{\beta,aH\}$. To compute it, the cotangent lift of the
+flow of $X$ satisfies, in a parallel frame,
+\[
+     H'=0,\qquad \eta'=-\xi_\perp,\qquad \xi_\perp'=R_v\eta .
+\]
+Indeed the pairing $\xi_\perp\cdot J+\eta\cdot J'$ is constant
+for every normal Jacobi field. Hence $\{H,a\}=-2\beta$ and
+$\{H,\beta\}=-|\xi_\perp|^2+\ip{R_v\eta}{\eta}$. Using
+$\{T,aH\}=-a\{H,T\}+H\{T,a\}$ and completing the square
+with $W=-R_v-(X\sigma+\sigma^2)\id$ from \eqref{eq:sign} gives
+\begin{align}
+ \{T,aH\}
+   &=a|\xi_\perp+\sigma\eta|^2+a\ip{W\eta}{\eta}+H r_3 ,
+      \label{eq:principal}\\
+ r_3&=\{T,a\}-2a\{H,\mu\}. \notag
+\end{align}
+The cubic $r_3$ has at most one base covector factor in product
+coordinates. Indeed $a$ is purely vertical, $T$ has at most one
+base factor and $\mu$ is vertical.
+
+\paragraph{From symbols to quadratic forms.}
+Set
+\[
+ J(U)^2=\norm{\nv(\nh U+\sigma\nv U)}^2+\norm{(\nv)^2 U}^2 ,
+\]
+with the induced sphere connection on $v^\perp$. The first two
+symbols on the right of \eqref{eq:principal} are represented by the
+first squared norm here and the quadratic form of $W$ on the inner
+index of the vertical Hessian. By \eqref{eq:sign} their sum dominates
+$J(U)^2$. For $Hr_3$ use a pairing of two vertical derivatives of
+$XU$ with one derivative of $U$. More explicitly, write $r_3$ as
+a sum of coefficients times $\eta_i\eta_j\zeta_l$ in local
+coordinates, where $\zeta_l$ is any coordinate covector component.
+Write $\theta$ for the angular coordinates in this chart. The
+real part of the pairing of $-\partial_{\theta_i}\partial_{\theta_j}XU$
+with $\partial_l U$ has the required product symbol. Put the
+coefficient on the first-derivative side. Each such coefficient
+costs at most $C\chi^{-2}\le C'b^{-1}$, since the brackets in
+$r_3$ use at most two derivatives of $\phi$. The resulting forms have
+absolute value at most
+\begin{equation}\label{eq:third}
+ C(\norm{\Delta XU}+E_1(U))F_1(U).
+\end{equation}
+We used the sphere estimate
+$\norm{(\nv)^2 h}\le C(\norm{\Delta h}+\norm h)$, proved
+above using rotations, applied to $h=XU$ extended by zero outside
+the box. The same estimate controls first angular derivatives of
+$h$.
+
+We spell out the order bounds for the errors. Each scalar
+differential operator in
+\[
+             Q=Q_0+p Q_1+p^2 Q_2+p^3 Q_3
+\]
+has at most one base derivative and $Q_j$ has order at most $3-j$.
+By parity of the top order under formal adjoint for real coefficients,
+the corresponding coefficients of $S$ and $L$ have orders at most
+\[
+ \begin{array}{c|rrrr}
+ j&0&1&2&3\\ \hline
+ S_j&2&2&0&0\\
+ L_j&3&1&1&\text{absent}.
+ \end{array}
+\]
+Thus terms with $p^2,p^3$ in $[S,L]$ have order at most two,
+and those with $p^4,p^5$ have order at most zero, since a scalar
+commutator drops at least one order. Terms independent of $p$ have
+smooth bounded coefficients and order at most four.
+
+In the $p$ term, subtracting the forms with matching fourth-order
+symbols leaves at most three derivatives, with at most two base
+derivatives. Integrate by parts to put at most two derivatives on
+one factor, at most one on the other, and at most one base
+derivative on each. If there are two base derivatives, move one
+first. All differentiated coefficients involving $\phi$ in this
+calculation are bounded by $C b^{-1}$. Indeed, in a product of
+the two conjugated operators, including adjoints, the sum of
+differentiation orders landing on factors of $\phi$ is at most six,
+as is seen by expanding the six first-order differentiations.
+The forms representing \eqref{eq:principal} start with derivatives
+of $\phi$ of total order at most two and use at most four further
+derivatives to return to operator form. Splitting the lower order
+pairings costs at most two more derivatives in either calculation.
+Thus $\chi^{-8}$ suffices. The nonsingular $p$-independent terms
+can likewise be split with at most two derivatives on each factor
+and at most one base derivative per factor. All errors beyond the
+three displayed symbols in \eqref{eq:principal}, including
+$\{\beta,aH\}$, are therefore bounded in the commutator form by
+\begin{equation}\label{eq:errorforms}
+ C\left(E_2^2+p E_2 F_1+p^3 F_1^2+p^5 F_0^2\right),
+\end{equation}
+with the argument $U$ suppressed.
+
+\paragraph{Recovering the flow derivative.}
+The order table and $L_0=\Delta X-[\Delta,X]/2$ give
+\[
+ \norm{\Delta XU}\le \norm{LU}+C E_2+C p^2 F_1.
+\]
+Insert this in $p$ times \eqref{eq:third}. By \eqref{eq:sl},
+\eqref{eq:errorforms} and Young's inequality, for any $\epsilon>0$,
+\begin{equation}\label{eq:Jest}
+ \norm{QU}^2\ge \tfrac34\norm{LU}^2+p J^2
+  -(C+\epsilon p)E_2^2-C_\epsilon(p^3 F_1^2+p^5 F_0^2).
+\end{equation}
+Differentiating the decomposition $\nh U+v XU$ vertically shows
+\[
+ E_2^2\le C_*(J^2+E_1^2+\norm{\nv XU}^2).
+\]
+Here $\sigma$ and its first derivatives are bounded independently of
+$\chi$. Finally spherical integration by parts gives
+\[
+ p\norm{\nv XU}^2\le p\norm{\Delta XU}\norm{XU}
+ \le \epsilon'(\norm{LU}^2+p E_2^2)+C_{\epsilon'}p^3 F_1^2.
+\]
+Use $C_*\ge1$ and substitute the resulting lower bound for
+$p J^2$ in \eqref{eq:Jest}. With $\epsilon',\epsilon\le 1/(8C_*)$
+and $p\ge 4 C C_*$ the coefficient of $E_2^2$ is at least
+$p/(2C_*)$, while $E_1\le F_1$. This proves the estimate.
+
+For $U=b^p w_p$ we pass to the estimate by cutting off where
+$\chi<\varepsilon$ and letting $\varepsilon$ decrease to zero.
+For fixed $p$ the factor $\chi^{32p}$ dominates the losses just
+listed and the at most three derivatives of this additional cutoff,
+each costing $O(\varepsilon^{-1})$ on the transition
+$\varepsilon<\chi<2\varepsilon$. In fact derivatives of order
+$j\le3$ of $U$ are $O_p(\chi^{32p-j})$. Even allowing both
+$\chi^{-8}$ for coefficients and $C\chi^{-64}$ for weights
+leaves the positive power $32p-3-8-64$ for large $p$. The same
+bounds apply below the transition without cutoff derivatives.
+There is no end term because $w_p$ vanishes near
+both ends. This proves \eqref{eq:car}, with weighted products set
+equal to zero on $\chi=0$.
+\end{proof}
+
+\subsection{Factorial bounds and an angular neighborhood}
+
+For large even $p$ put
+\[
+ M_p=\norm{b^p\partial_2 w_p}
+    +p\norm{b^{p-1}\partial w_p}+p^2\norm{b^{p-2}w_p}.
+\]
+By the product rule $F_1(b^p w_p)$ is at most a constant times
+$\norm{b^{p-1}\partial w_p}+p\norm{b^{p-2}w_p}$, and the terms
+in $\partial_2(b^p w_p)$ with a derivative on the weight cost
+at most $Cp$ times this same sum. Dividing \eqref{eq:car} by $p$,
+taking square roots and using \eqref{eq:force} gives
+\begin{equation}\label{eq:moment}
+ M_p\le Cp\norm{b^{p-1}\partial w_p}
+        +Cp^2\norm{b^{p-2}w_p}+(Cp)^p.
+\end{equation}
+The norm of $b^{p-2}w_p$ is at most $C M_{p-2}$ by
+\eqref{eq:recur}. For each pure base coordinate derivative $Y$ at
+fixed frame components, $Y$ commutes with $\Delta$. Pair
+$Y w_p=(-\Delta+c_p)Y w_{p-2}$ with $b^{2p-2}Yw_p$ and integrate
+once by parts vertically. This gives
+\begin{align*}
+ \norm{b^{p-1}Yw_p}^2
+ &\le \norm{b^{p-2}\nv Yw_{p-2}}
+        \big(\norm{b^p\nv Yw_p}+Cp\norm{b^{p-1}Yw_p}\big)\\
+ &\quad+Cp^2\norm{b^{p-3}Yw_{p-2}}\norm{b^{p-1}Yw_p}
+ \le C M_{p-2}M_p .
+\end{align*}
+For the vertical derivatives, integration by parts on $w_p$ itself
+yields
+\[
+ \norm{b^{p-1}\nv w_p}^2
+ \le C\norm{b^{p-2}w_p}
+       \big(\norm{b^p\Delta w_p}+p\norm{b^{p-1}\nv w_p}\big)
+ \le C M_{p-2}M_p .
+\]
+All the weighted expressions extend by zero at the sides and ends.
+Thus \eqref{eq:moment} and Young's inequality yield
+\[
+ M_p\le Cp^2 M_{p-2}+(Cp)^p,\qquad M_p\le (C' p)^p .
+\]
+The last bound follows by induction, increasing $C'$ to cover the
+finitely many starting values and to make both $C/(C')^2$ and $(C/C')^p$ at most $1/2$.
+
+On a smaller product neighborhood of the midpoint where $b$ is
+bounded below, $\norm{w_{2j}}\le C^{2j+1}(1+j)^{2j}$.
+Applying $-\Delta$ repeatedly by \eqref{eq:recur} gives
+\begin{equation}\label{eq:power}
+                 \norm{\Delta^\ell w}\le (C \ell)^{2\ell}\qquad(\ell\ge1).
+\end{equation}
+Indeed each step replaces $w_{2j}$ by $w_{2j+2}-c_{2j+2}w_{2j}$,
+so each of at most $2^\ell$ terms ending at $w_{2j}$ has coefficient
+bounded by $(C\ell^2)^{\ell-j}$.
+
+To pass from \eqref{eq:power} to analyticity we use the commuting
+relations $[L_{ij},\Delta]=0$ on nested angular caps.
+Nest $\ell+1$ angular caps between two fixed caps, with successive
+boundaries separated by a constant times $1/\ell$, keeping the base box
+fixed. For any one rotation $L$, integration by parts with a cutoff
+between successive caps gives
+\[
+ \norm{L h}_{\rm inner}^2\le
+ C\big(\norm{h}_{\rm outer}\norm{\Delta h}_{\rm outer}
+       +\ell^2\norm{h}_{\rm outer}^2\big).
+\]
+For a word of $a$ rotations applied to $\Delta^j w$, induction on
+$a$ gives the bound $C_0 C_1^a(C_2\ell)^{a+2j}$ in the $a$-th cap for
+$a+j\le \ell$. The initial bound is \eqref{eq:power}, and the step uses
+the estimates at $(a-1,j)$ and $(a-1,j+1)$ on the preceding cap.
+In particular all words of length $\ell$ have norm at most $(C \ell)^\ell$
+on a fixed inner box.
+
+Angular Sobolev embedding, using a fixed number of additional rotations
+on a slightly larger cap, gives the same estimate with a larger $C$
+in supremum over angles with values in $L^2_x$. Use an analytic
+chart given by applying $n-1$ successive rotations to the central
+unit vector, with generators forming a basis there. At a given chart
+point each block of derivatives in one angle acts by the corresponding
+rotation generator conjugated by the rotations to its left. Taking
+derivatives in the outermost angle first, then proceeding inwards,
+gives ordered products of these generators, each a bounded constant
+linear combination of the $L_{ij}$ at the chosen parameters.
+Thus derivatives of order $\ell$ in the chart are bounded by
+$C^{\ell+1}\ell!$ in $L^2_x$, since $\ell^\ell\le e^\ell\ell!$. Taylor's formula gives a holomorphic
+$L^2_x$-valued extension to a common complex neighborhood.
+
+To retain ordinary base regularity, restrict to a smaller real angular
+cube, rescale to $[-1,1]^{n-1}$ and substitute the cosine of each
+angle parameter for its coordinate. The resulting periodic function
+is holomorphic with values in $L^2_x$ on a product of strips about
+the real axes. Shifting each Fourier contour by a fixed smaller width
+gives $L^2_x$ bounds $C e^{-c|\nu|}$ for the coefficients of index $\nu$.
+Their fixed order base derivatives are uniformly bounded by smoothness
+on the real cube. After a base cutoff, interpolation between $L^2$
+and $H^{2s_0}$ for an integer $s_0>n/2+1$, followed by Sobolev
+embedding, gives $C^1_x$ bounds $C'e^{-c|\nu|/2}$ on a smaller base
+box. The Fourier series now converges with that regularity on narrower
+strips. Inverting the cosine substitution near the center and using
+the analytic inverse of the rotation chart gives the claimed
+extension on the sphere. Here each cosine is inverted near
+$\pi/2$, and the exponential decay allows termwise angular
+differentiation on the narrower strips. Finally the map
+$v\mapsto(v\cdot v)^{k/2} w(x,v/(v\cdot v)^{1/2})$, with the
+bilinear extension of the metric in frame components and the
+square root positive at the center, supplies the full vector
+extension. The change from frame components to coordinate
+components is linear in velocity and smooth in $x$. Shrinking the
+product neighborhood preserves the common complex domain, and the
+chain rule preserves $C^1$ dependence on $x$. Adding back the
+polynomial proves Proposition~\ref{prop:angle}.
+
+\section{Continuation from an angular neighborhood}\label{sec:continuation}
+
+To use the analyticity just obtained we vary one complex
+parameter in the velocity. The following
+statement is local in the base and requires no convexity of the
+supporting hypersurface.
+
+\begin{proposition}\label{prop:continuation}
+Let $x_0$ be an interior point, $N_0\ne0$ a vector there, and $r_0$
+a smooth real function with $r_0(x_0)=0$, $\dd r_0(x_0)\ne0$ and
+$\dd r_0(x_0)N_0=0$. Suppose $w$ is real, smooth and homogeneous of
+degree $k=m-1$ for positive scalings on a cone about $N_0$ over a
+neighborhood of $x_0$. Suppose it extends holomorphically in $v$
+near $N_0$ with $C^1$ dependence on $x$. Assume that
+$\cX w=F_x[v^m]$ throughout the cone, for a smooth symmetric
+$m$-tensor $F$, and that $w$ vanishes on the part of the cone
+where $r_0(x)<0$. Then $\vh w=0$ near $(x_0,N_0)$.
+\end{proposition}
+
+\subsection{Two vector variables and a complex parameter}
+
+Take coordinates centered at $x_0=0$, identify vectors with their
+coordinate components and fix $T_0$ with $\dd r_0(0)T_0=1$.
+Use two independent real vectors $T,N$ near $T_0,N_0$. For
+$z\in\C$ of sufficiently large modulus, say $|z|>R_0>1$, put
+\begin{equation}\label{eq:infty}
+ U_\infty(x,T,N,z)=z^k w(x,N+T/z).
+\end{equation}
+The radius can be chosen uniformly on a small closed product
+neighborhood. For large positive real $z$ this is $w(x,T+zN)$.
+Our aim is to extend \eqref{eq:infty} to an entire function of $z$,
+with values in $L^2$ of a fixed product of the real variables.
+Its coefficient of $z^{-1}$ will then have to vanish.
+
+Write $D_V$ for the horizontal lift in direction $V$ transporting
+both vectors in parallel,
+\[
+ D_V=V^j\left(\partial_{x^j}
+       -\Gamma^i_{jl}T^l\partial_{T^i}
+       -\Gamma^i_{jl}N^l\partial_{N^i}\right).
+\]
+Introduce real fields
+\[
+ (A_0,B_0)=(D_T,D_N),\qquad
+ (A_i,B_i)=(\partial_{N^i},-\partial_{T^i})\quad(1\le i\le n)
+\]
+and let $L(z)$ be the column with entries $A_i+z B_i$. We have
+\begin{equation}\label{eq:system}
+ L(z)U_\infty=Y(z),\qquad
+ Y(z)=\big(F_x[(T+zN)^m],0,\ldots,0\big)^{\mathsf t}.
+\end{equation}
+Indeed for large positive real $z$ the first equation is transport
+and the others follow by differentiating in $T,N$. Holomorphy gives
+the identities throughout $|z|>R_0$. Both $U_\infty$ and $Y$ vanish
+for $r_0<0$, the latter by the polynomial identity for $F_x$.
+The bracket $[B_0,A_0]$ differentiates only in $T,N$ since its base
+component is $-\Gamma(N,T)+\Gamma(T,N)=0$. The last $n$ equations
+will control this bracket.
+
+Choose real numbers $R_0<q<R_1<R_2<R$ and a small closed disk $D_0$
+centered at $iq$ contained in
+$\{R_0<|z|<R_1,\ \operatorname{Im}z>0\}$.
+We first construct the extension in the upper half disk $|z|<R_1$.
+For $z=a+ib$ with $b>0$ we use weights of modulus $e^{-\tau b h}$.
+Two facts are needed. The weighted operator will have closed range,
+and its range will vary slowly enough in $z$ to control the distance
+of the weighted right hand side to that range. No solvability
+assumption away from $D_0$ will be made.
+
+\subsection{A lower bound and its parameter derivative}
+
+Set $r=r_0+|x|^2$, using the Euclidean coordinate norm. On the
+possible support of $Y$ or $U_\infty$ we have $r\ge |x|^2$.
+Fix $\kappa=1/8$. For small $\delta>0$ and large $K$ let
+$d=\kappa/K$ and use the open set
+\[
+ \Omega=\{0<r<d,\ |x|<2\sqrt d,\ |T-T_0|<\delta,\
+                                 |N-N_0|<\delta\}.
+\]
+Put
+\begin{equation}\label{eq:h}
+ h=r-Kr^2+\frac d{\delta^2}(|T-T_0|^2+|N-N_0|^2),
+ \qquad \mu=\max_i\norm{B_i h}_{L^\infty(\Omega)} .
+\end{equation}
+Here $0\le h\le3d$ and $h\ge (1-\kappa)r$. We choose $\delta$
+small and then $K$ large depending on $\delta$. In particular
+$d/\delta^2\le1$. All first derivatives of $h$ are bounded uniformly.
+The conditions on $T_0,N_0$ give, uniformly for $|a|\le R$,
+\begin{equation}\label{eq:trans}
+  (A_0+a B_0)r\ge\tfrac12,\qquad
+  \mu\le C(\delta+\sqrt d+d/\delta).
+\end{equation}
+Consequently $\mu^2/K$ can be made as small a multiple of $d$ as
+desired. We specify below which constants must be independent of
+these choices.
+
+For $\tau>0$ let $P_\tau(z)=e^{i\tau zh}L(z)e^{-i\tau zh}$. It is
+a column of differential operators holomorphic in $z$, with entries
+\begin{equation}\label{eq:weighted}
+ P_{\tau,i}=A_i+zB_i-i\tau(z A_i h+z^2 B_i h).
+\end{equation}
+Norms in this section use Lebesgue measure in $(x,T,N)$, with the
+sum of squares for columns.
+
+\begin{lemma}\label{lem:lower}
+For $|z|\le R$, $b=\operatorname{Im}z>0$, $\tau b\ge1$ and
+$g\in C_c^\infty(\Omega)$,
+\begin{align}
+ \sqrt{K\tau b}\,\norm{g}&\le C\norm{P_\tau(z)g}, \label{eq:lower}\\
+ \norm{P_\tau'(z)g}
+    &\le C\big(b^{-1}+\mu\sqrt{\tau b/K}\big)\norm{P_\tau(z)g}.
+       \label{eq:derivative}
+\end{align}
+The constant is independent of the small $\delta$ and subsequent
+large $K$ above, and of $\tau,z$.
+\end{lemma}
+
+\begin{proof}
+For a real field $V$ write $\widehat V=V+\frac12\diver V$.
+Up to bounded zeroth-order terms, the skew and self-adjoint parts
+of \eqref{eq:weighted} are, respectively,
+\begin{align*}
+ \mathcal R_i&=\widehat A_i+a\widehat B_i
+       -i\tau\big(a A_i h+(a^2-b^2)B_i h\big),\\
+ \mathcal S_i&=ib\widehat B_i+\tau b(A_i h+2a B_i h).
+\end{align*}
+Here $\widehat A_i$ means $\widehat{A_i}$, and likewise for $B_i$.
+The squared norm of their sum applied to $g$ is the sum of their
+squared norms plus the form of
+\begin{equation}\label{eq:bracket}
+ [\mathcal S_i,\mathcal R_i]
+  =ib[\widehat B_i,\widehat A_i]
+      -\tau b\big((A_i^2+2a A_i B_i+|z|^2 B_i^2)h\big).
+\end{equation}
+In fact the derivative of the imaginary multiplication term supplies
+$\tau b(a B_i A_i+(a^2-b^2)B_i^2)h$, which cancels the reversed
+mixed derivative from the real term.
+
+The sum of multipliers on the right in \eqref{eq:bracket} is bounded
+below by $c K\tau b$. To see this, differentiating $r-Kr^2$ twice
+in the first row gives, after including the minus sign,
+\[
+  2K\big(((A_0+a B_0)r)^2+b^2(B_0 r)^2\big)+O(1),
+\]
+since $1-2Kr$ is bounded. Use \eqref{eq:trans}. The remaining rows
+kill $r$, and all second derivatives along the fields of the last
+term of \eqref{eq:h} cost $O(d/\delta^2)$.
+
+Only the first row can have a nonzero bracket of fields, and its
+first-order part differentiates only in $T,N$. For $1\le i\le n$,
+the expressions for $\mathcal R_i,\mathcal S_i$ give
+\[
+ b(\norm{\partial_{T^i}g}+\norm{\partial_{N^i}g})
+ \le C\big(\norm{\mathcal R_i g}+\norm{\mathcal S_i g}
+                +\tau b\norm{g}\big).
+\]
+Indeed solve first for $b B_i$ from $\mathcal S_i$, then for $b A_i$
+from $b\mathcal R_i$. Bounded coefficients of the vertical bracket
+and Young's inequality bound its form, including the factor $b$, by
+\[
+ \tfrac12\sum_{i=1}^n(\norm{\mathcal R_i g}^2+\norm{\mathcal S_i g}^2)
+                    +C\tau b\norm{g}^2 .
+\]
+Increasing $K$ absorbs this last term and the bounded divergence
+corrections to \eqref{eq:weighted}. Thus
+\begin{equation}\label{eq:rows}
+ K\tau b\norm{g}^2+
+ \sum_{i=0}^n(\norm{\mathcal R_i g}^2+\norm{\mathcal S_i g}^2)
+                \le C\norm{P_\tau(z)g}^2 .
+\end{equation}
+Finally differentiation of \eqref{eq:weighted} gives exactly
+\[
+ P_{\tau,i}'=\mathcal S_i/(ib)+2\tau b B_i h
+                                -\tfrac12\diver B_i .
+\]
+This proves \eqref{eq:derivative} by \eqref{eq:rows}.
+\end{proof}
+
+\subsection{Propagation of a small least-squares error}
+
+For fixed large $\tau$, consider $|z|<R$, $b>1/\tau$ and let
+$\mathcal H_\tau$ be the completion of $C_c^\infty(\Omega)$ in the
+norm $\norm{P_\tau(z)g}$. We use the minimal domain, obtained by this completion. We claim
+that it is a common space for all these $z$.
+Indeed \eqref{eq:lower} embeds the completion in $L^2$ injectively,
+since the image of a sequence converging to zero in $L^2$ must
+converge distributionally to zero if it converges in the graph norm.
+Also \eqref{eq:derivative} and the bounded zeroth-order quadratic
+remainder in $P_\tau(z')-P_\tau(z)$ imply local equivalence of norms.
+More explicitly, for fixed $\tau,z$ the difference applied to $g$
+costs at most $C_{\tau,z}(|z'-z|+|z'-z|^2)\norm{P_\tau(z)g}$.
+For small $|z'-z|$ this gives both comparisons on test functions
+by the triangle inequality. The domains agree by connectedness. Give the space one fixed such
+Hilbert norm. As a bounded map into the space of $L^2$ columns,
+$P_\tau(z)$ is holomorphic, injective and has closed range.
+These observations also apply at $b=1/\tau$ by the same estimates.
+
+Let $g_\tau(z)$ minimize the norm of
+\begin{equation}\label{eq:defect}
+ E_\tau(z)=Y_\tau(z)-P_\tau(z)g_\tau(z),\qquad
+                 Y_\tau(z)=e^{i\tau zh}Y(z).
+\end{equation}
+We shall show that there exist $c>0$, $C_\Omega<\infty$ and $A<\infty$
+such that
+\begin{equation}\label{eq:exp}
+ \norm{E_\tau(z)}\le C_\Omega\tau^A e^{-c\tau d b},
+ \qquad |z|\le R_1,\quad b>1/\tau .
+\end{equation}
+The coefficient $c$ will be independent of the final choices of
+$\delta,K$. Constants subscripted by $\Omega$ may depend on these
+choices. Throughout, $\tau$ can be taken sufficiently large after the
+spatial parameters have been fixed.
+
+First, $\norm{E_\tau}\le\norm{Y_\tau}\le C_\Omega$ since $h\ge0$.
+For $z\in D_0$, take as trial function
+$\theta e^{i\tau zh}U_\infty$, where $\theta$ cuts off smoothly in
+$r/d$, $|x|/\sqrt d$, $|T-T_0|/\delta$ and $|N-N_0|/\delta$.
+Take it equal to one for $r\le d/2$, $|x|\le 5\sqrt d/4$ and
+$\max(|T-T_0|,|N-N_0|)\le\delta/2$, cutting off before the top
+and all sides of $\Omega$. There is no cutoff at the bottom $r=0$.
+The function is in $\mathcal H_\tau$. It is $C^1$, has zero trace
+at $r=0$ by $r_0\le0$ there, and can be cut off in a shrinking
+bottom strip and then smoothed. In fact its size is $O(r)$ for
+fixed $\tau$, which compensates the derivative of that cutoff.
+Indeed $\dd r\ne0$ near the center, so a cutoff derivative of
+size $O(1/\epsilon)$ multiplying the trial function is bounded
+in a strip of volume $O_\Omega(\epsilon)$.
+Where $1-\theta$ or $\dd\theta$ is nonzero and either $Y$ or
+$U_\infty$ can be nonzero, $h\ge c_0 d$ with $c_0=1/4$. The top
+transition costs at least $(1-\kappa)d/2$ in $h$ and a vector
+transition at least $d/4$.
+The $x$ cutoff contributes nothing since $r\ge|x|^2$ on the
+support. Using \eqref{eq:system} gives
+\begin{equation}\label{eq:disk}
+ \norm{Y_\tau-P_\tau(\theta e^{i\tau zh}U_\infty)}
+      \le C_\Omega e^{-c_0\tau d b}\qquad(z\in D_0).
+\end{equation}
+
+To propagate this estimate, abbreviate $P=P_\tau(z)$, $g=g_\tau(z)$,
+$E=E_\tau(z)$ for the next calculation. By \eqref{eq:lower} and
+norm equivalence, $P^*P$ on the fixed Hilbert space is invertible.
+Thus $g=(P^*P)^{-1}P^*Y_\tau$ is smooth in the real and imaginary
+parts of $z$. From $P^*E=0$ and holomorphy of $P,Y_\tau$ we get
+\begin{equation}\label{eq:bar}
+ E_{\bar z}=-P g_{\bar z},\qquad P^*P g_{\bar z}=(P')^* E,\qquad
+ \norm{P g_{\bar z}}\le \Lambda\norm{E},
+ \qquad \Lambda=C(b^{-1}+\mu\sqrt{\tau b/K}).
+\end{equation}
+For the last inequality pair the middle equation with $g_{\bar z}$
+and use \eqref{eq:derivative}. Taking the inner product linear in
+its first argument, we have
+\[
+ \partial_z\norm{E}^2=(E_z,E),\qquad
+ \partial_{\bar z}\partial_z\norm{E}^2
+   =\norm{E_z}^2-(P'g_{\bar z},E)
+   =\norm{E_z}^2-\norm{P g_{\bar z}}^2.
+\]
+The missing term in the first equality vanishes by orthogonality,
+as does $(P g_{z\bar z},E)$ in the second. Cauchy's inequality
+therefore gives for $\Psi=\log(\norm{E}^2+e^{-\tau})$
+\begin{equation}\label{eq:lap}
+ \Delta_z\Psi\ge-4\Lambda^2
+               \ge-C_1\big(b^{-2}+(\mu^2/K)\tau b\big),
+\end{equation}
+where $\Delta_z=\partial_a^2+\partial_b^2$. In particular $C_1$
+is independent of $\delta,K$.
+
+Here the order of the loss in $b$ is important. To quantify it
+let $\zeta=z-i/\tau$ and use the upper half disk $|\zeta|<R_2$
+with a small disk $|\zeta-iq|\le r_*$ removed. Choose $r_*$ so the
+removed disk in the $z$ plane lies inside $D_0$ for all large $\tau$.
+On this punctured domain the function
+\[
+ G(\zeta)=\log\left|
+       \frac{(R_2^2+iq\zeta)(\zeta+iq)}
+            {(R_2^2-iq\zeta)(\zeta-iq)}\right|
+\]
+is harmonic, vanishes on the diameter and outer semicircle and is
+positive in the interior. Indeed
+\[
+ e^{2G}-1=
+ \frac{4q\,\operatorname{Im}\zeta\,(R_2^2-q^2)(R_2^2-|\zeta|^2)}
+      {|(R_2^2-iq\zeta)(\zeta-iq)|^2}.
+\]
+In particular $G\ge c_1(b-1/\tau)$ for $|z|\le R_1$ in the
+punctured domain. The constant is uniform since $|\zeta|\le |z|$.
+
+By \eqref{eq:disk}, $\Psi\le C_\Omega-c_2\tau d$ on the removed
+disk with $c_2>0$ uniform, since $b$ is bounded below there and
+$d\le1$. The maximum principle with \eqref{eq:lap} yields
+\begin{equation}\label{eq:comparison}
+ \Psi\le C_\Omega+C_3\log(\tau b)
+     +C_3(\mu^2/K)\tau b(R^2-b^2)-c_3\tau d G(\zeta).
+\end{equation}
+Indeed the Laplacians of the two positive correction functions
+$\log(\tau b)$ and $b(R^2-b^2)$ are $-b^{-2}$ and $-6b$.
+Choose $C_3$ large enough for \eqref{eq:lap}, and $c_3>0$
+small enough that $c_3G\le c_2$ on the circle of the removed disk.
+On the diameter and outer arc $G=0$ and we use the uniform
+upper bound for $\Psi$, enlarging $C_\Omega$ if necessary.
+Thus $\Psi$ minus the right side is subharmonic with nonpositive
+boundary values. Neither $C_3$ nor $c_3$ depends on the spatial
+parameters. Now fix $\delta$ and
+then $K$ so that
+$C_3 R^2 \mu^2/K \le c_3 c_1 d/2$, possible by \eqref{eq:trans}
+and $Kd=\kappa$. The negative term in \eqref{eq:comparison}
+then leaves a bound $C_\Omega+C_3\log(\tau b)-c_4\tau d b$
+for $|z|\le R_1$ outside the removed disk. Inside it use
+\eqref{eq:disk} directly. This proves \eqref{eq:exp}.
+
+\subsection{A holomorphic solution on a common neighborhood}
+
+Let $U_\tau=e^{-i\tau zh}g_\tau$. The norm of this expression may
+grow on all of $\Omega$. To compare it at two weights we use
+\[
+ P_{2\tau}(z)\big(e^{i\tau zh}g_\tau-g_{2\tau}\big)
+                 = E_{2\tau}-e^{i\tau zh}E_\tau .
+\]
+The multiplier carries the indicated domain into $\mathcal H_{2\tau}$
+by approximation with test functions and the conjugation identity.
+Since $|e^{i\tau zh}|\le1$, applying \eqref{eq:lower} at $2\tau$ and
+then removing that weight on $\Omega_\alpha=\Omega\cap\{h<\alpha d\}$
+gives
+\begin{equation}\label{eq:dyad}
+ \norm{U_\tau-U_{2\tau}}_{L^2(\Omega_\alpha)}
+ \le \frac{C e^{2\tau b\alpha d}}{\sqrt{K\tau b}}
+      \big(\norm{E_\tau}+\norm{E_{2\tau}}\big).
+\end{equation}
+Choose $0<\alpha<\min(c/4,c_0/2,1/8)$ with $c,c_0$ as in
+\eqref{eq:exp}, \eqref{eq:disk}. The right side of \eqref{eq:dyad}
+is bounded by $C_\Omega\tau^{A'} e^{-c'\tau b d}$ for some
+$c'>0$. The same bound holds for
+$\norm{\partial_{\bar z}U_\tau}_{L^2(\Omega_\alpha)}$ by
+\eqref{eq:bar} and \eqref{eq:lower}, increasing $A'$ since
+$b^{-1}\le\tau$. It holds also for the norm of
+$L(z)U_\tau-Y=-e^{-i\tau zh}E_\tau$ there.
+
+Take a small product neighborhood $\mathcal O$ of $(0,T_0,N_0)$
+whose part with $r>0$ lies in $\Omega_\alpha$ and which stays away
+from the top and sides. This is possible by continuity at the
+central point, independently of $\tau,z$. Extend $U_\tau$ by zero
+through $r=0$ in $\mathcal O$. The equation with the error just
+estimated holds on $\mathcal O$ in distributions, extending that
+error by zero. To see this, approximate $g_\tau$ in its graph norm
+by compactly supported functions and pass to the limit for fixed
+$z,\tau$. This excludes any distribution on the bottom face, and
+$Y=0$ for $r\le0$.
+
+It follows by summing \eqref{eq:dyad} along $\tau=2^j$ that
+$U_\tau$ converges in $L^2(\mathcal O)$ locally uniformly for
+$|z|<R_1$, $b>0$, to a solution $U^+$ of $L(z)U^+=Y$ vanishing
+for $r<0$. Its $\bar z$ derivative vanishes in distributions by
+the bound just proved, so $U^+$ is holomorphic, for instance by
+testing against linear functionals and using the Cauchy formula.
+On $D_0$ compare $g_\tau$ with the trial function in
+\eqref{eq:disk} using \eqref{eq:lower}. Unweighting on
+$\Omega_\alpha$ costs at most $e^{\alpha\tau b d}$, and the
+cutoff equals one there wherever $U_\infty$ can be nonzero.
+Thus $U^+=U_\infty$ on $D_0$.
+
+For use at the real axis we also have
+\begin{equation}\label{eq:polygrowth}
+ \norm{U^+(z)}_{L^2(\mathcal O)}
+          \le C_\Omega(1+b^{-J})\qquad (|z|<R_1,\ b>0)
+\end{equation}
+for some integer $J$. For small $b$ start the dyadic sum at
+$2/b\le\tau<4/b$. At this starting value
+$\norm{P_\tau g_\tau}\le\norm{Y_\tau}$ by orthogonality, and
+\eqref{eq:lower} and the bounded unweighting factor control
+$\norm{U_\tau}_{L^2(\mathcal O)}$. The remaining sum costs at most
+\[
+ C_\Omega b^{-A'}\sum_{j\ge0}2^{jA'}e^{-2c'd\,2^j}.
+\]
+For $b$ bounded away from zero one can use a fixed starting value.
+Complex conjugation gives $U^-(z)=\overline{U^+(\bar z)}$ in the
+lower half disk, with the same properties there.
+
+\subsection{The real trace and the first negative coefficient}
+
+Fix $R_0<R_*<R_1$. By \eqref{eq:polygrowth}, $U^\pm$ have
+distributional traces $u^\pm$ on $(-R_1,R_1)$ in the parameter
+$a=\operatorname{Re}z$, with values in $L^2(\mathcal O)$.
+For completeness, on an upper or lower rectangle adjacent to
+a compact subinterval take repeated holomorphic primitives. Each
+integration along a vertical segment from a fixed interior height
+reduces a power singularity of order greater than one by one and
+changes a first power singularity into a logarithmic bound. The
+next integration gives a continuous limit at the base, uniformly
+on smaller closed intervals since the logarithm is integrable.
+Thus an $\ell$-fold primitive with $\ell=J+2$ extends continuously.
+Its $\ell$-th real distributional derivative on the base is the
+trace, by integrating by parts in $a$ on horizontal lines. In
+particular the traces agree on overlapping intervals of the
+construction on each side.
+
+For a joint test in $(a,x,T,N)$, transpose the spatial derivatives
+in \eqref{eq:system} onto the test. Since the coefficients are
+polynomial in $a+ib$, the resulting tests converge with their
+first $\ell$ derivatives in $a$ as $b\to0^\pm$. The preceding
+integrations by parts thus give $L(a)u^\pm=Y(a)$ even when
+the norms in \eqref{eq:polygrowth} diverge. In particular
+\[
+       (D_T+a D_N)(u^+-u^-)=0,\qquad
+                    u^+-u^-=0\quad\text{in }r<0.
+\]
+Here $D_T+aD_N=A_0+aB_0$ transports both vectors in parallel.
+By \eqref{eq:trans} this real field is uniformly transverse to
+$r=0$ near the center for $|a|\le R_*$, on both sides by continuity
+and the normalization at the center. Regard $a$
+as a real variable fixed by the flow. In flow coordinates from
+$r=0$ the equation says that a distribution is constant in the
+flow time. It is zero on the negative side, hence zero throughout
+a smaller flow box. Compactness of $[-R_*,R_*]$ gives a single
+smaller spatial product neighborhood $\mathcal O'$ of
+$(0,T_0,N_0)$ on which the two traces agree for $|a|<R_*$.
+
+Testing against products and using density of compactly supported
+smooth spatial tests gives equality also as $L^2(\mathcal O')$-valued
+distributions in $a$. We can now glue the holomorphic functions.
+Indeed the continuous boundary values of the two
+$\ell$-fold primitives differ locally by an $L^2(\mathcal O')$-valued
+polynomial of degree at most $\ell-1$, since their $\ell$-th
+distributional derivatives agree. Subtract that polynomial from
+one primitive. The resulting continuous function is holomorphic
+across the interval by Morera's theorem applied to scalar pairings.
+Differentiating $\ell$ times gives the desired extension.
+By \eqref{eq:disk} and the equality on $D_0$ already proved,
+the identity theorem gives equality with $U_\infty$ on the upper
+half of $R_0<|z|<R_1$, and likewise below by reality. This also
+gives agreement on the real overlap. Together with
+\eqref{eq:infty} the extension is therefore entire.
+
+Let $Q$ be a square centered at zero with half-width greater than
+$R_0$. Take it large enough for the expansion
+\[
+ z^{m-1}w(x,N+T/z)=
+   \sum_{j\ge0}\frac{z^{m-1-j}}{j!}\,D_v^j w(x,N)[T^j]
+\]
+to converge absolutely and uniformly on $\partial Q$ over the
+closed smaller product. This is possible since $T$ stays bounded
+and $N$ stays in a compact subset of the velocity domain. The
+entire solution has zero integral on the positively oriented
+$\partial Q$, where it agrees with this series. Only the term
+$j=m$ contributes, giving in $L^2(\mathcal O')$
+\begin{equation}\label{eq:coefficient}
+ 0=\frac{1}{2\pi i}\int_{\partial Q} z^{m-1}w(x,N+T/z)\,\dd z
+   =\frac{1}{m!}\vh w(x,N)[T^m].
+\end{equation}
+The right side is continuous in the real variables, so it
+vanishes pointwise. For fixed $x,N$
+the variable $T$ ranges over an open set. Polarization therefore
+gives $\vh w=0$ in a neighborhood of $(0,N_0)$. This proves
+Proposition~\ref{prop:continuation}.
+
+\section{Proof of the kernel theorem}\label{sec:finish}
+
+Suppose the support $\cK$ of $B=\vh u$ on $SM_1$ defined in
+\eqref{eq:support} is nonempty. Choose a
+chord as in Lemma~\ref{lem:contact} and let
+$(x_0,N_0)=(\gamma(t_0),\dot\gamma(t_0))$. This is an interior
+state of $SM_1$ even if $x_0\in\partial M$. Both ends of any
+sufficiently short segment centered there have neighborhoods of
+vanishing of $B$. Proposition~\ref{prop:angle} gives the common
+holomorphic velocity extension of $u$ with $C^1$ base dependence.
+
+Choose a smooth local unit section $e(x)$ with $e(x_0)=N_0$. Put
+\[
+ r_0(x)=\rho(x,e(x)),\qquad
+ c_x=\frac{1}{k!}D_v^k u(x,e(x)),\qquad w(x,v)=u(x,v)-c_x[v^k].
+\]
+At the contact, $\dd\rho$ is nonzero and vanishes in the vertical
+directions. Since the section is a right inverse of base projection,
+$\dd r_0(x_0)\ne0$. Also $\dd r_0(x_0)N_0=X\rho(x_0,N_0)=0$.
+
+For each $x$ with $r_0(x)<0$, $B$ vanishes near $e(x)$ and
+\eqref{eq:polynomial} gives $w=0$ there. Choose a fixed connected
+velocity ball inside the domain of analyticity containing all
+$e(x)$ after shrinking the base. The vanishing extends to that ball
+for every such $x$ by real analyticity. No uniform size of the
+initial zero neighborhoods is needed. Homogeneity gives vanishing
+on the resulting cone. Since
+$\cX w=(f-\ds c)_x[v^m]$, Proposition~\ref{prop:continuation}
+applies. It gives $B=\vh w=0$ on a neighborhood of $(x_0,N_0)$,
+contradicting membership in $\cK$.
+
+Thus $B$ vanishes on all nonzero vectors. Each punctured fiber is
+connected, so \eqref{eq:polynomial} gives a single smooth symmetric
+$k$-tensor $p$ with $u(x,v)=p_x[v^k]$. Its local coefficients agree
+by uniqueness of the diagonal polynomial and are smooth across
+$\partial M$. Since $u$ vanishes on all the fibers over that
+boundary, $p_x=0$ there. Equations~\eqref{eq:primitive} and
+\eqref{eq:gradient} give $f=\ds p$ by polarization. Restoring the
+boundary correction gives $f^o=\ds(p+c^{\rm bd})$ on $M$, and
+both terms of the potential vanish in all components on $\partial M$.
+
+Conversely \eqref{eq:gradient} gives
+\[
+ I_m(\ds c)(\gamma)=
+ c_{\gamma(\ell_\gamma)}[\dot\gamma(\ell_\gamma)^k]
+ -c_{\gamma(0)}[\dot\gamma(0)^k]=0
+\]
+whenever $c$ vanishes on the boundary. This proves
+Theorem~\ref{thm:main}. \hfill$\square$
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{two}
+K. Jin,
+\emph{The kernel of the geodesic ray transform on symmetric
+two-tensors on simple manifolds}, manuscript, December 20, 2026.
+
+\bibitem{carleman}
+G. P. Paternain and M. Salo,
+\emph{Carleman estimates for geodesic X-ray transforms},
+\arxiv{1805.02163v2}.
+
+\bibitem{surface}
+G. P. Paternain, M. Salo and G. Uhlmann,
+\emph{Tensor tomography on surfaces}, \arxiv{1109.0505v3}.
+
+\bibitem{higher}
+G. P. Paternain, M. Salo and G. Uhlmann,
+\emph{Invariant distributions, Beurling transforms and tensor
+tomography in higher dimensions}, \arxiv{1404.7009v2}.
+
+\end{thebibliography}
+
+\section*{AI disclosure}
+OpenAI Codex developed the argument from the earlier two-tensor
+manuscript, consulted the literature and prior AI-assisted research
+notes, checked the proof and wrote this article. Two further
+Codex sessions read a draft for clarity and examined the argument
+for objections. Codex revised the article after this feedback.
+Independent mathematical verification is pending.
+
+\end{document}

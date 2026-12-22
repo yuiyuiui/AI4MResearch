@@ -1,0 +1,1982 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.03in,letterpaper]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Kaiwen Jin},pdftitle={The Weinstock inequality for convex domains in a hemisphere}]{hyperref}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arccot}{arccot}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{The Weinstock inequality for convex domains in a hemisphere}
+\author{Kaiwen Jin\thanks{\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}}
+\date{December 20, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Among smooth geodesically convex domains of prescribed boundary
+area compactly contained in an open hemisphere of the unit sphere
+$\mathbb S^n$, $n\ge3$, the geodesic ball uniquely maximizes the first
+positive Steklov eigenvalue, up to isometry. We give a computer-assisted
+proof. In dimensions three to six we use the angular variation of the
+boundary to control the energy of harmonic trial functions. In higher
+dimensions we construct trial functions on inner parallel surfaces
+whose energy decreases by a multiple of the volume deficit. This
+reduces the problem to estimating a centered boundary moment.
+\end{abstract}
+
+\section{Introduction}
+A harmonic function in a domain is determined by its boundary values.
+The Steklov problem asks when its outward normal derivative is a
+constant multiple of those values,
+\[
+ \Delta u=0\ \text{in }\Omega,\qquad
+ \partial_\nu u=\sigma u\ \text{on }\partial\Omega .
+\]
+The first positive eigenvalue gives the least Dirichlet energy of a
+harmonic field with boundary mean zero and unit boundary norm.
+Equivalently,
+\[
+ \sigma_1(\Omega)=\inf\left\{
+ \frac{\int_\Omega|\nabla u|^2\,dV}{\int_{\partial\Omega}u^2\,dS}
+ \ \middle|\ u\in H^1(\Omega),\
+ \int_{\partial\Omega}u\,dS=0,\quad
+ \int_{\partial\Omega}u^2\,dS>0\right\}.
+\]
+The boundary norm suggests fixing the area of the boundary when
+asking which shape maximizes this eigenvalue.
+
+For convex Euclidean domains Bucur, Ferone, Nitsch and Trombetti
+\cite[Theorem 3.1]{BFNT} proved that the maximizer is a ball.
+Colbois, Girouard, Gordon and Sher
+\cite[Open Question 4.27]{CGGS} asked whether this Weinstock inequality
+persists in hyperbolic space and on the sphere. Hyperbolic comparisons
+have been obtained for convex domains \cite{SWW}, star-shaped
+mean convex domains \cite{GLW} and outward-minimizing domains
+\cite{GWZ}. In positive curvature the constraint matters even for
+the choice of a conjecture. Castillon and Ruffini \cite[Section 5]{CR}
+gave spherical strips beating the ball at fixed volume.
+Here we consider fixed boundary area and the smooth convex
+hemispherical class specified in Problem 443 of \cite{AIM}.
+
+\begin{theorem}\label{main}
+Let $n\ge3$ and let $\Omega$ be a smooth geodesically convex domain
+whose closure lies in an open hemisphere of the unit sphere
+$\mathbb S^n$. Let $B_R$ be a geodesic ball of radius $R<\pi/2$ with
+$|\partial B_R|=|\partial\Omega|$. Then
+\[
+ \sigma_1(\Omega)\le\sigma_1(B_R),
+\]
+with equality if and only if $\Omega$ is a geodesic ball.
+\end{theorem}
+
+The boundary-area constraint selects a unique radius on the smaller
+side of a hemisphere. The theorem covers that whole interval and
+allows vanishing principal curvatures. The proof uses two forms of
+the variational principle, each sharp on a ball.
+
+The linear coordinate functions in the Euclidean argument are
+harmonic and have constant summed energy density. On the sphere the
+corresponding harmonic ball modes have increasing summed energy
+density. A comparison of volumes alone then gives little control on
+the contribution of long rays. We choose a pole which balances the
+modes and keeps every ray in a hemisphere. Area spent on angular
+variation of the boundary can now be used to control variation of
+the volumes on individual rays. Section~\ref{geometry} gives the
+geometric and spectral preliminaries, and Section~\ref{low} uses this
+argument in dimensions three to six.
+
+For $n\ge7$ we use an ambient projection multiplied by a function of
+distance from the boundary. On inner levels we compare the rate of
+decrease of area to that on a ball. The spherical Alexandrov--Fenchel
+inequalities \cite{LWZ} give enough excess decrease to save energy
+proportional to the volume missing from the equal-area ball.
+Section~\ref{project} proves this estimate. The remaining question is
+how small the squared boundary norm can be after subtracting the mean.
+In Section~\ref{analytic} we control it by a supporting line away from
+the equator and by evolving a moment under mean curvature flow near
+the equator. These two estimates suffice in every dimension $n\ge201$.
+For the intervening range Sections~\ref{middle} and \ref{cpp} use a
+radial change of variables and a choice of projection depending on
+the first harmonic of a truncated volume. The finite interval checks
+in Sections~\ref{integercheck} and \ref{cpp} are part of the proof.
+
+
+\section{Ball modes and the choice of a pole}\label{geometry}
+
+Write $m=n-1$ and $L=\pi/2$. We divide both area and volume integrals
+by $|\mathbb S^m|$. In particular, angular brackets denote probability
+average on the unit sphere of directions. The normalized area and volume
+of a ball of radius $r$ are
+\[
+ s=\sin r,\qquad c=\cos r,\qquad A(r)=s^m,\qquad
+ V(r)=\int_0^r A(\tau)\,d\tau .
+\]
+Write $M_j=\int_0^L\sin^j r\,dr$. We will often use
+\begin{equation}\label{wallis}
+ M_0=L,\quad M_1=1,\quad M_j=(j-1)M_{j-2}/j,\qquad
+ \sqrt{j}\,M_j\le\sqrt{\pi/2}.
+\end{equation}
+The bound follows from $\cos x\le\exp(-x^2/2)$.
+We take the Laplacian with nonpositive spectrum.
+
+\subsection{The radial part of the first mode}
+For $0<r<\pi$ put
+\[
+ g=V/A,\qquad \sigma=g'/g,\qquad z=s\sigma,\qquad h=g/s .
+\]
+In polar coordinates about a point $p$, write a point of the ambient
+sphere as $X=cp+s\theta$. The components of $g\theta$ are harmonic.
+Indeed $g'+m\cot r\,g=1$, so
+\begin{equation}\label{ode}
+ (Ag')'=m A g/s^2,\qquad
+ s z'=m-z^2-(m-1)c z .
+\end{equation}
+The expansion of $g$ at zero starts with $r/(m+1)$ and contains only
+odd powers. In particular the components extend smoothly across the
+pole. They give the first positive Steklov eigenvalue $\sigma(R)$ on
+$B_R$. To see minimality, decompose a test function into spherical
+harmonics in $\theta$. The constant angular mode has zero boundary
+value after balancing the boundary mean. For any other mode, with radial
+part $v$, the energy is at least
+$\int_0^R A(v'^2+m v^2/s^2)\,dr$ per unit squared angular norm.
+For prescribed $v(R)$ this is minimized by $v(R)g/g(R)$, by
+\eqref{ode} and integration by parts. This argument first applies to
+smooth functions and then by density. See also \cite[Section 3]{CR}
+for ball modes in symmetric spaces.
+
+The following signs will be important. Near zero,
+\[
+ z=1+\frac{m-1}{2(m+3)}r^2+O(r^4).
+\]
+At any subsequent crossing of $1$ the right side of the second equation
+in \eqref{ode} is positive. Hence $z>1$ for $0<r<\pi$ and $h$ increases,
+since $s h'=h(z-c)$. On $(0,L]$, $z$ is increasing. At an interior
+zero of $z'$ the equation gives $z''=(m-1)z>0$, precluding a first
+zero. Also $z<\sqrt m$ there, by comparison with
+$s z'\le m-z^2$ starting away from zero.
+For $0<r<L$, changing variables in $V$ gives
+\begin{equation}\label{hintegral}
+ h=\int_0^1\frac{q^m\,dq}{\sqrt{1-s^2q^2}},\qquad
+ c g'<h,\qquad g''=m(h-cg')/s>0 .
+\end{equation}
+For the second assertion differentiate the integral for $g=sh$ and
+use $c^2<1-s^2q^2$ almost everywhere. Thus $cz<1$,
+$h\le g'\le 1$ and $0\le g''\le mhs$ up to $L$.
+The energy density of the vector of ball modes,
+\[
+ e=g'^2+m h^2 ,
+\]
+increases with $r$. This sign is the reason for keeping track of the
+angular variation of the boundary.
+
+\subsection{Convexity and radial integration}
+Let $\Sigma=\partial\Omega$ and let $\nu$ be its outward unit normal.
+Write $H_\Sigma$ for the sum of the principal curvatures with
+$\nabla_\Sigma\nu$ positive on strictly convex hypersurfaces.
+A supporting hemisphere at $X$ is given by $-\nu(X)\cdot Y\ge0$.
+We call an interior point $p$ a pole for the radial comparisons if
+$p\cdot X\ge0$ throughout $\overline\Omega$. With such a pole the
+boundary is a smooth graph $r=r(\theta)$ taking values in $(0,L]$.
+Indeed each supporting hemisphere contains a small ball about $p$,
+so every radial crossing is transverse. With $D$ denoting angular
+differentiation put
+\begin{equation}\label{graph}
+ a=\sqrt{1+|Dr|^2/s^2},\qquad P=|\Sigma|/|\mathbb S^m|=\av{Aa}=A(R),
+ \qquad |\Omega|/|\mathbb S^m|=\av{V(r)} .
+\end{equation}
+Here and below $|\cdot|$ on a set denotes its ordinary measure.
+If the least radius is at least $d$ then
+$-p\cdot\nu=s/a\ge\sin d$, again by support.
+
+We recall why boundary area is monotone under inclusion of convex
+bodies in an open hemisphere. The spherical Crofton formula expresses
+area up to a fixed factor as the mean number of crossings by a random
+great circle. For this version, apply the area formula to the map
+taking a point of the boundary and a unit tangent direction of the
+ambient sphere to the oriented great circle they determine. Its
+Jacobian integrated over the directions is constant by rotational
+invariance on tangent hyperplanes. Tangencies contribute zero, and
+the argument applies in Lipschitz boundary charts as well. A generic
+great circle meets the body in an arc or misses it. It thus contributes
+two crossings or none, which proves monotonicity. Comparing with a
+slightly smaller ball than a hemisphere containing the body gives
+$P<1$ and the uniqueness of $R\in(0,L)$. By the classical spherical
+isoperimetric inequality,
+\begin{equation}\label{deficit}
+ \mathcal D=V(R)-\av{V(r)}\ge0 ,
+\end{equation}
+with strict inequality for a nonball. We use this inequality also for
+Lipschitz domains on either side of half volume, with the ball of
+the same volume as comparator.
+
+Intersecting with $B_\tau(p)$ and applying monotonicity gives, for
+almost every $0<\tau<L$,
+\begin{equation}\label{layer}
+ \av{Aa\,\mathbf1_{r<\tau}}\le A(\tau)\Pr(r<\tau),\qquad
+ \av{Aa\,\mathbf1_{r>\tau}}\ge A(\tau)\Pr(r>\tau).
+\end{equation}
+The second inequality follows directly from $a\ge1$. The first
+follows by counting the part of the new boundary on $\partial B_\tau$.
+In particular for any increasing $C^1$ function $w$,
+\begin{equation}\label{layer2}
+ \av{Aa w}-P w(R)\ge
+ \av{\int_R^r A(\tau)w'(\tau)\,d\tau}.
+\end{equation}
+This follows by integrating \eqref{layer} on the two sides of $R$.
+Another useful form, for a bounded nonnegative nonincreasing $d_0(r)$,
+is
+\begin{equation}\label{layer3}
+ \av{A(a-1)d_0}\le
+ \av{\int_r^L d_0(\tau) A'(\tau)\,d\tau}.
+\end{equation}
+For $d_0=\mathbf1_{r<\tau}$ this is the first part of \eqref{layer}.
+One-sided limits give either convention at a jump, including at $L$,
+where $\av{Aa}\le1$. Integration of level sets proves the general case.
+
+\begin{lemma}\label{harmonicpole}
+There is a pole $p$ for the radial comparisons satisfying
+$\av{Aa g\theta}=0$.
+\end{lemma}
+\begin{proof}
+Minimize the boundary integral of a primitive of $g$ evaluated at
+$\dist(p,X)$ over $p\in\overline\Omega$. Distances stay below $\pi$.
+At a boundary point the inward derivative is negative by support, with
+a strictly negative contribution on a boundary patch. Thus the minimum
+is interior, and differentiation gives the balance. It remains to
+show that all radii are at most $L$.
+
+Put $f=p\cdot X$, $k(f)=g(r)/s$ and
+$b(f)=\int_0^1 q^{m-1}k(q f)\,dq$. Then $b'<0$ and $mb+fb'=k$.
+With $u=-p\cdot\nu>0$, integrate
+$\Delta_\Sigma X=-mX-H_\Sigma\nu$ against $b$. Using
+$\nabla_\Sigma f=p-fX+u\nu$ gives
+\[
+ \int_\Sigma k X-p\int_\Sigma b'
+     =\int_\Sigma (bH_\Sigma-u b')(-\nu).
+\]
+The left side is parallel to $p$ by the balance. The right side has
+positive scalar product with $p$ and nonnegative scalar product with
+each point of the body. This proves the assertion.
+\end{proof}
+
+\subsection{An angular inverse and its gradient}\label{inverse}
+We give a common estimate for two uses of the angular Laplacian.
+For a Lipschitz function $F$ on $\mathbb S^m$, let $W$ be the mean-zero
+solution of
+\begin{equation}\label{poisson}
+ -\Delta W=F-\av F-\mu\,\theta\cdot y,\qquad
+ y=\av{F\theta},\qquad \mu=n(1-\alpha),\quad 0\le\alpha\le1 .
+\end{equation}
+In this display and below, $\av F$ denotes angular average.
+Since the first two positive eigenvalues are $m$ and $2n$, and
+$\av{\theta_i\theta_j}=\delta_{ij}/n$,
+\begin{equation}\label{invbound}
+ \av{|DW|^2}\le\frac{\Var F}{2n}
+     +\left(\frac{n\alpha^2}{m}-\frac12\right)|y|^2
+ \le \max\left(\frac{\alpha^2}{m},\frac1{2n}\right)\Var F.
+\end{equation}
+Here $\Var$ is variance for the indicated probability measure.
+Indeed the squared norm of the first harmonic of $F$ is $n|y|^2$ and
+the right side of \eqref{poisson} multiplies that mode by $\alpha$.
+
+For polar angle $\phi$ from the evaluation point, set
+\[
+ \rho(\phi)=\frac{\sin^{m-1}\phi}{2M_{m-1}},
+ \qquad Q(\phi)=\int_\phi^\pi \rho,\qquad
+ K_\alpha(\phi)=\left|Q(\phi)-\frac\mu m\rho(\phi)\sin\phi\right|.
+\]
+The inverse Laplacian kernel has radial derivative $-Q/\rho$.
+Indeed $(\rho K')'=\rho$ off the pole for this derivative $K'$, and
+the inward flux at the pole is one. Integration by parts off a
+shrinking cap gives the identity on functions of mean zero. The
+kernel and its gradient are integrable. Subtracting $(\mu/m)\cos\phi$
+from the kernel implements the first-mode correction.
+To estimate the derivative in a unit tangent direction at the pole,
+pair directions with opposite components $\pm z_1$ in that tangent
+direction at the same angle $\phi$. If $B(\phi,z_1)$ bounds the
+difference of the two $F$ values in absolute value, then
+\begin{equation}\label{kernel}
+ |DW|\le\int_0^\pi K_\alpha(\phi)
+ \int_0^1 z_1\,\rho_{m-1}(z_1) B(\phi,z_1)\,dz_1\,d\phi ,
+ \quad \rho_j(z)=\frac{(1-z^2)^{(j-2)/2}}{2M_{j-1}} .
+\end{equation}
+Here $\rho_j$ is the density of a coordinate on $\mathbb S^j$.
+The bound is uniform in the evaluation point and tangent direction.
+One may differentiate first for smooth data and then approximate
+uniformly, using integrability of the differentiated kernel.
+
+Besides the oscillation bound for $B$, we use the following refinement.
+Suppose the least radius is at least $d$ and
+$F=(b_0 V(r)-J)_+$, where $b_0>0$ and $0\le J<b_0 M_m$.
+Writing $q(\theta)=\cot r(\theta)$, the homogeneous extension of $q$
+is convex. Its epigraph in coordinates along $p$ and perpendicular
+to $p$ is the cone over the closed body, by radial convexity and the
+pole property. Thus it is subadditive and bounded above by
+$\cot d$ on the unit sphere, giving a Lipschitz bound $\cot d$ in
+chord distance. Paired directions have distance $2z_1\sin\phi$.
+As $|dV/dq|=(1+q^2)^{-(m+2)/2}$ decreases for $q\ge0$, one can take
+\begin{equation}\label{reflection}
+ B=b_0 M_m-\max\{J,b_0 V(\arccot(2z_1\sin\phi\cot d))\}.
+\end{equation}
+The maximum change occurs on an interval of $q$ starting at zero.
+
+
+\section{Harmonic trial functions in dimensions three to six}\label{low}
+
+Use the pole of Lemma~\ref{harmonicpole}. In this section
+\[
+ Y=V(r),\quad M=M_m,\quad v=\av Y=V(t),\quad t\le R,\quad
+ w=g^2,\quad u(r)=g/g',\quad u_R=u(R).
+\]
+The angular variable $Y$ measures the volume on a ray. Notice that
+$\av{Ya\theta}=0$. With $G=Yg'$ we have $G'=Ae$ by \eqref{ode}.
+The summed energies of the harmonic components give
+\[
+ \sigma_1(\Omega)\le\frac{\av G}{\av{Aa w}} .
+\]
+Consequently it suffices to show
+\begin{equation}\label{harmdef}
+ \mathcal J=\av{A(a-1)w-T}\ge0,\qquad T=u_R G-Aw .
+\end{equation}
+In case of spectral equality, every component saturates the Rayleigh
+bound. The vector boundary condition
+$\partial_\nu(g\theta)=\sigma(R)g\theta$ then has zero component
+tangent to the angular sphere, so $\nu$ is radial and $r$ is constant.
+
+\subsection{The volume variable and an angular variance estimate}
+Set $Z=u_R e-w'$ and let $\mathcal F(0)=0$, $\mathcal F_Y=Z$,
+where subscripts denote differentiation in $Y$.
+Functions of $r$ will also be evaluated at $Y$ via $r=V^{-1}(Y)$.
+Use \eqref{layer2} on $\av{Aa w}$ in
+$\mathcal J=\av{Aa w}-u_R\av G$. Since $P w(R)=u_R G(R)$ and
+$G'=Ae$, this gives
+\begin{equation}\label{F}
+ \mathcal J\ge\av{\int_R^r A(\tau)(w'(\tau)-u_R e(\tau))\,d\tau}
+    =\mathcal F(V(R))-\av{\mathcal F(Y)} .
+\end{equation}
+If $\mathcal F$ lies below its tangent at $V(R)$ then \eqref{F}
+proves the claim, since $v\le V(R)$ and
+\[
+ Z(R)=g(R)^2(m-z(R)^2)/(\sin^2 R\,\sigma(R))>0 .
+\]
+This works at small radii. For the rest we may assume
+$\mathcal J\le0$. Then $\av{\mathcal F(Y)}\ge\mathcal F(V(R))$
+and, for any positive $q$,
+\begin{equation}\label{meanlower}
+ v\ \ge\ \min_{0\le Y\le M}
+   \left(Y+\frac{\mathcal F(V(R))-\mathcal F(Y)}q\right).
+\end{equation}
+
+To use the area in excess of $\av A$, take a constant $b$ and a
+nonnegative nonincreasing Lipschitz function $d_0(r)$ with $d_0(t)=0$.
+Write
+\[
+ f=w+b+d_0,\qquad
+ U=T-bA+\int_r^L d_0(\tau)A'(\tau)\,d\tau,\qquad H=m\cot r .
+\]
+By \eqref{layer3} and the area constraint,
+\begin{align}
+ \mathcal J&\ge\av{Af(a-1)}-\av U-bP,\label{boundU}\\
+ U_Y&=Z-Hf,\qquad
+ \tfrac12 U_{YY}=(u_R e'-w''-H f'+m f/s^2)/(2A).\label{curvU}
+\end{align}
+The derivative formula holds almost everywhere and $U_Y$ is locally
+Lipschitz away from zero. We require
+\begin{equation}\label{atmean}
+ U(v)+bP=T(t)+b(P-A(t))\le0.
+\end{equation}
+It suffices to check $T_Y=Z-Hw\ge bH$ from $t$ to $R$. Alternatively,
+if $u'\le0$ on $[t,L]$, we can take
+$b\le G(t)\inf_{[t,L)}(-u'/A')$, since $T(t)=G(t)(u_R-u(t))$.
+
+Suppose that $r\ge d>0$. The gap after the first spherical harmonics
+and the balance give
+\begin{align}
+ \Var Y &\le \frac{\av{|DY|^2}}{2n}
+               +\frac{m+2}{2}|\av{Y\theta}|^2
+          \le \av{A(a-1)C_d},\label{var}\\
+ C_d&=\frac{A s^2}{2n}
+       \left[1+a_*+(m+2)h^2(a_*-1)\right],\qquad a_*=\frac{s}{\sin d}.
+ \nonumber
+\end{align}
+Indeed $|\av{Y\theta}|^2=|\av{Y(a-1)\theta}|^2
+\le\av{Y^2(a-1)^2}/n$ by orthogonal projection, and
+$|DY|^2=A^2s^2(a^2-1)$ with $a\le a_*$. Thus it suffices that
+\begin{equation}\label{varcrit}
+ U(Y)-U(v)-U_Y(v)(Y-v)\le k(Y-v)^2,\qquad k\le\inf_{[d,L]} f/C_d .
+\end{equation}
+One useful $k$ is obtained by taking any nonnegative nondecreasing
+upper bound $B_2$ on $U_{YY}/2$ over $[V(d),M]$. If $v\le v_+$, take
+\begin{equation}\label{varcost}
+ k=2\int_0^1(1-\tau) B_2((1-\tau)v_++\tau M)\,d\tau .
+\end{equation}
+Taylor's integral remainder proves \eqref{varcrit}'s first inequality
+also when $Y<v$.
+
+\subsection{Bounds from a supporting hemisphere}\label{cap}
+Let $\delta=\min r$ and let $\zeta$ be the angular coordinate towards
+a closest boundary point. In the half $\zeta>0$ its supporting
+hemisphere gives
+\[
+ r\le r_*(\zeta)=\arccot(\zeta\cot\delta),\qquad a\le s/\sin\delta .
+\]
+Thus $\av{Y\mathbf1_{\zeta>0}}\le M\delta/\pi$, since the part of
+that supporting hemisphere in $r\le L$, $\zeta>0$ is a wedge of angle
+$\delta$. In particular $v\le M(1/2+\delta/\pi)$.
+
+For a sharper bound, replace $r$ by $r_*$ and $a$ by $\sin r_*/\sin\delta$
+in $\av{Ya\zeta\mathbf1_{\zeta>0}}$. This gives the integral of
+$g(r_*)\zeta$ on a half of the supporting great sphere, in our units.
+On this half-sphere write $\cos r_*=z_1\cos\delta$ and
+$\zeta\sin r_*=z_1\sin\delta$, where $z_1$ is a nonnegative
+coordinate. Hence, by balance,
+\[
+ \av{Y|\zeta|\mathbf1_{\zeta<0}}\le
+ Q_d:=\sin d\int_0^1 h(\arccos(z_1\cos d))z_1\rho_m(z_1)\,dz_1
+ \quad\text{if }\delta\le d .
+\]
+We used monotonicity in $d$. Choose $u_*$ by
+$\int_0^{u_*} z_1\rho_m(z_1)\,dz_1=Q_d/M$.
+Among functions between zero and one of a given mass on the half
+interval, the first moment is least for the indicator of an interval
+starting at zero. Apply this to the conditional mean of $Y/M$ given
+$\zeta<0$ and $|\zeta|=z_1$. We obtain
+\begin{equation}\label{captest}
+ \delta\le d\quad\Longrightarrow\quad
+ v\le M\left(d/\pi+\int_0^{u_*}\rho_m(z_1)\,dz_1\right).
+\end{equation}
+
+For $m=2$ we use another bound. Let $\ell$ be a lower bound in
+\eqref{meanlower}. Then
+$\av{A(a-1)}\le P-\ell/M$ by $g\le M$, and
+$\av{Aw(a-1)}\le\max T$ by \eqref{harmdef}. Consequently
+$|\av{Y\theta}|\le\sqrt{\max T\,(P-\ell/M)}=:B_0$ by balance and
+Cauchy--Schwarz. Since $\rho_2=1/2$, if $\delta\le d$ we have
+\[
+ \av{Y\zeta\mathbf1_{\zeta>0}}\le
+ J_d=\frac14\left[V(d)+\tan^2 d\,\frac{L-d-\sin d\cos d}{2}\right].
+\]
+Indeed integration first in $\zeta$ gives
+$\frac14\int_0^L A(r)\min(1,\tan d\cot r)^2\,dr$.
+The negative side now has first absolute moment at most $J_d+B_0$.
+Filling nearest zero as above gives
+\begin{equation}\label{capthree}
+ \ell\le d/4+\min\{M/2,\sqrt{M(J_d+B_0)}\}.
+\end{equation}
+A strict violation of either applicable bound certifies $r>d$.
+
+\subsection{A comparison with the angular Poisson equation}\label{greenlow}
+In the middle range of radii the coefficient $C_d$ can be too large.
+We use the bounded angular gradient in \eqref{kernel} to treat the
+linear growth of $a$ at large $|Dr|$. Choose $0<\beta<1$, $B\ge0$
+and $\eta>0$, and use
+\[
+ f=\max\{w+b,\ \beta w+B^2/(4\beta)\},\qquad \Phi=f-Bg.
+\]
+This gives $d_0=f-w-b$ nonincreasing and $\Phi\ge0$. We still require
+$d_0(t)=0$ and \eqref{atmean}. In \eqref{poisson} take $F=Y$.
+Let $G_0>0$ bound $|DW|$, and $k_0=\max(\alpha^2/m,1/(2n))$.
+For a nondecreasing Lipschitz function $\psi(Y)$ require
+\begin{align}
+ \mu\,|\av{\psi(Y)\theta}|&\le B,\label{span}\\
+ A\Phi(a-1)&\ge D\psi(Y)\cdot DW-\eta |DW|^2.\label{leg}
+\end{align}
+The first follows if the oscillation of $\psi$ times
+$\mu\int_0^1 z_1\rho_m(z_1)\,dz_1$ is at most $B$.
+Integration by parts gives
+\[
+ \av{Af(a-1)}\ge
+ \av{(Y-v)(\psi(Y)-\psi(v))}-\eta k_0\Var Y.
+\]
+Indeed the first-mode correction is bounded by
+$B|\av{Y\theta}|\le B\av{Y(a-1)}$ by balance, and $A(f-\Phi)=BY$.
+It therefore suffices, by \eqref{boundU}, that
+\begin{equation}\label{psiineq}
+ (Y-v)(\psi(Y)-\psi(v))\ge
+ U(Y)-U(v)-U_Y(v)(Y-v)+\eta k_0(Y-v)^2 .
+\end{equation}
+
+Here are explicit slopes ensuring \eqref{leg}. If $\Phi=0$ use zero.
+Otherwise write $\zeta_0=\eta G_0^2/(A\Phi)$ and $z_0=\min(1,\zeta_0)$.
+It suffices to have
+\begin{equation}\label{slope}
+ 0\le\psi'\le\frac{\Phi}{sG_0}\sqrt{z_0(2-z_0)}.
+\end{equation}
+In fact, at $\xi=|DW|$ the supremum of
+$s\psi'\xi\,q-\Phi(\sqrt{1+q^2}-1)$ over $q\ge0$ is
+$\Phi(1-\sqrt{1-(s\psi'\xi/\Phi)^2})$. Its ratio to $\xi^2$
+is increasing. Check at $G_0$ and use $q=|Dr|/s$.
+The chain rule applies almost everywhere for a piecewise linear $\psi$.
+
+If $a\le C$ with $C>1$, one can improve the slope by minimizing
+\[
+ \frac{\Phi(a-1)+\eta\xi^2/A}{s\xi\sqrt{a^2-1}},
+ \qquad 1<a\le C,\quad 0<\xi\le G_0.
+\]
+For fixed $a$ the minimizer is $\min(G_0,\sqrt{A\Phi(a-1)/\eta})$.
+On the free part the resulting bound decreases in $a$. On the capped
+part its derivative has the sign of $a(1-\zeta_0)-1$. Thus replace the
+upper slope in \eqref{slope} by
+\begin{equation}\label{capslope}
+ \begin{cases}
+  2\sqrt{\eta\Phi/(A(1+C))}/s &\zeta_0\ge C-1,\\
+  \Phi(C-1+\zeta_0)/(sG_0\sqrt{C^2-1}) &1-1/C\le\zeta_0\le C-1,
+ \end{cases}
+\end{equation}
+retaining \eqref{slope} otherwise. The infimum is increasing in
+$\Phi$ and decreasing in $A,s,C$.
+
+\subsection{Verification of the scalar inequalities}\label{integercheck}
+We give details of the computer-assisted part so the role of each
+finite calculation is explicit. The four files \texttt{s3.py} through
+\texttt{s6.py} in \texttt{certificate/} are part of the proof.
+They work on the grid $r_i=iL/2000$, $0\le i\le2000$.
+All table entries for radii below are indices on this grid.
+Every block stands for a closed interval, with overlaps at the ends.
+
+\begin{center}
+\begin{tabular}{crrrl}
+\toprule
+$n$ & small through & comparison $\bar u$ & decreasing through &
+ remaining comparisons\\
+\midrule
+3&1300&.770&1500& variance\\
+4&930&.612&1100& Poisson to 1850, then variance\\
+5&760&.523&1050& split by $R$ and $t$\\
+6&650&.460&950& split by $t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Radial data.}
+The interval unit is $10^{-24}$. Products and reciprocals round
+outwards by integer division and square roots by integer square root.
+The programs use $L=8\arctan(1/5)-2\arctan(1/239)$ with 26 terms
+and the first omitted term. Sine and cosine use Taylor polynomials
+through degrees 31 and 30 with one unit each way for the tail, since
+$L^{32}/32!<10^{-24}$. At $0,L$ the endpoint values are exact.
+Node values of $V$ follow from integration by parts, starting with
+$r$ and $1-c$ and using
+$V_j=((j-1)V_{j-2}-cs^{j-1})/j$ for the integral of $\sin^j$.
+One has
+$\mathcal F=u_R G-2Aw+2\int_0^r V(\tau)\,d\tau$,
+as $(Ag)'=A$. This gives the polynomial and trigonometric expressions
+in the programs by a further integration.
+
+On a cell the increasing functions $s,A,Y,h,g,g',w,e,G,Aw$ and
+decreasing $c$ are enclosed by their ends. The formulas
+$g''=m(h-cg')/s$, $h'=(g'-ch)/s$ are replaced near zero by the
+bounds $0\le g''\le mhs$ and $0\le h'\le h\tan r$ from
+\eqref{hintegral}. Bound $u$ from its left value and
+$u'=1-gg''/g'^2$.
+
+\paragraph{Small radii.}
+Let $i_0$ be the first index in the corresponding table row.
+The routine \texttt{small} verifies $u_R\le \bar u$ up to $i_0$.
+For $Z_*=\bar u e-w'$ it checks $Z_*'<0$ up to the third numerical
+entry in the row. It also checks
+\[
+ \int_{r_{i_0}}^r (Z_*(\tau)-Z_*(r_{i_0}))A(\tau)\,d\tau\le0
+ \qquad (r_{i_0}\le r\le L).
+\]
+For the latter test it sums upper constants on cells times volume
+increments, checking every endpoint from the end of the decreasing
+range. The upper integral is affine in $Y$ on each such cell.
+This proves the tangent condition in \eqref{F} for $\bar u$ at every
+earlier $R$. Decreasing $\bar u$ to $u_R$ subtracts a convex primitive
+because $e$ increases.
+
+\paragraph{The other blocks.}
+Use five cells per block for $n=3$, ten otherwise.
+For blocks in $R$, the code verifies $u_R>1/\sqrt m$, so $Z>0$
+by $2gg'\le e/\sqrt m$. In \eqref{meanlower} it uses a positive
+slope $q$ as a witness. In a block $[i,j]$ replace $\mathcal F(V(R))$
+by its value at $i$ with the same $u_R$, and in a test cell take the
+lower $Y$ and upper $\mathcal F$ at its ends. This gives $\ell$ and
+a lower index for $t$. Starting there, a lower bound for $T_Y/H$
+up to $j$ determines $b$, with any prescribed upper cap.
+For $n=6$ in blocks indexed by $t\ge r_{1370}$, the program instead
+checks the second criterion after \eqref{atmean} on the remaining
+interval to $L$. It uses $G$ at the lower end, and the same end's
+$u$ as an upper bound for $u_R$ in \eqref{curvU} since $e'\ge0$.
+
+The variance test for $n=3$ uses $f=\max(.53 w,w+b)$, $b\le0$,
+and \eqref{capthree}, bounding $\max T$ by left values and $T_Y$.
+For $n=4$ use the wedge bound, and for $n=5,6$ use \eqref{captest}.
+These last three variance tests take $f=w+b$, $b\ge0$.
+In \eqref{captest} the positive first moment normalized to mass one
+has cumulative function $1-(1-z_1^2)^{m/2}$. For $m=4$ use 240
+equal intervals in $z_1$ and for $m=5$ use 400 in $\arcsin z_1$.
+On each, take $h$ at the next enclosing angular node for the upper
+angle, using the decreasing cosine table. The coordinate mass through
+$u_*$ in \eqref{captest} is $(3u_*-u_*^3)/4$ for $m=4$ and is obtained
+by integrating $\cos^4$ for $m=5$, rounding the cut upwards.
+Only a checked strict exclusion is used.
+
+For \eqref{varcost} take the running maximum of zero and upper bounds
+in \eqref{curvU}, enclosing both derivatives at a possible switch.
+If $v_+<M$ the weight of a volume cell $[a_1,a_2]$ above $v_+$ is
+$(a_2-a_1)(2M-a_1-a_2)/(M-v_+)^2$. At $M$ use the maximum alone.
+The lower bound for $f/C_d$ is checked against this sum.
+For $n=6$ we use the direct quadratic comparison described below.
+
+\paragraph{Poisson constants.}
+The programs choose $b,B,\eta,\beta$ from the indicated block,
+with $d_0(t)=0$ checked at the lower limit for $t$. For $B=0$ use
+$\alpha=1$. Otherwise the following table gives the multiplier of the
+first harmonic, the bound on the gradient, and the upper multiplier
+of the span in \eqref{span}.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$m$ & $\alpha$ & $G_0$ & span multiplier & $G_0$ for $\alpha=1$\\
+\midrule
+3&.61&.200&.332&.262\\
+4&.632&.152&.345&.197\\
+5&.645&.1245&.362&.158\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in the third row the subtracted term in $K_\alpha$ is
+$.426\sin^5\phi/(3L/4)$. The constants follow by \eqref{kernel}
+with oscillation $M$, folding the two halves and integrating upper
+cell bounds. For $\alpha=1$ use $\int_0^\pi Q=L$.
+For $m=5$ and known $d>0$, the program improves the estimate by
+\eqref{reflection}, rounding $d$ down to a multiple of ten cells.
+It uses groups of ten cells in $\phi$ with the greatest sine in each
+and 80 equal intervals in $z_1$ with right endpoint values and exact
+first-moment weights. The angle $\arctan(2z_1\sin\phi\cot d)$
+is rounded up by the tangent table. Here \eqref{capslope} applies
+with $C=s/\sin d$.
+
+\paragraph{Continuous comparison in two variables.}
+We detail the box test in \texttt{verify}. Let $C_2$ bound
+$U_{YY}/2+\eta k_0$ from above and $p_1$ bound the allowed slope from
+below, both step functions in $Y$. Use the lower $\Phi$, upper $s,A$
+and, where applicable, upper $C$. In \eqref{slope} the square of the
+uncapped expression multiplied by $s^2$ is
+$2\eta\Phi/A-(\eta G_0/A)^2$. If rounding obscures the transition at
+$\zeta_0=1$, this expression still gives a lower bound there by the
+square of the difference. The program uses \eqref{capslope} only on
+certified branches. For the $n=6$ variance test put $\eta=0$ and
+use instead the constant $p_1=\inf f/C_d$ rounded down.
+
+Write $P_1$ for a primitive of $p_1$. The following two inequalities
+are tested for $y=Y$ and each admissible $v$.
+\begin{equation}\label{twobox}
+ 2\int_v^y (y-z_1)C_2(z_1)\,dz_1\le
+ \min\{(y-v)(P_1(y)-P_1(v)),\,L_\pm|y-v|\}.
+\end{equation}
+The code accumulates nonnegative bounds $L_-$ for $y<v$ and $L_+$
+for $y>v$. For fixed $v$, clip $P_1-P_1(v)$ to $[-L_-,L_+]$.
+The result serves as $\psi$ by \eqref{twobox}, Taylor's formula and
+the checked span bound. For the variance test only the first inequality
+is needed, giving \eqref{varcrit} directly.
+
+For clarity, the volume mesh starts at zero, uses nodes $3$ through
+$40$, then stride five (three for $n=6$), and ends at $M$. Internal
+knots are rounded down, the last up. Each cell bound includes the
+previous angular cell at the lower end. Successive node enclosures
+are checked disjoint. Restrict the final cell to the true $M$ after
+the test. In the first cell use zero slope and zero tabulated curvature
+with a separate additive upper error on the integral for $y$ in this
+cell. Indeed, for $r<r_3<.003$, $Y\le r^{m+1}/(m+1)$,
+$e'\le10$ by \eqref{hintegral}, $s\ge.99r$ and the parameters give
+$u_R,f,\eta k_0\le1$ there. Since $w''>0$ and $f'\ge0$, the error
+is bounded by
+\[
+ \int_0^{r_3}\frac{r^{m+1}}{m+1}
+   (10+m/s^2+2A)\,dr\le 10 r_3^m .
+\]
+No $v$ lies in or next to this cell.
+
+On two mesh cells separated by at most two indices use the common
+maximum of $C_2$ and minimum of $p_1$ over their hull. For other pairs
+the integral at corners is evaluated by prefix sums of $2C_2,2Y C_2$.
+On the rectangle the pure second derivatives of the first right side
+minus the left side in \eqref{twobox} are $2(p_1-C_2)$ in the respective
+cells. For the second comparison they are $-2C_2$.
+Linear interpolation on an interval of length $b_1$ for a function of
+second derivative $2q$ overestimates its value by at most
+$q_+ b_1^2/4$. Apply this successively in the two coordinates, charging
+both errors at every corner. This proves the bounds throughout the
+rectangle. Cells below a certified lower radius may be skipped, retaining
+the cell that meets the cut.
+
+\paragraph{Coverage.}
+For $n=5$ use Poisson through $R=r_{1650}$. From there to $r_{1840}$
+split at $t=r_{1620}$, using Poisson below and variance above, in the
+latter case with $t$ blocks of 20 cells and $v_+$ also limited by the
+upper end of the block. Use variance thereafter. For $n=6$ outside
+the small radii use Poisson for $t\le r_{1370}$ in $R$ blocks,
+then Poisson through $t=r_{1650}$ and variance above, both in $t$
+blocks. Subintervals below the proved lower bound for $t$ need no
+test. All four checks succeed. Equations \eqref{F}, \eqref{varcrit}
+and \eqref{psiineq} therefore prove \eqref{harmdef} on the full range
+for $3\le n\le6$, including the equality argument given there.
+
+
+\section{A projected trial function and the volume deficit}\label{project}
+Assume from now on that $m\ge6$. The ball eigenfunction is a radial
+multiple of the projection of $X$ onto $p^\perp$. We vary the multiple
+on the inner parallel surfaces. The aim is an energy upper bound
+with a gain proportional to $\mathcal D$. This permits a loss in the
+boundary integral, for which we give separate estimates.
+
+\subsection{Boundary and bulk means}
+For a convex body $K$ in an open hemisphere with interior, write $P=A(r)$
+for its normalized area and $\mathcal D=V(r)-|K|/|\mathbb S^m|$.
+In this section $r$ is the comparison radius. Use $E$ for probability
+average on $\partial K$, and set
+\[
+ b=E X,\qquad u=-E\nu=\frac nP\int_K X .
+\]
+The last identity follows by integrating $\Delta X=-nX$ in the sphere,
+with our normalized integral convention. In particular
+\begin{equation}\label{bulk}
+ |u|\le s=\sin r.
+\end{equation}
+In fact the integral in the direction of $u$ is largest for the
+equal-volume ball about $u/|u|$, by taking the highest values of the
+linear function. The ball radius is at most $r$, and integration of
+$A\cos$ proves \eqref{bulk}.
+
+For a smooth body both $b/|b|$ and $u/|u|$ are poles for the radial
+comparisons. Both vectors before normalization are positive multiples
+of averages of points of $K$ and lie strictly inside the cone over $K$,
+since no supporting hyperplane carries the whole measure. Both are also
+averages with nonnegative weights of inward supporting normals, by
+$m b=E[H_\Sigma(-\nu)]$ and the definition of $u$.
+Using \eqref{layer2} with $w=-\cos$ at the pole $b/|b|$ and denoting
+its graph by $\rho$, we get
+\begin{equation}\label{bmean}
+ P(|b|-c)\le\av{\int_\rho^r A(\tau)\sin\tau\,d\tau}\le s\mathcal D .
+\end{equation}
+For the last inequality use the order of $\sin\tau$ and $s$ on both
+sides of $r$. The bound extends to arbitrary convex bodies by approximation
+as described below.
+
+\subsection{Inner parallel bodies}\label{inner}
+We use the following two special cases of the spherical
+Alexandrov--Fenchel inequalities of Luo, Wei and Zhou
+\cite[(1.1), Theorem 1.1]{LWZ}. On a smooth weakly convex body as
+above, write $H=H_\Sigma$ and let $\mathrm{II}$ be its shape operator.
+With $H_0=m\cot r$,
+\begin{equation}\label{af}
+ E H\ge H_0+m\mathcal D/P,\qquad
+ E(H^2-|\mathrm{II}|^2)\ge m(m-1)\cot^2 r .
+\end{equation}
+Their hypersurface dimension is our $m$, and we take $\ell=0$,
+$k=1,2\le m-1$. Their first curvature integral includes $m$ times
+the volume and the second includes $(m-1)$ times the area. The latter
+term cancels and $2\sigma_2(\mathrm{II})=H^2-|\mathrm{II}|^2$.
+The hemisphere and weak convexity assumptions are part of our hypotheses.
+
+Let $\tau$ be inward distance to $\Sigma=\partial\Omega$,
+$K_\tau$ the closed inner body, and $T$ the inradius. Use the preceding
+$P,r,\mathcal D$ on each $K_\tau$, with $r(0)=R$.
+We claim that these functions are locally Lipschitz on $[0,T)$,
+tend to zero at $T$, and satisfy almost everywhere
+\begin{equation}\label{innerineq}
+ -r'=1+\varepsilon,\qquad
+ P\varepsilon\ge \mathcal D\tan r,\qquad -\mathcal D'=P\varepsilon .
+\end{equation}
+Here a prime denotes differentiation in $\tau$.
+
+We include the details because smoothness need not persist even for
+short distances from some inner levels. The body $K_\tau$ is the
+intersection of closed balls of radius $L-\tau$ centered at the inward
+supporting normals of $\Omega$. This follows by asking that the ball
+of radius $\tau$ about the point lie in every supporting hemisphere.
+At $\tau=T$ the intersection is a singleton, since the normalized
+midpoint of two distinct points would satisfy all inequalities with
+uniform slack. Area thus tends to zero by monotonicity. In a fixed
+gnomonic chart a point is $Y/|Y|$ where $Y$ runs over an affine
+hyperplane. The defining inequalities are of the form
+$w\cdot Y\ge\sin\tau\,|Y|$. On a compact time interval before $T$,
+the incenter has a uniform positive slack. Contracting in the chart
+towards it by a factor $1-O(h_1)$ therefore moves $K_\tau$ into
+$K_{\tau+h_1}$ for $h_1>0$ small. This uses convexity of the norm and
+boundedness of the chart on the body. The contraction has spherical
+tangential singular values $1+O(h_1)$ uniformly, which proves local
+Lipschitz continuity of area by monotonicity. Volume has derivative
+$-P$ almost everywhere by coarea and $|\nabla\tau|=1$ almost everywhere.
+
+We next compare $K_\tau$ with the outer $h_1$-neighborhood of
+$J=K_{\tau+h_1}$. This neighborhood lies in $K_\tau$ and is convex.
+To verify convexity, put $\rho=L-\tau-h_1$. At any $X\in\partial J$
+every outward supporting unit normal $v$ is a normalized positive
+combination of normals to the active balls of radius $\rho$.
+Indeed their cone is closed, since the compact active family has a
+common strict inward direction towards an interior point. If $v$ were
+outside the cone, separation, followed by a small perturbation towards
+that interior point, would give a direction strictly inward for all
+active constraints and outward for $v$. By compactness the same
+strict inward bound works for nearly active constraints. A short
+geodesic step would contradict support. For an active normal $v_i$,
+\[
+ v_i\cdot Y\le \cot\rho\,(X\cdot Y-1),\qquad Y\in J .
+\]
+The inequality persists for $v$ since the coefficients after
+normalizing sum to at least one. Thus the ball about
+$\cos\rho\,X-\sin\rho\,v$ of radius $\rho$ contains $J$.
+Enlarge all such balls to radius $\rho+h_1\le L$. Their intersection
+is exactly the outer neighborhood. Indeed for an exterior point at
+distance $\delta>h_1$ from $J$, choose a nearest $X$ and the initial
+direction $v$ towards the point. This direction supports by first
+variation, and the scalar product with the indicated center is
+$\cos(\rho+\delta)<\cos(\rho+h_1)$ for $\delta\le\pi$.
+
+For any convex $J$ inside an open hemisphere its outer parallel area
+at distance $0<\ell<L$ has the form
+\begin{equation}\label{tube}
+ \sum_{i=0}^m H_i(J)\sin^i\ell\cos^{m-i}\ell,\qquad
+ H_i(J)\ge0,\quad H_0(J)=P(J).
+\end{equation}
+In \eqref{tube} only, $H_i(J)$ denotes a tube coefficient.
+For smooth $J$, $H_1(J)$ is the integral of $H$.
+This follows from the factors $\cos\ell+\kappa_i\sin\ell$ of the
+normal exponential map. Support ensures that the base point is its
+unique nearest point up to distance $L$.
+
+For completeness, approximate in the chart by smooth strictly convex
+bodies, by smoothing Euclidean support functions by rotations and
+adding balls of radii tending to zero. The chart takes geodesics to
+lines, preserving the sign of the second fundamental form. Area is
+continuous under this convex Hausdorff convergence by inclusion between
+small dilations about an interior point and monotonicity. Integrals
+against continuous functions on the boundary converge as well, as is
+seen in local graphs of convex functions, with uniformly bounded slopes
+on smaller charts and almost everywhere gradient convergence.
+Tube volumes converge at each $\ell\in(0,L)$ since the distance
+functions converge uniformly and their positive level sets there
+have zero volume. In fact the nearest point at distance $<L$ outside a
+closed convex body is unique by the normalized midpoint argument.
+Differentiation of the maximal scalar product then gives a $C^1$
+distance with unit gradient there. Its compact level sets vary
+continuously in $C^1$ locally by implicit graphs. Integrating
+\eqref{tube} and using $m+1$ radii giving an invertible evaluation
+matrix proves convergence of the coefficients, by linear independence
+of the integrated functions. Differentiation by coarea and the area
+continuity of the level sets give \eqref{tube} for every such $\ell$.
+This also proves continuity of the coefficients under convex
+Hausdorff convergence and extends the first inequality of \eqref{af}
+to $H_1(J)/P(J)$.
+
+Now monotonicity and \eqref{tube} give
+\[
+ P(K_\tau)\ge P(J)\cos^m h_1+H_1(J)\sin h_1\cos^{m-1}h_1 .
+\]
+Letting $h_1\downarrow0$ gives $-P'\ge H_1(K_\tau)$ at differentiability
+points. Since $P'=m\cot r\,P r'$, \eqref{af} gives the first two
+relations of \eqref{innerineq}. The volume derivative gives the last.
+
+\subsection{The energy saved by projection}\label{energy}
+Fix any pole $p$ for the radial comparisons on the original body.
+Recall $g=V/A$ and $z(r)=\sin r\,g'(r)/g(r)$, where $g'$ is the
+radius derivative. At each inner level with area radius $r=r(\tau)$ put
+\[
+ a_0=(z-c)/s,\qquad l=s-a_0 c=(1-cz)/s,\qquad q=sz,
+ \qquad F(\tau)=\exp\left(-\int_0^\tau a_0(r(v))\,dv\right).
+\]
+These choices recover the first ball mode up to a constant on a ball.
+In fact $a_0=\partial_r\log(g/s)$. Also $0\le a_0\le\tan r$ by
+\eqref{hintegral}, so $F$ is Lipschitz. Project $F X$ onto $p^\perp$
+and subtract its boundary mean. Let $\mathcal E,\mathcal B$ be the
+summed energy and the summed squared boundary norm of these components.
+At the original boundary,
+\begin{equation}\label{trace}
+ \mathcal B=P(1-|b|^2-\Var_E(p\cdot X)).
+\end{equation}
+The trace norm is positive because the projected boundary is not a
+point. Summation of the scalar variational inequalities gives
+$\sigma_1(\Omega)\mathcal B\le\mathcal E$.
+
+Before projection the summed energy density is $F^2(n+a_0^2)$.
+Writing $x=p\cdot X\ge0$, the removed component $Fx$ contributes at
+least $F^2 f(x)$, where $f(x)=(\sqrt{1-x^2}-a_0 x)^2$, by the reverse
+triangle inequality and $|\nabla x|^2=1-x^2$. We have
+\[
+ f(x)\ge l^2-2 l(z/s)(x-c),\qquad 0\le x\le1 .
+\]
+This is the tangent at $c$. Indeed
+$f''=2(a_0^2-1)+2a_0 x(3-2x^2)/(1-x^2)^{3/2}$ is nondecreasing.
+The tangent value at zero is $(1-c^2z^2)/s^2\le1=f(0)$,
+which rules out $f''(c)<0$. On the convex part the tangent is below
+the graph. On the remaining concave part check the endpoints.
+On each inner boundary $E x\le |b|\le c+s\mathcal D/P$ by
+\eqref{bmean}, regardless of the fixed pole. Since
+$n+a_0^2-l^2=m+z^2$, coarea gives
+\begin{equation}\label{energy1}
+ \mathcal E\le\int_0^T F^2[(m+z^2)P+2lz\mathcal D]\,d\tau .
+\end{equation}
+
+\begin{lemma}\label{weight}
+In radius coordinates put
+$T_0=cz$, $b_0=(1-T_0)/s^2$ and $E_0=m+2T_0-z^2$.
+Suppose $W(r)$ is nonnegative, bounded and piecewise $C^1$ with
+finitely many jumps, all downward as $r$ increases. Suppose
+\begin{equation}\label{subsolution}
+ W\le E_0,\qquad W_r\le0,\qquad
+ W_r\le\tan r\,[E_0-2T_0 b_0-(3-2b_0)W].
+\end{equation}
+At a jump use either adjacent value. Then
+\begin{equation}\label{energysave}
+ \mathcal E\le\sigma(R)P(0)\sin^2 R-W(R)\mathcal D(0).
+\end{equation}
+For $m\ge12$ the choice $W=m/3$ works throughout.
+\end{lemma}
+\begin{proof}
+The equation for $z$ gives $q_r+m\cot r\,q=E_0$ and
+$2a_0 q+E_0=m+z^2$. Therefore
+\[
+ -(PF^2q)'=F^2P[m+z^2+E_0\varepsilon]
+\]
+in distance coordinates. Subtract the integrand in \eqref{energy1}
+and then $-(F^2 W\mathcal D)'$. Dividing by $F^2$, the result is
+\[
+ (E_0-W)P\varepsilon-
+ [2lz+2a_0 W+(1+\varepsilon)W_r]\mathcal D\ge0 .
+\]
+Use \eqref{innerineq}, $a_0/\tan r=1-b_0$ and
+$lz/\tan r=T_0 b_0$. Along inward levels $W$ jumps upwards, decreasing
+the subtracted derivative $-(F^2W\mathcal D)'$ in the sense of
+measures. Integration gives \eqref{energysave} since $P,\mathcal D$
+vanish at extinction and $q(R)=\sigma(R)\sin^2 R$.
+
+For the constant choice note $0<b_0\le1$ and set
+$J_0=z^2/b_0=(z^2-T_0^2)/(1-T_0)$. From \eqref{ode},
+\[
+ s z(1-T_0)^2 J_0'
+ =(z^2-T_0^2)\big[(2-T_0)(m(1-T_0)+2T_0)-(3-T_0)z^2\big].
+\]
+At an interior critical point this gives
+$J_0=((2-T_0)m+T_0(4-T_0))/(3-T_0)\le2m/3$ for $m\ge12$.
+At zero the limit is $(m+3)/2$ by the expansion of $z$.
+At $L$ the value is $1/M_m^2\le2m/3$, since $mM_m^2$ increases
+along each parity class by \eqref{wallis} and is greater than $3/2$
+at $m=12,13$. Thus $z^2\le(2m/3)b_0$, so $E_0\ge m/3$ and
+$E_0-2T_0 b_0\ge m-(2m/3)b_0$. This proves \eqref{subsolution}.
+\end{proof}
+
+In particular the following is sufficient for strict comparison on
+a nonball, now using the initial values of $P,\mathcal D$:
+\begin{equation}\label{goal}
+ \sigma(R)\big(P\sin^2 R-\mathcal B\big)<W(R)\mathcal D .
+\end{equation}
+All remaining estimates concern this boundary inequality.
+
+
+\section{Two analytic bounds for the boundary integral}\label{analytic}
+
+We first treat $\sqrt m\cos R\ge4$ with the boundary mean as pole.
+Near the equator the bulk mean is preferable. In that case an
+estimate for its length under mean curvature flow will prove
+\eqref{goal} for $m\ge40$ and $\sqrt m\cos R\le1.2$, and up to $4$
+for $m\ge200$.
+
+\subsection{A supporting line away from the equator}\label{far}
+Let $S=\sin R$, $C=\cos R$ and take $p=b/|b|$. Use $r$ for the
+radial graph, so that $\mathcal B=\av{Aa s^2}$.
+For $\lambda\in[0,S^2]$ define, with $Y=V(r)$,
+\begin{align}
+ B(Y)&=A(s^2-\lambda)-\int_r^L(\lambda-\sin^2\tau)_+ A'(\tau)\,d\tau,
+ \label{B}\\
+ B_Y&=2sc+m\cot r\,(s^2-\lambda)_+ .\nonumber
+\end{align}
+By \eqref{layer3}, $\mathcal B-\lambda P\ge\av{B(Y)}$.
+Take $\lambda=S^2(1-1/m)$ and $r_0=\arcsin\sqrt\lambda$.
+If $m C^2\ge16$ then
+\begin{equation}\label{support}
+ B(Y)\ge B(V(R))+3SC(Y-V(R)).
+\end{equation}
+In fact $B_Y(V(R))=3SC$ and above $r_0$ the radial derivative of
+$B_Y$ is $(m+2)(1-2s^2)+m\lambda/s^2$, decreasing and at least
+$2mC^2-3$ at $R$. Thus \eqref{support} holds on $[r_0,R]$.
+Above $R$ the difference can have no interior minimum. At $L$ it is
+\[
+ C^2+(S^2/m)(1-P)-3SC(M_m-V(R))
+ \ge C^2-3SC\sqrt{\pi/(2m)}>0 .
+\]
+Below $r_0$ consider $\int_r^R (3SC-B_Y)A\,d\tau$.
+With $H=mC/S$, the interval $[R-1/(3H),R]$ is above $r_0$ since
+$2(SC+1/(3H))/(3H)<S^2/m$ bounds the drop in $\sin^2$ there.
+On that interval $A\ge P/2$ by
+$\sin(R-x)\ge S-Cx-x^2/2$ and Bernoulli's inequality.
+Its contribution is at least $(2m C^2-3)P/(36H^2)$.
+Below $r_0$, $B_Y-3SC\le2(R-r)-SC$ while
+$A\le P\exp(-H(R-r))$. The total negative contribution in absolute
+value is at most $2P\exp(-mC^2/2)/H^2$, proving \eqref{support}.
+Consequently $\mathcal B\ge P S^2-3SC\mathcal D$. Since
+$3SC\sigma(R)=3Cz(R)\le3<m/3$ in this range, Lemma~\ref{weight}
+proves \eqref{goal}.
+
+\subsection{A moment estimate under mean curvature flow}\label{flow}
+Assume $m\ge40$. Use $r$ for the area radius again, and set
+$S=\sin r$, $C=\cos r$, $w=\sqrt m\,C$. We claim that
+\begin{equation}\label{moment}
+ P(S^2-|u|^2)\le\sqrt m\,G(w)\mathcal D/S,\qquad
+ G(w)=3.5+6w+2.5w^3.
+\end{equation}
+This estimate is purely geometric. We choose the projection axis only
+after proving it.
+
+First suppose the body is smooth and strictly convex. Run
+$\dot X=-H\nu$, with $H$ the trace mean curvature.
+Gerhardt's contraction theorem \cite[Theorem 1.1]{Ger}
+applies to $H/m$, whose dual is the harmonic mean. Both are concave,
+symmetric, increasing, homogeneous of degree one and normalized to
+one on the unit tuple. Taking the polar as initial dual surface and
+changing time by a constant gives a smooth strictly convex contracting
+flow to a point. The bodies remain in the original hemisphere.
+Use $E,b,u,P,\mathcal D$ at each time as in Section~\ref{project}.
+Set
+\[
+ k=C/S,\quad H_0=mk,\quad h=E H,\quad Q=E H^2,\quad
+ \Lambda=Q-H_0h .
+\]
+By first variation and \eqref{af},
+\begin{equation}\label{evol}
+ \dot P=-PQ,\quad \dot r=-Q/H_0,\quad
+ \dot{\mathcal D}=-P\Lambda/H_0,\quad
+ (P u)^{\displaystyle\cdot}=-nP E(H X).
+\end{equation}
+Indeed volume has derivative $-P h$ and $Pu=n\int_K X$.
+Here $\Lambda=E(H-H_0)^2+H_0(h-H_0)\ge0$.
+Write $\xi=H_0(h-H_0)/\Lambda$ for $\Lambda>0$, and zero otherwise.
+Then $0\le\xi\le1$, $E(H-H_0)^2=(1-\xi)\Lambda$ and
+$Q=H_0^2+(1+\xi)\Lambda$.
+
+\paragraph{Variances on a single surface.}
+The Gauss equation gives $\mathrm{Ric}_\Sigma\ge(m-1)g_\Sigma$.
+The Poincar\'e constant on this closed connected boundary is at most
+$1/m$, by the integrated Bochner identity applied to the first
+nonconstant eigenfunction and
+$|\nabla^2 f|^2\ge(\Delta f)^2/m$.
+Apply the inequality componentwise to the unit field $N=C X-S\nu$.
+With $U=|u|$, $\mathcal R=1-|b|^2-U^2$ and $V_0=S^2-U^2$, this gives
+\begin{align}
+ \mathcal R&\le1-|E N|^2\le
+ \frac{S^2}{m} E|\mathrm{II}-kI|^2
+ \le\frac{S^2}{m}\,[1+(1-2/m)\xi]\Lambda ,\label{R0}\\
+ V_0&\le\frac{S^2}{m}\,A_0\Lambda,\qquad
+ A_0=1+\xi+(1-\xi)/m .\label{V0}
+\end{align}
+For the first line use $E N=C b+S u$ and the second inequality
+of \eqref{af} to bound the squared curvature difference by
+$\Lambda+(m-2)k(h-H_0)$. For the second add
+$|b|^2-C^2\le2CS\mathcal D/P+S^2(\mathcal D/P)^2$ by \eqref{bmean}.
+Use $m\mathcal D/P\le h-H_0$ and
+$(h-H_0)^2\le(1-\xi)\Lambda$.
+
+With $p=u/U$, put $x=p\cdot X$, $y=-p\cdot\nu$ and
+$d=b-(b\cdot p)p$. The transverse part of $m b=E[H(-\nu)]$
+gives $|d|^2\le(1-\xi)\Lambda/m^2$ by subtracting $H_0$ inside
+the average. Poincar\'e for $x$, using
+$|\nabla_\Sigma x|^2=1-x^2-y^2$, yields
+\begin{equation}\label{xyvar}
+ n\Var_E x+\Var_E y\le\mathcal R+|d|^2
+ \le(\Lambda/m)(S^2+1/m)(1+\xi).
+\end{equation}
+
+We will also use
+\begin{equation}\label{QV}
+ QV_0\le B_0\Lambda,\qquad B_0=1.52+2w^2 .
+\end{equation}
+Here is a useful optimization retaining the relation between the mean
+and variance of $H$. For $\Lambda>0$ put $a_0=mk^2$ and
+$r_1=\Lambda/m$. Since $r_1\xi^2\le a_0(1-\xi)$, we have
+\[
+ \frac{QV_0}{\Lambda}
+ \le S^2(a_0/r_1+1+\xi)\min(1,r_1 A_0).
+\]
+For fixed $\xi$ the expression increases up to $r_1=1/A_0$ and
+decreases afterwards. With the constraint on $r_1$ its maximum is
+$S^2(a_0 A_0+1+\xi)$ until $\xi^2=a_0(1-\xi)A_0$, and
+$S^2 a_0 A_0/\xi^2$ thereafter. The former increases and the latter
+decreases. At the junction put $q_1=1/(1-\xi)$, so
+$(q_1-1)^2=a_0(2q_1-1+1/m)$. The maximum is
+\[
+ S^2 q_1=1+w^2-w^2/m+
+ w\sqrt{1+1/m+w^2(1-1/m-1/m^2)}\le B_0 .
+\]
+Use $w\sqrt{w^2+1+1/m}\le w^2+(1+1/m)/2$.
+For $\Lambda=0$ the claim follows from \eqref{V0}.
+
+\paragraph{Differentiating the squared moment.}
+Let $\delta=S-U$, $t_0=C-E x$, and $J=P V_0$.
+Equation \eqref{evol} gives
+\begin{align}
+ -\frac{(P\delta)^{\displaystyle\cdot}}{nP}
+   &= C\Lambda/H_0+h t_0-\Cov_E(H,x),\label{delta}\\
+ -\dot J/P&=2U[-(P\delta)^{\displaystyle\cdot}/P]
+              +Q(\delta^2+2S\delta/m).\label{Jsquare}
+\end{align}
+Indeed $(P S)^{\displaystyle\cdot}=-nP C Q/H_0$,
+$(P U)^{\displaystyle\cdot}=p\cdot(P u)^{\displaystyle\cdot}$
+and $J=P(2S\delta-\delta^2)$. In particular there is a positive
+$Q\delta^2$ term. To account for it use $m E x=E(Hy)$ and $E y=U$,
+which give
+\[
+ h t_0=a_0\delta-k\Cov_E(H,y)+(h-H_0)(k\delta-E x).
+\]
+Here $a_0=mk^2$ as above. Since $E x\ge0$, substituting in
+\eqref{Jsquare} and keeping $2U\delta=V_0-\delta^2$ gives
+\begin{align*}
+ -\dot J/P \le{}&
+ \frac n m\Lambda\,2U(S+\xi\delta)+n a_0(V_0-\delta^2)
+ -2nU\Cov_E(H,x+ky)\\
+ &+ QV_0/m+(n/m)Q\delta^2 .
+\end{align*}
+Now $Q=m a_0+(1+\xi)\Lambda$. The $a_0\delta^2$ terms cancel and
+\[
+ 2U(S+\xi\delta)+(1+\xi)\delta^2=2S^2-(1-\xi)V_0\le2S^2 .
+\]
+This leaves the covariance, for which
+$\Var_E(x+ky)\le(1/n+k^2)(n\Var_E x+\Var_E y)$.
+By \eqref{V0}, \eqref{xyvar}, \eqref{QV} and
+$\Var_E H\le(1-\xi)\Lambda$, we get
+\[
+ -\dot J/P\le\frac n m\Lambda
+ \left[2S^2+w^2 A_0+
+ 2S\sqrt{(m/n+a_0)(1-\xi^2)(S^2+1/m)}\right]+B_0\Lambda/m .
+\]
+The terms involving $\xi$ and $\sqrt{1-\xi^2}$ are bounded by the
+Euclidean norm of their coefficients. The bracket is at most
+\[
+ 2S^2+w^2(1+1/m)+
+ \sqrt{w^4(1-1/m)^2+4(1+w^2)(1-w^2/n)}
+ \le 4+(2-1/m)w^2 .
+\]
+For the last step bound the square root by $2+w^2$. For $m\ge40$
+we thus have
+\begin{equation}\label{Jdot}
+ -\dot J/P+B_0\Lambda/m\le(4.18+2.125w^2)\Lambda .
+\end{equation}
+
+\paragraph{Integration.}
+Set $\chi=S/G(w)$ with $G$ as in \eqref{moment}. We need
+\[
+ G(G-4.18w-2.125w^3)-B_0 G'\ge0\qquad(w\ge0).
+\]
+The polynomial on the left is
+$3.13+27.37w-12.48w^2+10.0625w^3-8.2w^4+.9375w^6$.
+Both its expansion at $2$ in powers of $w-2$ and its value at
+$2t/(1+t)$ multiplied by $(1+t)^6$ have positive coefficients.
+In the derivative of $\chi J$, use
+$\dot w=\sqrt m\,S Q/H_0$ and $\dot S=-C Q/H_0$.
+The term from the numerator of $\chi$ satisfies
+\[
+ -\dot S V_0=C Q V_0/H_0=S Q V_0/m\le S B_0\Lambda/m
+\]
+by \eqref{QV}. This is why \eqref{Jdot} includes $B_0\Lambda/m$
+on the left. The product rule and these bounds yield
+\[
+ -(\chi J)^{\displaystyle\cdot}
+ \le\frac{\sqrt m P\Lambda}{H_0G}
+ \left[w(4.18+2.125w^2)+S^2 B_0 G'/G\right]
+ \le\sqrt m\,(-\dot{\mathcal D}).
+\]
+Integrate to extinction, where $\chi J\to0$ and $\mathcal D\to0$.
+This proves \eqref{moment}. The approximation in Section~\ref{inner}
+and the integral formula for $u$ pass it to weakly convex bodies.
+
+\subsection{Controlling the transverse mean}\label{kill}
+Use the initial $p=u/U$, retaining $x,y,d,\mathcal R$.
+For any unit vector $e\perp p$ the flux of the rotational Killing
+field $x e-(e\cdot X)p$ vanishes. As $E(\nu\cdot e)=0$,
+\[
+ U d\cdot e=-\Cov_E(y,e\cdot X)-\Cov_E(x,e\cdot\nu).
+\]
+By Poincar\'e, $\Var_E(e\cdot X)\le1/m$, and
+$\Var_E(e\cdot\nu)\le1-U^2$. Cauchy--Schwarz and \eqref{xyvar} give
+\begin{equation}\label{killing}
+ m U^2 |d|^2\le (2-U^2)(\Var_E y+m\Var_E x)
+                 \le(2-U^2)(\mathcal R+|d|^2).
+\end{equation}
+For $m\ge40$ and $w\le1.2$, we claim $|d|^2\le.18\mathcal R$.
+This follows from \eqref{killing} when $U\ge.55$. Otherwise use
+\eqref{bmean} and
+$\sqrt m\,g\le\min(1.254,1/w)$ by \eqref{wallis} and
+$A'(\tau)\ge m\cot r\, A(\tau)$ for $\tau\le r$.
+Thus $\sqrt m\,|b|\le2.06$ by splitting at $w=.8$, using $w+1/w$
+above the split. Now
+$2.06^2/40\le.18(1-.55^2-2.06^2/40)$.
+For $m\ge200$, $w\le4$, the same proof gives
+$|d|^2\le.14\mathcal R$ using $U=.5$ as the split and
+$\sqrt m\,|b|\le4.25$.
+
+If $|d|^2\le\gamma\mathcal R$ for either of these choices, then
+$n\Var_E x\le(1+\gamma)\mathcal R$.
+Since $\mathcal R=V_0-(|b|^2-C^2)$ and
+$|b|^2-C^2\le(2CS+S^2g)\mathcal D/P$, we get
+\[
+ P S^2-\mathcal B
+ \le(2CS+S^2g)\mathcal D+\frac{1+\gamma}{n}P V_0 .
+\]
+Write $Z_0(w)=\sqrt{1+(.975w/2)^2}-.975w/2$.
+Then $z/\sqrt m\le Z_0$ by \eqref{ode} and $z'\ge0$.
+With $\sigma S^2g=S^2g'\le1$, \eqref{moment} bounds the left side of
+\eqref{goal} in units of $\mathcal D>0$ by
+\begin{equation}\label{flowtest}
+ 1+\big(2w+(1+\gamma)G(w)/S^2\big) Z_0(w).
+\end{equation}
+This increases up to $4$, since $wZ_0$ increases,
+$G'\ge G/2$ there and $-Z_0'/Z_0\le.4875$.
+For $w\le1.2$ use $S^2\ge.964$ and $Z_0(1.2)<.575$ to get a bound
+below $13$. For $m\ge200$ and $w\le4$ use $S^2\ge.92$,
+$Z_0(4)<.25$ to get a bound below $62$. Both are strictly below
+$m/3$ in the respective ranges. Together with Section~\ref{far}
+this proves the theorem for $m\ge200$.
+
+
+\section{Trace comparisons in the remaining dimensions}\label{middle}
+It remains to treat $6\le m\le199$. In this range we will use
+\eqref{goal} on intervals of the area and volume radii. We first give
+the continuous inequalities tested by the programs. In particular, no
+discretization of the class of convex bodies is needed.
+
+\subsection{Scaling the two radii}
+Write $r$ for a radial graph at a pole for the comparisons, and $a$
+for its area factor. For this section and the next use the coordinates
+\begin{equation}\label{scaled}
+ \begin{gathered}
+ x=\sqrt m\cos r,\quad s=\sin r,\quad S=s^2=1-x^2/m,\quad A=s^m,
+ \quad U=\sqrt m V(r),\quad M=\sqrt m M_m,\\
+ p_1=-U_x=A/s,\qquad H=A_U=x/s,\qquad Z=A s .
+ \end{gathered}
+\end{equation}
+We use $X_0=\sqrt m\cos R$ for the area parameter and $t$ for the
+parameter with $v=U(t)=\av U$. Thus $P=A(X_0)$, $X_0\le t$ and
+$U(X_0)-v=\sqrt m\mathcal D$. For the weight of Lemma~\ref{weight}
+put $K(X_0)=W(R)/(\sqrt m\,\sigma(R))$. We work with a strictly smaller
+positive lower bound $K_*$ on the parameter interval. For a nonball
+it suffices to have
+\begin{equation}\label{scaledgoal}
+ \av{Aa S}-|\av{Za\theta}|^2/P
+ \ge P S(X_0)-K_*[U(X_0)-v].
+\end{equation}
+Indeed the left side is exactly the squared norm after centering the
+projection, and $\mathcal D>0$ gives strictness in \eqref{goal}.
+
+At the pole in the direction of the boundary mean, the second term
+on the left vanishes. Applying \eqref{layer2} to $s^2$ shows that
+the trace is at least
+\begin{equation}\label{exclude}
+ P S(X_0)-F(X_0)+\av F,\qquad F=2A S/(m+2).
+\end{equation}
+This deals with small $v$. For the other cases choose $\lambda$ so
+that $\varphi(t)=S(t)-\lambda\ge0$ and
+\begin{equation}\label{capacity}
+ \varphi(t)[P-A(t)]\le K_*[U(X_0)-v]-P[S(X_0)-S(t)] .
+\end{equation}
+The gain proportional to $P-A(t)$ allows us to use a positive
+coefficient of the angular area excess. More precisely, let $D_0$
+be nonnegative, nondecreasing in $x$ and zero through $x=t$.
+Define, in the scaled volume variable,
+\begin{align}
+ B(U)&=A(S-\lambda)-\int_r^L D_0(\sqrt m\cos\tau) A'(\tau)\,d\tau,
+ \qquad \varphi=S-\lambda+D_0,\label{B2}\\
+ L_1(x)&=B_U=2xs/m+H\varphi .\nonumber
+\end{align}
+Here $A'$ in the integral is a radius derivative. We take $D_0$
+continuous or a step function, vanishing at $t$ with $B$ differentiable
+there. By \eqref{layer3},
+$\av{Aa(S-\lambda)}\ge\av{A\varphi(a-1)+B(U)}$.
+Since $B(v)=A(t)\varphi(t)$, \eqref{capacity} reduces
+\eqref{scaledgoal} to
+\begin{equation}\label{tracecriterion}
+ \av{A\varphi(a-1)+B(U)-B(v)}\ \ge\ |\av{Za\theta}|^2/P .
+\end{equation}
+
+\subsection{Changing the radial graph}\label{deform}
+Use the boundary mean as pole and $D_0=(\lambda-S)_+$, so
+$\varphi=(S-\lambda)_+$. We will compare the angular cost with that
+of a different radial graph. Write $I(U)=A$, extended to $0<U<2M$
+by using radii up to $\pi$. In particular
+\[
+ I'(U)=H,\qquad I''(U)=-1/(S A).
+\]
+Let $y(x)$ be continuous, nondecreasing, piecewise linear, taking values
+in $(-\sqrt m,\sqrt m)$ and constant near $\sqrt m$.
+Let $T_y=1-y^2/m$ and $\beta>0$. Require
+\begin{equation}\label{yrate}
+ y_x\le\min\left\{(\varphi/\beta)(S/T_y)^{(m-2)/2},
+        \sqrt{(\varphi/\beta)(S/T_y)^{(m-4)/2}}\right\}.
+\end{equation}
+The new graph has radius $\arccos(y/\sqrt m)$ and area factor $a_y$.
+The ratio of its angular gradient divided by its sine to that of the
+old one is $y_x S/T_y$. Since
+$\sqrt{1+b^2 q^2}-1\le\max(b,b^2)(\sqrt{1+q^2}-1)$ for $b\ge0$,
+\eqref{yrate} gives
+$A\varphi(a-1)\ge\beta A(y)(a_y-1)$.
+Set $G(U)=\beta U(y(x))$. Spherical isoperimetry on the new Lipschitz
+graph therefore implies
+\begin{equation}\label{newiso}
+ \av{A\varphi(a-1)}\ge
+ \beta I(\av G/\beta)-\beta\av{I(G/\beta)} .
+\end{equation}
+Convexity of the new graph is unnecessary.
+
+We give a pointwise way to recover the loss from the concavity of
+$I$. Put $y_0=y(t)>0$, require $y(x)\ge-y_0$ throughout, and write
+$\Delta=U-v$, $\Delta G=G(U)-G(v)$. Define
+\begin{align*}
+ \mathcal R&=B(U)-B(v)-L_1(t)\Delta+
+       \beta[A(y_0)-A(y)]+H(y_0)\Delta G,\\
+ k_+&=\frac{1}{2\beta A(y_0)(1-y_0^2/m)},\qquad
+ k_-=\frac{A(y_0)-H(y_0)U(y_0)}{\beta U(y_0)^2}.
+\end{align*}
+A sufficient condition for \eqref{tracecriterion} is the existence
+of two real numbers $b_+,b_-$ with
+\begin{equation}\label{deformtest}
+ \mathcal R\ge k_+(\Delta G-b_+\Delta)_+^2,\qquad
+ \mathcal R\ge k_-(b_-\Delta-\Delta G)_+^2
+\end{equation}
+at every $U\in[0,M]$.
+Indeed, by \eqref{newiso}, the only amount to subtract from
+$\av{\mathcal R}$ is the tangent excess of
+$\beta I(\cdot/\beta)$ at $G(v)$ evaluated at $\av G$.
+For an increase of the argument the excess is at most
+$k_+\av{\Delta G}^2$, since $-I''$ on
+$[U(y_0),2M-U(y_0)]$ is bounded by its initial value.
+For a decrease it is at most $k_-\av{\Delta G}^2$.
+To see this integrate the second derivative along the segment, dividing
+the remainder by the squared increment. The largest value occurs for
+the segment ending at zero since $-I''$ decreases up to $M$.
+This also shows that $k_-$ increases with $y_0\ge0$, as does $k_+$.
+Average the appropriate inequality in \eqref{deformtest}, using
+$\av\Delta=0$ and convexity of the squared positive part. This proves
+the claim.
+
+\subsection{A pole depending on a truncated volume}\label{mixed}
+For the range nearest the equator left by Section~\ref{flow}
+we will use the angular Poisson equation again. It is helpful to
+allow the projection to have a nonzero mean, choosing it in relation
+to the first harmonic of a truncated volume. For $0\le J<v$ set
+\[
+ f=(U-J)_+,\qquad z_1=\av{Za\theta},\qquad y_1=\av{f\theta}.
+\]
+For each $\gamma\ge0$ there is a pole for the radial comparisons with
+\begin{equation}\label{jointcenter}
+ z_1+\gamma y_1=0 .
+\end{equation}
+To see this, write $\sqrt m V(r_J)=J$ in radius coordinates and
+minimize over $p\in\overline\Omega$
+\[
+ -\int_\Sigma p\cdot X+\gamma\sqrt m
+       \int_\Omega(\dist(p,X)-r_J)_+ .
+\]
+The inward derivative at a boundary point is strictly negative from
+the first term and nonpositive from the second. At an interior minimum
+differentiate under the integral, permissible by the Lipschitz bound
+and the null volume of the exceptional distance levels. The two
+tangential derivatives are $-z_1$ and $-\gamma y_1$, by polar integration.
+
+To verify $p\cdot X\ge0$ throughout the body, put $u=p\cdot X$.
+The second vector before tangential projection uses the weight
+$k_0(u)=\mathbf1_{u<\cos r_J}/\sqrt{1-u^2}$. For smooth nonnegative
+approximations $k$ use $b_1(u)=\int_0^1 q^{n-1} k(qu)\,dq$.
+Since $n b_1+u b_1'=k$, the divergence theorem on the sphere gives
+\[
+ \int_\Omega k X-p\int_\Omega b_1'=\int_\Sigma b_1(-\nu).
+\]
+Add the boundary vector $\int_\Sigma X=\int_\Sigma H_\Sigma(-\nu)/m$
+to $\gamma\sqrt m$ times this identity. The right side lies in the
+cone generated by inward normals and its scalar product with $p$ is
+bounded below by a positive constant from the boundary term.
+Take approximations converging almost everywhere and dominated by
+$2/\sqrt{1-u^2}$, integrable since the body avoids the antipode.
+The tangential projection tends to zero by \eqref{jointcenter}.
+Normalizing the right side thus proves the asserted pole property.
+
+\subsection{A second angular comparison}\label{joint}
+Choose $e>0$, $0<\alpha<1$, $\mu=n(1-\alpha)$,
+$0<P_0\le P$, $h>0$, $q\ge0$. In \eqref{jointcenter} and the
+following square use
+\[
+ \gamma=\frac{P_0 q\mu}{2h},\qquad
+ l=\frac{\mu(1-P_0 q^2)}{4h}+
+    \frac{he}{\mu}\left(\frac{n\alpha^2}{m}-\frac12\right).
+\]
+Let $W_1$ denote the solution of \eqref{poisson} for $F=f$.
+For a nondecreasing Lipschitz function $\Psi(U)$ write
+$w_1=\av{\Psi\theta}$, $\Delta=U-v$, $\Delta f=f-f(v)$,
+$\Delta\Psi=\Psi(U)-\Psi(v)$, and
+\[
+ L_0=l\Delta f+h\Delta\Psi-q(Z-Z(t)).
+\]
+The coefficients have been chosen so that
+\begin{align}
+ |z_1|^2/P+\mu y_1\cdot w_1+
+ e(n\alpha^2/m-1/2)|y_1|^2
+ &\le |l y_1+h w_1-q z_1|^2 \nonumber\\
+ &\le\av{(L_0-qZ(a-1))^2}/n .\label{square}
+\end{align}
+Indeed replace $P$ by $P_0$ on the left and $z_1$ by $-\gamma y_1$.
+After subtraction the remaining square is
+$|h w_1+(l+q\gamma-\mu/(2h)) y_1|^2$. The second inequality is
+orthogonal projection onto the first harmonics.
+
+Write $u_1=a-1$ and let
+\[
+ f_0=\varphi+2qL_0 s/n,\qquad f_1=q^2 A S/n.
+\]
+We seek a function $\Psi$ and a real constant $p_0$ for which
+\begin{align}
+ A(f_0-f_1u_1)u_1&\ge D\Psi\cdot DW_1-e|DW_1|^2,\label{legjoint}\\
+ B(U)-B(v)-L_1(t)\Delta+\Delta\Psi\Delta f
+ -\frac{e}{2n}(\Delta f)^2-\frac{L_0^2}{n}
+ &\ge J(1-v/M)(\Delta\Psi-p_0\Delta)_+ .\label{jointtest}
+\end{align}
+These inequalities imply \eqref{tracecriterion}. In fact
+\[
+ \av{D\Psi\cdot DW_1}
+ =\av{\Delta\Psi\Delta f}-\av{\Delta\Psi}\av{\Delta f}
+   -\mu w_1\cdot y_1.
+\]
+Use \eqref{invbound} with $\Var f\le\av{(\Delta f)^2}$ and
+\eqref{square}. Expanding the last square in \eqref{square} gives
+exactly the two terms with $q$ in \eqref{legjoint} after moving them
+to the left. The remaining product of means is bounded above by the
+mean of the right side of \eqref{jointtest}, since
+$0\le\av{\Delta f}\le J(1-v/M)$ by convexity and the chord of $f$,
+and $\av\Delta=0$. This proves sufficiency.
+
+\paragraph{The radius and gradient bounds.}
+Here let $d$ be a lower bound on the \emph{sine} of the least radius.
+We explain how to certify $d$. If this sine equals $d$, write
+$r_*(\zeta)=\arccot(\zeta\sqrt{1-d^2}/d)$ for $\zeta>0$ and
+$U_*(\zeta)=\sqrt m V(r_*(\zeta))$. By Section~\ref{cap} the positive
+half has $U$ mass at most $M\arcsin(d)/\pi$. Put
+$F_j(\zeta)=1-(1-\zeta^2)^{j/2}$, the normalized cumulative first
+moment of a positive coordinate on $\mathbb S^j$.
+Divide positive and negative first moments by
+$\int_0^1\zeta\rho_m(\zeta)\,d\zeta$. On the positive half the
+moments of $Za$ and $f$ are at most
+\[
+ d,\qquad \nu_*=\int_0^1 (U_*(\zeta)-J)_+\,dF_m(\zeta)
+\]
+respectively. The first follows by using $\sin r$ in place of $g$
+on the supporting half-sphere in Section~\ref{cap}. On the negative
+half $Za+\gamma f$ is at least each of
+\[
+ B_* U/M,\quad (1+\gamma M)U/M-\gamma J,\qquad
+ B_*=\min\{Z|_{U=J}\, M/J,\ 1+\gamma(M-J)\},
+\]
+omitting the first entry in the minimum if $J=0$. Indeed
+$Z_U=nx/m$ decreases in $U$, so use chords on the two sides of $J$.
+If $\int_0^b\rho_m<v/M-\arcsin(d)/\pi$,
+the normalized negative first moment of $U/M$ is at least $F_m(b)$
+by filling closest to zero. Thus either strict inequality
+\begin{equation}\label{jointcap}
+ B_* F_m(b)>d+\gamma\nu_*,\qquad
+ (1+\gamma M) F_m(b)>d+\gamma(\nu_*+J)
+\end{equation}
+contradicts \eqref{jointcenter}. The positive bounds increase with $d$,
+so this excludes all smaller sines as well.
+A required mass greater than $1/2$ is already impossible.
+With the resulting $d$, we have $u_1\le s/d-1$.
+Equations \eqref{kernel} and \eqref{reflection}, with $b_0=\sqrt m$
+and radius bound $\arcsin d$, give an upper bound $G$ for
+$|DW_1|/\sqrt m$ after division by $\sqrt m$.
+
+\paragraph{Choosing a slope.}
+Put $\eta=me$ and $r_1=s/d-1$. Since $|DU|=\sqrt m A|Dr|$,
+it suffices for \eqref{legjoint} to have $f_0-f_1 r_1>0$ and
+\begin{equation}\label{sljoint}
+ 0\le\Psi'\le
+ \inf_{\substack{0<u\le r_1\\0<\xi\le G}}
+ \frac{(f_0-f_1u)u+\eta\xi^2/A}{m s\xi\sqrt{u(u+2)}} .
+\end{equation}
+Here $\xi$ represents $|DW_1|/\sqrt m$. To bound the infimum from
+below one can decrease $f_0,\eta$ and increase $f_1,A,s,r_1,G$.
+After these replacements regard the letters as constants.
+For fixed $u$ take
+$\xi=\min(G,\sqrt{A(f_0-f_1 u)u/\eta})$. On the free branch the
+result is $2\sqrt{\eta(f_0-f_1u)/(A(2+u))}/(ms)$, decreasing in $u$.
+On the capped branch the derivative has the sign of
+\[
+ J_1(u)=u(f_0-\zeta)-f_1u^2(3+u)-\zeta,\qquad
+ \zeta=\eta G^2/A .
+\]
+The branches join differentiably. Thus the endpoint and any first
+crossing of this concave polynomial from negative to positive suffice.
+If $J_1$ is nonpositive throughout, use just the endpoint.
+Otherwise a verified positive value at $h_1$ places the first crossing
+below $h_1$. On $[0,h_1]$ replace $f_0-f_1u$ by $f_0-f_1h_1$ and
+use the unrestricted formula \eqref{slope} with this value of $\Phi$,
+$\eta,G$ in place of $\eta,G_0$, and a further division by $m$.
+If no positive value has been certified, $h_1=r_1$ is safe.
+This proves the slope rule used in the last finite check.
+
+
+\section{Interval verification of the trace bounds}\label{cpp}
+We describe the enclosures for $6\le m\le199$ in detail.
+The accompanying programs \texttt{deform.cpp} and \texttt{near.cpp}
+verify \eqref{deformtest} and \eqref{jointtest}, respectively, with
+the common geometric tests in \texttt{bounds.h} and \texttt{areas.h}.
+The proof permits different scalar witnesses for different parameters.
+A search is used to choose witnesses, but every inequality for accepting
+one is checked on the full interval in question.
+
+\subsection{Arithmetic and the energy weight}
+The programs use IEEE binary64 operations in round-to-nearest mode,
+including correctly rounded square root, without contraction, excess
+precision, or fast-math transformations. In the interval type
+\texttt{I}, each computed endpoint $a$ of a basic operation is enlarged
+outwards by
+\[
+ 2^{-50}|a|+10^{-260}.
+\]
+This covers the first rounding and those in the enlargement. Indeed
+each rounding incurs relative error at most $2^{-53}$ for a normal
+result, and absolute error at most $2^{-1075}$ in the subnormal
+range. The final subtraction or addition costs less than
+$2^{-52}(|a|+10^{-260})+2^{-1075}$, leaving more than the first
+error. Interval products use endpoint extrema, reciprocals require
+a positive lower endpoint, and squares use the absolute value range.
+Constructed endpoints are checked finite within $10^{200}$.
+Plain floating point choices such as trial slopes and node ordinates
+are regarded as the chosen binary rationals. They need no accuracy
+relative to a desired witness.
+
+The bracket for $\pi$ in \texttt{circ} follows from the arctangent
+formula of Section~\ref{integercheck}. In \texttt{arc} two half-angle
+reductions give an arctangent argument of absolute value at most
+$.42$, checked before using the alternating series through degree 49,
+with error below $10^{-19}$. The sine series through degree 33 on
+$[0,L]$ has error below $10^{-28}$. Integrals of powers of sine use
+the recurrence in Section~\ref{integercheck}. On the grid $x_i=i/N$,
+$N=4096$, the program also obtains $U$ by starting at $M$ and
+integrating $p_1=(1-x^2/m)^{(m-1)/2}$ by the midpoint rule.
+Since $|p_1''|\le1+x^2$ for $m\ge6$ by two differentiations, the
+error on cell $i$ is at most $(1+x_{i+1}^2)/(24N^3)$.
+
+For $m\ge40$ take $W=m/3$. For $6\le m<40$ the program constructs a
+weight on the entire radius range by rewriting \eqref{subsolution}
+in $x$:
+\begin{equation}\label{wx}
+ W\le E_0,\qquad W_x\ge0,\qquad
+ x W_x\ge(3-2b_0)W-E_0+2T_0 b_0 .
+\end{equation}
+Use $T_0=zx/\sqrt m$, $b_0=(1-T_0)/S$ and $E_0=m+2T_0-z^2$.
+The function $z$ decreases in $x$ and is enclosed at nodes using
+$z=1/h-m\cos r$, $h=V(r)/s^{m+1}$. When $S<.57$ use
+\eqref{hintegral}, expanding $(1-Sq^2)^{-1/2}$ through index 69.
+With $a_i=\binom{2i}i/4^i$, the remainder is bounded by
+$a_{70}S^{70}/((m+141)(1-S))$.
+
+Take $j=\lfloor N\sqrt{.995m}\rfloor$ as computed and checked at
+its endpoint. For $x\ge x_j$ use $W=(m+1)c^3$ where $c=x/\sqrt m$.
+Indeed $(m+1)c^3\le m+2c-1/c^2\le E_0$, using equality in the
+first bound at $1$ and the derivative test at $x_j/\sqrt m$ in
+\texttt{bounds.h}. Also $xW_x=3W$ and $E_0\ge2T_0 b_0$.
+Moving towards smaller $x$ down to $1/16$, take the lesser of the
+preceding value and a cell lower bound for $E_0$ at the right end.
+Use a constant nonnegative slope at least the upper bound of
+$((3-2b_0)W-E_0+2T_0 b_0)/x$ with that right value.
+This works throughout the cell since $3-2b_0>0$.
+Round the new left value down before the next step. On $[0,1/16]$
+take the minimum of the preceding value and the constant upper
+limits on $W$ from \eqref{wx} on every cell, rounded down.
+All jumps are in the allowed direction. Positivity follows from the
+computed lower bounds and monotonicity. The array \texttt{K} uses the
+lower weight and lower sine and an upper $z$ on each cell to bound
+$W s/(\sqrt m z)$ strictly from below by its outward-rounded lower
+endpoint. At a junction one can use the one-sided value of $W$ for
+the cell being tested.
+
+\subsection{Restricting the parameters and choosing the area coefficient}
+We describe the shared tests in order. The programs label cells by
+their left indices and use closed intervals for the inequalities.
+
+\paragraph{Large $X_0$.}
+The routine \texttt{outer} checks a supporting line as in
+Section~\ref{far}. It tries $\lambda=S(X_0)(1-k/m)$ with
+$k=.3,.5,.2,0$ and uses
+$L_1(X_0)=(2+k)X_0 s(X_0)/m$ in scaled units.
+The derivative test at the comparison radius and the endpoint at
+$L$ are exactly those of \eqref{support} with this choice.
+On the part $S<\lambda$, \eqref{B2} with $D_0=(\lambda-S)_+$ gives
+\[
+ B=\frac{2}{m+2}\big(s^{m+2}-\lambda^{(m+2)/2}\big),\qquad
+ B_U=2xs/m.
+\]
+Only the smaller root $S=(1-\sqrt{1-mL_1(X_0)^2})/2$ can be an
+interior minimum of the difference from the line. At that root use
+\begin{equation}\label{capvolume}
+ U(x)\le\sqrt m\,s^{m+1}/((m+1)\cos r)
+\end{equation}
+by substituting $\sin r$ in the ball integral. The left endpoint
+cannot be a minimum since the slope there is zero. If the discriminant
+is nonpositive the difference decreases up to the join.
+The program requires $W>2+k$, sufficient since $c z\le1$.
+For $S(X_0)\le1/2$ one can continue with $k=0$ without a grid.
+Then $2sc$ increases to the comparison radius and the endpoint
+difference is at least
+$\cos^2 R-2\sin R\cos R\,M_m>0$ by $M_m<1/2$ for $m\ge6$.
+Monotonicity of $W$ supplies $W>2$. For $X_0\ge4$ use
+Section~\ref{far}.
+
+\paragraph{Small $X_0$.}
+For $m\ge40$, \texttt{flowlimit} starts in the proved interval
+$X_0\le1.2$ and extends the test \eqref{flowtest} up to at most $2.8$.
+The bound for $\sqrt m|b|$ for all $w$ up to a right endpoint $w_1$
+is $2.06$ if $w_1\le.8$ and $\max(2.06,w_1+1/w_1)$ otherwise.
+The program tests the inequality in Section~\ref{kill} for bulk mean
+$|u|<.55$ using this bound. It also checks the increasing expression
+\eqref{flowtest}
+with $\gamma=.18$ at $w_1$. The other case of \eqref{killing} is
+unchanged. For $m<40$ this interval is empty.
+
+\paragraph{Small volume.}
+Use \eqref{exclude} and first drop $\av F$. For a stronger version,
+put $b_2=2/((m+2)M)$ and bound $F\ge b_2 U-\ell_2$.
+Since $F_U=2xs/m$, the maximum of $b_2 U-F$ is attained at an endpoint
+or at $S=(1-\sqrt{1-m b_2^2})/2$. Use \eqref{capvolume} there.
+In \texttt{excluded} the second version is used only for $K_*>b_2$,
+so both tests once successful remain valid as $t$ increases.
+For $X_0$ in cell $i$ and $t\ge x_a$ the lower bound for
+$K_*[U(X_0)-v]-F(X_0)$ is formed with
+$K_*[U(x_{i+1})-U(x_a)]-F(x_i)$ when $i<a$.
+The second test adds $b_2 U(x_a)-\ell_2$.
+
+\paragraph{The bound in \eqref{capacity}.}
+For each block $x_a\le t\le x_b$, \texttt{capacity} takes a minimum
+over the remaining $X_0$ cells with $X_0\le t$, after the exclusions.
+If none remain the block needs no witness. For $X_0<t$ the upper limit
+on $\varphi(t)$ is
+\begin{equation}\label{allowed}
+ \frac{K_*[U(X_0)-v]-P[S(X_0)-S(t)]}{P-A(t)}
+ =\frac{K_*-P(X_0+t)/(m\bar p_1)}{\bar H}.
+\end{equation}
+Here $\bar p_1$ is the ordinary average on $[X_0,t]$ and $\bar H$
+the average with weight $p_1$. When $X_0=t$, \eqref{capacity} is
+automatic. Three lower bounds are used, taking their maximum and
+accepting only a positive bound.
+\begin{enumerate}
+\item On separated cells use a lower numerator and upper denominator
+on the left of \eqref{allowed} when the lower numerator is positive.
+\item In the integral for $P[S(X_0)-S(t)]$ over $[v,U(X_0)]$
+split $P=A(U)+(P-A(U))$. Since $S_U=2xs/(m A)$, the first part
+is bounded by $2t s(X_0)/m$ times the volume increment. The other
+part costs at most $[P-A(t)][S(X_0)-S(t)]$. Use $\bar H\le H(t)$
+on the remaining positive numerator.
+\item In the right side of \eqref{allowed}, $\bar p_1$ decreases
+and $\bar H$ increases with either endpoint. Use both right grid ends
+in the corresponding exact differences of $U,A$. In addition
+$\bar p_1\ge p_1(t)$ and $\bar H\le(H(X_0)+H(t))/2$, since $p_1$
+decreases and $H$ is increasing convex. Use upper values for
+$P,X_0+t$.
+\end{enumerate}
+Only positive outputs of the individual bounds can determine an
+accepted coefficient. In the deformation check $\lambda$ is constant
+on the block, chosen using the largest $S(t)$ and the computed lower
+bound. In the angular check we can take $S(t)-\lambda$ constant.
+
+\subsection{Verifying the radial deformation}
+We explain \texttt{warp.h}. A trial starting ordinate at $x_a$ and
+a positive $\beta$ determine successive segments of $y$. Every segment
+passes \eqref{yrate} with its actual endpoint slope. To bound $S/T_y$
+from below on a segment of width $h$ let $u$ be a lower bound at
+both ends. The second derivative of $S-uT_y$ is
+$2(u y_x^2-1)/m$. Hence reduce $u$ by
+$(u y_x^2-1)_+h^2/(4m\min T_y)$ to get a valid lower bound.
+The range $y\ge-y_0$ is checked at the leftmost ordinate and $y_0>0$
+on the block. For $k_\pm$ use upper bounds at the largest $y_0$.
+
+In each segment \texttt{Data} encloses the following quantities, where
+the derivatives use $U$:
+\[
+ C_1=(L_1)_U,\quad D_1=-H(y)_U,\quad E_1=G_U,\quad
+ h_1=|\Delta U_{\rm segment}|.
+\]
+In particular $D_1=y_x/(T_y^{3/2}p_1)$ and
+$E_1=\beta y_x(T_y/S)^{(m-1)/2}$.
+On $S>\lambda$ use
+\begin{equation}\label{C1}
+ C_1=-\left[2(S-x^2/m)/m+(S-\lambda)/S-2x^2/m\right]/A.
+\end{equation}
+On $S<\lambda$ keep only the first term inside the brackets.
+Take the hull at a possible switch. In unsigned volume length along
+either direction from $v$, the remainder $\mathcal R$ in
+\eqref{deformtest} is the double integral over $0\le z\le r\le|\Delta|$
+of
+\[
+ C_1(z)+D_1(z)E_1(r).
+\]
+Indeed the first derivative of the transformed area remainder is
+$(H(y_0)-H(y))G_U$. Both signs of travel give the same double
+integral. This formula avoids subtraction of nearly equal tangent
+values.
+
+For a partial first segment in the $t$ block use the hull over the
+block, denoted by the subscript $p$. Let $q$ denote the last segment.
+The intervening complete segments have length $u$, integrals $g,c,d$
+of $E_1,C_1,D_1$ and double integral $T$.
+To append a segment of length $h_1$, add
+$h_1(c+dE_1)+h_1^2(C_1+D_1 E_1)/2$ to the enclosure of $T$ before
+updating the single integrals. This is \texttt{Acc.add}.
+For unknown lengths $h,k$ in the first and last segments an interval
+polynomial enclosing $\mathcal R$ is
+\begin{align*}
+ T&+h(C_p u+D_p g)+k(c+E_q d)+hk(C_p+D_p E_q)\\
+ &\quad+h^2(C_p+D_p E_p)/2+k^2(C_q+D_q E_q)/2 .
+\end{align*}
+Here $C_p,D_p,E_p$ denote the indicated bounds of $C_1,D_1,E_1$,
+and similarly for $q$. Compare this polynomial to $(u+h+k)^2$ by the
+ratios of corresponding coefficients in the Bernstein basis of
+bidegree $(2,2)$ on the rectangle of lengths. Indeed the basis is
+nonnegative. For a length $h$ ranging from zero to $h_*$ the three
+coefficients of $h$ are $0,h_*/2,h_*$ and those of $h^2$ are
+$0,0,h_*^2$. If $u=0$ the denominator coefficients of total index
+below two vanish, as do the corresponding numerator coefficients.
+The secant $\Delta G/\Delta$ lies in the range of the corner bounds for
+$(g+hE_p+kE_q)/(u+h+k)$ by separate fractional linearity, or the
+hull of the slopes if $u=0$. For two points within the $t$ block
+use its hull alone and half its lower curvature $C_p+D_p E_p$.
+
+For example, if $\Delta>0$, a lower bound $b_0>0$ on
+$\mathcal R/\Delta^2$ and a secant interval $[a_1,a_2]$ suffice with
+$b_+\ge a_2-\sqrt{b_0/k_+}$ and $b_-\le a_1+\sqrt{b_0/k_-}$.
+For $\Delta<0$ require $b_+\le a_1+\sqrt{b_0/k_+}$ and
+$b_-\ge a_2-\sqrt{b_0/k_-}$. The intersections are kept in
+\texttt{Bounds.update}, including both directions on the central block.
+
+At the last node $x_*$ towards $\sqrt m$, extend $y$ constantly.
+The additional volume length is at most \eqref{capvolume}, or is
+computed by the recurrence for $m\le14$. Here the additional
+$\mathcal R$ is bounded below by the length times
+\[
+ L_1(t)-\left(1/\sqrt m+
+       \sqrt{m(1-\lambda)/\lambda}\,(S(x_*)-\lambda)\right).
+\]
+Indeed $2xs/m\le1/\sqrt m$, and where $\varphi>0$ use $H$ at the join
+and $\varphi$ at $x_*$. The code checks $\lambda>0$ and
+$S(x_*)\ge\lambda$. The two squared positive parts in
+\eqref{deformtest} are convex in additional length with $G$ constant.
+It suffices to test zero and the upper length, even when extended
+past the true length by this affine lower bound. At the upper length
+use the possible negative part of $h(C_p u+D_p g)$ and discard its
+nonnegative quadratic companion. The two endpoint choices of $h$
+bound the secant again. This completes the check through $U=0$.
+
+
+\subsection{Verifying the angular comparison}
+The remaining program uses \texttt{kernels.h}, \texttt{green.h}
+and \texttt{near.cpp}. For a block of $t$ and a range of $X_0$
+it takes $P_0$ from the lower area bound at the greatest allowed
+$X_0$. The values in \texttt{Params} select a truncation $J$,
+a target for the correction $D_0$, $e$, multiples defining $h,q$,
+the multiplier $\alpha$ and a fraction of the allowed coefficient in
+\eqref{capacity}. The program checks $0\le J<v$. More explicitly,
+\texttt{proj} is $\alpha$, \texttt{eta} is $e$,
+$h=\texttt{weight}\,\mu/\sqrt e$ and $q=\texttt{qo}/\sqrt{P_0}$.
+The field \texttt{alpha} sets only a proposed correction.
+The inequalities are checked for the resulting choices, including
+the slope whenever the correction changes.
+
+\paragraph{Kernel bounds.}
+For \eqref{jointcap} the program uses bisection for the coordinate
+cut $b$ and the sine $d$, retaining only tested lower bounds.
+Coordinate masses are given by the integrals of powers of sine,
+and $\nu_*$ uses 320 equal coordinate intervals with the larger value
+of $U_*$ at the left endpoint. To bound $Z|_{U=J}$ from below it
+suffices to find a radius with $U<J$. For \eqref{kernel}, use
+240 equal angular cells on $[0,L]$, folding in the other half
+by symmetry. In the inner integral use 160 equal coordinate intervals
+with right endpoints for \eqref{reflection}. The weights are increments
+of $F_{m-1}$ times $1/(2(m-1)M_{m-2})$.
+
+For these tests the table of $\sqrt m V(\arccot q)$ for
+$q=i/2048$, $0\le q\le3$, stores midpoints after checking interval
+widths below $10^{-8}$. They are enlarged by at least this amount
+when used, with enclosing indices by monotonicity. Outside the table
+one can use zero from below and \eqref{capvolume} from above.
+For the reflected bound the table of lower values can be decreased
+further to be nonincreasing. Then a single cut between these values
+and the lower $J$ suffices to sum the two parts of the maximum in
+\eqref{reflection}. Angular cumulative masses have checked widths
+below $10^{-7}$ and are enlarged by $10^{-6}$. Sines use upper ends
+or lower estimates from these ends after a checked width bound.
+In the slope calculation the code can rule out a positive value of
+$J_1$ by an upper tangent on the full interval. Otherwise it uses
+verified positive points to reduce $h_1$ or falls back to the full
+interval as in Section~\ref{joint}.
+
+\paragraph{The two directions from the mean.}
+For each possible $t$ construct $\Psi$ piecewise linear in $U$.
+Use steps in $x$ of $1/N_1$ relative to $t$, where $N_1$ ranges
+from 256 to 2048 by powers of two. Shorten the last step at zero
+or at $\sqrt{m(1-d^2)}$. Enclose each step for the entire $t$ block.
+For a shortened step the verified polynomial on the full length
+bound covers the shorter one, and only parameters for which the
+preceding steps were full require the accumulated values in the next
+step.
+
+Let $\epsilon=\operatorname{sign}\Delta$. At the start of a step put
+$b_1=|\Delta|$, $w_2=|\Delta\Psi|$, $z_2=|Z-Z(t)|$. Within it let
+$u$ be additional unsigned volume length, $p$ the proposed slope and
+$\xi$ an enclosure of $Z_U=nx/m$. The ratio $\rho_1=\Delta f/\Delta$
+equals one above $v$ and $\min(1,(v-J)/(b_1+u))$ below, with value
+one at zero. A single interval encloses it on the whole step.
+In particular $L_0$ from \eqref{square} is enclosed by
+\[
+ \epsilon(l\rho_1 b_1+h w_2-q z_2)
+      +u\epsilon(l\rho_1+h p-q\xi).
+\]
+For the lower bound on $f_0$ in \eqref{sljoint} one can use zero
+for $p$ in the second bracket above $v$, and a trial upper slope below
+$v$, accepting only $p$ at most that trial value. Below $v$ the
+program may increase $D_0$ but never decreases it along the steps.
+It is zero on the initial steps and above $v$.
+
+The remainder of $B$ in \eqref{jointtest} is accumulated with
+\eqref{C1} as the curvature of the uncorrected function, here using
+the whole expression even if $S<\lambda$. Let $c_1$ be the integral
+of this curvature in unsigned volume length so far. Add
+\[
+ u(c_1-D_0 H)+C_1 u^2/2
+\]
+to the previous remainder, with hulls for $C_1,H$ on the step.
+Indeed the derivative correction is $D_0H$ in increasing volume,
+and $D_0$ may be positive only for travel towards smaller volume.
+All other terms of \eqref{jointtest} are interval quadratics in $u$
+by the preceding formula for $L_0$. Test both branches on the right
+by the three Bernstein coefficients on the interval of lengths.
+For $a_0+a_1u+a_2u^2$ and full length $u_*$ these are
+$a_0,a_0+a_1u_*/2,a_0+a_1u_*+a_2u_*^2$.
+At the first step the constant vanishes, $D_0=0$, and when $J>0$
+the slope is at most $p_0$ above $v$ and at least $p_0$ below $v$.
+The linear coefficient after subtraction is thus nonnegative and
+only the quadratic coefficient needs checking. Every accepted step
+has positive slope. This verifies \eqref{legjoint} and
+\eqref{jointtest} for each $t$ and the full range of radial values
+allowed by its certified lower radius.
+
+\subsection{Range check and conclusion}\label{coverage}
+Run \texttt{sh verify.sh results} in the accompanying
+\texttt{certificate} directory with a new output directory
+\texttt{results}. The script runs the four integer checks, compiles the
+two interval programs with contraction disabled, and checks their
+coverage records. The two invocations after compilation are
+\begin{verbatim}
+results/deform 6 199 4096 64 16 5
+results/near 6 39 4096 1
+\end{verbatim}
+For clarity, in the first output row for each $m$ let
+$f,b,e,a$ denote the indices \texttt{flow}, \texttt{start},
+\texttt{end}, \texttt{tangent}. They are in units of $1/4096$.
+The following table gives some rows.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$& $f$ & $b$ & $e$ & $a$\\
+\midrule
+6&0&4055&8437&7782\\
+39&0&4587&11345&10690\\
+40&5108&5108&11345&10690\\
+75&9206&9206&12123&11468\\
+100&11265&11265&12123&11468\\
+199&11468&11468&12123&11468\\
+\bottomrule
+\end{tabular}
+\end{center}
+The outer tests cover $N X_0\ge a$ and the flow covers
+$N X_0\le f$ when $m\ge40$. For $f\le N X_0\le a$, small volume
+is excluded by \eqref{exclude} whenever $Nt\ge e$. The first program
+covers $b\le Nt\le e$ in the remaining range, testing successive
+blocks of at most 64 cells and bisecting when needed. If $f=a$
+there is no open interval left between the analytic tests.
+For $m\ge40$ we have $b=f$ and $X_0\le t$.
+For $m<40$ we have $f=0$ and the second program covers
+$0\le Nt\le b$ by successive blocks and bisections, allowing a further
+subdivision in $X_0$ when $m=6$. In both programs a block is accepted
+only if every remaining perimeter cell is covered. At a subdivision
+both child intervals must succeed.
+The file \texttt{certify.py} requires successful rows for exactly
+$6,\ldots,199$ and $6,\ldots,39$, respectively, checks $f\le a<e$,
+and checks the shared endpoint $b$ against the second output when
+$m<40$. These checks succeed.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Section~\ref{low} gives the comparison and rigidity for $3\le n\le6$.
+For $n\ge7$ and a nonball the volume deficit is positive.
+Sections~\ref{analytic}--\ref{cpp} prove \eqref{goal}, using
+\eqref{scaledgoal} on the intervals where the analytic estimates
+alone do not suffice. By Lemma~\ref{weight} the summed energy of an
+admissible vector is then strictly less than $\sigma(R)$ times its
+positive squared boundary norm. This gives the strict inequality.
+For a ball, Section~\ref{geometry} gives equality.
+\end{proof}
+
+
+\begin{thebibliography}{10}
+
+\bibitem{AIM}
+MColbrook/AIM, \emph{The Weinstock inequality for convex domains
+in a sphere}, \href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/443-spherical-convex-weinstock-inequality.md}{AIM problem 443, revision b2ec0fac}.
+
+\bibitem{BFNT}
+D. Bucur, V. Ferone, C. Nitsch and C. Trombetti,
+\emph{Weinstock inequality in higher dimensions},
+J. Differential Geom. \textbf{118} (2021), 1--21.
+\arxiv{1710.04587}.
+
+\bibitem{CR}
+P. Castillon and B. Ruffini,
+\emph{A spectral characterization of geodesic balls in non-compact
+rank one symmetric spaces}, \arxiv{1611.06081}.
+
+\bibitem{CGGS}
+B. Colbois, A. Girouard, C. Gordon and D. Sher,
+\emph{Some recent developments on the Steklov eigenvalue problem},
+Rev. Mat. Complut. \textbf{37} (2024), 1--161.
+\arxiv{2212.12528}.
+
+\bibitem{GWZ}
+C. Gao, Y. Wei and R. Zhou,
+\emph{Weinstock inequalities for outward-minimizing domains},
+\arxiv{2608.11841} (2026).
+
+\bibitem{Ger}
+C. Gerhardt, \emph{Curvature flows in the sphere},
+\arxiv{1308.1607v4}.
+
+\bibitem{GLW}
+P. Gu, H. Li and Y. Wan,
+\emph{Weinstock inequality in hyperbolic space II},
+\arxiv{2608.11849} (2026).
+
+\bibitem{LWZ}
+T. Luo, Y. Wei and R. Zhou,
+\emph{Alexandrov--Fenchel inequalities for convex domains in the sphere},
+\arxiv{2609.13829v1} (2026).
+
+\bibitem{SWW}
+J. Sun, L. Wang and T. Wang,
+\emph{The Weinstock inequality for convex domains in hyperbolic space},
+\arxiv{2608.10771} (2026).
+\end{thebibliography}
+
+\section*{AI disclosure}
+OpenAI Codex developed the argument, searched the literature, wrote
+and ran the interval checks, drafted the manuscript and checked the
+derivations. Additional AI assistance contributed geometric
+arguments and examined possible errors. Two further Codex sessions
+reviewed a draft, one for readability and one for the mathematical
+argument and computational evidence. The latter also reran the
+interval checks. Neither review was conducted by a human referee.
+\end{document}

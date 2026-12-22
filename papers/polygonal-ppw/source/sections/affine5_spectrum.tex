@@ -1,0 +1,104 @@
+\subsection{Trial fluxes and the local reciprocal trace}\label{sec:affine5_spectrum}
+
+Use the notation of Section~\ref{sec:affine5_global} and the disk bounds in Section~\ref{sec:REGULAR}. The numerical proposals are separate from the interval inequalities.
+
+\subsubsection{Trial and flux spaces}
+
+Split the polygon at the vertex centroid and edge midpoints. Each cell has one chosen vertex $P_i$ of edge $e$ and midpoint $U_e=(P_e+P_{e+1})/2$. Use
+\begin{equation*}
+\fitmath{X=P_i+r(u+t v),\quad u=-P_i,\quad v=U_e,\quad r=s^3,\quad 0<s,t<1.}
+\end{equation*}
+Write $C=[u\ v]$ as a matrix of columns, $d=|\det C|,\epsilon=\mathrm{sign}(\det C)$, $H=dC^{-1}C^{-T}$. The sign is negative at $i=e$, positive at $i=e+1$. The trial is $w=r^{5/3}P(s,t)$ with a polynomial on each cell. The exponent matches the regular corner and gives admissible functions also on other strict pentagons. For
+\begin{equation*}
+\fitmath{DP=\big((5P+sP_s)/3-tP_t,\ P_t\big)^T,\qquad d\nu=3s^9\,ds\,dt}
+\end{equation*}
+the energy and mass are
+\begin{equation*}
+\fitmath{K(w,w)=\sum\int DP^T H DP\,d\nu,\qquad
+ M(w,w)=\sum\int d s^6 P^2\,d\nu .}
+\end{equation*}
+Indeed the physical gradient is $r^{2/3} C^{-T}DP$ and the area element is $d\,r\,dr\,dt$. Traces at $t=1$ vanish. Traces at $t=0$ match per vertex and at $s=1$ per edge.
+
+For a polynomial stream $Q$ use $\psi=r^{5/3}Q(s,t)-Q(1,0)$. Its traces also match, with $Q(1,0)$ before subtraction shared per vertex. Define
+\begin{equation*}
+\fitmath{\sigma=\left(0,-d s^6\int_0^t P(s,y)\,dy\right)+\epsilon(Q_t,-D_1Q).}
+\end{equation*}
+The pairing against $DT$ with weight $d\nu$ equals $M(w,r^{5/3}T)$ on summing over cells. The primitive integrates by parts in $t$ with no endpoint term. The stream pairs as $\epsilon(\psi_t f_r-\psi_r f_t)\,dr\,dt$ for $f=r^{5/3}T$. The rotated physical gradient of a global $H^1$ stream is divergence free. This applies first to smooth compactly supported tests and then by energy density.
+
+Put $e=K(w,w)$, $m=M(w,w)$, $\tau=m/e$, $T_\sigma=\sum\int\sigma^TH^{-1}\sigma\,d\nu$, $\eta=eT_\sigma/m^2-1$. The compact reciprocal operator $\mathcal T=K^{-1}M$ in the energy space satisfies, by Cauchy,
+\begin{equation*}
+\fitmath{\|(\mathcal T-\tau)w\|_K^2/e\le T_\sigma/e-\tau^2=\tau^2\eta=:\mathcal V.}
+\end{equation*}
+For an eigenvalue $\mu$ with no spectrum in $(g,\mu)$ and $\tau>g$, expand $(\mathcal T-\mu)(\mathcal T-g)$ to obtain $\mu\le\tau+\mathcal V/(\tau-g)$. For a gap $(\mu,G)$ and $\tau<G$, similarly $\mu\ge\tau-\mathcal V/(G-\tau)$. The largest eigenvalue is at least $\tau$. The inequalities apply in a reflection sector with a trial of the indicated parity and a full-space variance bound.
+
+The routines in \texttt{affine5\_\allowbreak{}fan.py} nominate coefficients. They use the shifted Jacobi basis $1,(1-s)P_{j-1}^{(2,9)}(2s-1)$ and $1-t,t(1-t)P_{k-1}^{(2,2)}(2t-1)$. For the stream the angular basis is $1,tP_{k-1}^{(0,2)}(2t-1)$. Indices run to $p,p$ for the primal and $p+2,p+3$ for the stream. The maps in Space identify the endpoint coefficients. The stream's angular-constant, radial-constant coefficient is shared by vertex only. Its subtraction in $\psi$ makes the center value zero and leaves the shared nonconstant trace on $s=1$. A floating eigensolve and stream projection are followed by snapping to integers divided by $2^{60}$. Reflection for real shapes maps $(i,e,\epsilon)$ to $(-i,-e-1,-\epsilon)$ without a change of cell coordinates. The odd test checks its snapped parity. For even tests the arrays agree before rounding, hence identical rounding preserves parity.
+
+In \texttt{affine5\_\allowbreak{}points.py} the shifted Jacobi polynomials are expanded by their binomial formula. Integer matrices store $D_1P,D_2P,s^3P,s^6\int_0^tP$ and the stream derivatives after clearing all primitive denominators, the factor three and the dyadic denominator. The moment matrices are $3/(10+i+j)$ and $1/(1+i+j)$ with cleared denominators. Integer matrix products give the Gram entries. Geometry and final inequalities use Arb at 192 bits. The stream and primitive give the last three entries of each local Gram list, before multiplying the primitive by $d$. For $H=\left(\begin{smallmatrix}A&B\\B&C\end{smallmatrix}\right)$ of determinant one, the cost pairs the flux components with $\left(\begin{smallmatrix}C&-B\\-B&A\end{smallmatrix}\right)$. The quality of the proposals is tested solely by the resulting inequalities.
+
+\subsubsection{Reference}
+
+Reflection splits the double dipole of the regular pentagon into one odd and one even mode. The following reciprocal eigenvalues are at most $1/25$ by disk inclusion. The ground has $\mu_1>.11$ by the inscribed disk, and $\mu_2<.069$. Thus \texttt{affine5\_\allowbreak{}local.py} encloses the ground, first odd and second even values at the reference. They give
+\begin{equation*}
+\fitmath{.1256<\mu_1<.1258,\qquad .0497<\mu_2=\mu_3<.0498.}
+\end{equation*}
+The third odd disk eigenvalue exceeds 36. Indeed $J_3(6)>0$ by the alternating normalized series through $j=11$ (lower sum $450902340281/17679613952000$), with second zero above 7 by radial comparison as in Section~\ref{sec:REGULAR}. Use the odd projection of a fourth numerical trial. The second odd reciprocal eigenvalue has upper bound $.028047<1/30$ by the variance inequality with $g=1/36$ and trial quotient greater than $g$. Any additional eigenspace below 30 with only even vectors has rotation acting trivially, since reflection conjugates rotation to its inverse and the rotation has odd order. The rotation-invariant sector after its first mode has eigenvalue above 30 by disk comparison. Hence $\mu_4\le1/30$.
+
+The lower bound on $q(R_5)$ uses $\tau$ of the ground trial divided by the upper bound on the first odd reciprocal value. At degree 13 it exceeds $2.52683872972$. The respective values of $\eta$ are below $1.24\cdot10^{-16}$ and $1.92\cdot10^{-14}$.
+
+\subsubsection{Analytic continuation of the trace}
+
+Fix a real Euclidean unit direction in the six coordinates of $(a,b,c)$. On each triangle from the center to a full edge the deformation has matrix $I+zL$, initially for $z$ real. Write $Lw=u w+v\bar w$ in axes rotated to the midpoint ray. Interpolating at $\exp(\pm i\pi/5)$ gives
+\begin{equation*}
+\fitmath{u=a'-\phi^{-1}b',\qquad v=-\phi^{-1}a'+b'+c',}
+\end{equation*}
+where primes denote direction coefficients multiplied by unit phases for the rotation. Add and subtract the endpoint equations using $\cos(2\pi/5)/\cos(\pi/5)=2-\phi$ and $\sin(2\pi/5)/\sin(\pi/5)=\phi$. Thus $|u|<1.18$, $|v|<1.55$, $|\det L|<2.4$.
+
+Complexify $z$, keeping $L$ real. In the reference energy space the pencil is $\zeta K(z)-M(z)$, $K(0)=I$, $M(0)=\mathcal T_0$. At $|z|\le r=.024$ the relative mass form change and energy form change have bounds
+\begin{equation*}
+\fitmath{m=2.36r+2.4r^2,\qquad k=(3.1r+8.5r^2)/(1-m).}
+\end{equation*}
+Mass uses $\det(I+zL)$. For energy subtract the identity from $\operatorname{adj}(I+zL)\operatorname{adj}(I+zL)^T/\det(I+zL)$. The linear numerator coefficient after subtraction has norm $2|v|$, the quadratic coefficient norm at most $2|v|(|u|+|v|)$ by the two singular values of $L$. Mixed form bounds follow cellwise by Cauchy.
+
+Take circles centered at the regular values $\mu_1,\mu_2$ of radii $.0207,.0081$ respectively. On either circle the suprema of $|\zeta|/|\zeta-\mu_i|$ and $\mu_i/|\zeta-\mu_i|$ over the reference spectrum are below $7.15,6.15$ by the gaps. Pre- and post-multiply by $|\zeta I-\mathcal T_0|^{-1/2}$. The reference pencil becomes unitary and the perturbation is bounded by $7.15k+6.15m<.959$. The compact analytic operator $K(z)^{-1}M(z)$ therefore has analytic cluster traces of ranks one and two by the Riesz integrals. Indeed $k<1$ gives invertible $K(z)$, and each contour integral of the resolvent, divided by $2\pi i$, varies holomorphically by the local Neumann series. The resolvent identity and two nested copies of the contour give an idempotent commuting with the operator. Its rank stays constant since projections differing in norm by less than one inject each range into the other. On a neighborhood of each parameter the images of a fixed basis of the range at that parameter give an analytic frame. The restrictions are thus finite matrices with analytic trace, and all their eigenvalues remain inside the corresponding circle by the contour formula. The quotient $f(z)$ of the second trace by twice the first agrees for small real arguments with $(\mu_2+\mu_3)/(2\mu_1)$. On the disk
+\begin{equation*}
+\fitmath{|f(z)-f(0)|\le\frac{.0081+.4(.0207)}{.1256-.0207}<.16 .}
+\end{equation*}
+For real distances at most $.003$ every vertex moves by at most $.003\sqrt3$, so strict supporting-edge determinants, initially above one, change by less than $.05$ by direct expansion. The real clusters persist by continuity.
+
+\subsubsection{Real evaluations without a dipole splitting denominator}
+
+For maximum vertex displacement below $.010$, support functions and inradius greater than $.8$ give $(1-\delta)R_5\subset P\subset(1+\delta)R_5$, $\delta=.010/.8$. Thus
+\begin{equation*}
+\fitmath{.120<\mu_1<.131,\qquad .048<\mu_3\le\mu_2<.052,\qquad \mu_4<.035 .}
+\end{equation*}
+Use $g=.052$ for the ground. Normalize two snapped dipole proposals to unit energy and call them $v_i$. Let $z_0=|\langle v_1,v_2\rangle_K|$, and let $\tau_i,\mathcal V_i$ be their quotients and variance bounds. The check enforces $.048<\tau_i<.052$. Then
+\begin{equation*}
+\fitmath{|(\tau_1+\tau_2)-(\mu_2+\mu_3)|\le102(\mathcal V_1+\mathcal V_2)+.004z_0 .}
+\end{equation*}
+Indeed $W=\sum v_i\otimes v_i$ has trace two and norm $1+z_0$, by the two-by-two Gram matrix. Write $e_j$ for the true energy-orthonormal eigenvectors and $w_j=\sum_i|\langle v_i,e_j\rangle_K|^2$, so $0\le w_j\le 1+z_0$. The trace difference for any real $\theta$ is
+\[
+ \sum_j(\mu_j-\theta)(w_j-1_{\{2,3\}}(j)),\qquad
+ \sum_j (\mu_j-\tau_i)^2|\langle v_i,e_j\rangle_K|^2\le\mathcal V_i.
+\]
+For an upper bound take $\theta=\mu_3$. The term at 2 is at most $(\mu_2-\mu_3)z_0\le .004z_0$. The terms from 4 onward are nonpositive. At 1 use $(\mu_1-\mu_3)/(\mu_1-\tau_i)^2\le .083/.068^2<102$. For a lower bound take $\theta=\mu_2$. The term at 3 is at least $-(\mu_2-\mu_3)z_0\ge-.004z_0$, and the term at 1 is nonnegative. Bound the absolute tail using $(\mu_2-y)/(\tau_i-y)^2\le(.052-y)/(.048-y)^2\le .017/.013^2<102$ for $0\le y\le.035$. The last majorant is increasing in $y$. The argument also covers a repeated dipole eigenvalue.
+
+\subsubsection{Directional recovery}
+
+The Taylor polynomials exist jointly by the same analytic pencil argument locally. Cyclic reindexing and reflection act by $(a,b,c)\mapsto(\omega a,\omega^2 b,\omega^{-2}c)$ and simultaneous conjugation. There is no invariant linear part. At degree $d$ a basis consists of the real parts of monomials in $(a,\bar a,b,\bar b,c,\bar c)$ with total degree $d$ and exponent vector dot product with $(1,-1,2,-2,-2,2)$ divisible by five, taking one representative of each conjugate pair. The dimensions for degrees $2,3,4$ are $4,5,16$. The 16 rows in DIRECTIONS in \texttt{affine5\_\allowbreak{}trace.py} yield full column rank, checked by a rational left inverse in each degree. The single imaginary coordinate only involves powers of $i$ and small integers.
+
+For each normalized direction take $s_j=(.00048 j)^2$, $1\le j\le3$, and the functions
+\begin{equation*}
+\fitmath{g_e(s)=\frac{f(\sqrt s)+f(-\sqrt s)-2f(0)}{2s},\qquad
+ g_o(s)=\frac{f(\sqrt s)-f(-\sqrt s)}{2s^{3/2}}.}
+\end{equation*}
+They are analytic by stationarity and parity. On $|s|=r^2$ their bounds are $.16/r^2,.16/r^3$. Interpolate both by degree two, evaluating the constants and the derivative of the even interpolant at zero. With $B=\prod_j s_j/(r^2-s_j)$ the errors on the constants are at most $.16B/r^2,.16B/r^3$ and on the derivative at most
+\begin{equation*}
+\fitmath{.16B(1+\sum_j r^2/s_j)/r^4 .}
+\end{equation*}
+These follow by differentiating the Cauchy interpolation remainder with kernel $\prod(s-s_j)/((\zeta-s)\prod(\zeta-s_j))$. Multiplication by the direction length to the corresponding power recovers each homogeneous polynomial's value in the original direction.
+
+The quadratic term is bounded below by $.0432789x^2$ using $|\Re(bc)|\le(|b|^2+|c|^2)/2$. The cubic and quartic absolute coefficient sums are below $1.596$ and $766$. On $0<x\le.001$, Cauchy's bound in degrees at least five gives
+\begin{equation*}
+\fitmath{\frac{f(P)-f(R_5)}{x^2}\ge .0432789-1.596x-766x^2-\frac{.16x^3}{r^5(1-x/r)}>.0199 .}
+\end{equation*}
+Here $x^2=|a|^2+|b|^2+|c|^2$ in the vertex chart of Section~\ref{sec:affine5_global}. Since $\mu_2/\mu_1\ge f(P)$ and the reference has a double second eigenvalue this proves $q(P)<q(R_5)$ throughout that punctured ball.

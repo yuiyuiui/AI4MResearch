@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks,pdftitle={The sharp planar Pleijel constant for Dirichlet eigenfunctions},pdfauthor={Kaiwen Jin}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\title{The sharp planar Pleijel constant\\for Dirichlet eigenfunctions}
+\author{Kaiwen Jin\thanks{Email \href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the limit superior of the ratio of the number of nodal domains to the eigenvalue index is at most $2/\pi$ for every real Dirichlet eigenbasis on a bounded connected planar domain with piecewise smooth Lipschitz boundary. This is sharp on a square. Each relatively compact nodal domain of a solution of $-\Delta u=u$ contributes at least $2\pi^2$ to a weighted integral of the positive Jacobian of $\nabla\log|u|$. We bound that integral by area and an outer flux using a differential inequality that is exact on the square grid. Interior estimates on the variation of the directions of two derivatives make the flux lower order in the eigenvalue.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\Omega\subset\mathbb R^2$ be a bounded connected domain with piecewise smooth Lipschitz boundary. Let $(u_k)_{k\ge1}$ be any real orthonormal Dirichlet eigenbasis of $L^2(\Omega)$, ordered so that
+\[
+ -\Delta u_k=\lambda_k u_k,\qquad
+ 0<\lambda_1\le\lambda_2\le\cdots ,
+\]
+with multiplicities. Write $\nu(u)$ for the number of connected components of $\{X\in\Omega:u(X)\ne0\}$.
+
+\begin{theorem}\label{thm:main}
+For every such domain and basis,
+\[
+             \limsup_{k\to\infty}\frac{\nu(u_k)}k\le\frac2\pi .
+\]
+The constant is optimal.
+\end{theorem}
+
+On $(0,\pi)^2$ the separated modes proportional to $\sin(mX_1)\sin(mX_2)$ have $m^2$ domains and eigenvalue $2m^2$. By Weyl's law their indices are asymptotic to $\pi m^2/2$, giving the stated constant. The upper bound must also hold for linear combinations within multiple eigenspaces, where the grid of nodal lines may disappear.
+
+Pleijel's theorem, as stated in \cite[Theorem 1.1 and (1.2)]{Bobkov}, gives the upper bound $4/j_{0,1}^2$, about $0.692$, where $j_{0,1}$ is the first positive zero of the Bessel function $J_0$. It follows by applying the Faber--Krahn inequality to each nodal domain and using Weyl's law. Polterovich \cite[Remark 2.5]{Pol} proposed $2/\pi$, about $0.637$, for both the Dirichlet and Neumann problems. Theorem~\ref{thm:main} treats the Dirichlet question. Bobkov \cite[p.~800]{Bobkov} discusses sharpness on rectangles with irrational squared aspect ratio. Bourgain \cite{Bourgain} and Steinerberger \cite{Steinerberger} obtained strict improvements on the disk bound by exploiting the geometry of the family of domains. Jung \cite[Theorem 1.1]{Jung} obtained the conjectured bound for eigenfunctions of the square without interior singular zeros.
+
+At eigenvalue one, Faber--Krahn requires area at least $\pi j_{0,1}^2$ per domain. The square grid has area $2\pi^2$ per domain. One cannot demand this larger area of every individual domain, since a radial solution can have a nodal disk of area $\pi j_{0,1}^2$. We prove the larger bound in aggregate by integrating a divergence over many domains at once. The vector field extends across regular nodal lines, and the fluxes at the remaining singularities have a favorable sign.
+
+The count starts in Section~\ref{sec:local} with maxima of $|u|$ tilted by arbitrary real exponentials. A signed Jacobian can be written as a divergence, but counting maxima requires its positive part. The principal step, Lemma~\ref{lem:field}, provides a second field whose divergence plus one controls the loss from negative Jacobians. We construct the field in Section~\ref{sec:field}. Section~\ref{sec:global} estimates the resulting flux on interior cutoffs and handles the boundary region. The appendix gives a finite rational verification of the scalar inequalities in the construction.
+
+\section{A local count by logarithmic gradients}\label{sec:local}
+
+For the local argument let $u$ be a nonzero real solution of
+\begin{equation}\label{eq:wave}
+             -\Delta u=u
+\end{equation}
+on a connected open set $G\subset\mathbb R^2$. We use its real analytic representative. On $\{u\ne0\}$ write
+\[
+     \ell=\log |u|,\qquad p=\nabla\ell,\qquad H=\nabla^2\ell.
+\]
+For each nodal domain $E$ with $\overline E$ compact in $G$, and each $\xi\in\mathbb R^2$, the function $|u(X)|e^{-\xi\cdot X}$ attains a positive maximum in $E$. There $p=\xi$ and $H\le0$. Thus for any nonnegative integrable weight $\Psi$ on slope space,
+\begin{equation}\label{eq:tilt}
+     \int_E\Psi(p)(\det H)_+\,dX\ \ge\ \int_{\mathbb R^2}\Psi(\xi)\,d\xi .
+\end{equation}
+Indeed almost every $\xi$ is a regular value by Sard's theorem, so its preimage at the maximum has positive Jacobian. Apply the area formula on an exhaustion of the open domain. We write $a_+=\max(a,0)$.
+
+We will find a weight of mass $2\pi^2$ for which the left side of \eqref{eq:tilt}, summed over domains, can be estimated by area and an outer flux. First we describe the ingredients of the flux. Identify the vector $(v_1,v_2)$ with $v_1-i v_2$, so that
+\[
+ D=\partial_1-i\partial_2,\quad \bar D=\partial_1+i\partial_2,\qquad
+ \operatorname{div}V=\Re(\bar D V).
+\]
+Write
+\[
+ P=Du,\quad Q=D^2u,\quad W=u^2+2|P|^2,\quad Z=W+|Q|^2.
+\]
+The singular nodal set $\mathcal N=\{u=P=0\}$ is discrete. Indeed the first nonzero Taylor term at a zero of order $n$ is a harmonic polynomial $\Re(C\zeta^n)$ with $C\ne0$, in centered coordinates $\zeta=X_1+iX_2$. Its gradient is nonvanishing off the center. Off $\mathcal N$ set
+\begin{equation}\label{eq:jet}
+ x=\frac{u}{\sqrt W},\quad t=x^2,\quad y=\frac{|Q|^2}{W},\quad
+ \omega=\frac{\Re(Q\bar P^2)-u|Q|^2}{W^{3/2}} .
+\end{equation}
+In particular $x$ is a normalized value of the wave, distinct from the spatial variable $X$. For $u\ne0$ we have
+\begin{equation}\label{eq:det}
+     t=\frac1{1+2|p|^2},\qquad
+     4t^2\det H=t(1+y)+2x\omega .
+\end{equation}
+To see the second formula, the trace of $H$ is $-1-|p|^2$ and $D^2\ell=Q/u-p^2$. Subtract $|D^2\ell|^2$ from the squared trace to obtain $4\det H$.
+
+The following lemma is the main estimate. Its proof occupies Section~\ref{sec:field} and the appendix. The bound on the vector field is included for use with interior cutoffs.
+
+\begin{lemma}\label{lem:field}
+There are a smooth positive function $j$ on $[0,1]$ with $\int_0^1 j(t)\,dt=\pi$ and a smooth real vector field $J$ on $G\setminus\mathcal N$ such that
+\begin{equation}\label{eq:J}
+  1+\operatorname{div}J \ \ge\ \frac{j(t)\omega^2}{1+y},
+  \qquad |J|\le C\left(1+\sqrt y+\frac{|DZ|}Z\right).
+\end{equation}
+Near a point of $\mathcal N$ of order $n$,
+\begin{equation}\label{eq:Jasym}
+ J=\left(\pi(n-1)+\frac{4-\pi}{2}(n-2)\right)\frac1{\zeta}+O(1).
+\end{equation}
+The constant in the bound in \eqref{eq:J} is absolute.
+\end{lemma}
+
+\begin{proposition}\label{prop:local}
+If $\chi\in C_c^\infty(G)$ takes values in $[0,1]$ and $N_\chi$ counts the nodal domains contained in $\{\chi=1\}$, then
+\begin{equation}\label{eq:local}
+ 2\pi^2 N_\chi\le \int_G\chi\,dX+
+ C\int_G |\nabla\chi|\big(1+|\nabla\arg P|+|\nabla\arg Q|\big)\,dX .
+\end{equation}
+The arguments in this formula are taken locally away from zeros, which are null sets.
+\end{proposition}
+
+\begin{proof}
+Choose $\Psi(\xi)=4\tau^2 j(\tau)$ with $\tau=(1+2|\xi|^2)^{-1}$. Polar integration gives
+\[
+ \int_{\mathbb R^2}\Psi=2\pi\int_0^1 j(\tau)\,d\tau=2\pi^2 .
+\]
+We need the positive part of the determinant in \eqref{eq:tilt}. By \eqref{eq:det},
+\begin{equation}\label{eq:square}
+ \Psi(p)\det H+\frac{j(t)\omega^2}{1+y}
+     =\frac{j(t)}{1+y}\big(x(1+y)+\omega\big)^2 .
+\end{equation}
+Consequently $1+\operatorname{div}J+\Psi(p)\det H$ dominates $\Psi(p)(\det H)_+$ for either sign of $\det H$.
+
+To put the signed term in divergence form, let $\phi$ be smooth on $[0,\infty)$ with
+\[
+ s\phi(s)=\int_{(1+2s)^{-1}}^1 j(v)\,dv,\qquad
+ K=\phi(|p|^2)(\operatorname{cof}H)p .
+\]
+The rows of the cofactor of a Hessian are divergence free. Since $H\operatorname{cof}H=(\det H)I$ and $2(s\phi)'(s)=4(1+2s)^{-2} j((1+2s)^{-1})$, we have $\operatorname{div}K=\Psi(p)\det H$ wherever $u\ne0$. In complex notation $2(\operatorname{cof}H)p=-p-(Q/u)\bar p$. Indeed, in our convention $2Hp=(\operatorname{tr}H)p+(D^2\ell)\bar p$. Apply $2((\operatorname{tr}H)I-H)$ to $p$ and substitute $\operatorname{tr}H=-1-|p|^2$ and $D^2\ell=Q/u-p^2$. Thus
+\begin{equation}\label{eq:K}
+ K=-\frac{\int_t^1 j(v)\,dv}{1-t}\,\frac{uP+Q\bar P}{W}.
+\end{equation}
+The quotient at $t=1$ is interpreted by continuity. This expression extends smoothly through regular nodal arcs, and $|K|\le C(1+\sqrt y)$.
+
+At a zero of order $n\ge2$, the harmonic leading term gives
+\[
+    Q\bar P/W=(n-1)/\zeta+O(1),\qquad t=O(|\zeta|^2).
+\]
+It follows from \eqref{eq:Jasym} and \eqref{eq:K} that
+\[
+ J+K=\frac{(4-\pi)(n-2)}{2\zeta}+O(1).
+\]
+In our vector convention $1/\zeta$ is the outward radial vector divided by radius. Hence the flux left at a singular point is nonnegative. Integrate the inequality
+\[
+   \Psi(p)(\det H)_+\ \le\ 1+\operatorname{div}(J+K)
+\]
+against $\chi$, excising small disks at the finitely many singular points near its support. Regular zeros have measure zero and both fields extend across them. On the inner circles the normal of the punctured region points into the disks, so the limiting boundary terms on the right are nonpositive. Monotone convergence on the left, local integrability on the right after integration by parts, and \eqref{eq:tilt} give
+\[
+    2\pi^2 N_\chi\le \int_G\chi-\int_G \nabla\chi\cdot(J+K).
+\]
+Finally $\bar D P=-u$ and $\bar D Q=-P$ give
+\[
+ DW=2uP+2(Q\bar P-uP)=2Q\bar P,\qquad
+ DZ=DW+(DQ)\bar Q-Q\bar P=(DQ)\bar Q+Q\bar P.
+\]
+Where $P Q\ne0$, logarithmic differentiation of $P/\bar P$ and $Q/\bar Q$ now gives
+\[
+  2iD\arg P=Q/P+u/\bar P,\qquad 2iD\arg Q=DZ/|Q|^2 .
+\]
+In particular $|Q|\le2|P||\nabla\arg P|+|u|$. Dividing by $\sqrt W$ gives $\sqrt y\le 1+2|\nabla\arg P|$, while the second identity gives $|DZ|/Z\le 2|\nabla\arg Q|$. Neither $P$ nor $Q$ vanishes identically by the same differential identities. The asserted bound follows.
+\end{proof}
+\section{The differential inequality}\label{sec:field}
+
+We prove Lemma~\ref{lem:field}. To motivate the field, consider the wave
+$u=\cos X_1+\cos X_2$. Its nodal lines form a square grid of cell area $2\pi^2$. It has $Z=4$ and $\omega=0$ off the crossings. Thus, writing $L=DZ$, we look for $1+\operatorname{div}J$ quadratic in $L$ and $\omega$, with zero constant and linear terms. This has two advantages. It leaves room for equality on the grid, and a lower bound for the coefficient of $\omega^2$ after minimizing over $L$ can be used in \eqref{eq:square}.
+
+The three vectors we use are $P/\sqrt W$, $Q\bar P/W$ and $L/Z$. The first two have simple divergences involving only second derivatives of $u$, since $\bar D Q=-P$. The third admits an integrating factor on $\{Q\ne0\}$, as we will see below. We allow terms linear in $\omega$ in the first two coefficients. We give the functions explicitly so the cancellations and the one remaining sign condition can be checked separately.
+
+\subsection{Scalar functions and the field}\label{sec:coeff}
+
+In addition to the variables in \eqref{eq:jet} put
+\[
+ d=(1-t)/2=|P|^2/W,\qquad q=1+t,\qquad r=1+y=Z/W,
+ \qquad \sigma=4-\pi,\qquad \kappa=2/25.
+\]
+Use a single smooth function of $t$,
+\begin{equation}\label{eq:m}
+ m(t)=4q^2\int_0^1\frac{s^2(1-s^2)}{(1+s^2)^2(1+ts^2)}\,ds ,
+\end{equation}
+and define
+\[
+ z=m/q,\qquad \alpha=2(\sigma-m)/(1-t),\qquad
+ \beta=2-z,\qquad \eta=(\alpha+3z-2)/t .
+\]
+Partial fractions in \eqref{eq:m} give, for $0<t<1$,
+\[
+ m(t)=\frac{2q^2}{(1-t)^2}
+ \left(\pi-1+t-2q\frac{\arctan\sqrt t}{\sqrt t}\right).
+\]
+The limits are $m(0)=2\pi-6$ and $m(1)=\sigma$. Hence $\alpha$ and $\eta$ have smooth extensions to $[0,1]$ since $\alpha(0)+3z(0)=2$. For $0<t<1$ differentiation gives the equation used in the cancellations,
+\begin{equation}\label{eq:ode}
+ x\,\partial_x m(x^2)=q(1-t-\sigma+m)/d-6dz .
+\end{equation}
+In particular, if
+\begin{equation}\label{eq:j}
+ j_0=2+\alpha+(1-3t)z/q,\qquad v=6t^2-2t-1,\qquad j=j_0+\kappa v ,
+\end{equation}
+then $j_0=4-2(tz)'$, with the prime denoting the $t$ derivative. Since $\int_0^1 v=0$, we have
+\[
+ \int_0^1j=4-2z(1)=\pi .
+\]
+The parameter $\kappa$ lets us adjust the sign condition in \eqref{eq:condition} without changing this integral or the leading flux at singular zeros.
+
+Define the five real coefficients
+\begin{align*}
+ a&=x\left(1+(1-\alpha/2)y/r\right)
+     +\kappa\,\frac{xyq\big((4t+2)y+3t-3\big)}{4r^2},\\
+ b&=3+(1-\alpha/2-z)y/r
+     +\kappa\,\frac{y\big((8t^2+4t)y+11t^2+6t-1\big)}{4r^2},\\
+ A&=-\frac{\alpha+\beta y}{r^2}
+     -\kappa\,\frac{(2t^2-t-1)y^2-(t^2+9t+6)y+3-3t^2}{2r^3},\\
+ B&=-\frac{x\eta}{r^2}+\kappa\,\frac{x\big((7t+1)y+15t+9\big)}{2r^3},\\
+ h&=\sigma-\frac{m}{r}+
+       \kappa\left(\frac{q^3}{r^2}-\frac{q(q^2+12t)}{4r}\right).
+\end{align*}
+Our field is
+\begin{equation}\label{eq:field}
+ J=(a+A\omega)\frac P{\sqrt W}
+      +(b+B\omega)\frac{Q\bar P}{W}+h\frac L{4Z}.
+\end{equation}
+This expression is smooth on $W>0$. The coefficients $a,b,h$ are bounded, $A=O(1/r)$, $B=O(1/r^2)$ and $|\omega|\le d\sqrt y+|x|y$. This proves the size estimate in \eqref{eq:J}.
+
+For \eqref{eq:Jasym} use the harmonic leading term at a zero of order $n\ge2$, with $\rho=|\zeta|$. Then $P=nC\zeta^{n-1}+O(\rho^n)$, $Q=2n(n-1)C\zeta^{n-2}+O(\rho^{n-1})$, and
+\[
+ x=O(\rho),\qquad y=\frac{2(n-1)^2}{\rho^2}+O(\rho^{-1}),\qquad
+ \omega=O(\rho^{-1}),\qquad
+ L/Z=(2n-4)/\zeta+O(1).
+\]
+Here the leading term of $Z$ is the squared modulus of the leading term of $Q$, and the remainder can be differentiated by Taylor's theorem. Thus $a+A\omega=O(\rho)$, $b+B\omega=4-\alpha(0)/2-z(0)+O(\rho^2)=\pi+O(\rho^2)$ and $h=\sigma+O(\rho^2)$. Substitution into \eqref{eq:field} gives \eqref{eq:Jasym}.
+
+\subsection{Differentiating the field}
+
+First assume $uP Q\ne0$. Write $R_3=D^3u$ and $w=W^{3/2}\omega$. The identities $\bar D P=-u$, $\bar D Q=-P$ and $\bar D R_3=-Q$ imply
+\begin{align}
+ DW&=2Q\bar P,\quad L=R_3\bar Q+Q\bar P,\quad
+ \Delta Z=|R_3|^2-|P|^2,\label{eq:Z}\\
+ Dw&=L\left(\frac{\bar P^2}{2\bar Q}-u\right)-w\frac{Q\bar P}{|Q|^2}.
+ \label{eq:w}
+\end{align}
+For \eqref{eq:w}, differentiating the numerator in \eqref{eq:jet} gives
+$R_3(\bar P^2/2-u\bar Q)-|P|^2P/2$, and one eliminates $R_3$ by \eqref{eq:Z}. Also $D|Q|^2=R_3\bar Q-Q\bar P$, so $\Re(L\overline{D|Q|^2})=|Q|^2\Delta Z$. In particular
+\[
+  \operatorname{div}\frac{\nabla Z}{|Q|^2}=0,\qquad
+  h\frac{L}{4Z}=F\frac{L}{4|Q|^2},\qquad F=yh/r .
+\]
+
+Positive constant rescaling of $u$ preserves the field. We normalize $W=1$ at the evaluation point, retaining all derivatives of $W$. For a coefficient $f(x,y)$ and an integer $s$ write
+\[
+ f_{[s]}=-\frac{s f+x f_x}{2}-r f_y .
+\]
+In fact the chain rule evaluated at $W=1$ gives
+\[
+ D\big(W^{-s/2} f(x,y)\big)=f_x P+2 f_{[s]}Q\bar P+f_y L.
+\]
+Apply this rule with $(f,s)=(a,1),(b,2),(A,4),(B,5),(F,0)$, where the terms containing $A,B$ are written with $w$ in place of $\omega$. At this point $\Re(Q\bar P^2)=\omega+xy$. The two multipliers of $\bar L$ in the scalar products of $Dw$ with $P,Q\bar P$ follow from
+\[
+ \left(\frac{P^2}{2Q}-x\right)P
+    =\frac{\omega}{y}P-\frac{d}{2y}Q\bar P,\qquad
+ \left(\frac{P^2}{2Q}-x\right)Q\bar P
+    =\frac d2 P-xQ\bar P.
+\]
+The parts of those scalar products independent of $L$ are $-\omega(\omega+xy)/y$ and $-d\omega$, respectively.
+
+Collecting terms, we obtain
+\begin{align}
+ 1+\operatorname{div}J
+ &=G_0+G_1\omega+G_2\omega^2+\frac{F_y}{4y}|L|^2 \notag\\
+ &\quad+\frac1{4y}\Re\Big(\bar L\big((E_0+4\omega U)P
+                   +(E_1+4\omega T)Q\bar P\big)\Big),\label{eq:div}
+\end{align}
+where
+\begin{align*}
+ G_0&=1-xa+d a_x+2xy a_{[1]}+(y-d)b+xy b_x+2yd b_{[2]},\\
+ G_1&=2a_{[1]}+b_x-2x A+d A_x+2xy A_{[4]}\\
+    &\hspace{31mm}+(y-2d)B+xy B_x+2yd B_{[5]},\\
+ G_2&=2A_{[4]}+B_x-A/y,\qquad U=A+yA_y,\qquad T=yB_y,\\
+ E_0&=4y a_y+2yd B+F_x,\qquad E_1=4y b_y-2d A-4xy B+2 F_{[0]} .
+\end{align*}
+For instance, the divergence of $W^{-2}A wP$ contributes
+\[
+ \omega\big(-x A+d A_x+2(\omega+xy)A_{[4]}\big)
+ +\omega A_y\Re(\bar L P)+A\Re(\overline{Dw}P).
+\]
+This gives the $A$ terms in \eqref{eq:div}, including the $-A/y$ in $G_2$.
+
+\subsection{Cancellation and the sign condition}
+
+We record the algebra reducing \eqref{eq:div} to a quadratic form. Put
+\begin{equation}\label{eq:gc}
+ g=2+3z(1+5t)/q+(2-4t)\eta,\qquad c=\alpha+3\kappa(1-t^2)/2.
+\end{equation}
+Use the following polynomials in $y$,
+\begin{align}
+ \mathcal W&=c+\left(\alpha+g-j_0+
+         \kappa\left(\frac{-9t^2+18t-15}{2}-v\right)\right)y\notag\\
+ &\hspace{15mm}+\left(g-j_0+\kappa(3t^2-t-2-2v)\right)y^2,\notag\\
+ \mathcal M&=dc+(2\sigma-2\kappa q^3)y+
+        \left(\sigma+m+\kappa q(t^2+14t+1)/4\right)y^2,\notag\\
+ \mathcal V&=c+\left(2\beta+\kappa(2t^2-9t-9)\right)y\notag\\
+ &\hspace{15mm}+\left(2\beta-\alpha+\kappa(7t^2+6t+3)/2\right)y^2,\notag\\
+ \mathcal T&=xy\left(2\eta-\kappa(19t+13)\right)
+       +xy^2\left(2\eta-\kappa(7t+1)\right).\label{eq:polys}
+\end{align}
+Substitution yields
+\begin{align}
+ G_0=G_1=E_0=E_1&=0,\qquad
+ G_2=\frac j r+\frac{\mathcal W}{y r^3},\label{eq:cancel}\\
+ F_y&=\frac{\mathcal M}{r^4},\qquad
+ U=-\frac{\mathcal V}{r^4},\qquad T=\frac{\mathcal T}{r^4}.\label{eq:res}
+\end{align}
+Here are details for verifying the simplifications. In \eqref{eq:res} one differentiates in $y$ only. For example $r^4 F_y$ is
+\[
+ \sigma r^2+m(y-1)r+
+ \kappa\left(q^3(1-2y)-q(q^2+12t)(1-y)r/4\right),
+\]
+whose constant term is $dc$. To check \eqref{eq:cancel}, use the five coefficients $a,b,A,B,h$ in Section~\ref{sec:coeff}, with $F=yh/r$ and $j=j_0+\kappa v$ as in \eqref{eq:j}. Split off the terms proportional to $\kappa$. The following table gives the two coefficients after multiplication by the indicated denominators. In forming the first column take $t=x^2$, replace $z,\alpha,\beta,\eta$ by their definitions and differentiate rational functions of $x,y,m$ by
+\[
+ \partial_x\big|_{y,m}+
+ \frac{q(1-t-\sigma+m)/d-6dz}{x}\partial_m ,
+\]
+using \eqref{eq:ode}. Thus the entries can also be checked by polynomial arithmetic with $m$ and $\sigma$ as indeterminates.
+\[
+\begin{array}{c|cc}
+ & 1 & \kappa\\ \hline
+ r^4G_0,\ r^4G_1,\ r^4E_0,\ r^4E_1 &0&0\\[1mm]
+ y r^3G_2 &r(\alpha+g y+j_0 y^2)&
+ \begin{aligned}
+ &3(1-t^2)/2+(-9t^2+18t-15)y/2\\
+ &\quad+(3t^2-t-2)y^2+v y^3
+ \end{aligned}
+\end{array}
+\]
+Subtracting $jyr^2$ from the last row gives $\mathcal W$.
+
+For $0\le t\le1$ and $y>0$ the elementary estimates proved in Appendix~\ref{sec:sign} give $j>0$, $\mathcal M>0$, $\mathcal V>0$ and
+\begin{equation}\label{eq:condition}
+ r\mathcal W\mathcal M\ \ge\
+       d\big(\mathcal V+\sqrt y|\mathcal T|\big)^2.
+\end{equation}
+We can now complete the square in the two components of $L$ in \eqref{eq:div}. Since $|P|=\sqrt d$ and $|Q|=\sqrt y$ at our normalized point, we get
+\begin{align*}
+ 1+\operatorname{div}J
+ &\ge \omega^2\left(G_2-\frac{|U P+T Q\bar P|^2}{y F_y}\right)\\
+ &\ge \omega^2\left(\frac{j}{r}+\frac{\mathcal W}{yr^3}
+       -\frac{d(\mathcal V+\sqrt y|\mathcal T|)^2}{yr^4\mathcal M}\right)
+ \ \ge\ \omega^2\,j/r.
+\end{align*}
+The set where $uP Q\ne0$ is dense by analyticity and the equation. The first and last expressions are continuous throughout $W>0$, so this proves Lemma~\ref{lem:field}.
+
+\section{Interior estimates and the global bound}\label{sec:global}
+
+Return to a Dirichlet eigenfunction $f$ on $\Omega$, real and normalized in $L^2(\Omega)$, with eigenvalue $\lambda=\mu^2$, $\mu\ge 1$. Here $D$ acts in the original spatial variables. We first bound the angular derivatives needed in Proposition~\ref{prop:local}.
+
+\begin{lemma}\label{lem:length}
+For each compact $K\subset\Omega$ there is a constant $C_K$, depending also on $\Omega$, such that
+\begin{equation}\label{eq:length}
+ \mathcal H^1(K\cap\{f=0\})+
+ \int_K\big(|\nabla\arg Df|+|\nabla\arg D^2 f|\big)
+ \ \le\ C_K\mu.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every sufficiently small fixed interior ball $B$ with $4B\Subset\Omega$ we have
+\begin{equation}\label{eq:lower}
+  \sup_B|D^a f|\ \ge\ e^{-C_B\mu},\qquad a=0,1,2.
+\end{equation}
+For $a=0$ use the spectral inequality of Apraiz, Escauriaza, Wang and Zhang \cite[(1.4), Theorems 3 and 8]{AEWZ} on the one eigenfunction. Indeed, choosing the spectral cutoff at $2\mu^2$ and the ball radius at most one gives
+\[
+ 1=\|f\|_{L^2(\Omega)}\le C_B e^{C_B\mu}\|f\|_{L^2(B)}
+   \le C_B e^{C_B\mu}|B|^{1/2}\sup_B |f|.
+\]
+We check the boundary assumption. Here piecewise smooth has its usual meaning of regular smooth arcs with one-sided tangents at their endpoints. At every $p\in\partial\Omega$, the chord from $p$ to $q$ along an incident smooth arc becomes tangent to the arc at $q$ as $q\to p$. This follows from the regular one-sided tangents on the smooth pieces and holds on both sides of a corner. Thus $(q-p)\cdot\nu_q=o(|q-p|)$ at regular $q$, with $\nu_q$ the outer unit normal. This gives their lower $C^1$ condition \cite[Definition 3]{AEWZ}, hence local star-shapedness, as required for their spectral inequality. To pass from $a$ to $a+1$ use
+$\bar D D^{a+1} f=-\mu^2 D^a f$.
+The interior gradient estimate for the Helmholtz equation, applied in balls of radius $c_B/\mu$ about points of $\tfrac12 B$, gives
+\[
+ \mu^2 \sup_{\frac12 B}|D^a f|\le C_B\mu \sup_B|D^{a+1} f|.
+\]
+Here one can rescale to a fixed ball since the derivatives satisfy the same equation. Applying the previous lower bound on the smaller ball proves \eqref{eq:lower} by induction.
+
+Near $K$, the restrictions of $f$ and of all real and imaginary parts of $D^a f$, $a\le2$, to lines admit holomorphic extensions in the line parameter on disks of fixed radius, bounded by $e^{C_K\mu}$. Indeed $e^{\mu z} f(X)$ is harmonic in $\Omega\times\mathbb R$ and has interior bounds of this form by the mean value inequality and normalization. Apply the Poisson formula in three-dimensional balls of a fixed small radius about $(X,0)$. For complex displacements of sufficiently small norm the squared distance in the denominator, extended as a sum of squares, differs from the squared radius by less than half that value. The kernel therefore extends holomorphically with a uniform bound. Shrinking the extension radius gives the derivative bounds by Cauchy's formula.
+
+Cover $K$ by finitely many small disks. For each such disk $B_\delta(b)$ choose two auxiliary balls of radius $\delta/4$ about $b+4\delta e_i$ for the two coordinate directions $e_i$. We take $\delta$ small enough for \eqref{eq:lower} there and for the holomorphic disks centered at all auxiliary points to have radius greater than $12\delta$. For any choice of one center in each auxiliary ball, the two directions from the centers to each point of $B_\delta(b)$ make an angle bounded away from $0$ and $\pi$.
+
+Choose a center $a_i$ in each auxiliary ball where $|f(a_i)|\ge e^{-C\mu}$ by \eqref{eq:lower}, increasing $C$ if necessary. Jensen's formula on each line through $a_i$ bounds the number of zeros out to distance $6\delta$ by $C\mu$. Indeed each such zero contributes at least $\log 2$ to the Jensen sum at radius $12\delta$. On the regular zero set, the tangential derivative in absolute value of the polar angle about $a_i$ is
+\[
+ \frac{|n(X)\cdot (X-a_i)|}{|X-a_i|^2},
+\]
+where $n$ is a unit normal to the zero set. The two weights have sum bounded below by a positive constant on the disk by transversality. Integrating the radial counts over angles and applying the one-dimensional coarea formula therefore bounds the length in the disk by $C\mu$. Singular zeros are isolated as in Section~\ref{sec:local}.
+
+For $H_*=Df$ or $D^2 f$ choose centers instead with $|H_*(a_i)|\ge e^{-C\mu}$. Put $\theta_i=\arg H_*(a_i)$. Apply the same calculation to the real wave
+$\Im(e^{-i\theta}H_*)$ for $0\le\theta<\pi$. Its absolute value at $a_i$ is at least $e^{-C\mu}|\sin(\theta_i-\theta)|$. Except for at most two angles modulo $\pi$, the Jensen and coarea estimates bound the length of its zero set in the disk by
+\[
+ C\left(\mu+\sum_{i=1}^2\big|\log|\sin(\theta_i-\theta)|\big|\right).
+\]
+Integration in $\theta$ costs $O(\mu)$. On $\{H_*\ne0\}$ the level set of $\arg H_*$ modulo $\pi$ at $\theta$ is contained in that zero set. Coarea for the angle modulo $\pi$ on an exhaustion away from the zeros now bounds $\int|\nabla\arg H_*|$ on the disk by $C\mu$. Summation gives \eqref{eq:length}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix a compact $K\subset\Omega$. Take $\chi_0\in C_c^\infty(\Omega)$ with $0\le\chi_0\le1$ and $\chi_0=1$ on a neighborhood of $K$. On $G=\mu\Omega$ put $u(X)=f(X/\mu)$ and $\chi(X)=\chi_0(X/\mu)$. By Proposition~\ref{prop:local} and Lemma~\ref{lem:length}, the number $N$ of nodal domains of $f$ contained in $\{\chi_0=1\}$ satisfies
+\[
+   2\pi^2 N\le \mu^2|\Omega|+O_{\chi_0}(\mu).
+\]
+Indeed $|\nabla\chi|$ contributes a factor $\mu^{-1}$, the angular derivatives contribute another $\mu^{-1}$ relative to those for $f$, and area contributes $\mu^2$. The length estimate is used on the fixed support of $\nabla\chi_0$.
+
+Only $O_K(\mu)$ further domains meeting $K$ need be counted. To see this, cover $K$ by interiors of finitely many closed axis-parallel squares $S_j$ so small that the concentric doubles $2S_j$ still lie where $\chi_0=1$. In each $2S_j$ choose a concentric square of scale between $1$ and $2$ whose boundary contains at most $C_j\mu$ zeros of $f$. Such a choice follows by integrating the number of intersections over the scale, using coarea for the maximum norm on the nodal set and \eqref{eq:length}. A domain meeting $K$ and leaving $\{\chi_0=1\}$ crosses at least one chosen boundary on an interval free of zeros. Each such interval lies in a single domain, proving the claim.
+
+Finally every nodal domain $E$ has area at least $\pi j_{0,1}^2/\mu^2$ by Faber--Krahn, where $j_{0,1}$ is the first positive zero of $J_0$. Indeed $f|_E\in H^1_0(E)$ and its Rayleigh quotient is $\mu^2$. For this restriction property, $f$ is continuous up to the boundary with zero boundary values by Dirichlet regularity on Lipschitz domains (the exterior cone condition suffices, by subtracting the continuous Newtonian potential of $\mu^2 f$). Changing sign on $E$ if needed, $(f-\epsilon)_+$ restricted to $E$ has compact support there and converges in $H^1(E)$ to $f|_E$. Testing with the extension by zero gives the quotient. Hence the domains missing $K$ altogether number at most $\mu^2|\Omega\setminus K|/(\pi j_{0,1}^2)$. We obtain
+\[
+ \limsup_{\mu\to\infty}\frac{\nu(f)}{\mu^2}
+ \le \frac{|\Omega|}{2\pi^2}
+       +\frac{|\Omega\setminus K|}{\pi j_{0,1}^2}.
+\]
+Exhaust $\Omega$ by compact sets. Weyl's law gives $\lambda_k/k\to 4\pi/|\Omega|$ with multiplicities, and the estimates hold for every normalized real eigenfunction in each eigenspace. This proves the asserted bound for every basis and ordering in the theorem.
+\end{proof}
+
+\appendix
+\section{Verification of the polynomial inequality}\label{sec:sign}
+
+For the polynomials \eqref{eq:polys} we need, when $0\le t=x^2\le1$ and $y>0$,
+\[
+  j>0,\quad \mathcal M>0,\quad \mathcal V>0,\qquad
+  r\mathcal W\mathcal M\ge d\big(\mathcal V+\sqrt y|\mathcal T|\big)^2 .
+\]
+Recall $q=1+t$, $d=(1-t)/2$, $r=1+y$, $\sigma=4-\pi$ and $\kappa=2/25$. With $m$ given by \eqref{eq:m} in Section~\ref{sec:coeff}, we use $z=m/q$, $\beta=2-z$, $\alpha=(\sigma-m)/d$ and $\eta=(\alpha+3z-2)/t$, with the endpoint limits. Only the bounded variable $|x|$ will be subdivided. All $y>0$ are handled at once by comparing coefficients.
+
+\subsection{Enclosing the scalar functions}
+The functions $z,\alpha$ are increasing and concave, with nonnegative third derivatives. Indeed, under the integral for $m$, if $l=s^2$, then
+\[
+ \left(\frac{(1+t)^2}{1+lt}\right)''
+       =\frac{2(1-l)^2}{(1+lt)^3},\qquad
+ \left(\frac{1+t}{1+lt}\right)'=\frac{1-l}{(1+lt)^2}.
+\]
+Thus $m''\ge0$, $m'''\le0$, $m^{(4)}\ge0$ and $z$ has the asserted signs. For $\alpha$ use $\alpha(t)=2\int_0^1 m'(t+(1-t)s)\,ds$. Likewise $\eta(t)=\int_0^1(\alpha'+3z')(ts)\,ds$ is decreasing and convex.
+
+For clarity, expansion at the two endpoints in \eqref{eq:m} gives
+\[
+ m(t)=2\pi-6+(8\pi-74/3)t+(16\pi-752/15)t^2+O(t^3),
+ \qquad m'(1)=2/3.
+\]
+Consequently, with $m'_0=8\pi-74/3$ and subscripts denoting endpoint values,
+\[
+\begin{array}{c|ccc}
+ f& f_0&f_1&f'_0\\ \hline
+ z&2\pi-6&\sigma/2&m'_0-z_0\\
+ \alpha&20-6\pi&4/3&\alpha_0-2m'_0\\
+ \eta&40/3-4\pi&4/3+3\sigma/2-2&376/5-24\pi
+\end{array}
+\]
+In particular $\eta'_0>-1$. Use the following bounds, from the chord and the tangent at zero for $f=z,\alpha$, and from convexity for $\eta$,
+\begin{align}
+ f_0+t(f_1-f_0)&\le f(t)\le\min(f_1,f_0+t f'_0),\notag\\
+ \max(\eta_1,\eta_0-t)&\le\eta(t)\le\eta_0.\label{eq:enclosures}
+\end{align}
+
+\subsection{A finite calculation}
+
+Write $s=\sqrt y$ and denote the coefficients of $\mathcal V$ by $V_0,V_1,V_2$ in order of increasing powers of $y$. Let $L_1,L_2$ be the coefficients of $y,y^2$ in $\mathcal T$ with $x$ replaced by $|x|$. We verify below that $j$, the coefficients of $y,y^2$ in $\mathcal M$ and all $V_i$ are positive. Since $\mathcal M(0)=d V_0\ge0$, this proves $\mathcal M>0$ for $y>0$. Define
+\begin{align*}
+ R(s)&=V_0+V_1s^2+|L_1|s^3+V_2s^4+|L_2|s^5,\\
+ \sum_{i=0}^{10} b_i s^i&=(1+s^2)\mathcal W(s^2)\mathcal M(s^2)-d R(s)^2 ,
+\end{align*}
+holding $t$ fixed. The first two coefficients $b_0,b_1$ vanish identically and each odd coefficient is nonpositive. Set $b_{11}=0$. By $2s^{2i+1}\le s^{2i}+s^{2i+2}$ the polynomial is bounded below by
+\[
+ \sum_{i=1}^5 C_i s^{2i},\qquad
+ C_i=b_{2i}+\tfrac12 b_{2i-1}+\tfrac12 b_{2i+1}.
+\]
+Since $R(s)\ge\mathcal V(y)+\sqrt y|\mathcal T(y)|$, it suffices to check $C_i\ge0$.
+
+Here is the entire interval calculation. All endpoints are rational. Use $[3.14159,3.14160]$ for $\pi$, for instance by the alternating series through the power $11$ with the next term as error in $\pi=16\arctan(1/5)-4\arctan(1/239)$. Use interval addition, negation, the minimum and maximum of the four endpoint products for multiplication, and multiplication by the reciprocal interval for division by a positive interval. For an absolute value take $[0,\max(|a|,|b|)]$ on $[a,b]$.
+\begin{enumerate}
+\item For $h=0,\ldots,31$ take $|x|\in[h/32,(h+1)/32]$ and square to obtain $t$. Evaluate the endpoint table and \eqref{eq:enclosures}, taking the lower endpoint on the left and the upper endpoint on the right. Use $m=qz$.
+\item Evaluate \eqref{eq:j}, \eqref{eq:gc} and \eqref{eq:polys} as written, with the interval for $|x|$ in the two $L_i$. The lower endpoints for $j$, the two nonconstant coefficients of $\mathcal M$ and the three coefficients of $\mathcal V$ are all strictly positive. In this order, taking each minimum over the $32$ intervals, multiplying by $10^6$ and rounding down gives
+\[
+ 3000709,\quad 436800,\quad 1161580,\quad 1270399,\quad 1842508,\quad 2267660.
+\]
+\item Form the $b_i$ by polynomial multiplication (convolution of the coefficient lists), using the exact zeros $b_0=b_1=b_{11}=0$. For each $C_i$ take the minimum lower endpoint over the $32$ intervals, multiply by $10^6$ and round down. The integers obtained in order are
+\[
+ \begin{array}{c|rrrrr}
+ i&1&2&3&4&5\\ \hline
+ &276305&442908&465296&279102&347197 .
+ \end{array}
+\]
+\end{enumerate}
+The accompanying file \texttt{check.py} reproduces the calculation with Python's standard library. These bounds prove \eqref{eq:condition} for the full parameter range.
+
+\begin{thebibliography}{9}
+
+\bibitem{AEWZ}
+J.~Apraiz, L.~Escauriaza, G.~Wang and C.~Zhang,
+Observability inequalities and measurable sets,
+\emph{J. Eur. Math. Soc.} \textbf{16} (2014), 2433--2475.
+Numbering as in \href{https://arxiv.org/abs/1202.4876v5}{arXiv:1202.4876v5}.
+
+\bibitem{Bobkov}
+V.~Bobkov,
+\href{https://ems.press/content/serial-article-files/26416}{On exact Pleijel's constant for some domains},
+\emph{Doc. Math.} \textbf{23} (2018), 799--813.
+
+\bibitem{Bourgain}
+J.~Bourgain,
+On Pleijel's nodal domain theorem,
+\href{https://arxiv.org/abs/1308.4422}{arXiv:1308.4422} (2013).
+
+\bibitem{Jung}
+J.~Jung,
+Bounding the number of nodal domains of eigenfunctions without singular points on the square,
+\href{https://arxiv.org/abs/1712.09457v3}{arXiv:1712.09457v3} (2018).
+
+\bibitem{Pol}
+I.~Polterovich,
+\href{https://arxiv.org/abs/0805.1553}{Pleijel's nodal domain theorem for free membranes},
+\emph{Proc. Amer. Math. Soc.} \textbf{137} (2009), 1021--1024. Remark numbering as in the linked preprint.
+
+\bibitem{Steinerberger}
+S.~Steinerberger,
+\href{https://doi.org/10.1007/s00023-013-0310-4}{A geometric uncertainty principle with an application to Pleijel's estimate},
+\emph{Ann. Henri Poincar\'e} \textbf{15} (2014), 2299--2319.
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the proposed proof, explored alternative arguments, searched the literature, performed symbolic and rational checks, and wrote the manuscript and verification code. Additional AI assistants explored special cases and checked intermediate calculations. Two AI reviewers read the draft for clarity and challenged the proof and references, respectively. Codex revised the paper after those reviews. The proof awaits independent mathematical review.
+
+\end{document}

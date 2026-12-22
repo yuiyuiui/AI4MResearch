@@ -1,0 +1,139 @@
+\subsection{Linear substitution and metric costs for the pentagon}\label{sec:adj5cert_proof}
+
+Use the complete signed mass comparison of Section~\ref{sec:adj5_method}. Divide \eqref{eq:122} by $h^5 E$ and count errors as positive losses.
+
+\subsubsection{Inputs and conventions}
+
+Let $n=5$, $h=1/n$, $r=e^{-ht}$, $z=e^{-t}$ for $t>0$. Use \eqref{eq:41}–\eqref{eq:44} in Section~\ref{sec:PHASE} and \eqref{eq:49} in Section~\ref{sec:TRANSPORT}. Put
+\begin{equation*}
+\fitmath{D=|1-ze^{i\beta}|^2,\quad W_R=D^{-2h},\quad \omega=(1-z^2)/D,\qquad
+ \Pi u=u-\int_0^{2\pi}u\,d\beta/(2\pi).}
+\end{equation*}
+$D$ here differs from the diagonal energy fraction. Assume $E>0$ and
+\begin{equation*}
+\fitmath{N=\|R^0_t\|^2\le E\min(a\tanh t,b),\quad
+ \int m^2\Gamma^2 dt\le E\gamma^2,\qquad
+ j^2=\max(a/.052,b/.033).}
+\end{equation*}
+The nonnegative coefficients a and $b$ can be minimized separately across valid rows of \eqref{eq:218}, \eqref{eq:221}, by taking the minimum of the corresponding functions. If $j=0$ the conclusions follow directly from \eqref{eq:49}. Here $m=rU/h$, $U$ is the energy-unit disk ground, and $\Gamma^2=2\overline{p^2}$ with $p$ the real log error as in Section~\ref{sec:adj5_method}. Overbars denote averaging in the physical angle except where indicated. All angular norms below use $d\beta/(2\pi)$.
+
+Let $A_0,A_1$ be the energy-unit regular ground and dipole after carrier removal and $T_i$ their trials from \texttt{five18.json}, normalized to unit energy before removing the carrier. Orient the trials by positive overlap, which leaves their squares and metric unchanged. Use
+\begin{equation*}
+\fitmath{q=L_R/M_R\le .396,\quad M\le .1738,\quad
+ \varepsilon_0=.000105124,\quad\varepsilon_1=.000380561 .}
+\end{equation*}
+The first two inequalities follow from \texttt{five18\_\allowbreak{}norm2.py} and \eqref{eq:222} with $A_{\rm disk}\le1/5.78318$. The energy errors are inputs from the same regular check using \texttt{five18\_\allowbreak{}regular.py} at parameters 2400 and 320 in \texttt{hessian\_\allowbreak{}check.py}. For $\Delta_i=A_i-T_i$ this gives
+\begin{equation*}
+\fitmath{\int\sum_{\ell\in\mathbb Z}
+ (|\Delta_{i,\ell}'|^2+(\ell+ih)^2|\Delta_{i,\ell}|^2)dt\le h\varepsilon_i^2 .}\tag{L1}\label{eq:L1}
+\end{equation*}
+Here $ih$ means sector number i times $h$. Indeed the disk energy has factor $n$ on this cylinder and the original angular frequency is $5\ell+i$. All coefficients have trace zero at $t=0$. Use also
+\begin{equation*}
+\fitmath{|(A_i)_0|/U\le C=1+3h^3,\qquad
+ \|A_i^\circ\|_\infty/U\le H_i=(6\cdot1.845,15\cdot2.123)_i h^3}
+\end{equation*}
+by \texttt{five18\_\allowbreak{}radial.py}, $0\le V/U\le1$ and \eqref{eq:219} in Section~\ref{sec:FIVEGREEN}. The superscript circle means $\Pi$. Only the optional sharper substitution uses \eqref{eq:220}.
+
+\subsubsection{Metric}
+
+Write $\Lambda^2=(J-1)^2+K^2$ as in \eqref{eq:44}. For any profile $F$ with finite right side, \eqref{eq:49} gives
+\begin{equation*}
+\fitmath{\mathcal D(F)=\frac1E\int\overline{\Lambda^2|\widehat{F_\beta}|^2}\,dt
+ =4\int\frac{N}{E(1-z^2)}\|\sqrt D F_\beta\|^2\,dt .}
+\end{equation*}
+By \eqref{eq:44}, using the derivative of the complex dipole profile, the exact cost is
+\begin{equation*}
+\fitmath{\frac{qM}{h^5 E}(\epsilon_g-\epsilon_f)
+ =qMn^6[\mathcal D(A_1)-\mathcal D(A_0)] .}
+\end{equation*}
+Since $N/[E(1-z^2)]\le a/(1+z^2)$, $D/(1+z^2)\le2$ and $|\ell|\le|\ell+ih|/(1-ih)$, \eqref{eq:L1} gives
+\begin{equation*}
+\fitmath{\mathcal D(\Delta_i)\le d_i=8ah\varepsilon_i^2/(1-ih)^2.}
+\end{equation*}
+Retain the two signed trial squares together, drop the negative ground error square and bound each mixed term by $s_i\mathcal D(T_i)+d_i/s_i$, with $s_0=.0125$, $s_1=.0185$.
+
+For the real trial coefficients put $p_{i,\ell}=\ell T_{i,\ell}$ and $x=r^2$. The identity
+\begin{equation*}
+\fitmath{xP_i(x)=\|\sqrt D(T_i)_\beta\|^2=
+ (1+x^5)\sum_\ell p_{i,\ell}^2-2r^5\sum_\ell p_{i,\ell}p_{i,\ell+1}}
+\end{equation*}
+defines nonnegative polynomials $P_i$ on the unit interval. The cross term comes from multiplying by the first cosine. Each nonzero summand has even positive powers of $r$ after the displayed factors. Both sums use the full finite trial with zero extension. The weight $N/E$ is common to both trials. Take the positive part of their difference and use $dt=-5dx/(2x)$. The resulting upper bound on $\mathcal D(A_1)-\mathcal D(A_0)$ is
+\begin{equation*}
+\fitmath{d_1+d_1/s_1+d_0/s_0+
+ 10\int_0^1\min\left(\frac a{1+x^5},\frac b{1-x^5}\right)
+ [(P_1-P_0)_++s_0 P_0+s_1P_1]\,dx .}\tag{L2}\label{eq:L2}
+\end{equation*}
+There is no infinite tail to truncate. The code \texttt{adj5cert\_\allowbreak{}metric.py} uses $b/(1-x^5)$ up to $x=k/128$ and $a/(1+x^5)$ above. On 4096 equal cells it translates the polynomials to a nearby multiple of $1/64$, evaluates on the entire cell and takes the larger endpoint of each reciprocal weight. Direct evaluation of the original Fourier polynomials at six radii checks the algebra. Each printed cutoff gives a valid cost linear in $a/.052,b/.033$. With $k=95$,
+\begin{equation*}
+\fitmath{\frac{qM}{h^5 E}(\epsilon_g-\epsilon_f)
+ \le .00839\,a/.052+.04722\,b/.033\le .05561\,j^2 .}\tag{L3}\label{eq:L3}
+\end{equation*}
+The scalar upper bound on $qM$ multiplies a nonnegative expression.
+
+\subsubsection{Full linear substitution}
+
+In this section and the linear check one may replace the normalized complex trial $T_0$ by $\Re T_0$ without a second normalization. Indeed $A_0$ is real. Real projection contracts the disk energy error for the ground and commutes with angular averaging. On angular coefficients it replaces a sequence $u_\ell$ by $(u_\ell+\overline{u_{-\ell}})/2$, with conjugation in this formula. It contracts the sum of absolute values on the nonzero frequencies and the pointwise modulus, and it preserves the cutoff. Thus \eqref{eq:L1}, the estimate from \eqref{eq:220}, and all absolute bounds obtained below from the original complex coefficients still apply. This option is independent of the choice to use the original complex trial in the separate metric estimate.
+
+Put
+\begin{equation*}
+\fitmath{F_i=(|A_i|^2-|T_i|^2)/U,\qquad
+ \Phi-\Phi_a=\frac{r}{h^4 R_*}\Pi[W_R(F_1-qF_0)],\quad R_*=2(.847)(14.69).}
+\end{equation*}
+Use the exact $q$ in both profiles. A rounded pilot value of $q$ would need a separate error if used in a fixed test. The mean of $W_R Z_A$ disappears by $\bar p=0$. The mean of $Z_A$ stays inside $W_R Z_A$ before centering. Write $I-I_a=\int m\overline{p(\widehat{\Phi-\Phi_a})}\,dt$ as in \eqref{eq:P1}. By \eqref{eq:42} the pairing is unchanged on inserting $1-J$. Cauchy in the physical angle, $\overline{p^2}=\Gamma^2/2$, Cauchy in $t$ and \eqref{eq:49} now give
+\begin{equation*}
+\fitmath{\frac{2 h^2 R_*}{E}|I-I_a|
+ \le \sqrt2\, n^2 j\gamma
+ \sum_{i=0}^1 q^{1-i}
+ \left[\int w \|\sqrt D\,\Pi(W_R F_i)\|^2dt\right]^{1/2},\quad
+ w=4r^2\min\left(\frac{.052}{1+z^2},\frac{.033}{1-z^2}\right).}\tag{L4}\label{eq:L4}
+\end{equation*}
+The left side is the physical linear error, since \eqref{eq:P1} uses units of $\sqrt2h^2R_*$ and I has coefficient $\sqrt2/E$. One may first work on compact radial intervals. The estimates below give integrable majorants for passage to the entire cylinder.
+
+\paragraph{Weighted centering}
+
+Put
+\begin{equation*}
+\fitmath{K=(1+z)^{1/5}\sqrt{\frac{1+z^2}{1-z^2}},\qquad
+ H=\|\sqrt D\,\Pi W_R\|\le K.}
+\end{equation*}
+For every angular $f$ one has $\|\sqrt D\,\Pi(W_R f)\|\le K\|f\|$. Indeed $\sqrt D\,\Pi D^{-1/2}$ is the projection $u\mapsto u-\sqrt D\langle u,D^{-1/2}\rangle$ for the inner product linear in the first argument. Resolve $u$ into its component along $\sqrt D$ and an orthogonal vector $v$. The squared output norm is
+\begin{equation*}
+\fitmath{\|v\|^2+\|\sqrt D\|^2|\langle v,D^{-1/2}\rangle|^2
+ \le\|\sqrt D\|^2\|D^{-1/2}\|^2\|v\|^2}
+\end{equation*}
+by subtracting the component of $D^{-1/2}$ along $\sqrt D$. The product of the squared norms is $(1+z^2)/(1-z^2)$ by geometric summation, and $\sqrt D W_R\le(1+z)^{1/5}$.
+
+For the mean error use $B_s=\int D^{-s}d\beta/(2\pi)$. As $1-4h=h$ and $1-2h=3h$ at five sides,
+\begin{equation*}
+\fitmath{H^2=B_{-h}-2B_{2h}B_{-3h}+(1+z^2)B_{2h}^2 .}
+\end{equation*}
+At fixed $0<z<1$ multiplication of absolutely convergent binomial series gives $B_s=\sum_{k\ge0}[(s)_k/k!]^2z^{2k}$. The squared coefficients decrease for the three $s$ above. Enclose $B_{2h}$ through $k=7$ plus the interval from zero to $[(2h)_8/8!]^2z^{16}/(1-z^2)$. Use the upper series bound for $B_{-h}$ and the lower for $B_{-3h}$.
+
+\paragraph{Shifted energy}
+
+Write $X_i=|(\Delta_i)_0|$, $Y_i=\|\Delta_i^\circ\|$. Let $a_i(t),b_i(t)$ bound $|(A_i+T_i)_0|/U$ and $\|(A_i+T_i)^\circ\|_\infty/U$. These local envelopes differ from the phase coefficients. Expanding $F_i=\Re(\Delta_i\overline{A_i+T_i})/U$, with conjugation here, gives
+\begin{equation*}
+\fitmath{\|\sqrt D\,\Pi(W_R F_i)\|
+ \le (a_i H+b_i K)X_i+(a_i+b_i) K Y_i .}
+\end{equation*}
+Only the product of the two means uses $H$. By the zero trace in \eqref{eq:L1}, $X_i\le\varepsilon_i\sqrt{ht}$. Since $U\ge (1-r^2)/\sqrt2$ as in Section~\ref{sec:adj6_refined}, it suffices to take
+\begin{equation*}
+\fitmath{e_i=\sqrt2\,\varepsilon_i/(1-r^2),\qquad
+ a_i=2C+e_i\sqrt{ht},\qquad b_i=S_i+H_i,\qquad
+ S_i=\frac{\sqrt2}{1-r^2}\sum_{\ell\ne0}|T_{i,\ell}|.}
+\end{equation*}
+The trial polynomial at each angular frequency contains the factor $1-r^2$ exactly by its defining formula. The code divides by this factor by coefficient summation after taking out $r^{|5\ell+i|}$. With \eqref{eq:220} at cutoff 512, one may replace $b_i$ by the smaller of the displayed bound and $2S_i+1.35e_i+.0004$. Both rounded constants are checked in the script.
+
+For each zero-trace coefficient $u$ with shifted absolute frequency at least $k\ge0$ and $0<c<1$, put $D_{k,c}=c(1-c)+2ckt$. Then
+\begin{equation*}
+\fitmath{\int(|u'|^2+k^2|u|^2)dt\ge\int D_{k,c}|u|^2/t^2\,dt}
+\end{equation*}
+by expanding the square of $u'-(c/t-k)u$. On $[\delta,R]$ the additional term on the right is $[(c/t-k)|u|^2]_\delta^R$. The lower endpoint vanishes by $|u(\delta)|^2/\delta\le\int_0^\delta|u'|^2$. At $k>0$ take a sequence of upper endpoints with $u(R)\to0$ by square integrability. At $k=0$ the upper term is nonnegative. Use $D_m=D_{ih,c_i}$, $(c_0,c_1)=(.5,.65)$ for the mean, and $D_h=D_{1-ih,.95}$ for all other modes. By Cauchy on the two components and \eqref{eq:L1},
+\begin{equation*}
+\fitmath{\int w\|\sqrt D\,\Pi(W_R F_i)\|^2dt\le h\varepsilon_i^2 L_i^2,\qquad
+ L_i^2\ge\sup_{t>0} wt^2\left[
+ \frac{(a_i H+b_i K)^2}{D_m}+\frac{(a_i+b_i)^2 K^2}{D_h}\right] .}\tag{L5}\label{eq:L5}
+\end{equation*}
+Near the endpoints one can use the entire field together with $C_i=C+H_i+\sqrt2\,s_i^*$ bounding $|A_i+T_i|/U$, where $s_i^*$ is the Jacobi bound on $|T_i|/(1-r^2)$ in \texttt{disk\_\allowbreak{}forms.py}. In these ranges replace the expression inside the supremum by $wt^2 K^2 C_i^2/\min(D_m,D_h)$.
+
+The program \texttt{adj5cert\_\allowbreak{}linear.py} uses spacing $1/512$ through 24. In the first cell use $\coth t\le1+1/t$ and $w\le4(.052)$, so $wt^2K^2\le 4(.052)t(1+t)2^{2h}$. For $t\ge24$ use $w\le4(.052)r^2$, and take $t^2r^2$, $K$ and the inverse denominators at 24 since all decrease there. Elsewhere use endpoint maxima of individual monotone factors and interval evaluation for $H$ and trial polynomials on each whole cell. Polynomial translations use a nearby multiple of $1/32$ chosen for accuracy only. The resulting quantity in \eqref{eq:L4} is bounded by $\sqrt2 n^{3/2}j\gamma\sum q^{1-i}\varepsilon_i L_i$. Its coefficient is below .006022 with \eqref{eq:219} and .005523 with \eqref{eq:220}.

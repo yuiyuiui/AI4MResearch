@@ -1,0 +1,42 @@
+\subsection{Conditional angular estimate at seven sides}\label{sec:adj7_base}
+
+Use $n=7$, $h=1/7$, $q=L_R/M_R<.3945$, $R_*=2(.847)(14.69)$ and the quantities $P,R,R^0,\Phi,I,\Gamma,E$ of Section~\ref{sec:ADJOINT9}. Assume distinct prevertices, positive normalized turns, vanishing first moment and $E>0$. Use the regular trial and isolation inputs of Section~\ref{sec:SEVENTH} with \texttt{seventh.json} in \eqref{eq:140}. Assume
+\begin{equation*}
+\fitmath{\|R^0\|^2/E\le j^2\nu(t),\qquad
+ \nu(t)=\min\{.0675t,.050,.54\tanh(t/2)/4,.27\tanh t/4\},
+ \qquad \int\Gamma^2d\mu\le\gamma^2 E ,}
+\end{equation*}
+with $0\le j\le1$ and $\gamma=.33j+\sqrt{1+(.33j)^2}$ or another proved upper bound on $\|\Gamma\|_\mu/\sqrt E$. Write $X_k=E_k/E$ for $2\le k\le5$ and $X_D=E_D/E$, $X_O=E_O/E$ from \eqref{eq:32}, with sum one.
+
+\subsubsection{Signed and absolute bounds}
+
+Adopt the proof of \eqref{eq:A} from Section~\ref{sec:ADJOINT9} through \eqref{eq:C}. Change the free test in \eqref{eq:176} and the two multipliers to
+\begin{equation*}
+\fitmath{\psi=-.249\sqrt2 h t^3(1+t)e^{-(1+3h)t},\qquad
+ w=.668,\qquad c=1.197\tau^{3.151}/(1+(\tau/3.46)^2)^{1.033},
+ \quad \tau=\min(t,10).}
+\end{equation*}
+Use the definitions $D,F,Z,\sigma,K_\mu$ of that proof. As in Section~\ref{sec:adj9_eight}, integrate $F$ against $p_k$ separately for $2\le k\le5$. At seven this exhausts the harmonic sum, since $m_1=0$. Let $Z_0=\sinh(2ht)/(2h\sinh^2t)$, $x=\sinh^2(ht)$. The remainder $S_{\rm rem}=(D_t+O_t)/E$ divided by $Z_0$ is a nonnegative linear combination of the constant and $x/(x+\zeta)$ with $0<\zeta\le1$. Since $p_5=4hxZ_0$, the ratios to $Z_0$ and $p_5$ are respectively nondecreasing and nonincreasing. Apply the two integral checks of \eqref{eq:D} with left weight $Z_0$, right weight $p_5$ and split at 5. The enclosing ratios on the left and right exceed $.35034$ and $.35678$. For $k=2,3,4,5$ the enclosing ratios $-\int Fp_k/\int K_\mu p_k$ exceed $.35485,.42769,.46525,.48263$, respectively. These checks use $K_\mu p_k\le (16n^3/5)t e^{-2kht}/(1-e^{-64})^2$ for $t\ge32$, and the left endpoint ratios $p_k(l)/Z(l)$ and $Z_0(l)/Z(l)$ from Section~\ref{sec:adj9_eight}, $l=1/64$.
+
+Two small-time details matter here. First, $e_0=1/2-4h=-1/14$ is negative. For $t\le l$, the upper bound $.81t$ on $|d|+|y|$ follows from
+\begin{equation*}
+\fitmath{.249[3+4l+(1+3h)l(1+l)+l(1+l)]<.81 .}
+\end{equation*}
+The bounds from Section~\ref{sec:ADJOINT9} on the integrals of $D,F_+ Z$ and $\nu\xi$ use only the positive powers $2+2e_0=3-8h=13/7$, $k_c-1+e_0>0$ and $2k_c-4>0$, where $k_c=3.151$. The powers $k_c-2-e_0$ and $1-e_0$ in the constant $v_0$ there are also positive. Second, $8h>1$, so the squared weight need not satisfy the earlier concavity bound. Instead
+\begin{equation*}
+\fitmath{W_R\le (1+1/t)^{4h}\le1+4h/t,\qquad
+ \|rW_R f\|\le\|f\|+8h\|f_t\|
+ \le\sqrt{(1-ih)^{-2}+64h^2}\sqrt{D_f^2+\|f_t\|^2}.}
+\end{equation*}
+Here $f$ is a zero-trace periodic error of zero angular mean after removal of its carrier in class $i=0,1$, $D_f$ its shifted angular derivative norm. This uses $1/(1-e^{-t})\le1+1/t$, $4h\le1$, the one-dimensional Hardy inequality and the first nonzero shifted frequency. The trial error coefficient of \eqref{eq:A} therefore retains its formula with $.54$ replacing $.432$.
+
+Run \texttt{python3 -B adj7\_base.py} in the one-thread environment in the computation protocol. The program imports \texttt{seventh\_\allowbreak{}regular.py} for regular data, uses 2400 terms with 320-bit Arb enclosures, 18 pairs in each trial and mesh width $1/2048$. The printed bounds in \texttt{adj7\_\allowbreak{}base.py} give $\int D<.01635$, $\epsilon<.00583$ and $\sqrt{\int\nu\xi}+\epsilon<.2033$.
+
+\textbf{Result.} Under the stated regular and phase assumptions, with the energy fractions $X_i$ defined above,
+\begin{equation*}
+\fitmath{\sqrt2 |I|/E\le.2033 j\gamma,\qquad
+ -\sqrt2 I/E\le .334+
+ \frac{.01635j^2-.3503-.0045X_2-.0773X_3-.1149X_4-.1323X_5}{1.336}
+ +.00583j\gamma .}
+\end{equation*}
+Use the smaller bound next to $R_*$ in \eqref{eq:179}. This proves the indicated conditional estimates on the angular term only. It does not supply the phase bounds or a final spectral comparison.

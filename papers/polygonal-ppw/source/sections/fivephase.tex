@@ -1,0 +1,57 @@
+\subsection{A five-node phase bound by weighted moment duality}\label{sec:FIVEPHASE}
+
+Let five distinct cyclically ordered prevertices have positive masses $a_j/5$ summing to one with vanishing first moment. Use $E,E_D,E_O$ from Section~\ref{sec:FROBENIUS} with $n=5$, $S=5E$, $v=E_O/(E_D+E_O)$ (zero if the denominator is zero). Assume minimum gap at least $.45$ in units of $T=2\pi/5$. Then
+\begin{equation*}
+\fitmath{\|R^0_t\|^2\le E\min(\alpha\tanh t,\beta),\qquad t>0 .}\tag{218}\label{eq:218}
+\end{equation*}
+Any row of this table satisfying its two input bounds is available. The columns other than the node count use thousandths.
+
+
+\begin{center}
+\small\fittable{\begin{tabular}{@{}lllll@{}}
+\toprule
+$1000S$ at most & $1000v$ at most & $1000\alpha$ & $1000\beta$ & nodes \\\midrule
+3900 & 1000 & 52 & 33 & 14607 \\
+3000 & 1000 & 44 & 29 & 15681 \\
+2000 & 1000 & 34 & 25 & 18939 \\
+1250 & 1000 & 30 & 23 & 22239 \\
+750 & 1000 & 27 & 22 & 25069 \\
+400 & 1000 & 26 & 21 & 31717 \\
+3900 & 500 & 40 & 29 & 18659 \\
+3900 & 400 & 34 & 25 & 18801 \\
+3900 & 300 & 31 & 23 & 16087 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+Here are the details relative to the proof and the integer accounting in Section~\ref{sec:phase6geo_proof}. In the spectral decomposition use
+\begin{equation*}
+\fitmath{S\ge D+O+\sum_{k=2}^3\frac{P_k}5|\sum_j a_j e^{ik\theta_j}|^2,
+ \qquad D=5E_D\ge A\sum_j(a_j-1)^2,\qquad
+ O=5E_O\ge\sum_{i,j}a_i a_j F(s_{ij})}
+\end{equation*}
+with each unordered pair once, $A=5.88$, $P_2=36$, $P_3=4.16$. These follow from the same 32 diagonal differences, four-exponential estimate for $p_k$, and mesh $1/1024$ through 12 in the integral for $I_0$. Explicitly use $K(s)=16\int_0^s(s-t)25 U(t/5)^2 e^{-2t/5}dt$, $X=\sinh^2(t/5)$, kernel $5\sinh(2t/5)/(4\sinh^2t)$, and $d(s)=\sin^2(Ts/2)$, so $F(s)=2\sin^2(\pi s) I_0(d(s))/(25 d(s))$. The total lower step mass is below seven. The computation uses Arb at 192 bits.
+
+Write $\theta_i=T(i+u_i)$ after cyclic relabelling and rotation with $u_0=0$ and $0\le u_i\le4$. Indeed each step drops at most $.55$. Use oriented pairs $i\to i+k$ modulo five, $k=1,2$. Their arcs are $s=k+u_{i+k}-u_i$ and belong to $[kg_*,5-(5-k)g_*]$, $g_*=921/2048<.45$. For $z=e^{-2t/5}$, $d_k=d(k)$ and $J_y=(1-z)^2+4zy$, put
+\begin{equation*}
+\fitmath{B=d'_k(s-k)-d(s)+d_k,\quad C=(d(s)-d_k)^2,\qquad
+ G_k=\frac{4z}{5J_{d_k}^2}
+ \max\left\{\frac{(1+z)(1+z^5)}{\alpha(1+z+z^2+z^3+z^4)},\frac{1-z^2}{\beta}\right\}.}
+\end{equation*}
+Then $5\|R^0_t\|^2/\min(\alpha\tanh t,\beta)$ is the sum over the ten pairs of $G_k(B+4z C/J_{d(s)})$. This follows by the same Poisson identity, subtracting the constant and linear terms at the two regular lags. The $1/2048$ cells and sixteen groups are unchanged. The derivative bounds for interpolation are 2000 and 750 as before, now checked with $d_*=d(7/16)$, denominator $25/2$ in place of 18, and $2n\beta\ge10(.021)$ in the second bound. The lower and upper endpoints of $d_k$ must both be retained because these knots are irrational.
+
+In the central box take $h_0=1/128$, $w_i=u_i-\bar u$, $x_i=a_i-1$. Both real Fourier classes $k=1,2$ have dimension two. For pair coefficients $b_1,b_2$ the eigenvalues of the displacement quadratic are
+\begin{equation*}
+\fitmath{(c b_1+d b_2,\ d b_1+c b_2),\quad c=(5-\sqrt5)/2,\quad d=(5+\sqrt5)/2.}
+\end{equation*}
+Use the Taylor bounds of Section~\ref{sec:phase6geo_proof} at $\alpha=.026,\beta=.021$. For the phase take these eigenvalues on each $z$ cell first, then take the two maxima $B_j$. Use the analytic lower bounds on $F/(s-k)^2$ (exceeding $5.9918,1.3849$), giving eigenvalues $F_j$. Failure implies $\|x\|^2\le \max B_j\,(5h_0^2/4)/A=:\xi$. By the pair product bound $a_i a_j\ge(1-\sqrt{3\xi/10})^2>.97$. Hence the energy left for $A\|x\|^2$ and the second moment is below the quadratic with eigenvalues $q_j=B_j-.97F_j$, respectively at most $7.610,21.820$. In particular $\|x\|\le f\|w\|$, $f=\sqrt{\max q_j/A}$. The same centered Fourier remainder and Cauchy bound as for six points, with both multiplicities two and $M_1=0$, give lower eigenvalues
+\begin{equation*}
+\fitmath{(T-\epsilon)^2 A,\qquad (T-\epsilon)^2\,4/(1/A+2/P_2),
+ \quad \epsilon=\frac{h_0}2\sqrt{\sum_{j=1}^2 2(jTf+(jT)^2)^2}.}
+\end{equation*}
+The two lower bounds exceed $8.342,25.154$ respectively. The zero-displacement case follows directly.
+
+For the remaining boxes use the proof under “Affine bounds on an angular box” and “A dual bound uniform in all six weights” in Section~\ref{sec:phase6geo_proof}, with five weights, ten pairs, and moments one through three. The interpolation coefficient in the dual is $16/40>T^2/4$. In the moment cost use $5\sum_{k=2}^3|y_k|^2/P_k$, i.e. the scaled numerator 1000 in place of 1200. The factor six distributing the edge radii is unchanged, since it is a common denominator for the width ratios. The first and second raw sums are bounded by 2 and 2.62. Indeed $\|x\|^2\le4/A$ gives the first bound by Cauchy, and adding $\sqrt{20/P_2}$ gives the second. For the midpoint error use $T<1.257$. The test of $d,\cos,\sin$ rounding now runs inside the table generator, with exact quarter-turn values. The other directed rounding, positivity, subdivision and sign checks are as in that proof. In particular every accepted box uses a fully integer verification of any floating proposal.
+
+The finite tests use \texttt{five\_\allowbreak{}phase\_\allowbreak{}table.py} and \texttt{five\_\allowbreak{}phase\_\allowbreak{}exact.cpp}, including the comparison against the integer table \texttt{five\_\allowbreak{}phase\_\allowbreak{}data.dat}.

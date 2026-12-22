@@ -1,0 +1,114 @@
+\section{A dispersive band and the two axial traces}\label{sec:spectrum}
+
+The linearized vertical equation in a flat patch is projected advection. On the ordinary infinite mesh let $M,K$ denote the cell mass and stiffness, omitting the common factor $\alpha$, and $\Pi$ the $L^2$ projection to the continuous quadratic space. Thus
+\[
+ L=M^{-1}K,\quad D_x=\Pi\partial_x,\quad D_y=\Pi\partial_y,\quad D=D_y.
+\]
+The stiffness uses $\partial_x,\alpha^{-1}\partial_y$, and $D_i$ are skew in mass. The eigenvectors of $D$ determine both the axial traces and the sign of a term in the energy for a perturbation of the wave. We need all these properties on the same open set of frequencies.
+
+\subsection{The spectral conditions}
+Use the inverse Fourier convention $(2\pi)^{-2}\int e^{i m\cdot q}\widehat f(q)\,dq$, $m\in\mathbb Z^2$, $q\in[-\pi,\pi]^2$, with twelve components per cell. The simultaneous use of $m$ for an integer cell index here and the surface normal in the nodal equations is distinguished by the argument. Denote the mass and stiffness symbols by $M(q),K(q)$ and write $X(q),Y(q)$ for the symbols of $-i M D_x,-i M D_y$. They are Hermitian. Write $\lambda(q,s)$ for the sixth increasing generalized eigenvalue, counting from one, of
+\[
+ Y(q)+(1/2-s)X(q)\quad\text{relative to } M(q),\qquad 0\le s\le1/2 .
+\]
+In the final direction use $\lambda(q)=\lambda(q,1/2)$ and write $\lambda_k(q)$ for all twelve eigenvalues. For $s=0$ the direction is $v_0$. Let
+\[
+ q^0=2(\arctan(-53/61),\arctan(-71/63)).
+\]
+
+\begin{lemma}\label{lem:spectrum}
+In an open neighborhood of $q^0$ the following assertions hold.
+\begin{enumerate}
+\item At $s=1/2$ all eigenvalues are simple, $\partial_1\lambda+\partial_2\lambda/2>1/3000$, $-10^{-4}<\det\lambda''<-10^{-6}$, and $\nabla\lambda_k$ is nonparallel to $\nabla\lambda$ for $k\ne6$. For mass unit vectors $v_k$ on these lines the ratios
+\[
+ d_k(q)=\frac{(v_k,[L,D_x]v_6)_M}{(v_k,D_x v_6)_M}\quad (k\ne6)
+\]
+exist and are positive real. The diagonal numerator vanishes.
+\item The sixth branch is simple for $0<s\le1/2$. At $s=0$ it belongs to a two-dimensional kernel with slopes $\pm a_0$, $a_0=9\sqrt{35}/7$. Its own slope is $-a_0$. The separation from zero is $\ge c s$ for all branches at positive $s$. The distance of $\lambda(q,s)$ to the spectrum at $q+q'$ is $\ge c s^2$ for $q,q'$ in the neighborhood. Its distance to the spectrum at $q'$ with $|q'|\le c' s$ is $\ge c s$ for sufficiently small $c'>0$.
+\item Normalize the sixth eigenvector at $s=1/2$ to have value one at the origin. Let $T(q,\zeta)$ be its quadratic trace on the upper axial edge at fraction $\zeta$ from the origin. The three coefficient functions of
+\[
+ V(q,\zeta)=\operatorname{Im}\{-i\lambda(q)T(q,\zeta)+(3/2)T_\zeta(q,\zeta)\}
+\]
+have linearly independent value, first and second derivative vectors along the level set $\lambda=\lambda(q^0)$ at $q^0$, using $q_1$ as parameter.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give the finite computations and the continuation from them. The accompanying scripts in \texttt{certificate/} implement the tests. We describe the arithmetic so that neither computed eigenvector phases nor floating-point gap estimates are needed as hypotheses.
+
+Inversion in the origin followed by complex conjugation is an antiunitary involution at each fixed $q$. It commutes with $L$ and $-iD_i$ and anticommutes with $D_i$. A simple eigenline admits an invariant unit vector. Both contractions in the ratio are then purely imaginary. The diagonal entry of the self-adjoint commutator is also real and therefore zero. An eigenvector normalized to one at the origin is invariant, so the lower trace equals $\overline T$. The average of the two material derivatives of a complex wave on these edges is consequently $iV$ times its temporal phase.
+
+For the initial kernel, use integer lattice coordinates, before the shear to $(x,y)$. Put
+\[
+ A=(0,0),\quad B=(0,1),\quad C=(1,0),\quad D'=(-1,1).
+\]
+Denote the barycenters of $ABC,BAD'$ by $U_0,V_0$. Use the ordered list
+\[
+ U_0,\ V_0,\ AB,\ BU_0,\ AU_0,\ CU_0,\ AV_0,\ BV_0,\ D'V_0
+\]
+where two letters denote the midpoint. The columns of $P_0$ are the functions with those values given by the rows
+\[
+ \begin{pmatrix}4&4&-18&7&7&-5&7&7&-5\\4&-4&0&-8&-8&7&8&8&-7\end{pmatrix}
+\]
+and zero elsewhere. Testing $\partial_{v_0}P_0$ with \emph{all} basis functions, including boundary ones, gives zero. The translates have disjoint interiors. Hence their Bloch sums give two independent null vectors at every $q$. Direct integration gives
+\[
+ M_c=\int P_0^*P_0=\operatorname{diag}(96/5,56/3),\qquad
+ X_c=\int P_0^*\partial_x P_0=
+ \begin{pmatrix}0&144\\-144&0\end{pmatrix}.
+\]
+In particular $p_c^0=P_0(1,6i\sqrt{35}/35)^T$ corresponds to slope $-a_0$ in $s$. These tests use \texttt{compact} in \texttt{certify.py} and \texttt{coupling.py}.
+
+Here are details for reproducing the spectral checks. For each triangle, use $\ell_i(2\ell_i-1),4\ell_i\ell_j$ in barycentric coordinates. The monomial of powers $a,b,c$ integrates to $2|\triangle|a!b!c!/(a+b+c+2)!$. Insert the phase $e^{i q\cdot t}$ for the difference $t$ of the trial and test translations, and multiply by $it_j$ for a derivative. The two phases at $q^0$ are rational complex numbers $(1+i r)/(1-i r)$ with the rational arguments of the arctangents above. In \texttt{certify.py} the enclosures are disks with integer center coordinates and radius in units $1/B_f$, $B_f=2^{205}$. Addition sums radii. For a product, bound each center modulus by its $1$-norm, add the product of the radii, and allow three units for rounding of the center and radius. If $d$ is the largest absolute integer coordinate and $e$ the integer radius, inversion requires $d>e$ and uses radius $\lfloor B_f^2 e/(d(d-e))\rfloor+3$. These rules enclose the elementary operations by the triangle inequality. A complex quantity known mathematically to be real may be projected onto its real part.
+
+The inertia tests pivot simultaneously in rows and columns with verified nonzero diagonal signs and take successive Schur complements. Floating-point calculations in \texttt{band.py} propose trial separators only. For the final direction, the twelve disjoint isolating intervals each increase the negative count by one. After 72 bisections solve the complementary principal systems with zeroth component one, verifying the pivots by disks. The omitted row follows from the vanishing determinant. The ratios are evaluated from contractions of $K M^{-1}X-X M^{-1}K$ and $X$. All eleven are positive, with the smallest greater than $37$. In these derivative computations put $A_0=Y-\lambda M$, $u=v_6/(v_6)_0$ and differentiate $A_0u=0$. For example
+\[
+ \lambda_j=\frac{u^*(Y_j-\lambda M_j)u}{u^* M u},\quad
+ A_0u_j=-(Y_j-\lambda M_j-\lambda_jM)u,\quad (u_j)_0=0 ,
+\]
+where the subscripts on $\lambda$ in this display are coordinate derivatives. A second differentiation and contraction with $u$ give the Hessian. For the level-set computation choose $q_2'=-\partial_1\lambda/\partial_2\lambda$ and determine $q_2''$ by solvability at the next differentiation with $\lambda$ fixed. Differentiate the translated trace nodes including their phases. The bounds from \texttt{deriv}, \texttt{drive\_line} and \texttt{transversality} are
+\[
+\begin{aligned}
+ 1&<\partial_2\lambda<1.001,&
+ 0.00048&<\partial_1\lambda+\tfrac12\partial_2\lambda<0.00049,\\
+ -7\cdot10^{-6}&<\det\lambda''<-6\cdot10^{-6},&
+ -0.011&<\det(V,V',V'')<-0.010,\\
+ |\det(\nabla\lambda,\nabla\lambda_k)|&>1/200\quad (k\ne6).
+\end{aligned}
+\]
+Determinants involving $V$ use increasing polynomial powers as rows. Restoring arbitrary unit phases does not affect the ratios.
+
+To check simplicity on the turn use $d=1/2-s$. Positivity of $10M\pm X$ makes all ordered eigenvalues $10$-Lipschitz by min-max. At 48 successive centers, the counts at the trial value plus or minus $10^{-6}$ and plus or minus a gap $G>10^{-4}$ are respectively six and five. The step $G/21$ is below $(G-10^{-6})/20$, covering $0\le d\le0.49$. At $s=0$ the counts at $\pm3/2$ leave only the two compact modes inside. For $s\le1/100$ the pair lies within $10s$ of zero. In the mass orthogonal splitting at $s=0$ elimination of the complement changes the two-dimensional equation by norm at most $100s^2/(3/2-20s)<s$. The slopes are opposite and exceed seven in modulus. The Schur complement at zero has opposite signs. This separates the two roots and gives smooth branches up to zero. More explicitly the spectral projection onto the pair is analytic by the finite matrix resolvent formula. On an analytic orthonormal frame its compression is divisible by $s$ and the quotient has simple eigenvalues at zero.
+
+For the separation from products use \texttt{detuning.py}. The following table gives negative counts at comparison values for $0<s\le1/10$. The two compact modes exhaust the zero spaces at $q^0,2q^0$ by inertia at $\pm1$. At zero frequency exact rational elimination gives nullity six.
+\[
+ \begin{array}{c|cccc}
+ \text{frequency}&-8s&-a_0s&-s&0\\\hline
+ 0&4& &4&\\
+ q^0&&5&6&6\\
+ 2q^0&&6&6&6
+ \end{array}
+\]
+For each nonempty entry compute the determinant polynomial of degree at most twelve at the thirteen interior fractions $(2j+1)/26$, $0\le j\le12$, of this $s$ interval. Interpolate by the Lagrange formula. Factor out $s^6$ at zero frequency, $s^3$ at comparison $-a_0s$ at the other two frequencies and $s^2$ in the remaining cases. The nullities give the factors except for the additional order at $-a_0s$, which follows from the exact slope calculation. The remaining polynomial has strictly signed Bernstein coefficients after bisection of intervals to depth at most twelve. Indeed if the rescaled coefficients are $c_k$ in increasing powers, the Bernstein coefficients for degree $l$ are $\sum_{k\le j}c_k\binom jk/\binom lk$. Convex combinations on each subinterval preserve the strict sign. Thus the midpoint counts apply throughout. In particular the sixth roots at $q^0$ and $2q^0$ are on opposite sides of $-a_0s$ with nonzero second-order coefficients. At frequency zero the two nonvanishing leading coefficients give a gap of order $s$ at the indicated comparisons.
+
+On $1/10\le s\le1/2$, 79 centers with checked slope bound $12$ for all three pencils suffice. The trial error is below $10^{-6}$. Separators of width $G>10^{-3}$ about that trial have equal counts at each of the other two frequencies. The count at $\pm G$ at $q^0$ is six. The step $G/25$ preserves clearance for combined speed $24$. Finally shrink the patch. At positive distance from zero use compactness. Near zero the first slopes on the two compact lines are independent of frequency, so the opposite second-order inequalities persist even for two nearby independent input frequencies. At frequencies of size $c's$ perturb the zero-frequency pencil by $O(c's)$ using the smooth mass inverse square root. This proves all the asserted separations.
+\end{proof}
+
+\subsection{Prescribing the past of a trace}
+An \emph{incident packet} is a smooth Fourier superposition on the sixth line supported in a sufficiently small compact subpatch, with multiplier $e^{-i\sigma\lambda}$, together with its conjugate and its reflection in $x$. All four patches can be taken disjoint, with only conjugate pairs adding to zero. The result is real and even in $x$. Denote such a packet by $p^0$, with $p^0_\sigma=-Dp^0$. If $p^0_\pm$ are its traces on the two old axial edges, define
+\[
+ \mathcal B(\zeta,\sigma)=\tfrac12\sum_\pm
+       (\partial_\sigma\pm\tfrac32\partial_\zeta)p^0_\pm(\zeta,\sigma).
+\]
+
+\begin{lemma}\label{lem:drive}
+For $\sigma\le0$ the drives $\mathcal B$ approximate arbitrary smooth compactly supported real quadratic-polynomial histories in the norm
+$\sup_{\sigma\le0}(1+|\sigma|)^m\max_{0\le\zeta\le1}|\mathcal B(\zeta,\sigma)|$
+for each fixed integer $m\ge0$.
+\end{lemma}
+\begin{proof}
+Choose three narrow smooth bumps in $q_1$ along the level arc in Lemma~\ref{lem:spectrum}. The determinant of the jet permits three independent averages of the columns $V$, by Taylor's formula and continuity. Use $(q_1,\omega=\lambda)$ as coordinates. The three columns stay independent on a common open interval $I$ of $\omega$. Given a complex smooth compactly supported vector function on $I$, apply the inverse column matrix, divide by $i$ and the coordinate density, and multiply by the bumps. Restoring Fourier constants and taking the symmetric real part gives the real part of its inverse time transform as the drive. Reflection in $x$ leaves these traces unchanged.
+
+A separating functional on the weighted space of continuous histories vanishing after weighting at minus infinity is a vector of polynomially weighted finite measures supported in the past, by the representation theorem for $C_0$. Its Fourier transform vanishes on $I$ in distributions, since complex amplitudes and their multiples by $i$ are both allowed. For the phase $e^{-i\omega\sigma}$ this transform is the boundary value of a holomorphic function in the upper half-plane. To see uniqueness directly, split off the bounded-time part, whose transform is entire. Divide each tail measure by $(-i\sigma)^N$ for $N>m+1$. Its transform is continuous up to the boundary. Adding an entire $N$-fold primitive of the first part yields a holomorphic primitive continuous there, with $N$th boundary derivative zero on $I$. It agrees there with a polynomial of degree below $N$. Subtract that polynomial and apply Schwarz reflection followed by uniqueness. The original transform therefore vanishes, and Fourier uniqueness gives the zero functional. Hahn--Banach proves the approximation.
+\end{proof}
+
+Write $R=1-\sigma$. For each patch the packet and its first two time derivatives have bounded $\ell^2$ norms and maximum $O(1/R)$. They are $O_N((R+|m|)^{-N})$ off a cone around $m/R=-\nabla\lambda$ for the appropriate reflected velocity. The same holds after smooth frequency multipliers. The tail follows by integration by parts. For the maximum, on a small patch the gradient of the phase divided by $|\sigma|$ is bi-Lipschitz as a function of frequency by the Hessian bound. The region of normalized gradient below $|\sigma|^{-1/2}$ has area $O(|\sigma|^{-1})$. On dyadic annuli of gradient size $\varrho$ up to one, three integrations cost $C(|\sigma|\varrho^2)^{-3}$ times area $O(\varrho^2)$. Larger gradients are easier. Bounded times use the smooth amplitude. The nonzero transverse speed separates the reflected cones and leaves a ball of radius $cR$ about the origin outside them for large $R$.

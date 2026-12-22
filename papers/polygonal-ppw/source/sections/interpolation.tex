@@ -1,0 +1,57 @@
+\subsection{Density envelope from the low moments}\label{sec:INTERPOLATION}
+
+Use positive turns and $m_1=0$. We need density bounds for \eqref{eq:138}, \eqref{eq:145} and \eqref{eq:160}. Direct integration of a spacing bound on the Poisson kernel can have too large a logarithmic coefficient. We use the low moments from \eqref{eq:32} first.
+
+Use $N=n-1$, $s=1$ for upper and $s=-1$ for lower,
+\begin{equation*}
+\fitmath{f_k^s(r)=k\int_0^r \frac{u^k-u^{2N-k}}{(1-su^N)^2}\,\frac{du}u,\qquad
+ W_s(r)=(1-s r^N)^{-4/N}\exp\left(2s\sqrt{\frac E{n^5}\sum_{k=2}^{N-1}\frac{f_k^s(r)^2}{L_0(k)}}\right).}
+\end{equation*}
+Then
+\begin{equation*}
+\fitmath{W_-(r)\le W\le W_+(r) .}\tag{167}\label{eq:167}
+\end{equation*}
+Indeed the trigonometric polynomial
+\begin{equation*}
+\fitmath{\frac{1-r^2}{1-2r\cos\theta+r^2}\left(1-\frac{2r^N}{(1-sr^N)^2}(\cos N\theta-s)\right)}
+\end{equation*}
+is above the Poisson kernel when $s=1$, below when $s=-1$. Its mean is $(1+sr^N)/(1-sr^N)$, the positive-order Fourier coefficients are $(r^k-r^{2N-k})/(1-sr^N)^2$ up to $N-1$, and all higher terms vanish, by geometric series. Integrating the kernel minus one in $dr/r$ gives $-\log(1-2r\cos\theta+r^2)$. Take the weighted sum over prevertices and use
+$\sum_{k=2}^{N-1} 4n^5 L_0(k)|m_k|^2/k^2\le E$ by \eqref{eq:132} with the current $n$. This proves \eqref{eq:167}. The same upper and lower bounds apply to $W_0$ by the regular formula with $n>N$.
+
+For $0<t\le1$, $r=e^{-t/n}$, $u=N/(2n)$, we have
+\begin{equation*}
+\fitmath{-t\partial_t f_k^+(r)=\frac{kt}{n}\frac{\sinh((N-k)t/n)}{2\sinh^2(ut)}
+ \le\frac{2k(N-k)}{N^2}u\coth u .}
+\end{equation*}
+Use convexity of sinh and monotonicity of $x\coth x$. Also $1-r^N\ge t(1-e^{-N/n})$. Consequently the estimate $W_+(r)\le v\max(1,t^{-\beta})$ holds whenever
+\begin{equation*}
+\fitmath{v\ge W_+(e^{-1/n}),\qquad
+ \beta\ge\frac4N+2u\coth u \sqrt{\frac E{n^5}\sum_{k=2}^{N-1}
+ \frac{[2k(N-k)/N^2]^2}{L_0(k)}} .}
+\end{equation*}
+Use monotonicity of $W_+$ for $t\ge1$.
+
+For these three ranges take the following upper parameters. The last two columns are the original target density coefficient and exponent, respectively.
+
+
+\begin{center}
+\small\fittable{\begin{tabular}{@{}llllll@{}}
+\toprule
+$n$ & $E$ & $v$ & $\beta$ & $w$ & $\beta_0$ \\\midrule
+15–17 & .262 & 1.31 & .395 & 1.54 & .36 \\
+18–19 & .193 & 1.25 & .325 & 1.75 & .275 \\
+20–31 & .14 & 1.21 & .285 & 1.60 & .225 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+In all three calculations use
+\begin{equation*}
+\fitmath{b(t)=\max(1,(v/w)t^{-\beta}),\qquad W,W_0\le w b(t).}\tag{168}\label{eq:168}
+\end{equation*}
+For integrals of $(b^l-1)\Gamma^2$ against $\mu$, use the uniform bound on $\Gamma$ for $0<t<1$ and $\mu^{\prime}(t)\le2t^2$. The original estimates then remain valid since for $l=1,2$ we have
+\begin{equation*}
+\fitmath{\int_0^1 2t^2(b(t)^l-1)dt=(v/w)^{3/\beta}(2/(3-l\beta)-2/3)\le 2/(3-l\beta_0)-2/3 .}
+\end{equation*}
+The log-mean bound uses also $\eta\le wb-1$ by the previously established density lower bounds. On $t\le1$, $t^2(wb-1)\le w-1$ by $(2-\beta)w>2$, giving the same small-t bounds on $D_0\eta$ and $(1-r^2)^2\eta$ wherever used. The shorter integration interval used for the operator norm is treated separately before \eqref{eq:165}. The one-thread 164-bit program \texttt{interpolation.py} uses 512 equal intervals in $r$, integrating the numerator of $f_k^s$ with $du/u$ exactly and bounding the denominator by endpoints.

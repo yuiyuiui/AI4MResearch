@@ -1,0 +1,73 @@
+\subsection{Uniform pointwise bounds for the five-sided regular modes}\label{sec:FIVEGREEN}
+
+Use the regular modes and trials in Section~\ref{sec:MIXTURE}, Section~\ref{sec:ENCLOSURES}, Section~\ref{sec:CYLINDER} and \texttt{five18.json} at $h=1/5$. Remove carrier $i=0,1$ from an energy-unit regular sector mode $Z$ of eigenvalue $\lambda$. Let $Z_l$ be its coefficient of shifted order $5l+i$ at logarithmic radius $x=-\log r$. Choose the nonnegative coefficient convention of \eqref{eq:112}, including the trial sign in the direction of that mode. Then
+\begin{equation*}
+\fitmath{\sum_{l\ne0}|Z_l(x)|\le
+ \lambda h^3 H_i\sqrt2 x e^{-x}\le\lambda h^3 H_i U(x),
+ \qquad H_0=1.845,\quad H_1=2.123 .}\tag{219}\label{eq:219}
+\end{equation*}
+The bounds of \eqref{eq:174} applied without modification would have zero decay parameter $\sqrt{(1-h)^2-15h^2}-h$ in the most difficult sector. No contraction on the coupled high system is needed here.
+
+For $k=|5l+i|$ with $l\ne0$ use the Dirichlet half-line kernel
+\begin{equation*}
+\fitmath{\frac{G_k(x,y)}{xe^{-x}}\le e^y b_k(y),\qquad b_k(y)=\frac{1-e^{-2ky}}{2ky}.}
+\end{equation*}
+For $x\le y$ this follows from monotonicity of $e^x\sinh(kx)/x$ and for $x\ge y$ from monotonicity of $e^{(1-k)x}/x$. All Fourier coefficients of $W_R Z$ are nonnegative. Thus the sum on the left of \eqref{eq:219}, divided by $\sqrt2 x e^{-x}\lambda$, is bounded above by
+\begin{equation*}
+\fitmath{2^{-1/2}\int_0^\infty e^{-y}\sum_{l\ne0} b_{|5l+i|}(y)(W_R Z)_l(y)\,dy .}
+\end{equation*}
+Indeed the equation before removing the carrier has right side $\lambda e^{-2y}W_R Z$. Replace $Z$ by the trial $T$ after using the kernel bound. The replacement costs before the factor $2^{-1/2}$ at most $\varepsilon_i\sqrt{\log 2}\ h\,{\rm B}(h,h)$. Here $\varepsilon_i$ is the energy error of the trial certified with \texttt{hessian\_\allowbreak{}check.py} and $B$ is Euler's beta integral. At radius $y$ the angular $L^2$ error is at most $\sqrt y\,\varepsilon_i$ by the zero trace and radial energy. Since $|5l+i|\ge4|l|$,
+\begin{equation*}
+\fitmath{\sum_{l\ne0} b_{|5l+i|}(y)^2\le
+ 2\int_0^\infty [(1-e^{-8uy})/(8uy)]^2du=\frac{\log 2}{2y}\le\frac{\log 2}{y} .}
+\end{equation*}
+The identity follows by putting $s=8uy$, integrating by parts and using $\int_0^\infty(e^{-s}-e^{-2s})ds/s=\log 2$. We keep the larger upper bound in the computation. Use Cauchy and integrate $e^{-y}(1-e^{-5y})^{-4h}$ to obtain the assertion.
+
+To integrate the trial use $c_j=(2h)_j/j!$ and a trial monomial $t_{m,a}e^{-ay}$ in shifted order $5m+i$. The two binomial indices $p,j-p$ of $W_R$ give order $l=m+2p-j$, $0\le p\le j$. For $l\ne0$ sum
+\begin{equation*}
+\fitmath{c_p c_{j-p}\frac{t_{m,a}}{2k}
+ \log\frac{1+5j+a+2k}{1+5j+a}\qquad(0\le j\le160).}
+\end{equation*}
+This retains the signs of the trial and follows by the same exponential integral. For the tail $\sum_{p=0}^j c_p c_{j-p}=(4h)_j/j!\le1$. With $T_*$ bounding the sum of absolute trial coefficients as functions of radius divided by $1-e^{-2y}$, the remaining error before $2^{-1/2}$ is at most $2T_*h^2/160$, by integration with $1-e^{-2y}\le 2y$ and $b_k\le1$. Here $T_*$ uses the Jacobi coefficient estimate of Section~\ref{sec:ENCLOSURES}. These estimates justify absolute convergence. The script \texttt{five\_\allowbreak{}green.py} gives \eqref{eq:219}, including the error, with upper values below 1.84429 and 2.12221 respectively.
+
+\subsubsection{The means at five sides}
+
+For the angular means $\phi_i$ put $a=(\phi_0-U)/(h^3U)$ and $b=(\phi_1-V)/(h^3U)$. We use
+\begin{equation*}
+\fitmath{|a|<.874,\qquad |b|<2.365,\qquad -.5<Gb-a<1.65,\qquad G=V/U .}
+\end{equation*}
+Here are the details of the evaluation of \eqref{eq:189} at five sides. In
+$\phi_i=\lambda\mathcal G_i[(W_R Z)_0]$ first substitute the unit trial $T$ for $Z$. In units of $h^3 U$ this costs at most
+\begin{equation*}
+\fitmath{n^3\lambda\left(K_iD_i\varepsilon_i+8h^{5/2}\varepsilon_i/\sqrt2\right),}
+\end{equation*}
+with $K_i,D_i$ as in the proof of \eqref{eq:173}. The first term uses just the mean of $Z-T$. For the term containing $W_R-1$ use $G_i(x,y)/U(x)\le e^y/\sqrt2$ and $|W_R-1|\le4h/(e^{y/h}-1)$. The $L^2(dy)$ norms of $\|Z-T\|_{\rm ang}/y$ and $y/(e^{y/h}-1)$ are bounded by $2\varepsilon_i$ and $h^{3/2}\sqrt{2(\zeta(2)-\zeta(3))}<h^{3/2}$ respectively.
+
+Now replace $\lambda$ on the trial by the midpoint of its interval. If $T_{\sup}$ is the Jacobi coefficient bound from Section~\ref{sec:ENCLOSURES}, then
+\begin{equation*}
+\fitmath{\frac{|\mathcal G_i[(W_R T)_0]|}{U}\le
+\frac{T_{\sup}}{\sqrt2}\int_0^\infty e^{-y}(1-e^{-2y})(1-e^{-5y})^{-4/5}dy
+\le \frac{T_{\sup}}{\sqrt2}<2.}
+\end{equation*}
+Thus $2n^3\operatorname{rad}(\lambda)$ suffices without a preliminary estimate on $\phi_i/U$. In the polynomial of \eqref{eq:189} retain both the constant weight and its corrections through index 80. The omitted tail in units of $h^3 U$ costs $n^3\lambda_+ T_*/\sqrt2$ with the upper eigenvalue endpoint $\lambda_+$ and $T_*$ from \eqref{eq:173}. Apply the same Green formula and the same 1024 squared-radius cells as in \eqref{eq:189}. The upper bounds on $a,b,Gb-a$ in \texttt{five18\_\allowbreak{}radial.py} are below $.873535,2.364994,1.537416$, respectively, and the lower bounds exceed $-.185,-.522,-.332$.
+
+\subsubsection{Tail after an arbitrary additional cutoff}
+
+Let $t=5x$ and $K\ge18$ be any integer. For the pointwise error in the sum of high orders of $T$ relative to $Z$ one may now take in units $h^3U$
+\begin{equation*}
+\fitmath{\frac{\varepsilon_i}{h^3U}\sqrt{\frac{1+\log K}{5-i}}+
+ \bar\lambda_i\left[2 K^{-1.2}\min(1,2e^{-.48Kt})+
+ \frac{1.03}K e^{-t/2}\right],\quad \bar\lambda_i=6,15 .}\tag{220}\label{eq:220}
+\end{equation*}
+Indeed through $K$ use \eqref{eq:184} and bound the harmonic sum. The trial vanishes above 18. Beyond $K$ use the direct and feedback identity of \eqref{eq:146}, with the constant part of the potential moved to the left for each output. This individual operation is justified by $m=\sqrt{(l\pm ih)^2-\bar\lambda_i h^2}>0$ for $l>K$. The true feedback input is bounded by \eqref{eq:219}. The argument of Section~\ref{sec:HEPTAGON} with $\sigma=h+1/2$ therefore gives its contribution at most
+\begin{equation*}
+\fitmath{\frac{60h^3 H_i}{\sqrt{(K+1-h)^2-15h^2}+\sigma}e^{-t/2}.}
+\end{equation*}
+This is below the last term in brackets. In the direct term use $(1+2.365h^3)\sqrt2 ht$ as the upper bound on the mean by \texttt{five18\_\allowbreak{}radial.py}, $p=l+2d+2h$, $m+p\ge 2(l+d)$, $m-h\ge .97l$, $p\ge m$. The coefficients from \eqref{eq:174} for a pair together give at most
+\begin{equation*}
+\fitmath{\frac{1.019}{2h}\sum_{d\ge0}\frac{c_d c_{d+l}}{l+d}
+ \frac{1+lt}{l}e^{-.97lt}.}
+\end{equation*}
+Here $c_{d+l}\le c_l\le 2he^{2h}l^{2h-1}\le .60l^{-.6}$, and $\sum c_d/(l+d)={\rm B}(l,1-2h)\le\Gamma(.6)(l-1)^{-.6}<1.56l^{-.6}$ by replacing $(1-u)^{l-1}$ by its exponential majorant. Maximize $(1+v)e^{-.97v}$ and sum $l^{-2.2}$ by the integral from $K$. The resulting constant before $K^{-1.2}$ is below 1.988. Taking out $e^{-.97 Kt/2}$ costs at most a factor of two by the same calculation at $t/2$. This proves \eqref{eq:220}.
+
+The checks in \texttt{five\_\allowbreak{}green.py} use the ordinary environment and 320-bit input verification in \texttt{five18\_\allowbreak{}regular.py}. Use \texttt{five18\_\allowbreak{}norm2.py} and \texttt{five18\_\allowbreak{}radial.py} with that same input.

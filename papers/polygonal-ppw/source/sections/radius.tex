@@ -1,0 +1,119 @@
+\subsection{A one-circle test for signed turns}\label{sec:RADIUS}
+
+This extends the positive-turn comparison in Section~\ref{sec:SIGN} to 9 through 21 sides, with no lower distance assumption on prevertices. Use the notation of Section~\ref{sec:BOOTSTRAP}, Section~\ref{sec:DUAL} and Section~\ref{sec:SIGN}. Assume $9\le n\le21$, $h=1/n$, $H=h^{5/2}$, and a competitor $L/M\le\rho_n=\rho+\eta$. As before $A=1/a^2$, $B=1/b^2$, $\rho=B/A$. We will bound $A\eta/H^2$ from above by $g_n$.
+
+\subsubsection{Regular data}
+
+For 9 through 13 use the upper endpoint of $n^5(L_n-\rho M_n)$ from the regular trial and Hardy residual in Section~\ref{sec:ENCLOSURES}. The same two trial vectors per polygon are read directly by hessian\_check.startcheck, with 240 bits, $P$ equal to 512 through 12 and 360 at 13. From 14 up, use the regular estimate of Section~\ref{sec:SIGN} with $P$ equal to 56. Here the tail in the regular dipole moment is bounded by
+\begin{equation*}
+\fitmath{H^2\frac{2e^{4h}P^{-4+4h}}{4-4h}}
+\end{equation*}
+by $c_m\le2h e^{2h}m^{2h-1}$ in the regular binomial series and $\mu_k\le1/(2(k+1)^3)$. The same binomial bound gives circumradius at most $1+6h^2$ since $2 e^{2h}(1+(1-2h)^{-1})<6$ on this range. The ground moment is truncated from below. In both cases $A\eta\le L_n-\rho M_n$ by the disk theorem and $M_n\ge A$.
+
+The code gives $0< g_n<1.161$. Thus in the physical normalization of Section~\ref{sec:GREEN} $\epsilon\le251H^2<.0084$. Its coefficient .138 gives
+\begin{equation*}
+\fitmath{M-A\le A(e^{.276(251)H^2}-1)\le12H^2,\quad A-L>.1045,\quad M-L<.107.}
+\end{equation*}
+The second and third bounds use the regular and disk ratios, respectively. Here and below $P$ has maximal conformal radius normalized to one. The assumptions in the derivation of \eqref{eq:23} require only the ground spectral gap and the displayed smallness estimates for these constants. In particular $M<.174$, $M-B>.104$, $\sqrt M+\sqrt A<.84$. Put
+\begin{equation*}
+\fitmath{D=d/H,\quad Z=z/H,\quad D^2+.1045 Z^2\le12,\quad
+ (M-A)/H^2\le m=\min(12,D^2+.174Z^2).}\tag{107}\label{eq:107}
+\end{equation*}
+Indeed $M-A=d^2+s$ and $(A-L)z^2\le s\le Mz^2$. The projection in \eqref{eq:23} has modulus at most $H^2 C$ with $C=13.5D^2+11.3DZ+1.28Z^2$. The unprojected energy there is at most
+\begin{equation*}
+\fitmath{N_*=1+1.10 H Z+1.64 H^2 Z^2.}
+\end{equation*}
+To see the improvement in its linear term, with disk multiplier $v/u$, the mixed product is $\int (|v/u|^2-\rho)u w/B$. Only the radial part of $w$ occurs, with norm in area at most $z/\sqrt{30}$ by orthogonality and Section~\ref{sec:REGULAR}. The squared norm of the other factor before dividing by $B$ is at most $A\rho(1-\rho)$ by the variance bound for a variable in $[0,1]$ of mean $\rho$. This gives $.55z$ for the product. Keep the old estimate on the quadratic term.
+
+A separate disk trial controls the worst low harmonic. Take the real unit-energy dipole $\sqrt2\Re(e^{i\phi}v)$ with phase maximizing the linear part in $p=F-1$. Its mass is at least $B+\mu_1|p_2|$ since the square term is nonnegative, with $\mu_k=\int |v|^2 r^{2k}$. The squared overlap with the actual unit ground is at most $2|\langle v,w\rangle_H|^2$. By spectral expansion the quotient is at most $L$ plus $M-L$ times this overlap. Thus \eqref{eq:23}'s projection calculation and $\mu_1>.0227$ imply
+\begin{equation*}
+\fitmath{|p_2|/H\le P_2=\frac H{.0227}\left[g_n(1+12H^2/A)+\rho m+
+ .214H^2\left(\frac{D^2+.84DZ}{.104}\right)^2\right].}\tag{108}\label{eq:108}
+\end{equation*}
+
+\subsubsection{Mixed term}
+
+Write $D_0=1-|v/u|^2$, $c_k=\int u^2r^{2k}$. Use the bounds $D_0\le(1-r^2)^2$ of Section~\ref{sec:SHORT} and $c_k\ge .74/(2(k+1)^3)$ from the direct moments at $2\le k\le4$ and the ODE estimate $1-a^2/(k+1)^2$ of Section~\ref{sec:REGULAR} thereafter. Cauchy gives
+\begin{equation*}
+\fitmath{\|(1-r^2)D_0|p|\|_\infty\le1.5d.}
+\end{equation*}
+Indeed at $x=r^2$ the square divided by $d^2$ is at most
+\begin{equation*}
+\fitmath{(2/.74)(1-x)^2[1+4x+x^2-(1-x)^4(1+8x)]}
+\end{equation*}
+by summing the cubes from index two. The code tests this against 2.25 on 4096 equal cells with endpoints chosen separately in each factor. The Hardy estimate therefore replaces $\sqrt{12}d^2$ by $1.5d^2$ in the last mixed term of \eqref{eq:23}.
+
+Let $J_k$ majorize the squared dual energy norm of $r^ke^{ik\theta}uD_0$. For $k\ge13$ use
+\begin{equation*}
+\fitmath{J_k=\frac{\sum_{i=0}^4(-1)^i\binom{4}{i}c_{k+i}}{k^2+13}.}
+\end{equation*}
+The first disk eigenvalue in that harmonic is at least $b^2+k^2-1$ by the radial Rayleigh quotient. For $2\le k\le12$, replace $D_0$ by $(1-r^2)^2$ in the source using positivity of the radial Green kernel. For the normalized Bessel coefficients $f_i$ in regular\_check.series at order zero, let $q_i=f_i-2f_{i-1}+f_{i-2}$ through index 36, with $f_i=0$ outside $[0,34]$. Set $I=$ regular\_check.integral(0,0). Use
+\begin{equation*}
+\fitmath{J_k=\frac{2A}{I}\sum_{i,j=0}^{36}
+ \frac{q_iq_j}{(2k+4+2i+2j)(2k+2+2i)(2k+2+2j)}
+ +10^{-30}.}
+\end{equation*}
+This is the undifferentiated Green integral in Section~\ref{sec:REGULAR}, with exponents $k+2+2i,k+2+2j$. The sup error in the Bessel factor is below $10^{-37}$ by that script and the sum of absolute coefficients before multiplication is below 50. Since $I>.2$, the error in the squared dual norm is below $10^{-30}$ by the disk Poincaré inequality. Use $2\sum J_k|p_k|^2$ under the radical of \eqref{eq:23} by orthogonality, counting both angular signs.
+
+\subsubsection{One radius in the dual inequality}
+
+Assume one turn is nonpositive and put $\alpha=1-h$. Write $t=1.4$ for $n=9$ and 1.475 otherwise. Take $c=.90$ and $k=.72$ through 15, $.81$ thereafter. In \eqref{eq:26} keep the same isometry and replace the test in its target space by
+\begin{equation*}
+\fitmath{4\sqrt{x}\left[c(1-e^{-20x})G_{t+x}+k(1-e^{-5x})E_{t+x}\right].}
+\end{equation*}
+Write $T=cT^0+kT^1$ for the result after the adjoint, so the two components now include the cutoff factors. Put
+\begin{equation*}
+\fitmath{S_b(y)=16\int_0^\infty x e^{-yx} b_b(t+x)\,dx
+ =4\sum_{j\ge1}\frac{e^{-2btj}}{(bj+y/2)^2},\qquad
+ b_b(s)=(e^{2bs}-1)^{-1}.}
+\end{equation*}
+For $i=0,1$ take $(F_i,y_i)=(S_1,20),(S_\alpha-S_1,5)$ respectively and
+\begin{equation*}
+\fitmath{p_i^*=F_i(0)-F_i(y_i),\qquad q_i^*=F_i(0)-2F_i(y_i)+F_i(2y_i).}
+\end{equation*}
+As in Section~\ref{sec:SIGN}
+\begin{equation*}
+\fitmath{\Re\langle H_t,T\rangle\ge c p_0^*+k p_1^*,\qquad
+ \|T\|^2\le Q=c^2 q_0^*+k^2q_1^*,\qquad \|T^1\|^2\le q_1^*.}
+\end{equation*}
+The factors are nonnegative so the signed-turn inequality still applies. The geometric tails for each $S_b$ after 32 fit in $10^{-31}$ since $e^{-2bt}<.09$.
+
+The two new sup bounds are
+\begin{equation*}
+\fitmath{U=2\log\coth(t/2)-4e^{-t}/21,\qquad
+ V=8\sqrt n\int_0^\infty(1-e^{-5y^2})\gamma_{t+y^2}\,dy,\quad
+ \gamma_s^2=b_\alpha(s)-b_1(s).}
+\end{equation*}
+Indeed in Section~\ref{sec:SHORT} subtract at least the first odd term times its exponential cutoff from the integral bound on the first component. For the second use the operator norm from Section~\ref{sec:DUAL} with $x=y^2$. The difference defining $\gamma_s^2$ is decreasing by $\sinh(\alpha s)\le\alpha\sinh s$. Integrate with left endpoints for $\gamma$ and right endpoints for the increasing factor on 1536 equal intervals from 0 to 6. Beyond 6 use $\gamma_{t+y^2}\le2e^{-(8/9)y^2}$, which gives a total contribution below $10^{-10}$ by Gaussian integration with a factor $y/6$.
+
+For $u=2h(cU+kV)<1$ let $T(u)$ be the scalar remainder of Section~\ref{sec:SIGN}. Hence the tangent test and the twice split cubic of \eqref{eq:91} give
+\begin{equation*}
+\fitmath{n^2\overline{|F(e^{-t/n}\cdot)-1|^2}\ge
+ W=2(c p_0^*+k p_1^*)-Q-\frac{2h}3 T(u)
+ \left[cU(Q+k\sqrt{Qq_1^*})+k^2(cU+kV)q_1^*\right].}\tag{109}\label{eq:109}
+\end{equation*}
+Here $V$ may be increased to the computed bound before evaluation. No sampling in angle is used.
+
+\subsubsection{The contradiction}
+
+For any $r>0$, $\xi\in\mathbb R$, set $f_j=\mu_j-(\rho+\xi)c_j-2J_j/r$. Choose $P>0$ such that
+\begin{equation*}
+\fitmath{P\le n^3 e^{2tj/n}f_j,\quad j\ge3 .}
+\end{equation*}
+The finitely many tests use $.027\le r\le.15$, $|\xi|\le.2$. Beyond $j=99$ the ODE of Section~\ref{sec:REGULAR} gives $2(j+1)^3f_j\ge1-\rho-.2-15/(j+1)^2-720/[.027(j^2+13)(j+1)^4]>.40$, using $D_0^2\le16(-\log |z|)^4$ in the expression for $J_j$. The resulting lower bound on $n^3 e^{2tj/n}f_j$ exceeds 20 already at $(j,n,t)=(100,21,1.4)$ and increases with $j$, $1/n$ and $t$. At 2 use $f_2\ge l c_2$ with $l=.722-\rho-\xi-2J_2/(r c_2)$. Consequently \eqref{eq:108} and \eqref{eq:109} give
+\begin{equation*}
+\fitmath{H^{-2}\sum_{j\ge2} f_j|p_j|^2\ge P W-P_2^2|P e^{-4t/n}/n^3-lc_2|.}
+\end{equation*}
+In \eqref{eq:23} use $r z^2$ to absorb the linear mixed term by completing the square, leaving the cost $2J_j/r$ above. Substitution gives the necessary condition
+\begin{equation*}
+\fitmath{\begin{aligned}
+0\ge{}&P W-P_2^2|P e^{-4t/n}/n^3-lc_2|+\xi D^2\\
+ &+[(2-\rho N_*) .1045-B-2.6 H D-r] Z^2-3H D^2 Z\\
+ &-\rho(N_*-1)D^2-.107 H^2 C^2-g_n(1+12 H^2/A)N_* . 
+\end{aligned}}\tag{110}\label{eq:110}
+\end{equation*}
+All quantities on the right are bounded on the rectangle $[0,3.5]\times[0,11]$ of \eqref{eq:107}. The program divides it into $80^2$ closed boxes and skips only those excluded by \eqref{eq:107} at the two lower endpoints. In each box upper endpoints are used for $N_*,P_2,C$, all nonnegative costs, and $D$ within the bracket. Use the smaller endpoint value for the two signed quadratic terms separately. A floating calculation chooses a pair $(r,\xi)$ in each box, with no requirement of optimality. The bound at those values, including $P$, uses Arb throughout. The computed minimum of the right side of \eqref{eq:110} over all boxes and side counts exceeds .00498. This contradicts competitiveness.
+
+Run \texttt{radius\_\allowbreak{}certificate.py} without arguments using the single-threaded interpreter and environment in the computation protocol. The script calls the regular and Bessel checks and reads five trial inputs.
+
+Thus every competitor with at least 9 sides has strictly positive exterior turns.

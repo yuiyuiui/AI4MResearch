@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,mathrsfs,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdfauthor={Kaiwen Jin},pdftitle={Failure of nondegenerate evolution for quadratic relaxed minimal-deformation surface elements}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{Failure of nondegenerate evolution for quadratic relaxed minimal-deformation surface elements}
+\author{Kaiwen Jin\\[2pt]\small\texttt{yui.ui.siki@gmail.com}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the quadratic semidiscretization of relaxed minimal deformation with exact integration and the geometric unit normal on each evolving element. We construct a stationary smooth torus, a smooth tangential velocity and a shape-regular quasi-uniform family of quadratic surface interpolants for which the asserted unique nondegenerate evolution on a fixed time interval fails. Tangential shifts of the initial nodes excite an oscillatory height error on a cylindrical patch. An initially stationary component of the projected transport becomes dispersive as the velocity direction turns. We choose its phase so that it concentrates at a short edge. After removal of a common axial velocity, the limiting midpoint constraint forces a zero of the transverse derivative in one of the two adjacent triangles. The relative edge length is fixed before refinement. The example concerns nondegenerate continuation and does not require a positive lower bound on the lifted map error.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+The relaxed minimal-deformation method of Gao, Li and Tang \cite{glt} uses a fixed reference stiffness to select the tangential motion of a parametrized surface. The normal velocity is prescribed, even when this velocity vanishes and the exact surface is stationary. For a discrete surface a tangential ambient field can have a nonzero component along the computed normal. Can a small interpolation defect in this constraint cause an element to lose rank?
+
+We consider the remaining degree in the low-degree question \cite{aim}. Let $\Gamma^0\subset\mathbb R^3$ be a smooth closed oriented surface and $u:\mathbb R^3\times[0,T]\to\mathbb R^3$ smooth. With $n$ the unit normal on $\Gamma(t)=X(\Gamma^0,t)$ the equations are
+\[
+ X_t=v,\qquad (v-u(X,t))\cdot(n\circ X)=0,\qquad
+ X_t-\Delta_{\Gamma^0}X=\kappa(n\circ X),\qquad X(0)=\mathrm{id}.
+\]
+Assume a smooth solution with smooth inverse throughout $[0,T]$. On a quadratic nodal interpolant $\Gamma_h^0$ let $S_h$ be the continuous parametric quadratic space. In the original semidiscretization \cite[(2.2)]{glt}, $X_h,v_h\in S_h^3$, $\kappa_h\in S_h$, $X_h(0)=\mathrm{id}$, $\partial_t X_h=v_h$ and
+\begin{align}
+ \int_{\Gamma_h^0}(v_h-u(X_h,t))\cdot N_h\,\chi&=0,\quad \chi\in S_h,\label{eq:weak1}\\
+ \int_{\Gamma_h^0}v_h\cdot\eta+
+ \int_{\Gamma_h^0}\nabla_{\Gamma_h^0}X_h:\nabla_{\Gamma_h^0}\eta
+ &=\int_{\Gamma_h^0}\kappa_h N_h\cdot\eta,\quad \eta\in S_h^3.\label{eq:weak2}
+\end{align}
+Every integral is exact. The normal $N_h$ is the elementwise geometric unit normal of $X_h(\Gamma_h^0)$ pulled back by $X_h$. Its jumps across edges are allowed. The method uses neither normal averaging nor added stabilization.
+
+The question asks for unique evolution with nondegenerate elements on the full interval for all sufficiently small mesh sizes, together with convergence to zero of
+\[
+ \sup_{0\le t\le T}
+    \|X_h\circ a_h^{-1}(\cdot,t)-X(\cdot,t)\|_{L^2(\Gamma^0)},
+ \qquad a_h:\Gamma_h^0\to\Gamma^0
+\]
+where $a_h$ is closest-point projection.
+
+\begin{theorem}\label{thm:main}
+There exist a fixed smooth embedded torus $\Gamma^0$, a smooth field $u$ tangent to it, a fixed $T>0$ and an admissible shape-regular quasi-uniform family of quadratic nodal interpolants with mesh sizes tending to zero such that $X=\mathrm{id}$ is an exact solution, and for each sufficiently fine member of this family the following holds. The data have a reflection symmetry and no reflection-symmetric solution of \eqref{eq:weak1}--\eqref{eq:weak2} remains nondegenerate on $[0,T]$. In particular the asserted unique nondegenerate evolution fails. Each quadratic element map $F_K$ from the flat triangle $K_f$ with the same vertices satisfies
+\[
+ \|F_K\|_{W^{2,\infty}(K_f)}+
+ \|F_K^{-1}\|_{W^{1,\infty}(K)}\le C_0
+\]
+with a common finite constant. The obstruction to nondegeneracy in the proof is a zero of a directional derivative strictly inside an element.
+\end{theorem}
+
+The result refutes the joint assertion. It gives no lower bound for the map error on intervals of regular evolution. The example uses the freedom to choose the higher order nodes subject to the interpolation and parametrization hypotheses. No assertion is made about a more restricted midpoint rule or a specified upper bound on the aspect ratio.
+
+\paragraph{Relation to earlier results.}
+Gao, Li and Tang \cite[Theorem 2.1 and Section 7]{glt} prove convergence for degrees at least four. For the low-degree problem, Jin \cite[Theorems 2.2 and 6.1]{jin} obtains a linear counterexample with positive lower limit of the lifted error despite nondegenerate discrete evolution, and a cubic bound $C_T h^3\sqrt{1+|\log h|}$ with unique nondegenerate evolution. We use the stationary torus idea and the separation of tangential and normal errors. The cubic argument exploits a margin in an inverse estimate. On a two-dimensional mesh, an $O(h^2)$ error in $L^2$ alone allows a displacement of order $h$ on a single element, with order-one gradient. We realize such a concentration and analyze the resulting motion. Huang, Li and Tang \cite[Theorem 2.1]{mdr} treat a fully discrete minimal deformation rate method for mean curvature flow with a projected normal. Its force and velocity equations differ from \eqref{eq:weak1}--\eqref{eq:weak2}.
+
+\paragraph{Outline and order of choices.}
+We first identify the response that the input must produce. Section~\ref{sec:data} constructs a cylinder in a torus, splits one vertex into a horizontal edge of length $\varepsilon h$, and describes the allowable shifts elsewhere. Section~\ref{sec:branch} shows why a vertical midpoint displacement of order $\varepsilon h$ can change the sign of a transverse stretch. The pressure must be tested against the original quadratic normal constraint even near rank loss. The stability of the fast response depends on allowing the midpoint height to change with the stretch.
+
+Sections~\ref{sec:spectrum} and~\ref{sec:code} construct the incident height wave. A compact kernel in the initial transport allows small interpolation forces to accumulate. Turning the direction selects an oscillatory branch with nonzero group velocity and invertible frequency Hessian. The forcing is the average of the material derivatives of its two axial traces. This average can approximate a prescribed pulse on the past half-line. We use a real, reflected packet and a fixed angular velocity profile. Only the nodal shifts vary with refinement.
+
+There are two difficulties in following this linear design in the nonlinear scheme. The tangential heat equation driven by the packet and the height error produces a velocity which enters the scalar transport. A cancellation with the transverse Dirichlet energy controls one part of it. Also, a localized axial force on a two-dimensional grid can produce a large common motion. A scalar integral equation controls the remaining relative speed. The stages of the comparison are
+\[
+\begin{array}{lll}
+\text{range} & \text{main estimate} & \text{section}\\ \hline
+\text{preparation to } R_i\asymp n/(1+\log n)^{1/8}
+    & \text{closed-surface matching} & \ref{sec:early}\\
+ R_i\ \text{to }R_0=n^{1/100} & \text{weighted error and heat data} &\ref{sec:middle}\\
+ 4R_0\ \text{to }R_* & \text{local pressure and speed control} &\ref{sec:near}\text{--}\ref{sec:transfer}\\
+ R_*\ \text{to }1 & \text{midpoint equation and crossing} &\ref{sec:last}.
+\end{array}
+\]
+Here $n=1/h$ and $R$ is remaining travel measured in cells. The overlap allows the actual heat history to be used at $R_0$. Section~\ref{sec:tools} provides estimates common to the propagation stages. The incident pulse is fixed first, then a large finite $R_*$, then a small fixed positive $\varepsilon$. Only after these choices do we refine the mesh. The contradiction in Section~\ref{sec:last} uses this order to extract a limit of solutions assumed to remain nondegenerate.
+
+\input{s02}
+\input{s03}
+\input{s04}
+\input{s05}
+\input{s06}
+\input{s07}
+\input{s08}
+\input{s09}
+\input{s10}
+\input{s11}
+\input{s12}
+
+\paragraph{Arithmetic checks.}
+The directory \texttt{certificate} contains the scripts used in Sections~\ref{sec:spectrum} and~\ref{sec:code}. Run \texttt{python3 -B certify.py}, \texttt{python3 -B coupling.py} and \texttt{python3 -B detuning.py} from that directory with assertions enabled. The first and third use \texttt{band.py} to propose trial points. The checks were run with Python 3.13.3, NumPy 2.4.4 and SymPy 1.14.0. They concern the finite arithmetic assertions in the construction.
+
+\begin{thebibliography}{9}
+\bibitem{glt} G. Gao, B. Li and R. Tang,
+\href{https://doi.org/10.1007/s00211-026-01529-3}{Convergent finite element approximations of surface evolution with relaxed minimal deformation},
+\emph{Numerische Mathematik} \textbf{158} (2026), 671--714.
+\bibitem{jin} K. Jin,
+\href{https://github.com/yuiyuiui/AIM/blob/71ed609ac0d213f399348e2bf6669767b8444ca0/research/solutions/541-linear-failure-cubic-convergence/paper/manuscript.pdf}{Linear failure and cubic convergence for surface evolution with relaxed minimal deformation},
+AIM contribution, \href{https://github.com/MColbrook/AIM/pull/172}{PR 172} (2026).
+\bibitem{mdr} T. Huang, B. Li and R. Tang,
+\href{https://arxiv.org/abs/2602.14405v1}{A convergent finite element method with minimal deformation rate for mean curvature flow}, arXiv:2602.14405v1 (2026).
+\bibitem{aim} AIM problem collection,
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/541-low-degree-relaxed-minimal-deformation.md}{Problem 541, Low-degree convergence of relaxed minimal-deformation surface elements},
+revision \texttt{b2ec0fa} (2026).
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed and checked the argument, reviewed sources, wrote and ran the arithmetic tests and drafted and revised this paper. Earlier work suggested nodal shifts, compact modes and scalar concentration. AI assistants explored the wave and the short triangles. Two AI readers assessed the same draft for clarity and for selected proof steps. The second reran the tests. There has been no human peer review or independent proof verification.
+\end{document}
+

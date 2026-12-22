@@ -1,0 +1,659 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\definecolor{slate}{RGB}{25,76,99}
+\usepackage[colorlinks=true,allcolors=slate]{hyperref}
+\hypersetup{pdftitle={A two-cycle in the simple CRDT iteration for conformal mapping},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{A two-cycle in the simple CRDT iteration\\for conformal mapping}
+\author{Kaiwen Jin\\[-1pt]\small\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The method of cross-ratios and Delaunay triangulation (CRDT)
+seeks points on the unit circle that a Schwarz--Christoffel map
+sends to the vertices of a polygon. We give a twelve-corner polygon
+for which the prescribed simple iteration converges to
+a two-cycle in exact arithmetic. The example is a square with a thin
+slit that widens near its end. Boundary subdivision gives 36 vertices.
+For a specified constrained Delaunay triangulation, the even and odd
+iterates converge to points more than 3 apart in the maximum norm.
+The proof uses ball arithmetic to control a finite orbit segment and
+a return to a small neighborhood. A bound on the second derivative
+makes the return a contraction and identifies the period.
+\end{abstract}
+
+\section{The convergence question}
+
+A Schwarz--Christoffel map from the disk to a polygon depends on the
+points of the unit circle that map to the corners. Finding these
+prevertices can be difficult when a narrow channel crowds many of
+them into a short arc. Driscoll and Vavasis \cite{DV} proposed using
+cross-ratios associated with a Delaunay triangulation (CRDT).
+One can then choose a different disk normalization for each
+quadrilateral without changing any of the unknowns.
+
+The simplest version of their iteration has no adjustable step size.
+After subdividing the boundary, fix a constrained Delaunay triangulation.
+For each internal diagonal, form the quadrilateral of its two incident
+triangles. The unknown is the vector of logarithms of the absolute
+cross-ratios of the four prevertices in each such quadrilateral. Start
+with the corresponding data of the physical polygon. At each step
+evaluate the Schwarz--Christoffel map with the proposed prevertices
+and the given angles. Add to the current vector the difference between
+the target data and the data of the image vertices
+\cite[eq.~(7), p.~1794]{DV}.
+
+The experiments of Driscoll and Vavasis suggested that the residual
+decreases geometrically. Bishop \cite[Theorem~1]{Bishop} bounded the
+quasiconformal distance of the initial guess from the true
+prevertices and asked whether convergence could be proved
+\cite[\S7, question~(3)]{Bishop}. For four prevertices, Colbrook
+\cite[Theorem~1.1]{Colbrook} proved convergence from any finite initial
+value by bounding a scalar derivative. Even a quadrilateral may
+acquire extra vertices in the prescribed subdivision.
+
+Problem 651 of the AIM collection \cite{AIM} asks whether, for every
+bounded simple polygon with nonzero angles and every permitted
+triangulation, the simple iteration from its prescribed start is
+well defined and converges to the true vector. The following example
+answers this question negatively.
+
+\begin{theorem}\label{thm:main}
+For the polygon defined by \eqref{eq:polygon} and reflection and the triangulation specified in
+Section~\ref{sec:example} after the prescribed subdivision, every
+iterate of simple CRDT is defined. With exact integrals and exact
+arithmetic, the even iterates converge to a vector $p$ and the odd
+iterates to a vector $p'$ in $\mathbb R^{33}$. One step interchanges
+$p$ and $p'$, and $\|p-p'\|_\infty>3$.
+\end{theorem}
+
+Bishop's thickened slit \cite[\S6, Figure~21]{Bishop} illustrates how
+different the physical and prevertex cross-ratios can be. We change
+the shape of the end of the slit. To establish failure of convergence
+one must follow the prescribed start, since even an unstable fixed
+point might attract that particular orbit. We enclose 456 steps,
+grouped into blocks of 24. At the last block we can prove a return
+both after 24 steps and after two steps. Only the longer return needs
+a contraction estimate. The conclusion concerns the simple update.
+It leaves open the behavior of the Newton and Broyden variants on
+this example.
+
+\section{A square with a slit that widens near its end}\label{sec:example}
+
+Take $h=10^{-4}$. The lower half of the counterclockwise boundary runs through
+\begin{equation}\label{eq:polygon}
+  (-1,-1),\quad (1,-1),\quad (1,-h/2),\quad
+  A=(0,-h/2),\quad B=(-h,-9h/2),\quad C=(-2h,-h/2).
+\end{equation}
+Append the reflection of this list in the real axis, in reverse order,
+and close the polygon. Thus a narrow slit enters from the right and ends
+in two triangular recesses, one on each side of the axis
+(Figure~\ref{fig:slit}). The polygon is simple. In particular the interiors of the two
+sloping edges in each half have disjoint projections onto the horizontal axis
+and the slit has strictly positive width throughout.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line join=round,font=\small]
+\begin{scope}[scale=1.04]
+  \path[fill=slate!10,draw=slate,thick]
+  (-1.8,-1.8)--(1.8,-1.8)--(1.8,-.065)--(0,-.065)--(-.18,-.48)
+  --(-.36,-.065)--(-.36,.065)--(-.18,.48)--(0,.065)--(1.8,.065)
+  --(1.8,1.8)--(-1.8,1.8)--cycle;
+  \node at (-1.08,.85) {$P$};
+  \node[below] at (-1.8,-1.8) {$z_0$};
+  \node[below] at (1.8,-1.8) {$z_1$};
+  \node[above] at (-1.8,1.8) {$z_{35}$};
+  \node[above] at (1.8,1.8) {$z_{34}$};
+  \node[right] at (1.8,-.20) {$z_2$};
+  \node[right] at (1.8,.20) {$z_{33}$};
+\end{scope}
+\begin{scope}[shift={(5.35,0)},scale=.40]
+  \path[fill=slate!10] (-4,-5.0)--(4,-5.0)--(4,-.5)--(0,-.5)--(-1,-4.5)--(-2,-.5)
+    --(-2,.5)--(-1,4.5)--(0,.5)--(4,.5)--(4,5.0)--(-4,5.0)--cycle;
+  \draw[slate,very thick] (4,-.5)--(0,-.5)--(-1,-4.5)--(-2,-.5)
+    --(-2,.5)--(-1,4.5)--(0,.5)--(4,.5);
+  \draw[slate!65,densely dashed] (-4,0)--(4,0);
+  \foreach \a/\b in {0/-.5,-1/-4.5,-2/-.5,0/.5,-1/4.5,-2/.5}
+    \fill[slate] (\a,\b) circle (1.3pt);
+  \node[below right] at (0,-.5) {$A$};
+  \node[right] at (-.9,-4.35) {$B$};
+  \node[below left] at (-2,-.5) {$C$};
+  \node[above right] at (0,.5) {$\bar A$};
+  \node[right] at (-.9,4.35) {$\bar B$};
+  \node[above left] at (-2,.5) {$\bar C$};
+\end{scope}
+\end{tikzpicture}
+\caption{The shaded polygon, with the slit exaggerated on the left.
+The right panel shows the end of the slit to scale in units of $h$.
+The dashed line is the axis of reflection.}\label{fig:slit}
+\end{figure}
+
+\subsection{The prescribed subdivision}
+
+The initial corner subdivision and edge protection in \cite[\S3]{DV}
+apply only to angles at most $\pi/4$. Here $A$ has angle
+$\pi-\arctan 4$, both $B$ and $C$ are reflex, and the outer corners
+and the two corners at the mouth are right angles. Thus this first
+stage leaves the polygon unchanged and no edges are protected.
+Each subsequent pass simultaneously trisects every edge whose
+shortest-path distance in the closed polygon to some vertex other
+than its endpoints is less than its length divided by $3\sqrt{2}$.
+
+\begin{lemma}\label{lem:split}
+Exactly six passes make changes. Each trisects just the two horizontal
+edges incident to $A$ and $\bar A$, respectively.
+\end{lemma}
+
+\begin{proof}
+Suppose that $j$ such passes have been made. The lower edge incident
+to $A$ on the slit has abscissas $[0,3^{-j}]$. Its distance to $B$ is
+$\sqrt{17}\,h$, attained along $AB$. To reach $C$ or the opposite side
+of the slit, a path must cross $x=-h$ with $|y|\ge 9h/2$, so its length
+is at least $\sqrt{17}\,h$. Indeed the axis is accessible from inside
+$P$ only at $x\le-2h$. The outer square corners are at distance at least
+$1-h/2$. If $j>0$, the closest other vertex along the same lip is
+$3^{-j}$ away. The edge therefore splits exactly when
+\[
+  3^{-j}>\sqrt{306}\,h.
+\]
+This holds up to and including $j=5$ and fails at $j=6$.
+
+Every other lower lip segment has length $a\le1/3$ and left abscissa
+at least $a$. This gives distance at least $a$ to the end of the slit
+and, by the same detour, to the opposite lip. On the same lip adjacent
+lengths have ratio between $1/3$ and $3$, so the distance to any nonendpoint
+vertex there is at least $a/3$. On the right vertical sides the closest
+inserted point is at least $1/3$ away and the opposite lip again requires
+the detour. The other three square sides have clearance at least $1-9h/2$.
+Finally, each of $AB,BC,C\bar C$ has length at most $\sqrt{17}\,h$
+and Euclidean distance at least $h$ to each nonendpoint vertex. For the
+sloping sides use the horizontal separation from the remaining corner
+on the same side and vertical separation from the opposite side. For
+$C\bar C$ use horizontal separation. The closest inserted abscissa is
+at least $1/729>h$. Since $\sqrt{17}<3\sqrt{2}$, none of these edges
+is split. Reflection completes the induction.
+\end{proof}
+
+\subsection{The fixed triangulation}
+
+Number the resulting vertices $z_0,\ldots,z_{35}$, starting at $(-1,-1)$.
+The abscissas of $z_2,\ldots,z_{14}$ on the lower lip are the successive
+pairs $(3,2)/3^j$ for $j=1,\ldots,6$, followed by $1/729$.
+The vertices $z_{15},z_{16},z_{17}$ are $A,B,C$, and
+$z_{35-i}=\overline{z_i}$. Use the triangles
+\begin{equation}\label{eq:tri}
+\begin{gathered}
+ (1,j,j+1)\quad(2\le j\le 8),\qquad (1,9,16),\\
+ (j,j+1,16)\quad(9\le j\le14),\qquad (0,1,16),\quad(0,16,17),
+\end{gathered}
+\end{equation}
+their reflections in reverse orientation, and the two triangles
+$(0,17,35)$ and $(17,18,35)$.
+
+Here and below the small integer and ball computations are supplied
+with the paper. In \texttt{geom.py} all coordinates are multiplied by
+$20000\cdot729$. The 34 triangles have positive orientation, their
+directed interior edges cancel in pairs, and the remaining directed
+edges give the boundary once. This proves that they tile $P$.
+Indeed, off their edges the sum of their winding numbers counts the
+covering multiplicity and equals the winding number of the polygon.
+The edge pairings give a triangulation with the stated boundary.
+
+For an internal diagonal $ac$ with $a<c$ write $Q=(a,b,c,d)$, where
+$(a,b,c)$ and $(a,c,d)$ are the adjacent triangles up to cyclic order.
+Writing $p,q,r,s$ for these four points and $[p,q,r]$ for twice signed
+area, the integer check on all 33 diagonals gives
+\[
+ |p-s|^2[s,q,r]-|q-s|^2[s,p,r]+|r-s|^2[s,p,q]\le 0.
+\]
+This is the incircle test for $s$ outside or on the circle through
+$p,q,r$, hence the local constrained Delaunay condition
+\cite[\S2]{DV}. Equality holds only for $(a,c)=(17,35)$.
+This specifies the choice at the tie. We order the coordinates
+lexicographically by $(a,c)$.
+
+\section{Real prevertices and the image chords}\label{sec:chart}
+
+Let $\mathcal Q$ be the ordered list of quadrilaterals just defined.
+For a list of points $v$ put
+\[
+ \ell_Q(v)=\log\left|
+ \frac{(v_d-v_a)(v_b-v_c)}{(v_c-v_d)(v_a-v_b)}\right|,
+ \qquad Q=(a,b,c,d)\in\mathcal Q,
+\]
+whenever all four factors are nonzero. Write $\ell(v)$ for the vector of
+these quantities. The target data are $c_*=\ell(z)$.
+
+For $\sigma\in\mathbb R^{33}$, take the real prevertices
+\[
+   0=x_0<x_1<\cdots<x_{35}=1,\qquad x_{17}=1/2,\qquad \ell(x)=\sigma.
+\]
+This is the upper half-plane normalization of \cite[Theorem~1]{DV}.
+The cross-ratios are negative. To see explicitly how to recover $x$,
+start at the triangle $(0,17,35)$. When $a,c,d$ are known and $b$ is
+the vertex across $ac$, set
+\begin{equation}\label{eq:split}
+  t=\frac{1}{1+e^{\sigma_Q}|x_c-x_d|/|x_a-x_d|},
+  \qquad x_b=x_a+t(x_c-x_a).
+\end{equation}
+Here $a<b<c$ and $d$ lies outside $[a,c]$. The two new intervals are
+subdivided by the same rule. The dual tree visits each triangle once,
+and at each split the fraction $t$ is uniquely determined by the
+cross-ratio. The chart and its inverse are real analytic.
+
+Write $\beta_j=\theta_j/\pi-1$, with $\theta_j$ the interior angle at
+$z_j$, and let $u=(\arctan 4)/\pi$. In order from $0$ to $17$ the exponents
+are
+\[
+  -\tfrac12,-\tfrac12,-\tfrac12,\quad
+  \underbrace{0,\ldots,0}_{12},\quad -u,\ 2u,\ \tfrac12-u .
+\]
+The other half is the reversed list. In particular
+$\sum_j\beta_j=-2$, $\sum_j|\beta_j|<6$ and $-1<\beta_j<1$.
+
+For a trial vector $\sigma$, the Schwarz--Christoffel image of the
+interval $[x_i,x_{i+1}]$ has length proportional to $L_i$ below.
+The same factor applies to all intervals, as follows from the change
+of variables just after \eqref{eq:T}. Put
+\begin{equation}\label{eq:length}
+   L_i=\int_{x_i}^{x_{i+1}}\prod_{j=0}^{35}|y-x_j|^{\beta_j}\,dy,
+   \qquad 0\le i<35.
+\end{equation}
+For $v_i=(z_{i+1}-z_i)/|z_{i+1}-z_i|$ and $r<s$ define the chord
+\[
+ D_{rs}=\sum_{i=r}^{s-1} v_i L_i.
+\]
+Only pairs that occur in the four factors of some $\ell_Q$ are needed.
+Write $H_Q(\sigma)$ for the signed sum of $\log|D_{rs}|$ with signs
+as in $\ell_Q$, taking the smaller index first in each chord. The
+iteration under study is
+\begin{equation}\label{eq:T}
+   \sigma^{(0)}=c_*,\qquad
+   \sigma^{(k+1)}=T(\sigma^{(k)}),\qquad
+   T(\sigma)=\sigma+c_*-H(\sigma).
+\end{equation}
+
+To verify \eqref{eq:T} without any injectivity assumption on the
+trial map, set $w(y)=(y-\mathrm i)/(y+\mathrm i)$ and $w_j=w(x_j)$.
+The disk differential and the change of variables satisfy
+\[
+ df_\sigma(w)=\prod_j(1-w/w_j)^{\beta_j}\,dw,\qquad
+ w(y)-w_j=\frac{2\mathrm i(y-x_j)}{(y+\mathrm i)(x_j+\mathrm i)}.
+\]
+Each power in the disk equals one at zero. Since $\sum_j\beta_j=-2$,
+the powers of $y+\mathrm i$ cancel against $w'(y)=2\mathrm i/(y+\mathrm i)^2$.
+The transformed differential is a nonzero constant times
+$\prod_j(y-x_j)^{\beta_j}\,dy$, using arguments in $(0,\pi)$ in
+the upper half-plane. The analytic choices of logarithm affect only
+the constant. Each endpoint is integrable.
+As the real variable increases past $x_j$, the boundary direction turns
+by $-\pi\beta_j=\pi-\theta_j$. Thus after a single rotation and scaling
+the boundary increments are $v_iL_i$. All image cross-ratios follow
+from the $D_{rs}$, including those involving the closing edge, which
+we evaluate by the whole finite chain. Neither the common factor nor
+the translation affects $H$.
+
+At any point where the needed chords are nonzero put
+\begin{equation}\label{eq:K}
+  K(\sigma)=\max_{r,s}\frac{\sum_{i=r}^{s-1}L_i}{|D_{rs}|},
+\end{equation}
+where the maximum runs over the needed pairs. This measures cancellation
+when computing a chord. A bound on $K$ at one point will allow us to
+use the integral formula throughout a small ball about that point.
+
+\section{A finite calculation along the prescribed orbit}\label{sec:finite}
+
+We use the maximum norm and its induced matrix norm throughout. It is useful to
+follow 24 steps at a time. Some individual derivatives have norm
+greater than one, whereas their products over these blocks are small.
+We retain the signs in each product until we take its norm.
+
+\begin{lemma}[Finite bounds]\label{lem:finite}
+There are dyadic vectors $s_0,\ldots,s_{456}\in\mathbb R^{33}$ with
+$\|s_0-c_*\|<10^{-30}$ and, for $0\le k<456$,
+\begin{equation}\label{eq:defects}
+   K(s_k)<5,\qquad \|T(s_k)-s_{k+1}\|<10^{-30}.
+\end{equation}
+Put $J_k=DT(s_k)$, and for $i<j$ let
+$P_{i,j}=J_{j-1}\cdots J_i$, with $P_{i,i}=I$.
+For each $a=0,24,\ldots,432$ one has
+\begin{align}
+ \|P_{i,j}\|&<8 \qquad(a\le i\le j\le a+24),&
+ \|P_{a,a+24}\|&<0.4,\label{eq:prods}\\
+ \|s_{a+1}-s_a\|&>4.&&\label{eq:sep}
+\end{align}
+At the last block,
+\begin{equation}\label{eq:return}
+ \|s_{456}-s_{432}\|<10^{-23},\qquad
+ \|s_{434}-s_{432}\|<10^{-23}.
+\end{equation}
+\end{lemma}
+
+The proof is a ball arithmetic computation. We give the derivative
+formulas and the analytic error bound before specifying the finite
+checks. The small defects in \eqref{eq:defects} are local. We will
+bound the difference between the centers $s_k$ and the exact iterates
+in Section~\ref{sec:tail}.
+
+\subsection{Computing a point derivative}
+
+Let $G_{ij}=\partial L_i/\partial x_j$ with all knots initially free.
+For $j\ne i,i+1$ we integrate
+\begin{equation}\label{eq:other}
+ G_{ij}=-\beta_j\int_{x_i}^{x_{i+1}}\frac{\prod_l |y-x_l|^{\beta_l}}{y-x_j}\,dy.
+\end{equation}
+The integrand for this derivative is dominated locally by a constant
+times the integrable endpoint weights. For the endpoint derivatives
+first substitute $y=(1-t)x_i+t x_{i+1}$ in \eqref{eq:length}. On compact
+sets of ordered knots the only singular factors in $t$ are the fixed
+powers $t^{\beta_i}(1-t)^{\beta_{i+1}}$, so differentiation is valid.
+Translation preserves $L_i$ and dilation by $\lambda>0$ multiplies it
+by $\lambda^{-1}$. Differentiating these two identities gives
+\[
+  \sum_jG_{ij}=0,\qquad
+  (x_{i+1}-x_i)G_{i,i+1}=-L_i-
+       \sum_{j\ne i,i+1}(x_j-x_i)G_{ij}.
+\]
+They determine both remaining entries without differentiating a
+singular integrand at a moving endpoint.
+
+Let $U$ be the list of free indices obtained by omitting $0,17,35$.
+Write $A=\partial\ell(x)/\partial x_U$ and $B=\partial H/\partial L$,
+viewing the signed log-chord sums as functions of the lengths in the
+definition of $B$. Each term $\log|x_i-x_j|$ contributes
+$1/(x_i-x_j)$ and its negative in columns $i$ and $j$ before restriction.
+For $B$ use the signed sums of
+\[
+ \frac{\partial\log|D_{rs}|}{\partial L_i}
+   =\frac{\Re(\overline{D_{rs}}\,v_i)}{|D_{rs}|^2}
+       \quad(r\le i<s),
+\]
+with zero elsewhere. Invertibility of $A$ follows from \eqref{eq:split}
+and the analytic inverse chart. The chain rule gives
+\begin{equation}\label{eq:Jac}
+ DT=I-BG_{:,U}A^{-1}.
+\end{equation}
+
+\subsection{An error bound for every integral}
+
+Bisect an integration interval into panels as needed. On a panel
+$y=m+\delta t$, $-1\le t\le1$, keep a power $(1+t)^\alpha$
+if its left endpoint is a knot and $(1-t)^\gamma$ if its right
+endpoint is a knot. The exponents are the corresponding $\beta_j$,
+or zero for absent powers. For every other knot with nonzero exponent
+require
+\[
+  4\delta<|m-x_j|.
+\]
+Otherwise bisect again. The factor outside the integral is $\delta$
+times $\delta^{\beta_j}$ for each endpoint knot and $|m-x_j|^{\beta_j}$
+for each remaining knot. The latter knots contribute the smooth product
+\[
+ g(t)=\prod_j(1+r_j t)^{\beta_j},\qquad r_j=\delta/(m-x_j).
+\]
+For \eqref{eq:other} with $\beta_j\ne0$, multiply the outside factor
+by $-\beta_j/(m-x_j)$ and divide $g(t)$ by $1+r_jt$.
+On $|t|\le R=7/2$ these smooth functions are analytic, using the
+branches positive at zero. Each base has modulus between $1/8$ and
+$15/8$, so both types of smooth function have modulus at most $8^7$,
+by $\sum_j|\beta_j|<6$.
+
+For the weight $(1+t)^\alpha(1-t)^\gamma$ write $m_k$ for its moment
+of degree $k$ on $[-1,1]$. Setting $m_{-1}=0$ for the recurrence, we have
+\[
+ m_0=\frac{2^{1+\alpha+\gamma}\Gamma(1+\alpha)\Gamma(1+\gamma)}
+                {\Gamma(2+\alpha+\gamma)},\qquad
+ (k+\alpha+\gamma+2)m_{k+1}
+   =(\alpha-\gamma)m_k+k m_{k-1}\quad(k\ge0).
+\]
+The recurrence follows by integrating the derivative of
+$t^k(1+t)^{1+\alpha}(1-t)^{1+\gamma}$, whose endpoint values vanish.
+
+The program proposes 42 Gauss--Jacobi nodes and weights, then uses
+dyadic approximations $t_j,w_j$. It checks $-1<t_j<1$, $w_j>0$,
+$m_0+\sum_jw_j<8$, and
+\[
+   \left|m_k-\sum_j w_jt_j^k\right|<10^{-52}
+       \qquad(0\le k<84).
+\]
+The exactness of the proposed rule is immaterial. By Cauchy's estimate,
+the coefficient of $t^k$ in either smooth function is bounded by
+$8^7R^{-k}$. For $k\ge84$ the moment discrepancy is at most 8 by
+positivity. Absolute convergence on $[-1,1]$ therefore bounds the
+quadrature error, before multiplication by the outside factor, by
+\begin{equation}\label{eq:quad}
+  \frac{8^7(10^{-52}+8R^{-84})}{1-R^{-1}}<10^{-37}.
+\end{equation}
+The program adds this error separately to each panel sum and to each
+derivative integral on that panel.
+
+\subsection{The finite checks}
+
+\begin{proof}[Proof of Lemma~\ref{lem:finite}]
+The input is \eqref{eq:polygon} after Lemma~\ref{lem:split}, with
+triangles \eqref{eq:tri} and their specified completion. We use Arb
+real balls \cite{Arb} at 240 bits, including for matrix inversion
+and multiplication. Taking a ball midpoint selects an exact dyadic
+point. A bound on the distance from a ball to such a point always
+uses the full ball. The following computation returns success only
+if every strict test is certified. It stops on an inconclusive test
+or a panel at bisection depth 30.
+
+\begin{quote}\small
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+Check the triangulation and enclose $c_*$. Take $s_0=\operatorname{mid}(c_*)$.\\
+Check $\|s_0-c_*\|<10^{-30}$.\\
+\textbf{for} $a=0,24,\ldots,432$ \textbf{do}\\
+\>Set the list of products $\mathcal L$ to empty.\\
+\>\textbf{for} $k=a,\ldots,a+23$ \textbf{do}\\
+\>\>Recover $x$ at $s_k$ by \eqref{eq:split} and check strict ordering.\\
+\>\>Enclose $L,G$ using \eqref{eq:length} and \eqref{eq:other} with the panel rule \eqref{eq:quad}.\\
+\>\>Check all chord denominators and $K(s_k)<5$.\\
+\>\>Enclose $T(s_k)$ and $J_k$ by \eqref{eq:T} and \eqref{eq:Jac}.\\
+\>\>Take $s_{k+1}=\operatorname{mid}(T(s_k))$ and check the defect in \eqref{eq:defects}.\\
+\>\>Replace $\mathcal L$ by $[J_k V\ \text{for}\ V\in\mathcal L]$ followed by $J_k$.\\
+\>\>Check the norm of each matrix in $\mathcal L$ is below 8.\\
+\>Check the first matrix has norm below $0.4$ and check \eqref{eq:sep}.\\
+Check the two returns \eqref{eq:return} and report success.
+\end{tabbing}
+\end{quote}
+
+For a block of $b=24$ steps in dimension $d=33$, the list requires
+$b(b-1)/2$ matrix products and $O(bd^2)$ storage. At fixed precision,
+using classical dense linear algebra, the work per block is
+$O(b^2d^3+M c_0 N)$ arithmetic operations, where $M=42$, $c_0=12$
+is the number of nonzero exponents and $N$ counts the accepted panels
+in that block. This includes evaluating the outside-knot derivatives
+at the same nodes. Depth-first bisection uses bounded stack space.
+These counts exclude the one-time geometry and quadrature rule setup.
+Each cached rule takes $O(M)$ storage and $O(M^2)$ operations to
+check once its nodes and weights are proposed.
+
+Every list at step $k$ consists of enclosures of $P_{i,k+1}$ for
+$i=a,\ldots,k$, in that order. The program adds upper bounds on the absolute values in each row and
+takes the maximum over the rows. It checks the first-step separation
+by finding a component strictly exceeding 4 in absolute value.
+Run \texttt{python3 -B verify.py} in the accompanying
+\texttt{certificate} directory with the versions in
+\texttt{requirements.txt}. The computation succeeds. The final block's
+full product bound is below $0.260$, and the two center displacements
+in \eqref{eq:return} are below $1.29\cdot10^{-24}$ and
+$2.95\cdot10^{-25}$, respectively. Only the weaker thresholds in the
+lemma are used.
+\end{proof}
+
+\section{Convergence to the two-cycle}\label{sec:tail}
+
+We first control the nonlinearity of a single step. A small gap between
+knots can cause a large derivative with respect to a knot position.
+The logarithmic coordinates in \eqref{eq:split} allow relative bounds
+that do not involve the minimum gap.
+
+\begin{lemma}\label{lem:hessian}
+If $K(s)<5$, then $T$ is defined and twice continuously differentiable
+on the closed ball $\|\sigma-s\|\le 10^{-9}$ and
+\[
+ \|D^2T(\sigma)[v,v]\|\le 10^{12}\|v\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $n=36$ and take derivatives along a line in any direction of norm
+one. In \eqref{eq:split} let
+$\eta=\sigma_Q+\log(|x_c-x_d|/|x_a-x_d|)$, so $t=(1+e^\eta)^{-1}$.
+For the first splits the ratio is $1/2$ on the left and $2$ on
+the right because $x_{17}=1/2$.
+At a later split it is $1-t_{\rm par}$ for a left child and
+$1/t_{\rm par}$ for a right child, where $t_{\rm par}$ is the fraction
+at the parent. Indeed $x_d$ is the other endpoint of the parent interval.
+
+Both $\log t$ and $\log(1-t)$ have first and second derivatives with
+respect to $\eta$ of magnitude at most one. At split depth $j$, starting
+at depth one, it follows inductively that $|\eta'|\le j$ and each
+log fraction has second derivative of magnitude at most
+$\sum_{i=1}^j i^2$. The parent contributes its previous second derivative,
+and the chain rule adds at most $j^2$. Every final gap is $1/2$ times
+a product of fewer than $n$ fractions. Its logarithm thus has first
+and second derivatives bounded by $n^2$ and $n^4$ in magnitude.
+
+For a positive linear combination of gaps with fixed nonnegative
+coefficients, the logarithmic derivative is the weighted mean of the
+logarithmic derivatives, with weights proportional to the summands.
+Its derivative is the mean of their second logarithmic derivatives
+plus the variance of their first. Thus the bounds become $n^2$ and
+$2n^4$. With $y=x_i+t(x_{i+1}-x_i)$, $0<t<1$, every distance in
+\eqref{eq:length} is such a combination. Including the Jacobian factor
+$x_{i+1}-x_i$, the sum of the absolute exponents is
+$1+\sum_j|\beta_j|<7$. Thus the logarithm of the positive integrand
+has derivatives of magnitude at most $7n^2$ and $14n^4$.
+Differentiating the exponential and integrating gives
+\begin{equation}\label{eq:rel}
+   |L_i'|\le 7n^2 L_i,\qquad |L_i''|\le(14+49)n^4 L_i .
+\end{equation}
+The differentiation is justified by the same fixed endpoint weights
+as in Section~\ref{sec:finite}.
+
+On the stated ball each $L_i$ changes by at most a fraction
+$e^{7n^2\,10^{-9}}-1<10^{-4}$ of its value at $s$. The change in each
+chord is bounded by $10^{-4}$ times its original chain length and hence
+by $5\cdot10^{-4}$ times its original modulus. Thus all required
+chords remain nonzero and $K<6$ throughout the ball.
+For any such chord $D$, \eqref{eq:rel} gives
+\[
+  |(\log|D|)''|
+    \le \frac{|D''|}{|D|}+\frac{|D'|^2}{|D|^2}
+    \le (6\cdot63+6^2\cdot49)n^4 .
+\]
+Four times this bound is below $10^{12}$. The other terms in
+\eqref{eq:T} are affine, which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $r=10^{-20}$. Consider a block of Lemma~\ref{lem:finite} starting
+at $a$. Start an exact orbit at $\sigma$ with $\|\sigma-s_a\|\le r$
+and write $e_j=T^j(\sigma)-s_{a+j}$. Whenever $\|e_j\|\le 10r$,
+Lemma~\ref{lem:hessian} and \eqref{eq:defects} imply
+\[
+ e_{j+1}=J_{a+j} e_j + f_j,\qquad
+ \|f_j\|\le 10^{-30}+10^{12}(10r)^2 .
+\]
+Thus for $m\le24$,
+\begin{equation}\label{eq:prop}
+ e_m=P_{a,a+m}e_0+\sum_{j=0}^{m-1} P_{a+j+1,a+m}f_j .
+\end{equation}
+The sum has norm at most
+$24\cdot8(10^{-30}+10^{12}(10r)^2)<10^{-23}$.
+Starting with $\|e_0\|\le r$, this proves $\|e_m\|\le8r+10^{-23}<10r$
+by induction, so all intermediate steps are defined. At the end of
+the block we have the sharper bound
+\begin{equation}\label{eq:block}
+ \|T^{24}(\sigma)-s_{a+24}\|\le 0.4\|\sigma-s_a\|+10^{-23}<r .
+\end{equation}
+
+Since $s_0$ is within $10^{-30}$ of the prescribed start,
+eighteen applications of \eqref{eq:block} place $\sigma^{(432)}$ in
+the closed ball $\mathcal B$ of radius $r$ about $q=s_{432}$.
+By \eqref{eq:return} and \eqref{eq:block}, $T^{24}$ maps $\mathcal B$
+into itself. We already have nonconvergence. On each visit to
+$\mathcal B$ the next step moves by more than $4-r-10r>3$, by
+\eqref{eq:sep}. In particular every iterate exists.
+
+To identify the limiting behavior, we show that $T^{24}$ is a
+contraction on $\mathcal B$. By polarization, the bilinear norm of
+$D^2T$ is at most $2\cdot10^{12}$ on each ball in Lemma~\ref{lem:hessian}.
+Fix $\sigma\in\mathcal B$ and set $a=432$,
+$V_j=D(T^j)(\sigma)$ and $E_j=DT(T^j(\sigma))-J_{a+j}$.
+The bound on $e_j$ gives $\|E_j\|\le 2\cdot10^{-7}$.
+Iterating $V_{j+1}=(J_{a+j}+E_j)V_j$ with $V_0=I$ gives
+\[
+ V_m=P_{a,a+m}+\sum_{j=0}^{m-1}P_{a+j+1,a+m}E_j V_j .
+\]
+If all preceding $\|V_j\|$ are at most 9, the sum has norm at most
+$24\cdot8\cdot2\cdot10^{-7}\cdot9<0.001$.
+This proves the bound 9 by induction and gives $\|V_{24}\|<0.401$.
+The ball is convex, so $T^{24}$ has Lipschitz constant at most $0.401$
+there.
+
+Let $p$ be its unique fixed point in $\mathcal B$. Since
+$\|T^{24}(q)-q\|<2\cdot10^{-23}$ by \eqref{eq:block} and \eqref{eq:return},
+the contraction bound gives $\|p-q\|<4\cdot10^{-23}$.
+Now use \eqref{eq:prop} for just two steps and the other return in
+\eqref{eq:return} to obtain
+\[
+ \|T^2(p)-q\|
+ \le 8\|p-q\|+10^{-23}+\|s_{434}-q\|<r.
+\]
+Consequently $T^2(p)$ is also in $\mathcal B$ and is fixed by $T^{24}$.
+Uniqueness forces $T^2(p)=p$, whereas the first-step separation gives
+$\|T(p)-p\|>3$. Finally $\sigma^{(432+24k)}\to p$ as $k\to\infty$.
+Applying the continuous maps $T^j$ for $0\le j<24$ proves convergence
+of the even and odd subsequences to $p$ and $T(p)$, respectively.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AIM}
+\emph{AIM --- Open Applied Problems},
+\emph{Global convergence of the simple CRDT conformal-mapping iteration},
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/651-simple-crdt-convergence.md}{AIM, Problem 651}, revision \texttt{b2ec0fac559f}.
+
+\bibitem{Bishop}
+C.~J. Bishop,
+\href{https://doi.org/10.1007/BF03321771}{Bounds for the CRDT conformal mapping algorithm},
+Comput. Methods Funct. Theory \textbf{10} (2010), 325--366.
+Numbering follows the \href{https://www.math.stonybrook.edu/~bishop/papers/crdt.pdf}{author's manuscript}.
+
+\bibitem{Colbrook}
+M.~J. Colbrook,
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/research/solutions/651-crdt-quadrilaterals-partial/main.pdf}{\emph{Global convergence of the simple CRDT iteration for quadrilaterals}},
+AIM manuscript, 4 November 2026.
+
+\bibitem{DV}
+T.~A. Driscoll and S.~A. Vavasis,
+\href{https://doi.org/10.1137/S1064827596298580}{Numerical conformal mapping using cross-ratios and Delaunay triangulation},
+SIAM J. Sci. Comput. \textbf{19} (1998), 1783--1803.
+
+\bibitem{Arb}
+F. Johansson,
+\href{https://doi.org/10.1109/TC.2017.2690633}{Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+\href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the counterexample and the proof, wrote and ran
+the verification code, checked the references and drafted this manuscript.
+Other AI agents explored mathematical arguments. Two AI reviewers
+examined a draft, one for readability and one for the mathematical and
+computational argument. The latter also reran the verifier. No human
+review or formal verification is claimed.
+\end{document}

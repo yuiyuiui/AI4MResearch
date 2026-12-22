@@ -1,0 +1,56 @@
+\subsection{Conditional eight-sided row for the angular estimate}\label{sec:adj9_eight}
+
+This calculation applies Section~\ref{sec:ADJOINT9} to eight sides. It proves bounds on the linear angular term, conditional on the phase and spectral inputs specified below. It does not check the other terms of \eqref{eq:179} or the final spectral comparison.
+
+\subsubsection{Inputs and estimate}
+
+Use $n=8$, $h=1/8$ and the definitions of $P,R,R^0,\Phi,I,E$ from Section~\ref{sec:ADJOINT9}. Assume positive turns, vanishing first moment, $E>0$ and
+\begin{equation*}
+\fitmath{\|R^0\|^2/E\le j^2\nu(t),\quad
+ \nu(t)=\min(.066t,.049,.528\tanh(t/2)/4,.264\tanh t/4),\quad
+ \int\Gamma^2d\mu\le\gamma^2 E.}
+\end{equation*}
+Use $0\le j\le1$ and $\gamma=.322j+\sqrt{1+(.322j)^2}$. The phase row at $B_*=3.3$ in \eqref{eq:188} is sufficient, since $.0625<.066$, $.500<.528$ and $.250<.264$. In \eqref{eq:175} one can use $Y_0=.321$ by \eqref{eq:191}. Write $X_2=E_2/E$, $Y_{35}=(E_3+E_4+E_5)/E$ in terms of the decomposition \eqref{eq:32}. The original choice $j=\min(1,\sqrt{.0125X_2+.093Y_{35}}+\sqrt{1-X_2-Y_{35}})$ can be decreased if the displayed phase bounds are proved for that choice. For the regular data, use the two trials \texttt{eighth.json} and the regular-sector error and isolation hypotheses of \eqref{eq:140} with $q<.3945$.
+
+Under these conditions,
+\begin{equation*}
+\fitmath{\frac{\sqrt2|I|}{E}\le .210j\gamma,\qquad
+ -\frac{\sqrt2 I}{E}\le
+ .328+\frac{.0185j^2-.320-.0045X_2-.079Y_{35}}{1.312}+.00445j\gamma .}\tag{E}\label{eq:E}
+\end{equation*}
+The smaller right side can replace $j\gamma\mathcal A$ next to $R_*$ in \eqref{eq:179}. On a simplex mesh use upper bounds for $j,\gamma$ and lower bounds for $X_2,Y_{35}$ in \eqref{eq:E}. Dropping the last two savings in the numerator gives a simpler bound. At $j=1$ this simpler signed bound divided by $\gamma$ is below $.076$ for the displayed $\gamma$. Formula \eqref{eq:E} also works with any proved upper bound $\gamma$ on $\|\Gamma\|_\mu/\sqrt E$. Recalculate the normalized value when changing $\gamma$ and use \eqref{eq:E} directly for $j<1$.
+
+\subsubsection{Changes to the scalar test}
+
+Keep \eqref{eq:B} and \eqref{eq:C} of Section~\ref{sec:ADJOINT9} with $\psi=-.235\sqrt2 h t^3(1+t)e^{-(1+3h)t}$ and
+\begin{equation*}
+\fitmath{w=.656,\qquad \tau=\min(t,10),\qquad
+ c=1.205\tau^{3.139}/(1+(\tau/4)^2)^{1.03}.}
+\end{equation*}
+The definitions of $a,b_\perp,M,D,F$ and $Z,\sigma$ there remain unchanged. We improve the bound on $\int FS$ by separating four harmonics. Define
+\begin{equation*}
+\fitmath{p_k(t)=\frac{\sinh(2(8-k)ht)-(8-k)\sinh(2ht)}{2\sinh^2t},
+ \qquad Z_0(t)=\frac{\sinh(2ht)}{2h\sinh^2t}.}
+\end{equation*}
+With $m_k$ the moments in \eqref{eq:32}, decompose
+\begin{equation*}
+\fitmath{S=S_{\rm rem}+\frac1E\sum_{k=2}^5p_k |m_k|^2,\qquad
+ E_k=|m_k|^2\int K_\mu p_k .}
+\end{equation*}
+Now $S_{\rm rem}/Z_0$ increases and $S_{\rm rem}/p_6$ decreases. Indeed $p_6/Z_0=4h\sinh^2(ht)$, and after division by $Z_0$ the other terms of $S_{\rm rem}$ in \eqref{eq:32} are nonnegative multiples of $1$ or $\sinh^2(ht)/(\sinh^2(ht)+d)$ with $d>0$. This includes all remaining terms because the low-frequency sum ends at $n-2=6$.
+
+In the analogue of \eqref{eq:D} replace the split by $5.75$, the left weight by $Z_0$, the right weight by $p_6$ and the scalar coefficient $.1517$ by $.320$. These sign checks give $\int F S_{\rm rem}\le-.320(1-X_2-Y_{35})$. Direct integrations also give
+\begin{equation*}
+\fitmath{-\frac{\int Fp_k}{\int K_\mu p_k}>
+ \begin{cases}
+ .3245,& k=2,\\
+ .399,& 3\le k\le5 .
+ \end{cases}}
+\end{equation*}
+Therefore $\int FS\le-.320-.0045 X_2-.079Y_{35}$. The remaining bounds are $\int D<.0185$, $\epsilon<.00445$ and $\sqrt{\int\nu\xi}+\epsilon<.210$. Substituting in \eqref{eq:C} and the direct norm estimate proves \eqref{eq:E}.
+
+\subsubsection{Replay}
+
+Run \texttt{python3 -B adj9\_eight.py} in the certificate directory in the environment of Section~\ref{sec:ADJOINT9}. Use the 18 pairs of \texttt{eighth\_\allowbreak{}regular.py} with 2400 terms at 320 bits and a mesh of length $1/2048$. The small-time power $e_0=1/2-4h$ now equals zero, which is permitted in all the integrals. The trial error uses $8h=1$, the endpoint of the concavity bound. The small-time and large-time bounds use the new coefficients of $\nu,\psi,c$, including the plateau $c(10)$.
+
+For each $2\le k\le5$ enclose the numerator in $p_k$ by monotonicity on each cell, using its nonnegative Taylor coefficients, and the denominator separately. Bound the positive contributions before $l=1/64$ by the same bounds on $\int_0^l F_+ Z$ and $\int_0^l K_\mu Z$ as in Section~\ref{sec:ADJOINT9} multiplied by $p_k(l)/Z(l)$, since $p_k/Z$ is increasing. Use $Z_0(l)/Z(l)$ likewise on the left of the split. After 32 the factor $F$ is negative and $K_\mu p_k\le(16n^3/5)t e^{-2kht}/(1-e^{-64})^2$ for $2\le k\le6$. All partial-cell tests use the same linear interpolation of upper integrals as in \eqref{eq:D}.

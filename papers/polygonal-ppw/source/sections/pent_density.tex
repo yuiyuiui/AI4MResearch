@@ -1,0 +1,205 @@
+
+
+The normalized turns \(w_i=a_i/5>0\) sum to one, \(z_i=e^{i\theta_i}\) are five distinct prevertices, \(m_k=\sum w_i z_i^k\), \(m_1=0\). We have
+\begin{equation*}\fitmath{
+ F(z)=\prod_{i=1}^5(1-\overline z_i z)^{-2w_i},\qquad W=|F|^2,
+ \qquad r=|z|=e^{-t/5}.
+}\end{equation*}
+The powers have value one at zero. We need bounds at \emph{every} angle. In particular, two aligned harmonics can contribute the sum of their moduli. No step below replaces that sum by its Euclidean norm.
+
+\subsubsection{A radial envelope from three moments}
+
+Define
+\begin{equation*}\fitmath{
+ P(z)=\sum_i w_i\frac{1+\overline z_i z}{1-\overline z_i z},\quad
+ f(z)=\frac{P(z)-1}{P(z)+1}=z^2\phi_2(z).
+}\end{equation*}
+The real part of each summand before weighting is a positive Poisson kernel, so \(|f|<1\) on the open disk. The double zero follows from centering, and Schwarz's lemma twice gives \(|\phi_2|\le1\). With \(\gamma_j=\phi_j(0)\), define successive disk maps by
+\begin{equation*}\fitmath{
+ \phi_{j+1}(z)=\frac{\phi_j(z)-\gamma_j}{z(1-\overline{\gamma_j}\phi_j(z))},
+ \qquad
+ \phi_j(z)=\frac{\gamma_j+z\phi_{j+1}(z)}{1+\overline{\gamma_j}z\phi_{j+1}(z)}.
+}\end{equation*}
+Each step with \(|\gamma_j|<1\) follows by a disk automorphism and Schwarz's lemma with a removable value at zero. If a coefficient has modulus one, the corresponding map is constant. Expanding \(f=\mathcal R/(1+\mathcal R)\) with \(\mathcal R=\sum_{k\ge2}\overline m_k z^k\) gives
+\begin{equation*}\fitmath{
+ \gamma_2=\overline m_2,\quad
+ \gamma_3=\frac{\overline m_3}{1-|m_2|^2},\quad
+ \gamma_4=\frac{\overline m_4-\overline m_2^2+m_2\gamma_3\overline m_3}
+ {(1-|m_2|^2)(1-|\gamma_3|^2)}.
+}\end{equation*}
+In fact the first three coefficients of \(\phi_2\) are \(\overline m_2,\overline m_3,\overline m_4-\overline m_2^2\), and the coefficient of \(z\) in \(\phi_3\) is the last numerator divided by \(1-|m_2|^2\).
+
+Suppose \(|m_2|,|m_3|,|m_4|\le a,b,d_4\) respectively, in the sense of separate caps. Use
+\begin{equation*}\fitmath{
+ A_2=a,\quad A_3=b/(1-a^2)<1,\quad
+ A_4=\min\left(1,\frac{d_4+a^2+a A_3 b}{(1-a^2)(1-A_3^2)}\right),
+ \quad B_5=1,\quad B_j(r)=\frac{A_j+rB_{j+1}(r)}{1+A_jrB_{j+1}(r)}
+}\end{equation*}
+for \(j=4,3,2\), and \(\mathcal B(r)=r^2 B_2(r)\). For fixed input moduli the inverse disk map has largest modulus for aligned inputs. This follows by writing its squared modulus as \((a'^2+t'^2+2a't'\cos\vartheta)/(1+a'^2t'^2+2a't'\cos\vartheta)\), which increases with the cosine. The resulting bound increases in both moduli. Thus \(|f|\le\mathcal B\le r^2\) and \(B_2\) increases with \(r\). For the regular pentagon the first three moments here vanish, so the same caps and estimates include \(W_0\).
+
+Now \((1-\mathcal B)/(1+\mathcal B)\le\Re P\le(1+\mathcal B)/(1-\mathcal B)\). The identity \(r\partial_r\log W=2(\Re P-1)\) gives
+\begin{equation*}\fitmath{
+ -4\int_0^r\frac{\mathcal B(s)}{1+\mathcal B(s)}\,\frac{ds}s
+ \ \le\log W(r,\theta)\le\
+ 4\int_0^r\frac{\mathcal B(s)}{1-\mathcal B(s)}\,\frac{ds}s . 
+}\tag{V.8}\label{eq:pentnew8}\end{equation*}
+The two integrands before \(ds/s\) increase with \(s\). The negative estimate extends to \(r=1\) by its finite integral. Its exponential is a nondecreasing lower envelope in \(t\).
+
+For \(D=1024,\ J=20D,\ r_i=e^{-i/(5D)}\), \texttt{radius.density} uses upper sums for both positive charges in \eqref{eq:pentnew8}. On \([r_{i+1},r_i]\) use the value at \(r_i\) times \(4/(5D)\), with the factor four outside the fraction. On \([0,r_J]\) use \(\mathcal B(s)\le \mathcal B(r_J)s^2/r_J^2\), giving initial charges \(2\mathcal B(r_J)\) and \(2\mathcal B(r_J)/(1-\mathcal B(r_J))\). Only \(i\ge D\) is needed for the positive upper estimate. Denote the lower and upper exponential endpoints by \(W_i^-,V_i^+\). On \([i/D,(i+1)/D]\) the \emph{left} \(t\)-endpoint suffices for either envelope. On the tail use \(i=J\).
+
+\subsubsection{Spectral cells}
+
+Use the 45 closed intervals \([s,v]=[j/100,(j+1)/100]\), \(0\le j<45\), for \(|m_3|\). They cover the preliminary range since \(Q_3(.45)^2>.821\). Write \(C_k=5^5\mu_0(k)\), \(a=.030\) from \eqref{eq:pentnew3}, and \(Y'\) for the unrounded common upper bound on \(y\) at the end of \texttt{pentspec\_\allowbreak{}cover.setup}. Exponentiating \(\log F\) gives \(2p_4=\overline m_4+\overline m_2^2\), hence
+\begin{equation*}\fitmath{
+ d_4=a^2+2\sqrt{\frac{Y'-4C_3s^2/9}{C_4}}
+}\end{equation*}
+is an upper bound for \(|m_4|\) if the numerator is nonnegative. A strictly negative numerator excludes the interval. Use \eqref{eq:pentnew8} at caps \(a,v,d_4\) for the lower weight in \eqref{eq:pentnew6}–\eqref{eq:pentnew7}. This first pass uses \emph{no} spacing or pair conclusion. In \texttt{pentspec\_\allowbreak{}cover.radial\_\allowbreak{}moments} the weight is needed on the coarser mesh of width \(1/256\) and at the tail, taking the corresponding left nodes. The source quadrature uses the mesh of width \(1/D\), including the original split at eight for the off-diagonal comparison.
+
+Let \(Y_1\) be the upper value after the four direct updates, and use the unrounded \(\lambda_j\) from \texttt{pentspec\_\allowbreak{}cover.price}. With \(\ell=\min(\lambda_2,\lambda_3)>\xi=\min(\lambda_D,\lambda_O)>0\), \(u=Q_2|m_2|^2+Q_3|m_3|^2\), \(w_d=E_D+E_O\), one has
+\begin{equation*}\fitmath{
+ \ell u+\xi w_d\le m,\qquad
+ u_0=Q_3^-s^2,\qquad w_*=(m-\ell u_0)/\xi .
+}\end{equation*}
+A superscript \(-\) or \(+\) on a source mass denotes its certified lower or upper endpoint. A negative \(w_*\) excludes the cell. Otherwise \(w_d\le w_*\), \(E\le u_0+w_*\), and
+\(\mathfrak E\le\max(r_2,r_3)u_0+r_D w_*\), with \(r_j\) the upper signed source ratios of Section~\ref{sec:pentspec_budget}. Both right sides decrease along the budget line because \(r_D=r_O>\max(r_2,r_3)>0\) for the upper values used. For the individual subinterval \([x,y_2]\) of \(|m_2|\) improve the bound on \(5w_d\) to
+\begin{equation*}\fitmath{
+ W_* = 5w_* - (5\ell Q_2^-/\xi)x^2 . 
+}\tag{V.9}\label{eq:pentnew9}\end{equation*}
+This follows by using \(u\ge u_0+Q_2^-x^2\) in the same inequality. It is used in place of \(5w_*\) for every pair test on that subinterval.
+
+\subsubsection{Necessary conditions on the boxes}
+
+\label{sec:pairmeasure}
+
+There is no prior spacing assumption. Write \(b_a=\sum_i(a_i-1)^2,\ \zeta_{ij}=\sin^2((\theta_i-\theta_j)/2)\),
+\(D_5(\theta)=|\sum_{j=0}^4 e^{ij\theta}|^2\). Use the pair kernel \(I(\zeta)=\int_0^\infty KD\,X/(X+\zeta)\,dt\) of Section~\ref{sec:pentspec_budget}, where in this formula \(D\) denotes the diagonal kernel, \(X=\sinh^2(t/5)\), and \(I(0)=Q_D\). For the positive measure
+\begin{equation*}\fitmath{
+ \nu=b_a\delta_0+\sum_{i<j}\frac{2a_i a_j}{25}D_5(\theta_i-\theta_j)\delta_{\zeta_{ij}},
+}\end{equation*}
+the source formula gives \(5w_d=\int I\,d\nu\). The total mass is \(S=6|m_2|^2+4|m_3|^2+2|m_4|^2\), by summing \(|m_{k-l}|^2\) over \(0\le k,l\le4\) and subtracting five. Since \(\sin^2(\theta/2)D_5(\theta)=\sin^2(5\theta/2)\), the first two moments are
+\begin{equation*}\fitmath{
+ H_5=(1-|m_5|^2)/2,\qquad H_5/2+(|m_4|^2+|m_6|^2)/8 .
+}\end{equation*}
+The second uses the cosine product and \(m_1=0\). The lower sum for \(I(1)\) from \texttt{pentspec\_\allowbreak{}cover.spacing} exceeds \(I_-=1.497\). Thus
+\begin{equation*}\fitmath{
+ 5w_d\ge I_- S+(Q_D^--I_-)b_a. 
+}\tag{V.10}\label{eq:pentnew10}\end{equation*}
+
+Use the lower mesh contributions \(f_j\) for \(\int KD\) and \(x_j\) for \(X\) from Section~\ref{sec:pentspec_budget}. For \(0\le\zeta\le1\) the exact reciprocal expansion about \(r_0>0\) yields
+\begin{equation*}\fitmath{
+ \frac{x}{x+\zeta}\ge\frac{x}{x+r_0}-\frac{x(\zeta-r_0)}{(x+r_0)^2}
+ +\frac{x(\zeta-r_0)^2}{(x+r_0)^2(x+1)}
+}\end{equation*}
+because the true final denominator contains \(x+\zeta\). Sum with \(x=x_j\), weights \(f_j\), omitting the first cell and tail. For the polynomial \(A+B\zeta+C\zeta^2\) so obtained, keep \(I(0)=Q_D\) at the atom zero. Then
+\begin{equation*}\fitmath{
+ 5w_d\ge A S+(B+C/2)H_5+(C/8)(|m_4|^2+|m_6|^2)+(Q_D-A)b_a . 
+}\tag{V.11}\label{eq:pentnew11}\end{equation*}
+Use all 14 values \(.10,.15,.20,.25,.30,.35,.40,.45,.50,.60,.70,.80,.90,1\) of \(r_0\). The four coefficients are rounded down separately by \texttt{pentspec\_\allowbreak{}pairturns.coefficients}. Only the second is negative.
+
+\subsubsection{Orthogonal polynomials and turn information}
+
+For the turn measure use \(\Phi_0=1,\ \Phi_j=z\Phi_{j-1}-\alpha_j\Phi_{j-1}^*\), where the star reverses and conjugates coefficients. Choose \(\alpha_j=\int z\Phi_{j-1}/\|\Phi_{j-1}\|^2\) with integral and norm for that measure. Orthogonality to powers \(1\) through \(j-1\) in degree follows for both terms from the preceding orthogonality and reversal on the unit circle. The average of \(\Phi_{j-1}^*\) equals \(\|\Phi_{j-1}\|^2\), giving orthogonality to the constant as well. It follows by orthogonal subtraction that \(\|\Phi_j\|^2=(1-|\alpha_j|^2)\|\Phi_{j-1}\|^2\). Positivity and five distinct atoms force \(|\alpha_j|<1\) through order four and \(\Phi_5=\prod_i(z-z_i)\), \(|\alpha_5|=1\). Here \(\alpha_1=0,\ \alpha_j=\overline{\gamma_j}\) for \(2\le j\le4\) by expansion of the recursion. Write
+\begin{equation*}\fitmath{
+ \Phi_4=z^4+a_4 z^3+b_4 z^2+c_4 z-\alpha_4,\qquad
+ (a_4,b_4,c_4)=(\alpha_3\bar m_2+\alpha_4\bar\alpha_3,\,
+ -m_2+\alpha_4\bar m_2,\,-\alpha_3-\alpha_4\bar\alpha_3m_2).
+}\end{equation*}
+The first two subleading coefficients of \(\Phi_5\) are \(A_1=a_4+\alpha_5\bar\alpha_4,\ A_2=b_4-\alpha_5\bar c_4\).
+
+Cover \(|m_2|\) by \([x,y_2]=[i/400,(i+1)/400]\) for \(0\le i<12\), and \(|m_4|\) by \([l,r]=[k/200,(k+1)/200]\) for \(0\le k<170\). The bound \(d_4<.85\) is checked in each cell. Put \(S_-=6x^2+4s^2+2l^2\). Discard if \(W_*<0,\ l>d_4\), or \(I_- S_->W_*\), with the last two tests monotone in \(l\). For every box reaching the next tests, put
+\begin{equation*}\fitmath{
+ z_3=\frac{v}{1-y_2^2},\quad d=(1-y_2^2)(1-z_3^2),\quad
+ L=(l-y_2^2-z_3y_2v)_+,\qquad T=\frac{r+y_2^2+z_3y_2v}{d}.
+}\end{equation*}
+Thus \(s\le|\alpha_3|\le z_3\), \(L\le|\alpha_4|\le T\), where \(d>0,T<1\) are checked. Set
+\begin{equation*}\fitmath{
+ U_2=y_2(1+T),\quad U_3=z_3(1+Ty_2),\quad Z=(L(1-z_3)-z_3 y_2)_+,
+ \qquad Y=z_3 y_2+Tz_3+T .
+}\end{equation*}
+By the coefficients above \(Z\le|A_1|\le Y,\ |A_2|\le U_2+U_3\), \(|b_4|\le U_2\) and \(s(1-Ty_2)\le |c_4|\le U_3\). Newton's identities give
+\begin{equation*}\fitmath{
+ \sum_i(a_i-1)z_i=A_1,\qquad
+ \sum_i(a_i-1)z_i^2=5m_2-A_1^2+2A_2 .
+}\end{equation*}
+Rotate the first identity to a real sum. Its squared cosine norm is at most \((5+|\sum z_i^2|)/2\), where \(\sum z_i^2=A_1^2-2A_2\). In the second identity use \(5m_2+2b_4=3m_2+2\alpha_4\bar m_2\). Cauchy now gives
+\begin{equation*}\fitmath{
+ b_a\ge b_-=\max\left\{\frac{2Z^2}{5+Y^2+2(U_2+U_3)},
+ \frac{(2s(1-Ty_2)-(3+2T)y_2-Y^2)_+^2}{5}\right\}.
+}\end{equation*}
+The integral defining \(\alpha_5\) gives \(m_5+a_4m_4+b_4m_3+c_4m_2=\alpha_5\|\Phi_4\|^2\). Integrating \(z\Phi_5\) yields
+\begin{equation*}\fitmath{
+ m_6+A_1m_5+A_2m_4+(c_4-\alpha_5\bar b_4)m_3-(\alpha_4+\alpha_5\bar a_4)m_2=0 .
+}\end{equation*}
+Consequently \(|m_j|\ge L_j\) for \(j=5,6\), with
+\begin{equation*}\fitmath{
+ L_5=(d(1-T^2)-z_3(y_2+T)r-U_2 v-U_3 y_2)_+,\qquad
+ L_6=(ZL_5-(U_2+U_3)(r+v)-(T+z_3(y_2+T))y_2)_+ .
+}\end{equation*}
+Here \(L_j\) are local moment bounds, independent of the regular sums in \eqref{eq:pentnew7}.
+
+\subsubsection{Exclusion and maxima}
+
+Exponentiating \(\log F=2\sum_{k\ge2}\overline m_k z^k/k\) bounds \((|p_k|)_{k=2}^6\) below componentwise by
+\begin{equation*}\fitmath{
+ x,\quad 2s/3,\quad (l-y_2^2)_+/2,\quad
+ (2L_5/5-2y_2v/3)_+,\quad (L_6/3-y_2r/2-2v^2/9-y_2^3/6)_+ .
+}\end{equation*}
+The last expression subtracts the products of orders \(2+4,3+3,2+2+2\) in the exponential. If the sum of the five squared lower bounds weighted by \(C_k\) exceeds \(Y_1\), the box is impossible. Also discard if any right side in \eqref{eq:pentnew11}, using \(S_-,(1-L_5^2)/2,l^2+L_6^2,b_-\) for its four variables, exceeds \(W_*\). The second variable is an upper bound because its coefficient is negative.
+
+On every remaining box, solve \eqref{eq:pentnew10} and each \eqref{eq:pentnew11} for an upper bound on \(b_a\) using \(W_*\) on the left and the same one-sided estimates for the other three terms. Take their minimum \(b_+\). Since \(\sum(a_i-1)=0\), Cauchy on the other four turns gives \(|a_i-1|\le\sqrt{4b_a/5}\). For the lower bound it even suffices to use \(a_i\ge1-2\sqrt{w_*/Q_D^-}\). For the upper bound take the minimum of \(1+\sqrt{4b_+/5}\) and
+\begin{equation*}\fitmath{
+ \frac{5[2+2t^2+h^2+2((t^2+2h)y_2+2tv+r)]}{(2+2t+h)^2}
+}\end{equation*}
+over \((t,h)=(1,1),(1.2,1.5),(1.5,1.8),(1.1,1.8)\). This follows by centering \(|1+t z+h z^2+t z^3+z^4|^2\) on the atom being bounded and using \(m_1=0\).
+
+The ratio \(z\Phi_4/\Phi_4^*\) has increasing lifted argument of degree five on the circle. At each step the previous ratio is composed with \(w\mapsto(w-\alpha_j)/(1-\bar\alpha_j w)\) and multiplied by \(z\). For \(|w|=1\) the change from the automorphism alone is at most \(2\arcsin|\alpha_j|\), as its quotient by \(w\) is the ratio of conjugates in the disk centered at one with radius \(|\alpha_j|\). Solving for the argument of \(\alpha_5\) at five consecutive levels bounds the deviations from suitably rotated fifth roots, in cyclic order, by
+\begin{equation*}\fitmath{
+ (2/5)(\arcsin y_2+\arcsin z_3+\arcsin T).
+}\end{equation*}
+Take the maximum of this \emph{sum within each box}.
+
+For spacing, the adjacent pair calculation applies after obtaining \(5w_d<3.679\). A separation \(g\) in units \(2\pi/5\) costs \(a_i a_j F(g)\) in \(5E_O\) with \(F(g)=2(\sin(\pi g)/(5\sin(\pi g/5)))^2 I(\sin^2(\pi g/5))\), decreasing for \(0<g<1\). For a shortest gap with turns \(v_0\pm z_0\), \(z_0\ge0\), the diagonal costs at least \(Q_D^-[10(1-v_0)^2/3+2z_0^2]\). If \(g\le.425\), add \(F(.425)(v_0^2-z_0^2)\). If \(.425<g\le.45\), add \(F(.45)(v_0^2-z_0^2)\) and \(2I(1)(1-\cos(.425\pi))(5-2v_0)(v_0-z_0)/25\). The latter accounts for the other three atoms, using \(\sin^2 u+\sin^2(u+\pi g)\ge1-|\cos(\pi g)|\). The lower coefficients and unrestricted quadratic minima in \texttt{spacing} give costs above \(3.883\) and \(3.820\), respectively. This proves the claimed spacing.
+
+\subsubsection{Both densities and the weighted deviation}
+
+For each surviving \(m_3\)-cell, recompute \eqref{eq:pentnew8} with the same \(a,v\) and the maximum upper \(|m_4|\) endpoint from its surviving boxes. This improves the global density estimates \emph{after} the cost and pair exclusions. No such improved weight was used to exclude a box.
+
+Set \(x=t/5,\ x_0=.06\). On \(.30\le t\le1\), majorize the Poisson kernel by
+\begin{equation*}\fitmath{
+ \Pi_r(\theta)\left(1+\frac{r^4|1-e^{4i\theta}|^2}{(1-r^4)^2}\right).
+}\end{equation*}
+Expanding the Poisson series gives mean \(1+2r^4/(1-r^4)\), Fourier coefficients \(B_k=(r^k-r^{8-k})/(1-r^4)^2\) for \(1\le k\le3\) and zero higher coefficients. The centered first moment vanishes. Since
+\begin{equation*}\fitmath{
+ 4xB_2=2x/\sinh(2x)\le1,\qquad
+ 4xB_3=2x\sinh x/\sinh^2(2x)\le1/2 ,
+}\end{equation*}
+adding the two separate costs bounds
+\begin{equation*}\fitmath{
+ -t\partial_t\log W\le \frac{4x_0}{e^{4x_0}-1}+.030+.338/2<1.084 .
+}\end{equation*}
+Here \(x/(e^{4x}-1)\) decreases, and \(|m_3|<.338\) follows from the completed box calculation.
+
+For \(0<t<.30\) order the prevertices by circular distance. The \((j+1)\)-st distance is at least \(j\pi(.45)/5\) by spacing. Excluding the nearest, the weighted Poisson sum is bounded by
+\begin{equation*}\fitmath{
+ \frac{1.387}{5}\sinh x_0\sum_{j=1}^4\frac{1}{1-\cos(j\pi(.45)/5)}<.605 .
+}\end{equation*}
+In \(2x(\Re P-1)\) this is absorbed by the subtraction of one. The nearest term costs at most \(2x_0(1.387/5)\coth(x_0/2)<1.10994\), using monotonicity of \(x\coth(x/2)\). These estimates apply to the regular member as well. Take \(\beta\) equal to the larger of the two computed upper endpoints for the derivative. Integration from \(t\) to 1 gives \(W,W_0\le V_D^+ t^{-\beta}\). For \(t\ge1\) use the upper envelope from \eqref{eq:pentnew8} directly.
+
+Finally \eqref{eq:121} bounds \(D_0=1-(V/U)^2\) by the increasing function \(P_*(t)=(1-e^{-2t/5})^2(1-.34e^{-2t/5})\). On each \(t\)-cell use \(P_*\) at the right endpoint. For \(i\ge D\) use the larger of \(V_i^+-1,1-W_i^-\) for the absolute deviation. Beyond \(20\) use \(D_0\le1\) with the same bounds at \(J\). For \(1\le i<D\) use \(\max(1,V_D^+(i/D)^{-\beta}-1)\). On the first cell \(D_0\le4t^2/25\) suffices, giving \(4V_D^+D^{\beta-2}/25\). The regular density satisfies the same bounds.
+
+\subsubsection{Result of the finite implications}
+
+With the preceding hypotheses the interval runs of \texttt{verify.py} at 164 and 224 bits yield the following bounds. They cover 45 third-moment intervals. Three are excluded by \eqref{eq:pentnew7}, nine more by the box tests, and the remaining 33 contain 51,231 surviving closed boxes counted with their endpoints.
+\begin{equation*}\fitmath{
+\begin{gathered}
+ 5w_d<3.679,\quad E<.764,\quad\mathfrak E<.333,\quad
+ u<.491,\quad d_{\rm ground}/H<1.331,\quad (M-A)/H^2<2.77,\\
+ |m_2|<.030,\qquad |m_3|<.331,\qquad |m_4|<.751,\qquad
+ .292<a_i<1.374,\\
+ \max_i|\theta_i-\theta_{\rm rot}-2\pi i/5|<.406,\qquad
+ \min_i 5(\theta_{i+1}-\theta_i)/(2\pi)>.45,\\
+ .4569<W,W_0\le2.131\max(1,t^{-1.110}),\qquad
+ D_0\max(|W-1|,|W_0-1|)<.1013 .
+\end{gathered}
+}\end{equation*}
+Here \(d_{\rm ground}=\sqrt{I_0}\), \(H=5^{-5/2}\), \(u=E_2+E_3\), \(w_d=E_D+E_O\), \(E=u+w_d\), and \(\mathfrak E\) is the signed excess. Angles use cyclic lifts with \(\theta_{i+5}=\theta_i+2\pi\) and a common rotation. These inequalities apply for every \(t>0\) and every observation angle.

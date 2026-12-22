@@ -1,0 +1,476 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.85in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={Kaiwen Jin},
+ pdftitle={Whitney extension with test size 2 to the D and a single-exponential bound}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Whitney extension with test size $2^D$\\ and a single-exponential bound}
+\author{Kaiwen Jin\\[2pt]\small\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $m\ge2$, $n\ge1$ and $D=\binom{m+n-1}{n}$. Suppose that on
+each subset of at most $2^D$ points, given real data in $\R^n$
+admit a global $C^{m-1,1}$ extension of homogeneous seminorm at most one. We prove that the full data admit
+an extension of seminorm at most $\exp(\gamma D^p)$, with absolute
+constants $\gamma$ and $p$. This gives the two bounds conjectured
+by Carruth, Frei-Pearson, Israel and Klartag simultaneously.
+For a set of $N$ points we prove a bound polynomial in $N$ for fixed
+$m,n$. The main estimate comes from decomposing linear relations among
+point evaluations on a tree, visiting the larger of two subtrees first.
+\end{abstract}
+
+\section{The two finiteness constants}
+
+How many points at a time must one interpolate to know that a single
+smooth function will fit all the data? For quantitative interpolation
+there is a second question. How much larger a seminorm must one allow
+for that function?
+
+Fix integers $m\ge2$ and $n\ge1$. Let $\PP$ be the space of real
+polynomials on $\R^n$ of degree at most $m-1$, and put
+$D=\dim\PP=\binom{m+n-1}{n}$. We use the homogeneous seminorm
+\begin{equation}\label{eq:semi}
+ [F]_{m-1,1}=
+ \sup_{x\ne y\in\R^n}
+ \frac{\big(\sum_{|\alpha|=m-1}
+ |\partial^\alpha F(x)-\partial^\alpha F(y)|^2\big)^{1/2}}{|x-y|}.
+\end{equation}
+Here $C^{m-1,1}(\R^n)$ consists of real $C^{m-1}$ functions for which
+\eqref{eq:semi} is finite. No bounds on lower derivatives are imposed.
+
+The finiteness principle of Brudnyi, Shvartsman and Fefferman gives
+a test size $k^\#$ and an extension bound $C^\#$ depending only on
+$m,n$ \cite{Fefferman,CFIK}. One asks for extensions of seminorm at most
+one on sets of at most $k^\#$ points and obtains an extension of seminorm
+at most $C^\#$ on the whole set. Bierstone and Milman \cite{BM} and
+Shvartsman \cite{Shv} obtained the test size $2^D$
+(see also \cite[p.~5]{CFI}).
+Carruth, Frei-Pearson and Israel \cite[Theorem~1.3]{CFI} proved that
+one can take $k^\#=C^\#=\exp(aD^k)$ with absolute $a>0$ and $k\ge1$.
+
+Carruth, Frei-Pearson, Israel and Klartag conjectured that one can
+retain the $2^D$ test size with a bound of the latter form
+\cite[arXiv v2, p.~3, after Lemma~1.3]{CFIK}. The question was raised again
+in \cite[p.~5]{CFI}. We prove this conjecture.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $\gamma>0$ and $p\ge1$ with the following
+property for all $m\ge2$ and $n\ge1$. Let $E\subseteq\R^n$ and
+$f:E\to\R$ be arbitrary. Suppose that for every $S\subseteq E$ with
+$|S|\le 2^D$ there is $F_S\in C^{m-1,1}(\R^n)$ with
+\[
+   F_S|_S=f|_S,\qquad [F_S]_{m-1,1}\le1 .
+\]
+Then there is $F\in C^{m-1,1}(\R^n)$ with
+\[
+   F|_E=f,\qquad [F]_{m-1,1}\le\exp(\gamma D^p).
+\]
+\end{theorem}
+
+We do not address the optimal test size. For $m=2$ Shvartsman's
+theorem already gives test size $3\cdot2^{n-1}$ and an extension bound
+exponential in $n$ \cite[p.~3]{CFI}.
+
+The quantitative step is the following weak finiteness principle.
+\begin{proposition}\label{prop:finite}
+Under the hypotheses of Theorem~\ref{thm:main}, if $|E|=N<\infty$
+and $N\ge1$, there is an extension $F\in C^{m-1,1}(\R^n)$ with
+\[
+   [F]_{m-1,1}\le (8DN)^{2m+3}.
+\]
+\end{proposition}
+
+It suffices to use this proposition up to the test size in \cite{CFI}.
+At that size even a fixed loss per point removed could produce a
+double exponential, whereas the logarithm of our bound is still
+polynomial in $D$.
+
+The use of sums of linear functionals over clusters and the reduction
+of their support by rescaling whole branches go back to
+Bierstone and Milman \cite{BM}. See also Jiang, Luli and O'Neill
+\cite[arXiv v2, Section~3]{JLO}, who treat convex constraints.
+We keep the tree fixed and average two rescalings at each step.
+This preserves the expected cost of each subtree off the chosen path.
+By visiting the larger child first, we can arrange that only a step
+into the smaller child incurs a factor of two in the estimate along
+a path. Section~\ref{sec:tree} proves this for general linear relations.
+Section~\ref{sec:finite} applies it to Taylor polynomials and constructs
+the extension.
+
+\section{Decomposing a linear relation}\label{sec:tree}
+
+On a finite set we shall use separation to test membership in a closed
+convex set of traces (Section~\ref{sec:finite}). Since adding a polynomial
+costs nothing in~\eqref{eq:semi}, this set will be invariant under addition
+of polynomial traces. A linear functional bounded above on it must
+therefore have coefficients $\lambda_x$ satisfying
+$\sum_x\lambda_x P(x)=0$ for every $P\in\PP$.
+We shall write such coefficients as an average of relations with small
+support. We need to control the cancellations that may be lost in taking
+the sum over just one cluster of points.
+
+Let $X$ be a set of $N\ge 2$ leaves of a rooted binary tree in which every
+nonleaf has two children. Identify each vertex $A$ with its set of leaves,
+so the root is $X$. Write $\pi(U)$ for the parent of $U\ne X$.
+Fix vectors $v_x$ in a real vector space $V$ of dimension $D$ and set
+\[
+  p_A(\lambda)=\sum_{x\in A}\lambda_x v_x
+       \qquad (\lambda\in\R^X).
+\]
+For each nonleaf $A$ let $h_A$ be a seminorm on $V$. Assume
+\begin{equation}\label{eq:nest}
+   h_A(v)\le h_{\pi(A)}(v)
+   \qquad (A\ne X\text{ a nonleaf},\ v\in V).
+\end{equation}
+We measure each child sum in the seminorm of its parent and put
+\[
+   \mathcal C(\lambda)=\sum_{U\ne X}h_{\pi(U)}\big(p_U(\lambda)\big).
+\]
+In the application $v_x$ is evaluation at $x$ on $\PP$ and $h_A$
+measures a functional on differences of Taylor polynomials in $A$.
+
+\begin{lemma}\label{lem:tree}
+If $p_X(\lambda)=0$, there is a random vector $\Lambda\in\R^X$ on a
+finite probability space such that
+\[
+  \E\Lambda=\lambda,\qquad p_X(\Lambda)=0,\qquad
+  |\supp\Lambda|\le 2^D,\qquad
+  \E\mathcal C(\Lambda)\le 2N^2\mathcal C(\lambda).
+\]
+The two middle assertions hold for every outcome.
+\end{lemma}
+
+\begin{proof}
+At each vertex list the leaves of the larger child $H$ before those of
+the smaller child $L$, breaking ties once and for all. This defines a
+recursive order of the leaves, with the leaves of every vertex consecutive.
+We first describe how to reduce the support. The order will matter when
+we estimate the cost.
+
+\smallskip
+\noindent\emph{One change.}
+Call a leaf active if its current coefficient is nonzero.
+For an active leaf $x$, let $d(x)$ count its ancestors for which both
+children contain active leaves. Partition the active leaves into the
+singleton $\{x\}$ and the nonempty sets of active leaves in the subtrees
+branching off the path from the root to $x$.
+There are $d(x)+1$ parts.
+
+Suppose $d(x)>D$ and write $\mu$ for the current coefficients,
+with $p_X(\mu)=0$. The vectors
+\[
+  w_B=\sum_{y\in B}\mu_y v_y
+\]
+indexed by the parts $B$ sum to zero. There are at least $D+2$ of them,
+so the space of relations has dimension at least two. Besides the constant
+relation there is a nonconstant one. By adding a constant and rescaling
+we obtain
+\[
+  \sum_B b_B w_B=0,\qquad \min_B b_B=-1,\qquad \max_B b_B=1 .
+\]
+Choose a fair sign $\varepsilon$ and multiply all coefficients in each
+part $B$ by $1+\varepsilon b_B$, leaving zeros unchanged.
+Both choices preserve the relation at the root and remove at least one
+active leaf. Each multiplier is nonnegative and has conditional mean one
+given the current coefficients. In particular the coefficient vector
+evolves as a martingale.
+
+\smallskip
+\noindent\emph{Order of the changes.}
+Visit the leaves in the fixed order above. At each $x$ allow $N$ steps,
+making the change with this $x$ whenever it is active and $d(x)>D$,
+and doing nothing otherwise. At each change use a fresh sign.
+The number of strict decreases of the support is at most $N$, so after
+its visit each surviving $x$ has $d(x)\le D$. This count can only
+decrease subsequently. For a nonempty final support, suppress vertices
+with only one surviving child in the tree spanned by the root and the
+active leaves. Every path in the resulting binary tree has at most $D$
+branchings, so there are at most $2^D$ active leaves. The final vector
+$\Lambda$ has the first three properties of the lemma.
+
+\smallskip
+\noindent\emph{The cost at two siblings.}
+During a step at $x$, the active leaves of any vertex $U$ with $x\notin U$
+lie in a single part, if there are any. Thus $p_U$ changes by a common
+nonnegative scalar of conditional mean one. For any fixed seminorm $h$,
+the conditional expectation of $h(p_U)$ is then unchanged.
+For a vertex that may contain $x$, convexity still gives
+\[
+    h\big(p_U(\mu)\big)
+       \le \E\big[h\big(p_U(\mu_{\rm next})\big)\mid\mu\big].
+\]
+
+For $U\ne X$ write $a_U=h_{\pi(U)}(p_U(\lambda))$ and
+$e_U=\E h_{\pi(U)}(p_U(\Lambda))$. Set $e_X=0$.
+Fix a nonleaf $A$ with children $H,L$ in the chosen order.
+Let $\nu$ be the vector at the end of the visit to the last leaf of $H$.
+All steps up to this fixed time have been outside $L$, and all later
+steps are outside $H$. Hence
+\begin{equation}\label{eq:switch}
+  \E h_A(p_L(\nu))=a_L,\qquad
+  \E h_A(p_H(\nu))=e_H .
+\end{equation}
+Also,
+\[
+  \E h_A(p_A(\nu))\le \E h_A(p_A(\Lambda))\le e_A
+\]
+by convexity and~\eqref{eq:nest}, with both sides zero at the root.
+Applying the triangle inequality to $p_H=p_A-p_L$ at $\nu$, and then to
+$p_L=p_A-p_H$ at $\Lambda$, gives
+\begin{equation}\label{eq:rec}
+   e_H\le e_A+a_L,\qquad
+   e_L\le e_A+e_H\le 2e_A+a_L .
+\end{equation}
+
+The factor two occurs only on entering a child with at most half the leaves
+of its parent. Thus along any path the product of the factors multiplying
+$e_A$ in~\eqref{eq:rec} is at most $N$. The terms $a_L$ added along
+the path are distinct summands of $\mathcal C(\lambda)$.
+Starting with $e_X=0$ gives $e_U\le N\mathcal C(\lambda)$ for each $U$.
+Summing over the $2N-2$ nonroot vertices proves the lemma.
+\end{proof}
+
+\section{Interpolation on the finite set}\label{sec:finite}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Write $X$ for the given $N$-point set. A constant suffices for $N=1$.
+For $N\ge2$ choose one extension $F_S$ for every nonempty $S\subseteq X$
+of size at most $2^D$ as in the hypothesis.
+
+\smallskip
+\noindent\emph{Clusters.}
+Start with the singletons and repeatedly merge the two current clusters
+whose mutual distance is least, choosing any minimizing pair. Here distance
+means the minimum distance between points of the two sets. Record this
+distance as $s_A$ at the newly formed vertex $A$. This gives a binary tree.
+For either child $U$ of $A$ we have
+\begin{equation}\label{eq:geom}
+   \dist(U,X\setminus U)\ge s_A,\qquad
+   \diam A\le (|A|-1)s_A .
+\end{equation}
+The first assertion follows from minimality at the merge.
+For the second, the successive merge distances are nondecreasing, since
+the distance to a union is the smaller of the two distances.
+The $|A|-1$ pairs realizing the merges within $A$ connect its points by
+edges of length at most $s_A$.
+
+\smallskip
+\noindent\emph{Admissible polynomial differences.}
+Write $J_x G\in\PP$ for the Taylor polynomial of $G$ at $x$ of order
+$m-1$, regarded as a polynomial on $\R^n$. For each nonleaf $A$ put
+\begin{equation}\label{eq:bodies}
+ B_A=\conv\{J_x F_S-J_y F_S:x,y\in A,\ 
+                    \varnothing\ne S\subseteq X,\ |S|\le 2^D\}.
+\end{equation}
+Both jets in a difference come from the same function. They can be taken
+at any points of $A$ because $F_S$ is defined on all of $\R^n$.
+Each $B_A$ is compact, convex and symmetric about zero. The inclusion
+$B_A\subseteq B_{\pi(A)}$ holds whenever $A$ has a parent.
+Thus the support functions
+\[
+   h_A(v)=\max_{Q\in B_A}v(Q),\qquad v\in V=\PP^*,
+\]
+are seminorms satisfying~\eqref{eq:nest}. We allow $B_A$ to have empty
+interior.
+
+We claim that with $M=2N^2$ there are $P\in\PP$ and polynomials
+$Q_U\in M B_{\pi(U)}$ for every $U\ne X$ such that
+\begin{equation}\label{eq:trace}
+   f(x)=P(x)+\sum_{\substack{U\ne X\\x\in U}}Q_U(x)
+      \qquad(x\in X).
+\end{equation}
+To see this, take $v_x\in\PP^*$ to be evaluation at $x$, and use the
+notation of Section~\ref{sec:tree}. Pairing the right side
+of~\eqref{eq:trace} with $\lambda\in\R^X$ gives
+\[
+     p_X(\lambda)(P)+\sum_{U\ne X}p_U(\lambda)(Q_U).
+\]
+The set of all such traces is convex and closed in $\R^X$, being a sum of
+a linear subspace and a compact set. Its support function is infinite
+unless $p_X(\lambda)=0$, since $P$ is unrestricted. If $p_X(\lambda)=0$,
+the independent choices of the $Q_U$ give support function
+$M\mathcal C(\lambda)$. By separation it suffices to prove
+\begin{equation}\label{eq:dual}
+    \sum_{x\in X}\lambda_x f(x)\le M\mathcal C(\lambda)
+                 \qquad\text{whenever }p_X(\lambda)=0 .
+\end{equation}
+
+First suppose that $S=\supp\lambda$ has between $1$ and $2^D$ points.
+Choose $x_A\in A$ for every vertex, including each singleton, and set
+$P_A=J_{x_A}F_S$. Then $P_U-P_{\pi(U)}\in B_{\pi(U)}$, and telescoping
+from the root to each leaf gives
+\[
+   \sum_{x\in X}\lambda_x f(x)
+   =\sum_{x\in X}\lambda_x F_S(x)
+   =\sum_{U\ne X}p_U(\lambda)(P_U-P_{\pi(U)})
+   \le \mathcal C(\lambda).
+\]
+Here the term $p_X(\lambda)(P_X)$ vanishes. The estimate also holds
+for $\lambda=0$. For any relation $\lambda$, apply this estimate to
+each outcome of Lemma~\ref{lem:tree}. Taking expectations yields
+\[
+   \sum_{x\in X}\lambda_x f(x)
+      \le \E\mathcal C(\Lambda)
+      \le 2N^2\mathcal C(\lambda),
+\]
+proving~\eqref{eq:dual} and hence~\eqref{eq:trace}.
+
+\smallskip
+\noindent\emph{Localizing the polynomials.}
+Fix a child $U$ of $A$ and abbreviate $s=s_A$. To use $Q_U$ only on $U$
+among the data points, define
+\[
+ \phi(z)=(1-4|z|^2)_+^{m+1},\qquad
+ \chi_U(z)=1-\prod_{x\in U}\left(1-\phi\left(\frac{z-x}{s}\right)\right).
+\]
+Then $0\le\chi_U\le1$, $\chi_U=1$ on $U$, and $\chi_U$ is supported
+where $\dist(z,U)\le s/2$. Thus $\chi_U=0$ on $X\setminus U$
+by~\eqref{eq:geom}. The exponent $m+1$ makes $\phi$ of class $C^m$.
+For $1\le|\beta|=j\le m$,
+\begin{equation}\label{eq:cutoff}
+   |\partial^\beta\chi_U(z)|\le \big(4(m+1)N/s\big)^j .
+\end{equation}
+Indeed, inside the half-unit ball a derivative of order $i$ of
+$1-4|z|^2$ has absolute value at most $4^i$, including $i=0$.
+In differentiating its $(m+1)$st power, each derivative chooses one
+of $m+1$ factors, giving the bound $(4(m+1))^j$ for $\phi$.
+In the product defining $\chi_U$ there are at most $N$ choices of factor
+per derivative, and the change of scale contributes $s^{-j}$.
+
+We also need to estimate the differences in~\eqref{eq:bodies}
+on this support. If $[G]_{m-1,1}\le1$ and $|\alpha|\le m-1$, then
+\begin{equation}\label{eq:taylor}
+ |\partial^\alpha(G-J_xG)(z)|
+ \le n^{(m-1)/2}|z-x|^{m-|\alpha|}.
+\end{equation}
+In fact, put $w=z-x$ and $q=m-1-|\alpha|$.
+For $g(t)=\partial^\alpha G(x+tw)$, the function $g^{(q)}$
+has Lipschitz constant at most
+$|w|(\sum_i|w_i|)^q$, by expanding the directional derivatives and
+using~\eqref{eq:semi}. The remainder at $1$ of the Taylor polynomial of
+$g$ at $0$ of order $q$ is bounded by this constant divided by $(q+1)!$,
+by repeated integration of $g^{(q)}(t)-g^{(q)}(0)$ for $q\ge1$
+and directly for $q=0$. Since
+\[
+   \sum_{i=0}^q \frac{g^{(i)}(0)}{i!}
+   =\sum_{|\eta|\le q}\frac{\partial^{\alpha+\eta}G(x)}{\eta!}w^\eta
+   =\partial^\alpha(J_xG)(z),
+\]
+the remainder is exactly $\partial^\alpha(G-J_xG)(z)$.
+Using $\sum_i|w_i|\le\sqrt n\,|w|$ and $q\le m-1$ gives~\eqref{eq:taylor}.
+
+If $\dist(z,U)\le s/2$, then $|z-x|\le Ns$ for every $x\in A$
+by~\eqref{eq:geom}. Subtracting two remainders in~\eqref{eq:taylor}
+and taking convex combinations now gives
+\[
+  |\partial^\alpha Q_U(z)|
+   \le 2M n^{(m-1)/2}(Ns)^{m-|\alpha|}
+   \qquad (|\alpha|\le m-1).
+\]
+For $|\beta|=m$ the term in which all derivatives fall on $Q_U$ vanishes.
+If $j$ derivatives fall on $\chi_U$, the factor $s^{-j}$ in
+\eqref{eq:cutoff} cancels $s^j$ from the polynomial bound. Consequently
+\[
+ \|\partial^\beta(\chi_U Q_U)\|_\infty
+ \le 2M n^{(m-1)/2}
+       \sum_{j=1}^m\binom mj\big(4(m+1)N^2\big)^j .
+\]
+
+Finally set $F=P+\sum_{U\ne X}\chi_U Q_U$. This $C^m$ function
+interpolates $f$ by~\eqref{eq:trace}. There are fewer than $2N$ terms
+besides $P$. Each derivative of order $m-1$ has Lipschitz constant
+bounded by $\sqrt n$ times the largest uniform bound on the partial
+derivatives of order $m$, and there are at most $D$ such Lipschitz
+functions. Since $\sqrt{nD}\le D$ and $M=2N^2$, we obtain
+\[
+  [F]_{m-1,1}
+   \le 8 D n^{(m-1)/2}N^3\big(1+4(m+1)N^2\big)^m
+   \le (8DN)^{2m+3}.
+\]
+The last inequality uses $m,n\le D$ and $1+4(m+1)N^2\le 7DN^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \cite[Theorems~1.2 and 1.3]{CFI}, there are absolute constants
+$a>0$ and $k\ge1$ with the following property. Put $K=\lceil\exp(aD^k)\rceil$.
+For any $E\subseteq\R^n$, if the restriction of a function on $E$ to
+every subset of at most $K$ points has a global extension with
+seminorm~\eqref{eq:semi} at most one, the function itself has such an
+extension with seminorm at most $K$. We have rounded up both bounds.
+
+Under the hypothesis of Theorem~\ref{thm:main}, every nonempty
+$X\subseteq E$ with $|X|\le K$ satisfies the hypothesis of
+Proposition~\ref{prop:finite}. Thus $f/(8DK)^{2m+3}$ meets the
+unit bound on all these sets. Applying the cited theorem and scaling
+back gives an extension of $f$ with
+\[
+    [F]_{m-1,1}\le K(8DK)^{2m+3}\le \exp(\gamma D^{k+1})
+\]
+for an absolute $\gamma$, since $m\le D$ and $\log K\le aD^k+\log 2$.
+The empty set admits the zero extension.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{BM}
+E.~Bierstone and P.~D. Milman,
+\emph{$C^m$-norms on finite sets and $C^m$ extension criteria},
+Duke Math. J. \textbf{137} (2007), 1--18.
+\doi{10.1215/S0012-7094-07-13711-6}.
+
+\bibitem{CFI}
+J.~Carruth, A.~Frei-Pearson and A.~Israel,
+\emph{The norm of linear extension operators for $C^{m-1,1}(\R^n)$},
+Adv. Math. \textbf{410} (2022), 108698.
+\doi{10.1016/j.aim.2022.108698}.
+
+\bibitem{CFIK}
+J.~Carruth, A.~Frei-Pearson, A.~Israel and B.~Klartag,
+\emph{A coordinate-free proof of the finiteness principle for Whitney's
+extension problem}, Rev. Mat. Iberoam. \textbf{36} (2020), 1917--1956.
+\doi{10.4171/RMI/1186}. \href{https://arxiv.org/abs/1808.06658v2}{arXiv:1808.06658v2}.
+
+\bibitem{Fefferman}
+C.~Fefferman,
+\emph{A sharp form of Whitney's extension theorem},
+Ann. of Math. (2) \textbf{161} (2005), 509--577.
+\doi{10.4007/annals.2005.161.509}.
+
+\bibitem{JLO}
+F.~Jiang, G.~K. Luli and K.~O'Neill,
+\emph{On the shape fields finiteness principle},
+Int. Math. Res. Not. IMRN \textbf{2022} (2022), no.~23, 18895--18918.
+\doi{10.1093/imrn/rnab242}. \href{https://arxiv.org/abs/2010.09827v2}{arXiv:2010.09827v2}.
+
+\bibitem{Shv}
+P.~Shvartsman,
+\emph{The Whitney extension problem and Lipschitz selections of set-valued
+mappings in jet-spaces}, Trans. Amer. Math. Soc. \textbf{360} (2008),
+5529--5550. \doi{10.1090/S0002-9947-08-04469-3}.
+
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the proof, including the ordering argument
+in Lemma~\ref{lem:tree}, searched the literature, checked the
+estimates and drafted the manuscript. Separate Codex sessions reviewed
+the argument and the exposition. Codex revised the text in light of
+their comments.
+\end{document}

@@ -1,0 +1,48 @@
+\subsection{Discounting both low moments in the phase bound}\label{sec:FIVEPRICE}
+
+Use \eqref{eq:218} and its hypotheses. Let $E_2,E_3,E_D,E_O$ be the four nonnegative summands of $E$ as in Section~\ref{sec:pentspec_budget}. Keeping $S=5E$ as the budget, put $S'=5(.1E_2+.5E_3+E_D+E_O)$. For all $t>0$,
+\begin{equation*}
+\fitmath{5\|R_t^0\|^2\le S'\min(\alpha\tanh t,\beta).}\tag{221}\label{eq:221}
+\end{equation*}
+Each row with both input bounds valid is available. All columns except nodes use thousandths.
+
+
+\begin{center}
+\small\fittable{\begin{tabular}{@{}lllll@{}}
+\toprule
+upper $1000S$ & upper $1000v$ & $1000\alpha$ & $1000\beta$ & nodes \\\midrule
+3900 & 1000 & 53 & 34 & 10603 \\
+3000 & 1000 & 46 & 30 & 11097 \\
+2000 & 1000 & 37 & 27 & 12487 \\
+1250 & 1000 & 32 & 24 & 17677 \\
+750 & 1000 & 29 & 23 & 19897 \\
+400 & 1000 & 27 & 22 & 25919 \\
+3900 & 500 & 43 & 30 & 13663 \\
+3900 & 400 & 37 & 27 & 14093 \\
+3900 & 300 & 33 & 25 & 12567 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+This strengthens \eqref{eq:218} for large low-mode fractions. The lower price vector for $S'$ now uses $P_2=3.60,P_3=2.08$ from multiplying the original harmonic bounds. The raw moment exclusions still use $S$ with the original prices. The mesh and all other terms are unchanged.
+
+For the central box of Section~\ref{sec:FIVEPHASE}, recompute the upper eigenvalues at $.027,.022$. After the same subtraction for the off-diagonal, the deficits $q_1,q_2$ are at most 6.678 and 20.164, and $\|x\|\le f\|w\|$ with $f=\sqrt{\max q_j/A}$ as there. The moment linearizations now use both second and third orders. Let $x^*,w^*$ denote their unitary second Fourier coefficients; the third coefficients are their conjugates. Thus the energy on class two without Taylor errors is
+\begin{equation*}
+\fitmath{2A|x^*|^2+P_2|x^*+2iTw^*|^2+P_3|x^*-3iTw^*|^2
+ \ \ge\ 2c_2 T^2|w^*|^2,}
+\end{equation*}
+where $c_2=2P_2+9P_3/2-(P_2-3P_3/2)^2/(A+(P_2+P_3)/2)$. This is scalar square completion. On class one rewrite $A\|x_1^*\|^2$ using the exact first-moment constraint with its linearization error, where $x_1^*$ is the real class projection. By the triangle inequality on the combined vector and the same remainder bounds as in \eqref{eq:218}, the resulting lower eigenvalues are $(T-\epsilon)^2(A,c_2)$ with
+\begin{equation*}
+\fitmath{\epsilon=\frac{h_0}{2\sqrt{\min(A,c_2)}}\sqrt{2A(Tf+T^2)^2+
+ \sum_{k=2}^3 P_k(kTf+(kT)^2)^2} .}
+\end{equation*}
+Both exceed the respective deficits, with lower values above 8.372 and 23.542.
+
+For the remaining boxes use the same integer dual test with the following modification. At any $\theta\in[0,1]$ use the affine lower bound $Q$ for $(1-\theta)S'+\theta S$, by combining the price vectors and rounding each price down to a hundredth. If the row failed, the affine upper sum $U$ would exceed $S'$ and $S\le S_b$ for the given budget. Hence
+\begin{equation*}
+\fitmath{Q\le \gamma U+(1-\gamma)S_b\quad(0\le\gamma\le1-\theta)}
+\end{equation*}
+because $S'\le S$. Test this range with the same integer comparisons, truncating its right endpoint downward. The code may try $\theta=0,1,.03,.08,.16,.30,.50,.70$. All additional ratio cuts use $\theta=0$.
+
+The tests use \texttt{five\_\allowbreak{}price\_\allowbreak{}table.py} and \texttt{five\_\allowbreak{}price\_\allowbreak{}exact.cpp}. Regenerating the table gives the same integers as for \eqref{eq:218}.

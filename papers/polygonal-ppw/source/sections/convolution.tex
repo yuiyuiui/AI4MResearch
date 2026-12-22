@@ -1,0 +1,68 @@
+\subsection{A Taylor coefficient test for seven and eight sides}\label{sec:CONVOLUTION}
+
+Assume a competing simple $n$-gon with one nonpositive turn and $n=7$ or 8. Keep \eqref{eq:23}, \eqref{eq:107}–\eqref{eq:110} in Section~\ref{sec:BOOTSTRAP} and Section~\ref{sec:RADIUS}, but use the following sharper constants and a different inequality in place of \eqref{eq:109}. Set $g_n=.995$ at seven, $1.005$ at eight. The regular trial of Section~\ref{sec:ENCLOSURES} at 250 bits and $P$ equal to 560 gives $A\eta\le g_n H^2$, $H=n^{-5/2}$. The physical deficit is at most $\epsilon=g_n H^2/B^2$, below .021 and .0084 respectively, so let $b=.155,.138$ respectively from Section~\ref{sec:GREEN}. Put
+\begin{equation*}
+\fitmath{M_* = A e^{2b\epsilon},\qquad L_*=(\rho+g_n H^2/A) M_*,\qquad
+ L_0=A-L_*,\qquad D_*=(M_*-A)/H^2 .}
+\end{equation*}
+Then $M\le M_*<.174$, $L\le L_*$, $L_0>.1044$, $D_*<12$ and $M-L<.107$. As in \eqref{eq:107} with $D=d/H,\ Z=z/H$,
+\begin{equation*}
+\fitmath{D^2+L_0 Z^2\le D_*,\qquad (M-A)/H^2\le m=\min(D_*,D^2+M_* Z^2).}
+\end{equation*}
+
+\subsubsection{Two sharper costs in the ground trial}
+
+In the projection calculate $\langle Sv,w\rangle$ using $W-1=p+\bar p F$. The term in $p$ uses only angular frequencies at least three in $p v$, so it costs at most $dz/\sqrt{40}$ by the first zero in that order. The test $J_3(\sqrt{40})>0$ in \texttt{convolution\_\allowbreak{}check.py} suffices since $j_{3,2}\ge j_{1,2}>7$ by Section~\ref{sec:REGULAR}. The other term costs $d\|F w\|_2$, with $\|F w\|_2^2=M z^2-s\le (M_*-L_0)z^2$. Thus their total is at most $.422dz$. In the notation of \eqref{eq:107}–\eqref{eq:108} use
+\begin{equation*}
+\fitmath{J=(D^2+.422 D Z)/.104,\quad C=1.394J+1.28 Z^2,\qquad
+ P_2=H[g_n M_*/A+\rho m+.214 H^2J^2]/.0227.}
+\end{equation*}
+Indeed $\lvert\langle v,w\rangle_H\rvert\le H^2 J$, so \eqref{eq:108} still applies with $|p_2|/H\le P_2$.
+
+The nonlinear mixed term uses $\|D_0 p w\|_2\le .86 d z$ in place of $1.5dz$. For the normalized angular measure the circular mean of $|w|^2$ at radius $e^{-x}$ is at most $x z^2$ by the fundamental theorem from the boundary. In ordinary disk area there is the compensating factor $1/(2\pi)$. Use $|p|^2\le d^2\sum_{k\ge2}r^{2k}/c_k$ and $D_0^2\le(1-r^2)^4$. It suffices that
+\begin{equation*}
+\fitmath{\sum_{k\ge2}\frac1{c_k}\int_0^\infty x e^{-2(k+1)x}(1-e^{-2x})^4dx <.86^2 .}
+\end{equation*}
+Through 127 integrate by binomial expansion. The rest is bounded by $\sum_{k\ge128}60/[.74(k+1)^3]\le60/(2\cdot .74\cdot128^2)$ by $1-e^{-2x}\le2x$ and the lower bound for $c_k$ in Section~\ref{sec:RADIUS}. The combined upper bound is .73458.
+
+\subsubsection{From quadratic costs to a bound on the logarithm}
+
+For $r>0$, $\xi\in\mathbb R$, $\zeta\ge0$ put
+\begin{equation*}
+\fitmath{b_j=n^3[\mu_j-(\rho+\xi)c_j+\zeta{\bf1}_{j=2}c_j-2J_j/r],\qquad
+ Q=\sum_{j\ge2} b_j |n p_j|^2.}
+\end{equation*}
+Here $J_j$ are the mode-dependent Green upper bounds from Section~\ref{sec:RADIUS}. The program considers a finite table of tests with $b_j>0$. We seek a lower bound $Q\ge u$. For a zero target it suffices to check positivity. Otherwise assume $Q\le u$. On the circle of radius $e^{-t/n}$ let
+\begin{equation*}
+\fitmath{y_j=n p_j e^{-jt/n},\qquad d_j=u e^{-2jt/n}/b_j,\qquad y_0=y_1=d_0=d_1=0 .}
+\end{equation*}
+Then $|y_j|=\sqrt{d_j} a_j$ for some $a_j\ge0$ with $\sum a_j^2\le1$. Write $D'=\sum d_j$ and $\sigma=\sqrt{D'}/n$. When $\sigma<1$, the Taylor series for $n\log(1+p)$ converges absolutely on this circle. Beyond order $l$ equal to 10 its angular norm is at most $\sqrt{D'}\sigma^{10}/(11(1-\sigma))$.
+
+Choose arbitrary positive weights $\omega_l$ for $1\le l\le10$ of sum one. The squared angular norm of the retained polynomial is bounded by
+\begin{equation*}
+\fitmath{\max_k\ \sum_{l=1}^{10}
+ \frac{(d^{*l})_k}{\omega_l l^2 n^{2l-2}}.}\tag{119}\label{eq:119}
+\end{equation*}
+Indeed for each $k$ expand all ordered compositions of $k$ into $l$ frequencies. Apply Cauchy across both the frequencies and $l$ with the displayed sum as the first squared factor. The other squared factor summed over $k$ is at most $\sum_l\omega_l(\sum a_j^2)^l\le1$. Here $*$ means ordinary discrete convolution. Now \eqref{eq:6} and Section~\ref{sec:INERTIA} give a lower bound on the squared angular norm of the full logarithm,
+\begin{equation*}
+\fitmath{\frac4{\alpha^2}\sum_{j=1}^{24}\frac{e^{-2\alpha t j}}{j^2},\qquad \alpha=1-1/n.}
+\end{equation*}
+Each nonzero test has the square root of \eqref{eq:119} plus its tail strictly below the square root of this lower bound, a contradiction.
+
+In \texttt{convolution\_\allowbreak{}check.py} each row lists $1000r,100\xi,100\zeta,1000u,100t,100\omega_1$. Divide the remaining weight among $l=2,\ldots,10$ proportionally to the square root of an upper bound for the largest $l$th summand before division by $\omega_l$. Through $j=127$ use the explicit mode costs. At higher $j$ the bracket defining $b_j$ is at least $.27/[2(j+1)^3]$ by the ODE and tail calculation of Section~\ref{sec:RADIUS} since $\xi\le.31$ and $r\ge.022$. Use this lower bound through index 383. Apply the same majorant at 384 and a geometric tail ratio .84 thereafter for both $D'$ and $D''=\sum d_j e^{.1j}$. The script checks the ratio for the larger series. The convolution through $k$ equal to 383 uses Arb polynomial products truncated to that length. At higher $k$ bound $(d^{*l})_k$ by $e^{-38.4}(D'')^l$. Thus neither the polynomial nor the estimates have a discarded frequency tail.
+
+\subsubsection{Closing the scaled ground inequality}
+
+With $N=1+1.10 H Z+1.64 H^2 Z^2$ as in Section~\ref{sec:RADIUS}, \eqref{eq:23} and the same square completion as in \eqref{eq:110} require
+\begin{equation*}
+\fitmath{\begin{aligned}
+0\ge{}&u+\xi D^2-\zeta c_2 P_2^2+
+ [(2-\rho N)L_0-B-2.6HD-r]Z^2-1.72H D^2 Z\\
+ &-\rho(N-1)D^2-.107 H^2 C^2-g_n (M_*/A)N . 
+\end{aligned}}\tag{120}\label{eq:120}
+\end{equation*}
+The code covers $[0,3.5]\times[0,11]$ by $128^2$ closed boxes, skipping only those excluded at their lower corners by $D^2+L_0Z^2\le D_*$. The parameters are selected with floating point, and the above estimate at the selected row is recomputed with balls, using upper endpoints for costs and the minimum of endpoint products for the two signed quadratic terms. The scaled minimum exceeds .03637 at seven and .07999 at eight, a contradiction.
+
+Run \texttt{convolution\_\allowbreak{}check.py} without arguments using the interpreter and single-threaded settings given in the computation protocol. The finite sums use 164 bits except the 250-bit regular eigenvalue enclosures.
+
+Thus every competitor with at least 7 sides has strictly positive exterior turns.

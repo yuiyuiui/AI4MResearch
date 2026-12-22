@@ -1,0 +1,1043 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stable manifold widths of Besov balls},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\title{Stable manifold widths of Besov balls}
+\author{Kaiwen Jin\\{\small\texttt{yui.ui.siki@gmail.com}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a Besov ball of smoothness $s$ compactly embedded
+in $L^p([0,1]^d)$ admits approximation with error $O(n^{-s/d})$
+by $n$ real parameters, with both parameter selection and reconstruction
+uniformly Lipschitz. The norm on the parameters may depend on $n$.
+This gives the sharp order of the stable manifold widths throughout
+the Banach range, including the supremum norm.
+The main issue is to encode sparse coefficients whose locations vary.
+For finite $p$ we split each coefficient among several groups,
+preserving its $p$-th power and controlling the effect of changes
+in the other coefficients. For $p=\infty$ we use a linear sum of
+partial measurements to detect a large coordinate difference.
+\end{abstract}
+
+\section{Introduction}
+
+An adaptive approximation can use its parameters where a function
+varies most. To do this stably one must also describe the locations
+of these variations. Even if thresholding the coefficients of a
+function is Lipschitz and leaves only $n$ nonzero terms, listing
+their indices and values can be discontinuous.
+
+Cohen, DeVore, Petrova and Wojtaszczyk \cite{CDPW} measure this
+constraint by the stable manifold width. For a compact subset $K$
+of a Banach space $X$ it is
+\[
+ \delta^*_{n,\gamma}(K)_X=
+ \inf_{Y,a,M}\ \sup_{f\in K}\|f-M(a(f))\|_X ,
+\]
+where $Y$ is $\mathbb R^n$ with any norm, and
+$a:K\to Y$ and $M:Y\to X$ are both $\gamma$-Lipschitz.
+In particular $M$ is defined on all of $Y$.
+
+For Besov balls the ordinary manifold widths, which require only
+continuity of the two maps, have order $n^{-s/d}$ by the upper
+bound of DeVore, Kyriazis, Leviatan and Tikhomirov \cite{DKLT} and
+the lower bound of Siegel \cite{Siegel}. Requiring a Lipschitz
+decoder alone gives a different width, as discussed by Petrova and
+Wojtaszczyk \cite[\S6]{PW}. With both maps Lipschitz the Hilbert
+space theorem of \cite[Theorem~4.1]{CDPW} gives the optimal upper
+bound for $p=2$. Its proof uses dimension reduction on a net
+and Kirszbraun's theorem to extend both maps. The question in
+\cite[\S6.4]{CDPW} is whether the rate survives in general $L^p$.
+We answer its Besov part for the unit cube.
+
+Let $\Omega=[0,1]^d$, $d\ge1$, and $1\le p,q,r\le\infty$,
+with $1/\infty=0$. We use real functions and write
+$\|\cdot\|_p$ for the $L^p(\Omega)$ norm, or the $\ell_p$ norm
+on a finite set. Suppose
+\begin{equation}\label{eq:assumption}
+ s>0,\qquad s>d(1/q-1/p).
+\end{equation}
+With $m=\lfloor s\rfloor+1$ and $\Omega_{mh}=\{x\in\Omega:x+mh\in\Omega\}$ put
+\[
+ \Delta_h^m f(x)=\sum_{t=0}^m(-1)^t\binom mt f(x+th),\qquad
+ \omega_m(f,u)_q=\sup_{|h|\le u}
+           \|\Delta_h^m f\|_{L^q(\Omega_{mh})}.
+\]
+Let $K$ be the unit ball for the norm
+\[
+ \|f\|_{B^s_{q,r}(\Omega)}
+   =\|f\|_q+
+     \left\|u^{-s}\omega_m(f,u)_q\right\|_{L^r((0,1),du/u)},
+\]
+with the supremum convention when $r=\infty$.
+
+\begin{theorem}\label{thm:main}
+For every fixed $d,s,p,q,r$ as above there exist $\gamma\ge1$
+and $0<c\le C<\infty$, independent of $n$, such that
+\[
+ c n^{-s/d}\le\delta^*_{n,\gamma}(K)_{L^p(\Omega)}
+             \le C n^{-s/d}\qquad(n\ge1).
+\]
+\end{theorem}
+
+The lower bound follows from \cite[Theorem~2]{Siegel} since
+Lipschitz maps are continuous. The ball used there takes the modulus
+over $0<u<\infty$ in the norm and is contained in $K$.
+For complex-valued functions the upper bound follows by encoding
+the real and imaginary parts separately, at a factor of two in
+dimension. The result concerns the number of parameters and makes
+no assertion about the cost of evaluating the maps.
+
+For the upper bound we use local polynomial projections.
+They suffice when $q\ge p$. When $q<p$ we can afford more than
+one parameter per retained coefficient on the fine scales, because
+the number retained falls geometrically. We use the extra parameters
+to distribute coordinates among overlapping groups in such a way
+that only a small set remains to be treated at the next step.
+Section~\ref{sec:local} gives the common approximation and counting
+estimates.
+
+The two stability arguments differ. In the supremum norm, many small
+changes in a single coordinate can add up. In Section~\ref{sec:sup}
+we preserve their sum in the parameter norm, and detect a difference
+of functions at the first scale where their local polynomials
+separate. For finite $p$ we construct an explicit decoder on the
+whole parameter space. The sparse vector estimate of
+Section~\ref{sec:finite} keeps most of each perturbation at its own
+coordinate. Section~\ref{sec:apply} uses this property to control
+all resolutions at once.
+
+We write $A\lesssim B$ if $A\le C B$ with constants depending only
+on the fixed tuple, unless other dependence is indicated.
+We write $A\asymp B$ for two such inequalities and use natural
+logarithms unless a base is displayed.
+\section{Local polynomials and sparse sets}\label{sec:local}
+
+Let $\mathcal Q_j$ be the dyadic cubes of side $2^{-j}$ in $\Omega$,
+with boundaries ignored. Let $V_j$ consist of polynomials of total
+degree less than $m$ on each such cube, without matching conditions.
+Write $P_j$ for the local $L^2$ projection onto $V_j$. Its integral
+formula makes sense on $L^1$. On any cube $Q$ the local projection
+$P_Q$ has kernel bounded by $C/|Q|$, by scaling a fixed orthonormal
+basis on the unit cube. Thus $P_Q$ is bounded on every $L^u(Q)$,
+$1\le u\le\infty$, uniformly in $Q$.
+
+\begin{lemma}\label{lem:poly}
+For $f\in K$ and $j\ge0$,
+\begin{equation}\label{eq:poly}
+ \|f-P_j f\|_q\lesssim 2^{-js}.
+\end{equation}
+If $q<p$, set $\beta=1/q-1/p$ and $\alpha=s-d\beta>0$. Then
+\begin{equation}\label{eq:tail}
+ \|(P_j-P_{j-1})f\|_p\lesssim 2^{-j\alpha}\quad(j\ge1),
+ \qquad \|f-P_jf\|_p\lesssim 2^{-j\alpha}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the local approximation argument since we will sum errors
+over many cubes before taking a supremum over steps.
+Take $b=1/4$. For $Q$ of side $a$ write $Q_{mh}$ for the set
+of $x\in Q$ with $x+mh\in Q$. If $q<\infty$, then
+\begin{equation}\label{eq:whitney}
+ \|f-P_Q f\|_{L^q(Q)}
+ \lesssim \left(a^{-d}\int_{|h|\le ba}
+          \|\Delta_h^m f\|_{L^q(Q_{mh})}^q\,dh\right)^{1/q}.
+\end{equation}
+For $q=\infty$ use the essential supremum over $h$ on the right.
+
+To prove \eqref{eq:whitney}, scale to the unit cube.
+If the inequality fails, subtract the projection and normalize to
+obtain $f_\nu$ with norm one in $L^q$, zero projection and right
+side tending to zero. Divide the cube into its $2^d$ half-size cubes.
+On each choose a smooth probability density $\varphi$ supported on
+small steps $|h|<b$ pointing towards the centre in each coordinate,
+with $|h_i|<1/(2m)$. Then $x+th$ stays in the unit cube for every
+$x$ in that half-size cube and $0\le t\le m$. Averaging the
+difference in $h$ gives on this half-size cube
+\[
+ f_\nu(x) =
+ \sum_{t=1}^m (-1)^{t+1}\binom mt
+             \int \varphi(h) f_\nu(x+th)\,dh + o_{L^q}(1).
+\]
+Indeed the remainder is bounded by the right side of
+\eqref{eq:whitney} times a fixed constant. After zero extension
+each integral is convolution with a fixed smooth kernel. The sums
+are uniformly bounded and equicontinuous on each closed half-size
+cube. By Arzelà--Ascoli on these finitely many cubes a subsequence
+converges in $L^q$, also when $q=\infty$.
+
+The limit $f_*$ has $\Delta_h^m f_*=0$ on $\Omega_{mh}$ for
+almost every $|h|<b$. For a smooth test function $\chi$ compactly supported in
+the interior, change variables in each term to obtain
+\[
+ \int_\Omega f_*(x)\sum_{t=0}^m(-1)^t\binom mt\chi(x-th)\,dx=0 .
+\]
+This holds first for almost every sufficiently small $h$, hence
+for every such $h$ by continuity. Put $h=\tau v$ and differentiate
+$m$ times at $\tau=0$. Since
+$\sum_{t=0}^m(-1)^t\binom mt(-t)^m=m!$, we obtain
+$\int_\Omega f_*(v\cdot\nabla)^m\chi=0$ for every $v$.
+Comparing coefficients of $v$ gives vanishing of all derivatives
+of order $m$. Thus $f_*$ is a
+polynomial of degree less than $m$ (mollify on smaller concentric
+cubes and pass to the limit there). This contradicts the zero
+projection and norm one.
+
+Now sum the $q$-th powers in \eqref{eq:whitney} for $a=2^{-j}$,
+or take the maximum for $q=\infty$. For each fixed $h$ the sets
+$Q_{mh}$ are disjoint up to null sets and contained in $\Omega_{mh}$.
+This gives $\|f-P_jf\|_q\lesssim\omega_m(f,ba)_q\lesssim a^s$.
+The last bound follows by integrating on $[ba,2ba]$ when $r<\infty$,
+and directly otherwise. If $q<p$, polynomial norm equivalence on
+each cube and the inclusion $\ell_q\subset\ell_p$ give
+$\|v\|_p\lesssim 2^{jd\beta}\|v\|_q$ for $v\in V_j$.
+Apply this to $(P_j-P_{j-1})f$ and sum. The limit agrees with $f$
+by \eqref{eq:poly}.
+\end{proof}
+
+These estimates also verify compactness of $K$ in $L^p$.
+Indeed $P_jK$ is bounded in a finite-dimensional space, and the errors
+tend to zero uniformly by \eqref{eq:poly} for $q\ge p$ and
+\eqref{eq:tail} otherwise. This gives total boundedness.
+For closedness take a sequence in $K$ converging in $L^p$ and pass
+to an almost everywhere convergent subsequence. For each fixed step
+$h$ the same convergence holds for its finite differences on
+$\Omega_{mh}$, with a null set that may depend on $h$. Lower
+semicontinuity of the $L^q$ norm, followed by the supremum in $h$,
+bounds the modulus of the limit by the pointwise lower limit of the
+moduli. Fatou's lemma in the scale variable (or a supremum for
+$r=\infty$) and lower semicontinuity of the $L^q$ term give the unit
+bound.
+
+Throughout the proof we aim for error $O(2^{-Js})$ with
+$O(2^{Jd})$ real parameters for each integer $J\ge0$.
+For $q\ge p$, \eqref{eq:poly} gives this immediately by taking
+$P_J f$ as parameter in $V_J$ with its $L^p$ norm. Reconstruction
+is inclusion. In the rest of the proof $q<p$, so $q$ is finite.
+
+\subsection{Distributing the nonzero coordinates}
+For $1\le k\le N$ put
+\[
+ \Sigma_k^N=\{x\in[0,\infty)^N:\#\{i:x_i>0\}\le k\},
+ \qquad \lambda(N,k)=\log(eN/k).
+\]
+We use the usual unbalanced expanders of sparse recovery
+\cite[Definition~5 and Proposition~6]{BGIKS}. Here are the precise
+properties needed. We call right vertices buckets, and write $i\sim b$
+when coordinate $i$ is incident to bucket $b$.
+
+\begin{lemma}\label{lem:expander}
+There is a simple bipartite graph on $N$ left vertices of common degree
+$D\lesssim\lambda(N,k)$ with at most $CkD$ buckets, such that
+\begin{equation}\label{eq:expander}
+ \#\Gamma(S)\ge (1-1/16)D\# S\qquad(\# S\le k),
+\end{equation}
+where $\Gamma(S)$ is the set of buckets meeting $S$.
+If $S$ has at most $k$ elements and each member of $A\subset S$
+has at least $D/2$ edges into buckets containing more than $H$
+members of $S$, then $\#A\le 3k/H$ for $H>0$.
+\end{lemma}
+
+\begin{proof}
+For completeness, in each of $D$ disjoint groups of $\lceil Bk\rceil$
+buckets send every vertex to a uniformly random bucket, independently.
+For $t$ given vertices expose their $Dt$ choices in order.
+At each exposure the conditional probability of hitting an already
+used bucket is at most $t/(Bk)$. Failure of \eqref{eq:expander}
+requires at least $Dt/16$ repeats. For any fixed set of repeat
+positions multiply the conditional bounds. Summing over at most
+$2^{Dt}$ choices of positions and $\binom Nt$ vertex sets bounds
+the probability of failure at size $t\le k$ by
+\[
+ (eN/t)^t\,2^{Dt}\,(t/(Bk))^{Dt/16}.
+\]
+Choose $B$ so large that $2B^{-1/16}\le e^{-2}$ and take
+$D=\lceil32\lambda(N,k)\rceil$. Since
+$\log(eN/t)=\lambda(N,k)+\log(k/t)$, the bound is at most $e^{-2t}$.
+Summing gives existence.
+There are at most $Dk/H$ buckets of the indicated size.
+The other buckets reached by $A$ number at most $D\# A/2$.
+Apply \eqref{eq:expander} to $A$ to obtain the last assertion.
+\end{proof}
+
+We will use two dimension estimates. If $n_b$ is the number of
+labels incident to a nonempty bucket, then for $a=1,2$,
+\begin{equation}\label{eq:budget}
+ \sum_b\log^a(e n_b)\lesssim kD\,\lambda(N,k)^a .
+\end{equation}
+Indeed $\sum_b n_b=ND$. Pad the list to $\lceil C kD\rceil$ entries
+by ones and use concavity of $\log^a(e t)$ on $[1,\infty)$.
+Also, for $1\le u\le k$ and $a=2,3$,
+\begin{equation}\label{eq:absorb}
+ u\lambda(N,u)^a
+ \lesssim (u/k)^{1/2} k\lambda(N,k)^a,
+\end{equation}
+since $(1+\log v)^a/\sqrt v$ is bounded on $v\ge1$.
+\section{Approximation in the supremum norm}\label{sec:sup}
+
+\subsection{A sparse embedding}
+One might record the largest entry in each bucket. A coordinate
+hidden by other entries in all its buckets would then be lost.
+We instead distribute only the part of an entry that stands above
+its competitors, and keep the remainder for another graph.
+The individual parts can be small in every round. It is their
+sum that should be visible in the norm of the parameters.
+
+\begin{proposition}\label{prop:sup}
+There is a normed space $Y$ of dimension at most
+$C k\lambda(N,k)^2$ and a map $E:\Sigma_k^N\to Y$ satisfying
+\[
+ \tfrac12\|x-\tilde x\|_\infty
+ \le \|E(x)-E(\tilde x)\|_Y\le 2\|x-\tilde x\|_\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+Start with $z=x$ and, at round $h=0,1,\ldots$, use
+Lemma~\ref{lem:expander} with $k_h=\lfloor 2^{-h}k\rfloor$ while
+$k_h\ge1$. For $i\sim b$ let $t_{ib}$ be the largest $z_j$
+with $j\sim b$, $j\ne i$, taking zero for an empty set. Let $t_i$
+be the $\lceil D/2\rceil$-th smallest of the $D$ values $t_{ib}$.
+The next residual and the amount to encode now are
+\[
+ z'_i=\min(z_i,t_i),\qquad a_i=z_i-z'_i .
+\]
+The residual map is nonexpansive in the supremum norm, since
+maxima, minima and order statistics are. If $z'_i>0$, at least
+$D/2$ edges of $i$ meet another positive entry. For
+$S=\operatorname{supp} z$, the number of edges from $S$ in buckets
+meeting $S$ at least twice is at most
+$2(D\#S-\#\Gamma(S))\le D\#S/8$.
+Consequently $\#\operatorname{supp}z'\le k_h/4\le k_h/2$,
+so the iteration ends with zero residual.
+
+Divide $a_i$ among its edges by setting
+\[
+ g_{ib}=\min\{a_i,(z_i-t_{ib})_+\},\qquad
+ G_i=\sum_{b\sim i}g_{ib},\qquad
+ v_{ib}=\frac{a_i g_{ib}}{G_i},
+\]
+with value zero if $G_i=0$. At least half the terms in $G_i$
+equal $a_i$, so $G_i\ge Da_i/2$ and $\sum_{b\sim i}v_{ib}=a_i$.
+Only a strict maximum can have $v_{ib}>0$, hence at most one
+entry in a bucket contributes. For two initial inputs at distance
+$\Delta$ in the supremum norm we have, in every round,
+\begin{equation}\label{eq:smallv}
+ |v_{ib}-\tilde v_{ib}|\le C\Delta/D.
+\end{equation}
+Indeed the changes of $a_i$ and $g_{ib}$ are at most $2\Delta$,
+and that of $G_i$ at most $2D\Delta$. For the product
+$a_i(g_{ib}/G_i)$ the change of the first factor costs at most
+$4\Delta/D$. For the other term use
+\[
+ \tilde a_i\left|\frac{g_{ib}}{G_i}
+          -\frac{\tilde g_{ib}}{\tilde G_i}\right|
+ \le \frac{\tilde a_i}{\tilde G_i}
+       \left(|g_{ib}-\tilde g_{ib}|
+          +\frac{g_{ib}}{G_i}|G_i-\tilde G_i|\right).
+\]
+Zero denominators follow directly from $v_{ib}\le 2a_i/D$.
+
+In bucket $b$ of round $h$ attach Euclidean unit vectors $u_{ib}$
+to its labels with
+$|\langle u_{ib},u_{jb}\rangle|\le\eta_h$ for distinct labels,
+where $\eta_h=c/(h+1)^2$ and $0<c<1$ will be fixed below.
+Dimension $O(\eta_h^{-2}\log(e n_b))$ suffices. Indeed, for
+independent normalized sign vectors of length $l$ the probability
+that a given pair violates the bound is at most
+$2\exp(-l\eta_h^2/2)$ by the exponential moment bound for sums of
+independent signs. Take a union bound.
+
+The parameters are all the vectors
+$y_b=\sum_{i\sim b}v_{ib}u_{ib}$, with buckets in different
+rounds kept distinct. On arbitrary such arrays form the linear map
+\[
+ (Ly)_i=\sum_h\ \sum_{b\sim i\ \text{in round }h}
+                   \langle y_b,u_{ib}\rangle .
+\]
+On encoded inputs the terms with the same label sum to
+$\sum_h a_i=x_i$, by telescoping. In the difference between two
+inputs there are at most two other contributing labels per bucket.
+By \eqref{eq:smallv} their total contribution at coordinate $i$
+is at most $2C\Delta\sum_h\eta_h$. Fix $c$ small enough to bound
+this by $\Delta/2$. Thus we can take
+\[
+ \|y\|_Y=\max\{\|Ly\|_\infty,\ c_0\max_b\|y_b\|_2\}
+\]
+with a sufficiently small absolute $c_0>0$, using
+\eqref{eq:smallv} again for the second term. By \eqref{eq:budget}
+the dimension in round $h$ is at most
+$C(h+1)^4 k_h\lambda(N,k_h)^2$.
+The claim follows by \eqref{eq:absorb}, since
+$\sum_h (h+1)^4 2^{-h/2}<\infty$.
+\end{proof}
+
+\subsection{Detecting a difference along a chain of cubes}
+Assume $p=\infty$ and $q<\infty$, so $\alpha=s-d/q>0$.
+We cannot simply add errors in the parameters across all fine
+levels and retain uniform Lipschitz bounds. Instead we record
+local values of $P_jf$ at the scales where a large difference
+may first appear.
+
+For $j>J$ and $Q\in\mathcal Q_{j-1}$ set
+$R_Q(f)=\|f-P_{j-1}f\|_{L^\infty(Q)}$. We need the local estimate
+\begin{equation}\label{eq:localtail}
+ \Big(\sum_{Q\in\mathcal Q_{j-1}}R_Q(f)^q\Big)^{1/q}
+ \lesssim 2^{-j\alpha}.
+\end{equation}
+Indeed for $u_l=(P_l-P_{l-1})f$, $l\ge j$, apply polynomial norm
+equivalence on each level-$l$ subcube of $Q$ and take the maximum
+to obtain
+$\|u_l\|_{L^\infty(Q)}\lesssim 2^{ld/q}\|u_l\|_{L^q(Q)}$.
+Sum first in $\ell_q$ over $Q$, then over $l$, using
+\eqref{eq:poly} and the convergence in \eqref{eq:tail}.
+
+Fix on each cube a scaled copy of a finite set of interior points
+on which the maximum absolute value of any polynomial of degree
+less than $m$ is at least $c_1$ times its supremum on the cube.
+Such a set exists by finite dimensionality. For every
+$t=2^l\varepsilon$, $l\ge0$, $\varepsilon=2^{-Js}$, put
+\[
+ r_{Q,t}(f)=\min\{t/16,(R_Q(f)-t/16)_+\}.
+\]
+For each grid point $\xi$ in each child of $Q$ use the two numbers
+\begin{equation}\label{eq:circle}
+ r_{Q,t}(f)\left(\cos\frac{P_jf(\xi)}{A t},
+                  \sin\frac{P_jf(\xi)}{A t}\right),
+\end{equation}
+where $A\ge 2\sup_j\|P_j\|_{L^\infty\to L^\infty}$.
+The radius depends Lipschitz continuously on $f$ with a uniform
+constant. Its bound by $t/16$ cancels the $1/t$ from the angle.
+In particular the stability of \eqref{eq:circle} is independent of
+the absolute size of the local polynomial.
+
+At fixed $(j,l)$ collect these numbers for all parents and split
+them into positive and negative parts. This gives a nonnegative
+vector of length $N_j\asymp 2^{jd}$. Its support has size at most
+\[
+ k_{jl}=\min\{N_j,\lfloor C_1 2^{-q\alpha j}t^{-q}\rfloor\}
+\]
+by \eqref{eq:localtail}, with $C_1$ fixed sufficiently large.
+Omit zero budgets. Encode each remaining vector by
+Proposition~\ref{prop:sup}, and keep $P_J f$ in $V_J$ with the
+supremum norm. The resulting map $a$ into the maximum norm product
+is uniformly Lipschitz. There are only finitely many nonzero budgets.
+Writing $j=J+u$, we have
+$2^{-q\alpha j} t^{-q}=2^{Jd}2^{-q\alpha u-ql}$.
+For $k_{jl}\ge1$ it follows also that
+$\lambda(N_j,k_{jl})\lesssim 1+u+l$, including the case of the cap
+at $N_j$. The total dimension is at most a constant times
+\[
+ 2^{Jd}\left(1+\sum_{u\ge1,\ l\ge0}
+                 2^{-q\alpha u-ql}(1+u+l)^2\right)\lesssim 2^{Jd}.
+\]
+
+Suppose $D_*=\|f-g\|_\infty\ge\varepsilon$ and choose
+$t\le D_*<2t$ from the above list. Take a point $x$ with
+$|f(x)-g(x)|>3D_*/4$, off all dyadic boundaries, where the projections
+converge for both functions and all local essential bounds hold.
+Such points exist by \eqref{eq:tail}. Let $j\ge J$ be the first
+level with $|P_j(f-g)(x)|\ge D_*/2$. If $j=J$ the coarse term
+separates the inputs. Otherwise on the parent $Q$ of the cube
+containing $x$ we have $R_Q(f)+R_Q(g)>D_*/4$.
+One of the two radii is therefore $t/16$. At some grid point of
+this child the two angles in \eqref{eq:circle} differ in absolute
+value by a number in $[c_1/(2A),1]$. Projecting one vector onto
+the perpendicular to the other angle shows that their distance is
+at least $(t/16)\sin(c_1/(2A))$, even if the other radius is zero.
+Splitting signs loses at most a factor two in the coordinate maximum.
+By Proposition~\ref{prop:sup} we have proved, for all $f,g\in K$,
+\begin{equation}\label{eq:sep}
+ \|f-g\|_\infty\le \varepsilon+C_2\|a(f)-a(g)\|_Y .
+\end{equation}
+
+To define the decoder on the entire product take a countable
+dense set $\{f_v\}\subset K$ in $L^\infty$ containing zero.
+Total boundedness follows already from \eqref{eq:tail}.
+Choose bounded representatives with a common bound and set
+\[
+ M(y)(x)=\inf_v\{ f_v(x)+C_2\|y-a(f_v)\|_Y\}.
+\]
+This is a bounded measurable function for each $y$ and the map
+is $C_2$-Lipschitz. For $y=a(f)$, \eqref{eq:sep} gives
+$M(y)\ge f-\varepsilon$ almost everywhere by countability.
+Approximating $f$ from the dense set gives $M(y)\le f$ almost
+everywhere. This proves the required error in the supremum norm.
+\section{Stable recovery of sparse vectors for finite \texorpdfstring{$p$}{p}}\label{sec:finite}
+
+For $1<p<\infty$ we seek exact recovery by a decoder defined on
+all parameters. We also need to control how perturbing one coordinate
+affects the others. This matters for the application to $L^p$,
+where coefficients at different resolutions represent functions
+with overlapping supports.
+
+We use a finite family of maps $B_\sigma$ from a parameter space
+$\mathbb R^M$ to $[0,\infty)^N$. Each component is a seminorm.
+One can take a supremum over $\sigma$ after measuring the resulting
+vectors in any lattice norm, that is, a norm monotone under
+coordinatewise domination in absolute value.
+The following estimate separates the change at each coordinate
+from a small error in $\ell_p$. All constants in this section
+may depend on $p$. Recall that $\Sigma_k^N$ consists of nonnegative
+vectors with at most $k$ nonzero entries and that
+$\lambda(N,k)=\log(eN/k)$.
+
+\begin{proposition}\label{prop:finite}
+Let $1<p<\infty$, $1\le k\le N$ and $T\ge1$. There are maps
+\[
+ E:\Sigma_k^N\longrightarrow\mathbb R^M,\qquad
+ F:\mathbb R^M\longrightarrow[0,\infty)^N,\qquad
+ M\le C e^{CT} k\lambda(N,k)^3,
+\]
+and a finite family $B_\sigma$ as above, jointly separating points
+from zero, with the following properties.
+\begin{enumerate}
+\item $F(E(x))=x$ for every $x\in\Sigma_k^N$.
+\item For any $y,\tilde y\in\mathbb R^M$ there is a choice of $\sigma$
+such that
+\begin{equation}\label{eq:decoder}
+ |F(y)-F(\tilde y)|\le C B_\sigma(y-\tilde y).
+\end{equation}
+\item For every $x,\tilde x\in\Sigma_k^N$ and every $\sigma$,
+\begin{equation}\label{eq:encoder}
+ B_\sigma(E(x)-E(\tilde x))\le C |x-\tilde x|+e,\qquad
+ e\ge0,\qquad
+ \|e\|_p\le \frac{C}{T}\|x-\tilde x\|_p .
+\end{equation}
+\end{enumerate}
+Absolute values and inequalities between vectors are coordinatewise.
+\end{proposition}
+
+The parameter $T$ buys accuracy in the last estimate. An ordinary
+$\ell_p$ bound would allow the entire change to move to other
+coordinates. We first split the sparse vector into entries on
+edges of several graphs, with an estimate of the form
+\eqref{eq:encoder}. Each bucket will have few active edges.
+We then encode these small sets and combine the estimates.
+
+\subsection{A cutoff by rank}
+Consider a single bucket and write its nonnegative entries as
+$z_i$. We would like to keep the largest entries without making
+a discontinuous choice at a tie. Put $a=2p$ and, for $L\ge 2$, define
+\begin{equation}\label{eq:rank}
+ n_i(z)=\sum_j\min\{1,(z_j/z_i)^a\},\qquad
+ w_i(z)=\left[2-\frac{2\log n_i(z)}{\log L}\right]_0^1
+ \quad(z_i>0),
+\end{equation}
+where the brackets denote truncation to $[0,1]$.
+Set $w_i=0$ for $z_i=0$. The number $n_i$ counts the entries at
+least as large as $z_i$ and includes a smaller contribution from
+the rest. Thus at most $L$ weights are nonzero and every positive
+entry has weight one if there are at most $\sqrt L$ positive entries.
+
+\begin{lemma}\label{lem:rank}
+For two nonnegative vectors in the bucket,
+\[
+ \left\|\big(\min(z_i,\tilde z_i)
+        |w_i(z)-w_i(\tilde z)|\big)_i\right\|_p
+ \le \frac{C}{\log L}\|z-\tilde z\|_p .
+\]
+\end{lemma}
+\begin{proof}
+Join the two vectors by a segment. At almost every point, sort its
+positive entries in decreasing order. The derivative on a tie
+persisting along the segment contributes zero to the derivative
+of the ratio. For a varying positive entry, differentiating
+\eqref{eq:rank} gives
+\begin{equation}\label{eq:rankdiff}
+ z_i|\dot w_i|\le\frac{2a}{\log L}
+ \left(|\dot z_i|+
+       \sum_{j\ge i}\frac{(z_j/z_i)^{a-1}}{n_i}|\dot z_j|\right).
+\end{equation}
+Here the first term uses $\sum_{j:z_j<z_i}(z_j/z_i)^a\le n_i$.
+For $j\ge i$, $n_i\ge\max\{i,j(z_j/z_i)^a\}$. Taking the
+weighted geometric mean of the two lower bounds gives
+\[
+ \frac{(z_j/z_i)^{a-1}}{n_i}
+ \le i^{-1/a}j^{-1+1/a}.
+\]
+On $2^b i\le j<2^{b+1}i$ the matrix on the right has row sums
+$O(2^{b/a})$ and column sums $O(2^{-b(1-1/a)})$.
+By H\"older's inequality its $\ell_p$ operator norm is at most
+the row bound to the power $1-1/p$ times the column bound to the
+power $1/p$. The sum over $b\ge0$ converges since $1/a<1/p$.
+The sorting only relabels the entries for this pointwise $\ell_p$
+bound. We now return to the original coordinates.
+For indices with both endpoints positive, $w_i$ is absolutely
+continuous on the segment and $z_i$ there is bounded below by
+the smaller endpoint. Integrate \eqref{eq:rankdiff} and use
+Minkowski's inequality. The other indices have zero left side
+in the claimed estimate.
+\end{proof}
+
+\subsection{Allocation to edges}
+Suppose $z\in\Sigma_u^N$. Use Lemma~\ref{lem:expander} with $k=u$
+and compute $w_{ib}$ by \eqref{eq:rank} within each bucket $b$.
+For edges of a fixed $i$ write
+\[
+ \|w_i\|_{p,D}=\left(D^{-1}\sum_{b\sim i}|w_{ib}|^p\right)^{1/p}
+              =:\rho_i .
+\]
+Choose nonnegative Lipschitz functions $\phi,\psi$ on $[0,1]$
+with $\phi^p+\psi^p=1$, $\phi=0$ on $[0,1/4]$ and
+$\psi=0$ on $[1/2,1]$. For example normalize
+$((t-1/4)_+,(1/2-t)_+)$ in $\ell_p^2$.
+Define the edge entries $v_{ib}$ and the residual $z'_i$ by
+\begin{equation}\label{eq:allocate}
+ v_{ib}=z_i\phi(\rho_i) w_{ib}/\rho_i,\qquad
+ z'_i=z_i\psi(\rho_i),
+\end{equation}
+with zero edge values for $\rho_i=0$.
+Then
+\begin{equation}\label{eq:conserve}
+ \|v_i\|_{p,D}^p+(z'_i)^p=z_i^p.
+\end{equation}
+Every bucket contains at most $L$ positive edge values.
+If $z'_i>0$ then $\rho_i<1/2$, so fewer than half the weights at
+$i$ are one. At least half its edges go to buckets containing more
+than $\sqrt L$ positive entries of $z$. By Lemma~\ref{lem:expander},
+\begin{equation}\label{eq:support}
+ \#\operatorname{supp}z'\le 3u/\sqrt L .
+\end{equation}
+
+We write $\Delta$ for the difference of two copies of the same
+construction. The map
+\[
+ w_i\longmapsto
+ \big(\phi(\rho_i) w_i/\rho_i,\ \psi(\rho_i)\big)
+\]
+has norm one and is Lipschitz from the normalized edge norm into
+its $\ell_p$ sum with $\mathbb R$, uniformly in $D$.
+Indeed $\rho_i$ is a norm and the first component vanishes near
+zero, with $\phi(t)/t$ bounded and Lipschitz there and on $[0,1]$.
+Using the smaller of the two values of $z_i$ as the factor in front
+of the change of this map, we obtain
+\begin{equation}\label{eq:onediff}
+ \big(\|\Delta v_i\|_{p,D}^p+|\Delta z'_i|^p\big)^{1/p}
+ \le |\Delta z_i|+e_i,\qquad
+ \|e\|_p\le \frac{C}{\log L}\|\Delta z\|_p,\quad e_i\ge0.
+\end{equation}
+In fact one can take $e_i=C\min(z_i,\tilde z_i)\|\Delta w_i\|_{p,D}$.
+Sum Lemma~\ref{lem:rank} to the $p$-th power over all buckets and
+divide by $D$ to get this bound.
+
+We now iterate, starting with $z^0=x$ and $k_0=k$. At round $h$ take
+\begin{equation}\label{eq:capacity}
+ L_h=\exp(8T(h+1)^2),\qquad
+ k_{h+1}=\lfloor 3k_h/\sqrt{L_h}\rfloor .
+\end{equation}
+Use \eqref{eq:allocate} at capacity $L_h$ on a graph for $k_h$
+with degree $D_h$. Write $v^h$ for the entries and $z^{h+1}$ for
+the residual. By \eqref{eq:support} the budgets are valid and
+the process stops when $k_h=0$. The identity \eqref{eq:conserve}
+and the estimate \eqref{eq:onediff} give
+\begin{align}
+ \left(\sum_h\|v_i^h\|_{p,D_h}^p\right)^{1/p}&=x_i,
+       \label{eq:edgeexact}\\
+ \left(\sum_h\|\Delta v_i^h\|_{p,D_h}^p\right)^{1/p}
+     &\le |\Delta x_i|+e_i^*,\qquad
+      \|e^*\|_p\le C T^{-1}\|\Delta x\|_p . \label{eq:edgestable}
+\end{align}
+To see the latter, the residual differences satisfy
+$\|\Delta z^{h+1}\|_p\le(1+C/\log L_h)\|\Delta z^h\|_p$.
+The product is bounded since $\sum_h1/\log L_h\lesssim 1/T$.
+For each $i$, appending the new edge values in place of its residual
+in the $\ell_p$ sum increases the norm of the difference by at
+most the current $e_i$ in \eqref{eq:onediff}, by the triangle
+inequality. Their sum gives $e_i^*$.
+\subsection{Encoding one bucket}
+Fix a bucket with $n$ incident labels. Write $v\in[0,\infty)^n$
+for its edge values, at most $L$ of which are positive.
+Recording all $n$ values would lose the dimension saving.
+We describe an encoding $G(v)$ and a reconstruction $H$ on
+the entire space of its parameters. They use at most
+$C L^{C}\log^2(e n)$ real numbers. The use of several partitions
+below allows us to recover a value even when some of its copies
+collide with other entries.
+
+Put $\delta=L^{-a_p}/16$ where $a_p=1+2p/(p-1)$.
+Take $R$ partitions of the labels into at most $\lceil 4/\delta\rceil$
+cells each, with every pair in the same cell at most $\delta R$
+times. One can take $R$ divisible by four and at most
+$C\delta^{-1}\log(e n)$. Indeed assign labels independently and
+uniformly to cells in each partition. For a fixed pair the number
+$X$ of collisions satisfies
+$\mathbb E 2^X\le\exp(R\delta/4)$, so the probability of
+$X>\delta R$ is at most $\exp(-(\log 2-1/4)\delta R)$.
+The union bound gives the assertion. Discard empty cells.
+Let $c_r(i)$ denote the cell of label $i$ in partition $r$,
+with different partitions using distinct cells.
+
+Assign distinct sign vectors $s_i$ of length
+$\lceil\log_2(2n)\rceil$ to the labels. In a cell $c$, send the
+largest entry minus the second largest, multiplied by the sign vector
+of the largest. The second largest is zero for a singleton and a
+tie at the top gives the zero vector. In formulas,
+\[
+ G(v)_c=\sum_{i\in c}
+          \left(v_i-\max_{j\in c\setminus\{i\}}v_j\right)_+s_i,
+\]
+where the empty maximum is zero. Only one term can be nonzero.
+In particular
+\begin{equation}\label{eq:cell}
+ \|\Delta G(v)_c\|_\infty\le4\max_{i\in c}|\Delta v_i|,
+\end{equation}
+by bounding the change of each of the at most two contributing
+terms. This construction has the stated dimension.
+
+For an arbitrary parameter vector $y=(y_c)_c$ form
+\[
+ d_{ic}(y)=\left(\min_l s_{i,l}y_{c,l}\right)_+
+       \quad (i\in c).
+\]
+Each function is $1$-Lipschitz in the cell supremum norm.
+At most one is positive in a cell, and for $y_c=t s_j$ with
+$t\ge0$, it returns $t$ for $i=j$ and zero otherwise.
+Define $H_i(y)$ to be the average of the middle $R/2$ values,
+after sorting the $R$ numbers $d_{i,c_r(i)}(y)$.
+For $y=G(v)$ at most $L\delta R<R/4$ of these numbers can
+differ from $v_i$, since in the other cells there is no other
+positive entry. Hence $H(G(v))=v$.
+
+For each cell independently choose a set $S_c\subset c$ of at
+most two labels. With $S=(S_c)_c$ define
+\begin{equation}\label{eq:back}
+ b_{S,i}(y)=\frac1R\sum_{r=1}^R
+    \mathbf 1_{\{i\in S_{c_r(i)}\}}\|y_{c_r(i)}\|_\infty .
+\end{equation}
+For arbitrary $y,\tilde y$ choose the labels giving a positive
+$d_{ic}$ in either array. Then
+\begin{equation}\label{eq:cellinverse}
+ |H_i(y)-H_i(\tilde y)|\le2 b_{S,i}(y-\tilde y).
+\end{equation}
+Indeed sorting is nonexpansive in $\ell_1$ by the elementary
+two-term rearrangement inequality, and the average has denominator
+$R/2$.
+
+In the other direction we claim that \emph{every} $S$ satisfies
+\begin{equation}\label{eq:cellforward}
+ b_{S,i}(G(v)-G(\tilde v))\le4|\Delta v_i|+\eta_i,
+ \qquad \|\eta\|_p\le C L^{-2}\|\Delta v\|_p,\quad \eta_i\ge0 .
+\end{equation}
+By \eqref{eq:cell}, after subtracting the indicated diagonal bound
+we can use
+\[
+ \eta_i=\frac4R\sum_{r=1}^R
+  \mathbf 1_{\{i\in S_{c_r(i)}\}}
+   \max_{j\in c_r(i)\setminus\{i\}} |\Delta v_j|.
+\]
+For fixed $i$ there are at most $2L\delta R$ nonzero terms, by
+the pair condition applied to the union of the two supports.
+H\"older's inequality in $r$, followed by the bound of two chosen
+labels per cell, yields
+\[
+ \sum_i\eta_i^p\le
+ \frac{2\cdot 4^p(2L\delta)^{p-1}}{R}
+     \sum_c\max_{j\in c}|\Delta v_j|^p
+ \le 2\cdot4^p(2L\delta)^{p-1}\|\Delta v\|_p^p .
+\]
+Since $(2L\delta)^{1-1/p}=8^{-(1-1/p)}L^{-2}$, this proves
+\eqref{eq:cellforward}.
+Counting only the two labels that can affect a decoder difference
+is essential here.
+
+\subsection{Combining the buckets}
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Use $G$ separately for every bucket of every round on the edge
+values $v^h$, with $L=L_h$. This defines $E$. For arbitrary
+parameters $y$ decode each bucket by $H$, obtaining
+$\widehat v^h_{ib}(y)$, and set
+\[
+ F_i(y)=\left(\sum_h D_h^{-1}\sum_{b\sim i}
+                   |\widehat v^h_{ib}(y)|^p\right)^{1/p}.
+\]
+Here and below the inner sums refer to the graph at round $h$.
+Exact recovery follows from \eqref{eq:edgeexact}.
+For $\sigma$ consisting of choices $S$ in every bucket, write
+$b^h_{\sigma,ib}$ for the corresponding component of
+\eqref{eq:back} applied to that bucket. Take
+\[
+ B_{\sigma,i}(y)=
+ \left(\sum_h D_h^{-1}\sum_{b\sim i}
+             b^h_{\sigma,ib}(y)^p\right)^{1/p}.
+\]
+These components are seminorms by Minkowski's inequality.
+The family separates points from zero since every cell is nonempty.
+With the choices of \eqref{eq:cellinverse}, the reverse triangle
+inequality in the displayed formula for $F_i$ gives \eqref{eq:decoder}.
+
+For \eqref{eq:encoder} use \eqref{eq:cellforward} in every bucket.
+The terms $4|\Delta v_{ib}^h|$ contribute at most
+$4(|\Delta x_i|+e_i^*)$ by \eqref{eq:edgestable}.
+The error components $\eta^h_{ib}$, combined in the same way,
+have $\ell_p$ norm bounded by
+\[
+ \left(\sum_h D_h^{-1}\sum_b\sum_{i\sim b}|\eta^h_{ib}|^p\right)^{1/p}
+ \le C\sup_h L_h^{-2}
+       \left(\sum_i\sum_h\|\Delta v_i^h\|_{p,D_h}^p\right)^{1/p}
+ \lesssim T^{-1}\|\Delta x\|_p ,
+\]
+where \eqref{eq:edgestable} bounds the edge norm and
+$\sup_h L_h^{-2}=e^{-16T}\lesssim T^{-1}$.
+
+Finally, each bucket costs at most $C L_h^C\log^2(e n_b)$
+parameters. Summing by \eqref{eq:budget} and using
+$D_h\lesssim\lambda(N,k_h)$ bounds the dimension at round $h$
+by $C L_h^C k_h\lambda(N,k_h)^3$.
+Since $3/\sqrt{L_h}\le \exp(-2T(h+1)^2)$,
+\eqref{eq:capacity} gives $k_h/k\le \exp(-2Th^3/3)$.
+By \eqref{eq:absorb},
+$k_h\lambda(N,k_h)^3\lesssim (k_h/k)^{1/2} k\lambda(N,k)^3$.
+After taking out $k\lambda(N,k)^3$ the sum is bounded by
+\[
+ C\sum_{h\ge0}\exp\left(T\left[8C(h+1)^2-h^3/3\right]\right)
+ \le C' e^{C'T},
+\]
+as the cubic dominates for $h$ larger than a fixed constant.
+\end{proof}
+\section{From sparse vectors to \texorpdfstring{$L^p$}{Lp}}\label{sec:apply}
+
+Assume $q<p<\infty$. Recall that $\beta=1/q-1/p$ and
+$\alpha=s-d\beta>0$. We return to the spaces $V_j$ of piecewise
+polynomials of degree less than $m$ on cubes of side $2^{-j}$ and the local $L^2$ projections
+$P_j$ of Section~\ref{sec:local}. We first give the norm on the coefficient
+arrays that we will use to combine Proposition~\ref{prop:finite}
+over all fine levels.
+
+\subsection{The coefficient norm}
+Use a fixed orthonormal basis of $V_0$ and, for each $j\ge1$, a
+basis of the $L^2$ orthogonal difference $V_j\ominus V_{j-1}$
+formed by dilating and translating a fixed orthonormal basis of
+$V_1\ominus V_0$ to each parent $Q\in\mathcal Q_{j-1}$.
+Rescale each function to have $L^p$ norm one. Denote these functions
+by $\psi_{ji}$ and the corresponding coefficients by $c_{ji}(f)$.
+The coefficient functional is integration against
+$\psi_{ji}/\|\psi_{ji}\|_2^2$, which makes sense on $L^1$.
+The number of coefficients at level $j$ is $N_j\asymp 2^{jd}$.
+For $1\le t\le\infty$, equivalence of norms on the reference
+space and disjointness of parents imply
+\begin{equation}\label{eq:level}
+ \left\|\sum_i c_{ji}\psi_{ji}\right\|_t
+ \asymp 2^{jd(1/p-1/t)}\|c_j\|_{\ell_t}.
+\end{equation}
+For $j\ge1$ we have
+$\sum_i c_{ji}(f)\psi_{ji}=(P_j-P_{j-1})f$ by orthogonality,
+also for $f\in L^1$ by the integral formulas. Thus
+\eqref{eq:level} with $t=q$ gives
+$\|c_j(f)\|_{\ell_q}\lesssim
+2^{jd\beta}\|(P_j-P_{j-1})f\|_q$.
+By \eqref{eq:poly} we obtain, with a fixed $C_3$,
+\begin{equation}\label{eq:qbound}
+ \|c_j(f)\|_{\ell_q}\le C_3 2^{-j\alpha}\qquad(f\in K,\ j\ge1).
+\end{equation}
+
+For finite arrays put
+\[
+ \|c\|_{\mathcal U}=\max_{\epsilon_{ji}=\pm1}
+     \left\|\sum_{j,i}\epsilon_{ji} c_{ji}\psi_{ji}\right\|_p .
+\]
+This is a lattice norm by convexity, since each scalar multiplier
+in $[-1,1]$ is a convex combination of signs. On one level it is
+equivalent to $\|\cdot\|_{\ell_p}$ by \eqref{eq:level}.
+
+\begin{lemma}\label{lem:unconditional}
+For every finite set of levels $I$, writing $v=\max\{p,2\}$, we have
+\begin{equation}\label{eq:joint}
+ \left(\sum_{j\in I}\|c_j(f)\|_{\ell_p}^{\,v}\right)^{1/v}
+ \lesssim \|(c_j(f))_{j\in I}\|_{\mathcal U}
+ \lesssim \|f\|_p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the right inequality let $U$ be any of the finite signed
+projection sums. Its $L^2$ norm is at most one by orthogonality.
+We prove a uniform weak type $(1,1)$ bound.
+For $\tau\ge\|f\|_1$ with $\tau>0$, take the maximal dyadic cubes
+$Q$ with average of $|f|$ greater than $\tau$.
+Their total measure is at most $\|f\|_1/\tau$.
+Replacing $f$ there by its averages gives $g$ with
+$\|g\|_\infty\le 2^d\tau$ by dyadic differentiation and maximality,
+and $\|g\|_1\le\|f\|_1$. The $L^2$ bound handles $Ug$ by Chebyshev.
+
+Write $f-g=\sum_Q b_Q$ with $b_Q$ supported on $Q$ and of mean zero.
+Outside $Q$ the only nonzero contributions to $Ub_Q$ come from
+basis functions on strict ancestors $P$ of $Q$, and possibly the
+coarsest polynomials. Each ancestor function is a polynomial on the
+child containing $Q$. In $L^2$ normalization its oscillation on $Q$
+is at most $C |P|^{-1/2}\ell(Q)/\ell(P)$ by scaling, where $\ell$
+denotes side length. Its $L^1$ norm is at most $|P|^{1/2}$.
+Thus cancellation gives a contribution to the $L^1$ norm outside
+$Q$ of at most $C\|b_Q\|_1\ell(Q)/\ell(P)$ per ancestor, since
+there are boundedly many functions there. The same estimate holds
+for the coarsest polynomials with $P=\Omega$.
+Summing the geometric series and then using
+$\sum_Q\|b_Q\|_1\le2\|f\|_1$ proves the weak estimate.
+Smaller $\tau$ are immediate from $|\Omega|=1$.
+Marcinkiewicz interpolation gives the bound for $1<p<2$.
+For $p>2$ use duality and $U^*=U$.
+
+For the other inequality take independent signs constant on each
+level. With $u_j=\sum_i c_{ji}(f)\psi_{ji}$, Khintchine's inequality
+bounds $\|(\sum_j|u_j|^2)^{1/2}\|_p$ by a constant times the signed
+maximum. This square function norm dominates
+$(\sum_j\|u_j\|_p^v)^{1/v}$, by pointwise $\ell_p\le\ell_2$ if
+$p\ge2$, and by Minkowski in $\ell_{2/p}$ applied to
+$(|u_j|^p)_j$ if $p<2$. Use \eqref{eq:level}.
+\end{proof}
+
+\subsection{Approximation and stability}
+Fix $J\ge0$, put $B=2^{Jd}$ and keep $P_J f$ in $V_J$.
+Choose $0<a<\alpha/\beta$ and set $k_l=\lfloor B2^{-al}\rfloor$
+for $j=J+l$, $l\ge1$. Drop levels with $k_l=0$. On the others
+write $R_j=C_3 2^{-j\alpha}$ and set
+\[
+ t_j=R_j k_l^{-1/q},\qquad
+ x_{ji}^+=(c_{ji}(f)-t_j)_+,\qquad
+ x_{ji}^-=(-c_{ji}(f)-t_j)_+ .
+\]
+The threshold is fixed, so each scalar map is a contraction
+in the sense of being $1$-Lipschitz. For the use of unconditionality
+in stable soft thresholding see \cite[\S7.4]{Tem}.
+Each sign gives a member of $\Sigma_{k_l}^{N_j}$ by
+\eqref{eq:qbound} (one may cap $k_l$ at $N_j$).
+The absolute coefficient error from replacing $c_j$ by $x_j^+-x_j^-$
+is $\min(|c_{ji}|,t_j)$, so its $\ell_p$ norm is bounded by
+\[
+ (t_j^{p-q}R_j^q)^{1/p}=R_j k_l^{-\beta}
+ \lesssim 2^{-Js}2^{-l(\alpha-a\beta)} .
+\]
+By \eqref{eq:level} these bounds sum in $L^p$ to $O(2^{-Js})$.
+For the discarded levels \eqref{eq:tail} and $\alpha/a>\beta$ give
+\[
+ \sum_{l:k_l=0}\|(P_{J+l}-P_{J+l-1})f\|_p
+ \lesssim 2^{-J\alpha}B^{-\alpha/a}\le 2^{-Js}.
+\]
+
+It remains to represent the two sparse arrays with uniform stability.
+Set
+\begin{equation}\label{eq:T}
+ 1-1/v<\theta<1,\qquad T_l=(1+l)^\theta ,
+ \qquad v=\max\{p,2\}.
+\end{equation}
+Apply Proposition~\ref{prop:finite} separately to each level and
+sign with $T=T_l$. The dimension, including the coarse part, is
+at most
+\begin{equation}\label{eq:cost}
+ CB+CB\sum_{l\ge1} 2^{-al}\exp(C(1+l)^\theta)(1+l)^3
+ \lesssim B .
+\end{equation}
+Indeed $\lambda(N_j,k_l)\lesssim 1+l$ on retained levels and
+$\theta<1$. No constant here depends on $J$.
+
+For one sign write $y=(y_j)$ for the fine parameters. Give them
+the norm
+\begin{equation}\label{eq:latent}
+ \|y\|_Y=\max_{(\sigma_j)}
+      \big\|(B_{\sigma_j}(y_j))_j\big\|_{\mathcal U},
+\end{equation}
+where choices in the different levels are independent.
+The lattice property and the seminorms of
+Proposition~\ref{prop:finite} give subadditivity, and separation
+gives definiteness. For arbitrary $y,\tilde y$, choose the
+$\sigma_j$ in \eqref{eq:decoder} simultaneously. The resulting
+coefficient differences have $\mathcal U$ norm at most
+$C\|y-\tilde y\|_Y$. Hence synthesis of $F_j(y_j)$ in the basis
+$\psi_{ji}$ is Lipschitz on the whole parameter space.
+
+Conversely, for two functions $f,\tilde f$, put $u=f-\tilde f$.
+The thresholds are fixed, so
+$|\Delta x_{ji}^{\pm}|\le |c_{ji}(u)|$.
+For either sign and every choice in \eqref{eq:latent}, apply
+\eqref{eq:encoder}. The diagonal part is bounded by $C\|u\|_p$
+by the lattice property and \eqref{eq:joint}. For the errors $e_j$
+we only need the triangle inequality across levels. By
+\eqref{eq:level}, H\"older's inequality and \eqref{eq:joint},
+\[
+ \|(e_j)_j\|_{\mathcal U}
+ \lesssim \sum_j\|e_j\|_{\ell_p}
+ \lesssim \sum_{l:k_l\ge1}T_l^{-1}\|c_{J+l}(u)\|_{\ell_p}
+ \lesssim \left(\sum_{l\ge1}T_l^{-v/(v-1)}\right)^{1-1/v}\|u\|_p .
+\]
+The lower restriction on $\theta$ in \eqref{eq:T} makes this sum
+finite. This proves uniform Lipschitz stability of each fine encoder.
+
+Take the maximum norm on the two parameter spaces and $V_J$ with
+its $L^p$ norm. Add the coarse component to the difference of the
+two synthesized functions. The resulting encoder and decoder are
+uniformly Lipschitz,
+and exact recovery of the thresholded coefficients gives the
+error already estimated.
+
+\subsection{All dimensions}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The projection construction of Section~\ref{sec:local}, the
+supremum norm construction of Section~\ref{sec:sup}, and the
+finite $p$ construction above give, for each admissible tuple,
+dimension at most $C_4 2^{Jd}$ and error at most $C_5 2^{-Js}$,
+with both Lipschitz bounds independent of $J$. Take $C_4\ge1$.
+For $n\ge C_4$ choose the largest eligible $J$. Then
+$2^{Jd}>n/(2^d C_4)$. Identify the parameter space linearly
+with a real coordinate space carrying the transported norm.
+Pad to $n$ dimensions by a maximum norm product, encoding zeros
+and ignoring the added coordinates when decoding.
+For $n<C_4$ the zero maps suffice after enlarging the error constant,
+since Lemma~\ref{lem:poly} and the coarse projection bound give
+$\sup_{f\in K}\|f\|_p<\infty$. This proves the upper bound for
+all $n$ with a single stability constant.
+\end{proof}
+\begin{thebibliography}{9}
+
+\bibitem{BGIKS}
+R. Berinde, A. C. Gilbert, P. Indyk, H. Karloff and M. J. Strauss,
+\emph{Combining geometry and combinatorics: A unified approach to sparse
+signal recovery}, \href{https://arxiv.org/abs/0804.4666}{arXiv:0804.4666}
+(2008).
+
+\bibitem{CDPW}
+A. Cohen, R. DeVore, G. Petrova and P. Wojtaszczyk,
+\href{https://doi.org/10.1007/s10208-021-09494-z}{\emph{Optimal stable
+nonlinear approximation}}, Found. Comput. Math. \textbf{22} (2022),
+607--648.
+
+\bibitem{DKLT}
+R. A. DeVore, G. Kyriazis, D. Leviatan and V. M. Tikhomirov,
+\href{https://doi.org/10.1007/BF02071385}{\emph{Wavelet compression and
+nonlinear $n$-widths}}, Adv. Comput. Math. \textbf{1} (1993), 197--214.
+
+\bibitem{PW}
+G. Petrova and P. Wojtaszczyk,
+\href{https://doi.org/10.1007/s00365-022-09576-3}{\emph{Lipschitz widths}},
+Constr. Approx. \textbf{57} (2023), 759--805.
+
+\bibitem{Siegel}
+J. W. Siegel,
+\href{https://doi.org/10.1016/j.jco.2024.101884}{\emph{Sharp lower bounds
+on the manifold widths of Sobolev and Besov spaces}},
+J. Complexity \textbf{85} (2024), 101884.
+
+\bibitem{Tem}
+V. N. Temlyakov,
+\href{https://doi.org/10.1007/s102080010029}{\emph{Nonlinear methods of
+approximation}}, Found. Comput. Math. \textbf{3} (2003), 33--107.
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex was used to develop the mathematical constructions and
+proofs, search and compare the literature, draft the manuscript and
+check the argument. Separate AI readers assessed the exposition
+and examined the proof for mathematical objections. Codex revised
+the text in light of their reports. These checks do not constitute
+independent human verification.
+
+\end{document}

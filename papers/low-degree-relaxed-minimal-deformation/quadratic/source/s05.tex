@@ -1,0 +1,96 @@
+\section{Generating the incident wave from the initial mesh}\label{sec:code}
+
+The packet cannot be inserted as an arbitrary initial height. The scheme starts at the nodal identity on the interpolant. We use the interpolation error of the cylinder itself, with the tangential shifts of Section~\ref{sec:data}. First we analyze the scalar equation that retains the leading interpolation force and the exact transport density of the parameter change.
+
+\subsection{The velocity and the interpolation force}
+Use a travel coordinate $t'$ in physical length units, from $-L_0$ to $T_0$, with a short turn of length $a_1$ beginning at zero. On one of the two patches the direction is $v=(1/2-s,1)$, where $s=0$ on $[-L_0,0]$, $s=c(t')^3$ just to the right of zero and $s=1/2$ from $a_1$ onward. Choose a nondecreasing function smooth from the right on $[0,\infty)$, with a fixed profile in $t'/a_1$. Use the reflected direction on the other patch. On the rest of the inner cylinder use smooth spatial cutoffs of the transverse component, with reflection symmetry. The axial component equals one there. Extend both components smoothly to zero before leaving the collar. The angular displacement is realized by rotation at the prescribed angular rate, also at nearby radii, and the physical axial rate includes the factor $\alpha$. Multiply the two rates by $dt'/dt_{\rm phys}$, choosing a smooth increasing parametrization with speed flat and zero at the joining instant $t'=0$, positive elsewhere and one well before the end of the turn. For example a positive speed proportional to $\exp(-1/t_{\rm rel}^2)$ near the joining instant in relative physical time $t_{\rm rel}$, joined to constants away from it, has these properties. The composed field is smooth. Allow a fixed additional time of axial travel after $T_0$ and use a smooth cutoff outside an ambient tube.
+
+In cell units the initial change of parameters is $\mathrm{id}+h\xi v_0$ on this patch. Denote quadratic interpolation by $I$. If $\mathfrak k\ne0$ denotes the signed normal component of the angular second derivative on the cylinder, the normal interpolation error in physical length has additional leading term
+\[
+ h^3\mathfrak k(v_0)_x\,[I(x\xi)-x\xi].
+\]
+Indeed the Taylor terms of degree at most two in the unperturbed coordinates are reproduced. The cross term of the angular square gives the display, and the third angular derivative is tangential. Its tangential interpolation error of order $h^3$ costs another factor $h$ in a normal component on the cell. The remaining normal error and its cell derivatives are $O(h^4)$. The expression in brackets is invariant under adding a constant to the local $x$.
+
+Temporarily write $t$ for $t'$ in this section. After dividing height by $h$, the scalar equation with zero initial value is
+\[
+ (M+hM_\xi)h\partial_t p + (C_v+h s C_\xi)p=h^2 S_v\xi . \tag{5.1}
+\]
+Here $C_v$ is the integrated directional derivative, and the indicated densities before testing are
+\[
+ M_\xi p=(\partial_{v_0}\xi)p,\quad
+ C_\xi p=\xi_x\partial_{v_0}p-(\partial_{v_0}\xi)p_x,\qquad
+ S_v\xi=-\mathfrak k(v_0)_x\partial_v[I(x\xi)-x\xi] .
+\]
+The minus sign comes from transporting the height plus its interpolation error. The left side follows by taking the determinant and the cofactor of $I_2+h v_0\nabla\xi^T$. Thus the mass is uniformly positive for bounded nodal $\xi$ and the advection is skew by change of variables. The load has size $h^2$ at each node. Section~\ref{sec:early} estimates the difference from the true kinematic equation.
+
+\subsection{A choice of the nine nodal values}
+Use the nine interior functions of each compact pair in Section~\ref{sec:spectrum}. At $s=0$ the initial load on its two null vectors, apart from the nonzero constant $-\mathfrak k(v_0)_x$, is the map
+\[
+ S_c\xi=\int(\partial_{v_0}P_0)^*x\xi,\qquad S_cP_0=-M_c/4 .
+\]
+Integration by parts eliminates $I(x\xi)$ by the all-test null identity. The shifts also change the transport of the wave they create. The most nearly resonant product at the sum frequency is on the same lower compact branch. Its first coefficient, after division by $s$, is the row
+\[
+ \mathcal R\xi=\int\overline{p_c^0}\big[
+ ia_0(\partial_{v_0}\xi)p_c^0+\xi_x\partial_{v_0}p_c^0-
+                         (\partial_{v_0}\xi)\partial_xp_c^0\big].
+\]
+The first term is from the mass perturbation, since $-i\lambda(q,s)=ia_0s+O(s^2)$. In the columns $U_0,AB,BU_0$, the determinant of $S_c$ followed by $\mathcal R$ is $4352i\sqrt{35}/643125$ by the same barycentric integration, as evaluated exactly in \texttt{coupling.py}. We henceforth restrict the positive-frequency nodal vector to these three columns with $\mathcal R\xi=0$. The initial projection is still an isomorphism onto the two-dimensional kernel. Take its conjugate at the opposite frequencies.
+
+\subsection{Preparing one line through the double eigenvalue}
+Let $A(q)$ be any prescribed smooth amplitude compactly supported in the patch of Lemma~\ref{lem:spectrum}. Use a smooth unit frame $e(q,t)$ for the lower line in mass coordinates with phase chosen so that $e^*\partial_t e=0$, agreeing with the desired frame up to a scalar included in $A$. Put
+\[
+ \Phi(t,q)=\int_0^t\lambda(q,s(v))\,dv,\qquad S(q)=\Phi(T_0,q).
+\]
+The packet to be prepared, in mass coordinates, has Fourier amplitude
+\[
+ A(q)e(q,t)\exp(i(S(q)-\Phi(t,q))/h) \tag{5.2}
+\]
+after the turn, plus its conjugate. Take $T_0-a_1$ small compared with the available collar, then $a_1$ much smaller. The Hessian of $(T_0-a_1)\lambda(q)$ is invertible on the small patch. Adding or subtracting the phase integrals along either of the two smooth lines on any bounded number of subintervals of the short turn preserves this property and a nonzero transverse velocity of the ray to the origin. Thus the stationary points in physical position during preparation are confined to a fixed small open set disjoint from its reflection. Choose the spatial cutoffs in the prescribed field to be one on slightly larger sets. Neither the size of these sets nor the field depends on $h$.
+
+\begin{proposition}\label{prop:prepare}
+There are uniformly bounded real nodal shifts as above for which the solution of (5.1) after the turn agrees with (5.2) in cell $\ell^2$ up to $O(h\ell^2)$, through $T_0$. More precisely there is a trial with residual of that integrated size in (5.1) divided by $h$, allowing finitely many jumps and an initial error of the same total size. On the turn its principal part lies on the single smooth lower line. The rest has cell norm $O(h^{3/4})$, also after one application of $h\partial_t$.
+\end{proposition}
+
+\begin{proof}
+Use the positive-frequency coefficients $h^{-1}e^{iS(q)/h}b(q,h)$ in the nine-node basis ordered by whole compact pairs. Converting individual entries to the twelve species convention multiplies by translation phases. The unknown $b$ will be smooth, with uniform bounds on every fixed number of derivatives. The oscillatory estimate following Lemma~\ref{lem:drive} gives bounded coefficients in space. Beyond the preparation patch, integration by parts gives tails of every order in $h$, summable after further integrations. A smooth cutoff costs $O(h^j)$ in any cell norm for arbitrary $j$.
+
+Omit the two perturbations on the left of (5.1) first. Removing the common phase gives the fiber equation in mass coordinates
+\[
+ U_t+i A_t U/h=f(t,q)b,\qquad
+ A_t=M^{-1/2}(Y+(1/2-s)X)M^{-1/2}.
+\]
+Here $f$ is the smooth load matrix incorporating the factor $h^{-1}$ in the Fourier coefficients of the nodal shifts and the $h$ remaining after division of (5.1). During the initial constant direction interval the kernel accumulates $L_0 P_{\ker} f(0,q)b$, where $P_{\ker}$ is the orthogonal kernel projection. On the complementary subspace a static particular solution of norm $O(h)$ has initial error $O(h)$.
+
+On the turn the preliminary approximation is $A e\, e^{-i\Phi/h}$. Its negative residual is $f b-A e_t e^{-i\Phi/h}$. Project this onto each of the two lines near zero with a smooth time cutoff $\chi$ equal to one at departure and vanishing before the end of the turn. Denote the scalar result by $f_j^{\rm res}$. For the corresponding unit vector and phase add
+\[
+ -e_j(t)e^{-i\Phi_j(t)/h}\int_t^{a_1} e^{i\Phi_j(v)/h} f_j^{\rm res}(v)\,dv .
+\]
+Differentiation cancels the scalar residual exactly. The remaining frame derivative costs $O(t^2)$ times the integral near zero. The part of the source away from this pair or away from zero is handled by inverting $i A_t$ on that complement and multiplying by $h$. For the moving residual use $i(A_t-\lambda)$ on the complementary lines instead. These smooth uniformly bounded inverses yield integrated residual $O(h)$, since the amplitude derivative after multiplying by $h$ costs $O(h)$. The moving complementary term vanishes at the end of the turn. The source correction remains as a static term thereafter.
+
+Near departure the phases in the integrals are $\Phi_j$ or the difference of the two phases. Each has derivative of modulus at least $ct^3$ and second derivative $O(t^2)$. With $t_*=h^{1/4}$ an amplitude vanishing to order $k=0,2,3$ gives the respective bound
+\[
+ C h/(t+t_*)^{3-k}.
+\]
+For $k=3$ the quotient by the phase derivative is smooth. For the others split at $t_*$ and integrate once by parts above it, using the integrable majorant $C t^{k-4}$ for the differentiated quotient. At zero these bounds hold in every fixed $C^j_q$ norm. On a dyadic shell of radius $r_0\ge t_*$, frequency derivatives cost at most $C_j(1+r_0^4/h)^j$, while repeated integrations in the scaled variable gain arbitrary powers of $h/r_0^4$. Use a smooth partition at the lower endpoint. The interval below $t_*$ has the bound by direct integration.
+
+Match the initial kernel accumulation to the leading vector at zero plus its two integral corrections. This is a linear system with an $O_{C^j_q}(h^{1/4})$ perturbation of the invertible load map just computed. It determines $b$ with the claimed smooth bounds. In the coordinates of the two initial lines let $b_2$ denote the second component of $P_{\ker}f(0,q)b$. The second source is $b_2+O(t^3)|b|$ and the off-diagonal frame derivative is $O(t^2)$. Thus
+\[
+ L_0|b_2|\le C h^{1/4}|b_2|+C h^{3/4}(|A|+|b|).
+\]
+The same estimate follows for fixed frequency derivatives by induction. This gives $b_2=O(h^{3/4})$. The other-line correction is uniformly $O(h^{3/4})$ and its integral in time is $O(h\ell)$. The primary correction may be $O(h^{1/4})$, but its frame derivative costs $\int Ct^2h/(t+t_*)^3\,dt=O(h\ell)$. Include this correction in the principal line. In the initial constant direction stage keep the component along the same limiting line as principal.
+
+\paragraph{Interaction with the shifts.}
+In (5.1) divided by $h$, the additional terms are $M_\xi h p_t+sC_\xi p$. Their action on the initial kernel is $O(h)$ in mass. Their action on the integral corrections on the turn is $O(h)$ since $s\,h/(t+t_*)^3=O(h)$, including after differentiation of the phase and lower limit. Complementary algebraic corrections have the same bound.
+
+The only remaining interaction is between the nodal shifts and the principal trial. In their overlap the two are smooth one-phase fields on the cells, up to \(O(h)\) relative expansion errors in the following precise sense. At a cell of physical position \(X=h m\) the nodal shift coefficient has leading size 1 and phase \(\phi_0(X)/h\), the packet has leading size \(h\) and phase \(\phi_t(X)/h\), and errors are \(O(h)\) and \(O(h^2)\) respectively, also on each bounded stencil. The phases are the critical values of \(X\cdot q+S(q)\) and \(X\cdot q+S(q)-\Phi(t,q)\). Their gradients \(Q\) and \(P\) are the corresponding frequencies. The same applies to the \(h\)-scaled time derivative, with leading multiplier \(-i\lambda(P,s)\). These statements follow by smooth stationary phase on a patch with invertible Hessian. For a direct proof, cut off about the critical point, use a smooth change of variables to the nondegenerate quadratic form (obtainable by triangular congruence of the averaged Hessian), and Fourier invert the transformed amplitude. In dimension two the Gaussian integral gives a constant times \(h\) times the Fourier integral with additional quadratic phase \(e^{ihQ_2(\zeta)}\). Bounding the difference to 1 by \(h|Q_2|\) and integrating the rapidly decreasing transform gives the stated next order. Regularize the quadratic integral by Gaussian damping before taking the limit. The exterior is handled by integration by parts. The uniform expansion through the departure interval uses only the leading smooth line and phases. The longer time integral correctors have already been estimated in mass.
+
+The leading products therefore have size \(h\) per cell with phases \(\phi_t\pm\phi_0\) and conjugates. The trial to cancel each such right-hand side is of size \(h^2\) per cell and has the same phase. Its algebraic equation, after division by the common \(h\), uses \(i(Y+d X_{\rm op}-\lambda M)\) at frequency \(P\pm Q\), with \(d=1/2-s\). Here \(X_{\rm op}\) denotes the derivative matrix in the spectral pencil. Away from departure, \(P\) and \(Q\) lie in the chosen small patch, and the sum and difference phases are nonresonant by detuning. More explicitly for the difference phase \(P-Q=O(a_1 s^{7/3})\) near departure since the first slope is independent of frequency and the departure is cubic. For the full turn the profile can be a fixed smooth monotone function of \(t/a_1\) so integrating \(O(s^2)\) gives \(O(a_1 s^2)\) throughout. Here time smoothness up to zero follows also from \(P-Q=t^7 Q_*(t)\) for a smooth \(Q_*\), by implicit differentiation of the stationary point equation. After the turn both \(P\) and \(Q\) remain in the chosen patch whenever there is overlap. The detuning hypotheses therefore apply by first choosing the patch small and then the turn short.
+
+At departure the product source contains an explicit factor \(s\) (including \(\lambda=O(s)\)), so the \(O(1/s)\) inverse at the difference frequency is harmless. At the sum frequency the only \(O(1/s^2)\) component is on the lower compact branch. After extracting one factor \(s\) this component at zero is exactly the \(\mathcal R\) row above on the nodal amplitudes, times scalar factors from the two amplitudes. At zero both critical frequencies coincide and the compact eigenvector, expressed locally on its pair with the Bloch translation of that pair, is \(p_c^0\) times a scalar. The two derivatives in \(C_\xi\) are on the same pair, and the test on the output branch is \(\overline{p_c^0}\). The resulting row vanishes by construction. The remaining smooth numerator is divisible by a second factor of the departure parameter (with smooth quotient in time), so these algebraic correctors are smooth with bounded space and time derivatives. At zero frequency cluster crossings for the difference use the block decomposition onto the gapped complement and a Schur complement on the kernel, divisible by \(s\) with invertible leading matrix by detuning. The corresponding sum-frequency division is scalar on the smooth split line. Smooth cutoffs on slightly larger patches allow all amplitudes to be taken compactly supported.
+
+Substitution of the \(h^2\) correctors leaves \(O(h^2)\) per cell in the equation divided by \(h\), including the perturbation of the correctors by the nodal shifts. On \(O(h^{-2})\) cells this costs \(O(h)\) in \(\ell^2\), and the initial cost of the correction is also \(O(h)\). When the incoming packet later approaches the origin its Hessian as a phase in frequency scales to zero, but it has already left the support of the shifts. For the rest of the motion the continuing packet is nonstationary there. In detail choose a small fixed final fraction of the travel distance so the cone at those times misses the patch of shifted nodes by a fixed positive distance, and apply the preceding expansion only until then. 
+
+It follows by the skew energy identity for (5.1) that the scalar error has the asserted order. For the trial itself on the initial and turn intervals the maximum is $O(h)$, also for $h\partial_t$. For the integral corrections this follows by applying the short-turn spatial phase estimate under the time integral, with the phases specified above. In particular $h\partial_t$ on the principal line equals the phase multiplier $-i\lambda$ plus an amplitude term of mass $O(h)$ and maximum $O(h^2)$. For the residual bound in maximum over time it suffices to use the displayed integral estimates without time integration. Before multiplication by the physical speed, the residual of (5.1) in cell time is $O(h)$ in mass. 
+\end{proof}
+
+Reflect this construction and scale the desired target to $\varepsilon p^0$. Choose the frequency amplitude with the additional phase $e^{-i\lambda(q)}$ so the incoming comparison is $p=\varepsilon p^0(\sigma)$ with $\sigma=1-R$ and $R=(T_0-t')/h$ before the time change. At the junction of the two velocity profiles the physical field is smooth even though the direction is only one-sided smooth in travel. Multiplication by the physical speed and a change of variables preserve the integrated residual estimate.

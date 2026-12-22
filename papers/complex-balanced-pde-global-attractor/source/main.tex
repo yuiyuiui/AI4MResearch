@@ -1,0 +1,637 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!38!black,citecolor=blue!38!black,urlcolor=blue!38!black]{hyperref}
+\hypersetup{
+  pdftitle={Global attraction in complex-balanced reaction-diffusion systems},
+  pdfauthor={Kaiwen Jin}
+}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+
+\title{Global attraction in complex-balanced reaction--diffusion systems}
+\author{Kaiwen Jin\\[2pt]\small\href{mailto:yui.ui.siki@gmail.com}{yui.ui.siki@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every bounded global classical solution with strictly positive
+initial data of a complex-balanced mass-action reaction--diffusion system
+converges to its positive equilibrium in \(L^1\). We impose homogeneous
+Neumann conditions on a smooth bounded connected domain of volume one.
+The diffusion coefficients are arbitrary positive constants. The result includes
+classes with boundary equilibria. The main estimate compares the
+concentration of each species, above and below, to its own spatial mean.
+The means then satisfy a weakly reversible mass-action equation with
+uniformly positive bounded time-dependent rates. The means stay in a
+compact subset of the positive orthant, so the spatial solution stays
+uniformly positive. Entropy dissipation then identifies its limit.
+\end{abstract}
+
+\section{Introduction}
+
+At a complex-balanced state, the flux into each reaction complex equals
+the flux out. For a complex-balanced system the conserved linear
+combinations of the concentrations select a positive equilibrium
+from the initial averages. A class can also
+contain equilibria at which one or more species vanish. Global attraction to
+the positive equilibrium then requires control of solutions near that
+boundary.
+
+For complex-balanced systems without boundary equilibria, Desvillettes,
+Fellner, and Tang established convergence and discussed the remaining
+difficulty in Remark~3.6 of their author version \cite{DFT}.
+For renormalised solutions, Fellner and Tang proved convergence when
+the class has no boundary equilibria \cite[Theorem 1.1]{FT}. They treated
+classes with boundary equilibria under a finite-dimensional dissipation
+bound along the solution with a coefficient of divergent time integral
+\cite[Theorem 1.2]{FT}. For a particular irreversible network,
+Nguyen and Tang analyze boundary instability and prove local exponential
+stability of the positive equilibrium under a condition on the conserved
+masses \cite[\S2.3 and Theorem 2.7]{NT}. We address the general bounded classical
+problem with arbitrary positive diffusivities, as posed in AIM Problem
+484~\cite{AIM484}.
+
+The spatial estimate uses preceding time intervals of decreasing length. At
+a fixed final time, we treat the species in decreasing order of their means.
+The two-sided estimates for species already treated bound the production of
+the remaining species on the current interval. Parabolic smoothing then gives
+the upper bounds needed to recover a lower bound for the next species near
+the final time. This order yields uniform comparison even when an individual
+mean is small.
+
+Averaging preserves the reaction increments and produces time-dependent
+rates. The spatial comparison bounds these rates. Craciun states
+persistence of bounded positive trajectories in weakly reversible
+systems with uniformly positive bounded time-dependent rates,
+using toric differential inclusions \cite[\S8, final remark]{Craciun}.
+Here we give the needed argument using the affine-function construction
+of \cite[\S\S2--3]{OpenAI}, whose main theorem is stated for constant rates.
+The invariant set keeps the averages positive, and the spatial comparison
+transfers that bound to the full solution.
+
+\section{Setting and result}
+
+Let \(\Omega\subset\R^d\) be smooth, bounded, and connected, with
+\(\abs{\Omega}=1\). A finite reaction list \(y_r\to y'_r\) has
+\(y_r,y'_r\in\N_0^N\) and rates \(k_r>0\). For a concentration vector \(z\)
+write \(z^y=\prod_i z_i^{y_i}\), where a factor with zero exponent is one.
+Set
+\[
+ f(z)=\sum_r k_r z^{y_r}(y'_r-y_r),\qquad
+ S=\operatorname{span}_{\R}\{y'_r-y_r\}_r .
+\]
+A \emph{complex} is a vector occurring as a reactant or a product.
+The network is \emph{complex-balanced} if some \(c_*\in(0,\infty)^N\)
+satisfies
+\begin{equation}
+ \sum_{r:y_r=y}k_r c_*^{y_r}
+ =\sum_{r:y'_r=y}k_r c_*^{y_r}
+ \qquad\text{for every complex }y .
+ \label{eq:cb}
+\end{equation}
+Let \(d_i>0\) be fixed. Consider the classical solution of
+\begin{equation}
+ \partial_tu_i=d_i\Delta u_i+f_i(u),\qquad
+ \partial_\nu u_i=0,\qquad u_i(0,\cdot)=u_{0,i},
+ \label{eq:pde}
+\end{equation}
+where \(\nu\) is the outward unit normal. By the unit-volume normalization
+the spatial mean is \(a_i(t)=\int_\Omega u_i(t,x)\,dx\).
+The stoichiometric class of the initial means is
+\((a(0)+S)\cap[0,\infty)^N\).
+
+\begin{theorem}\label{thm:main}
+Suppose that the network is complex-balanced, that \(u_0\) is smooth,
+strictly positive, and Neumann compatible, and that the classical solution
+of \eqref{eq:pde} exists globally and is uniformly bounded in
+\(L^\infty(\Omega)^N\). There is a unique positive equilibrium \(c_\infty\)
+of \(f\) in the initial stoichiometric class, and
+\[
+ \lim_{t\to\infty}\sum_{i=1}^N
+       \norm{u_i(t,\cdot)-c_{\infty,i}}_{L^1(\Omega)}=0 .
+\]
+The conclusion holds in any such class, including those with equilibria
+having zero components.
+\end{theorem}
+
+\section{Comparison with the individual spatial means}\label{sec:comparison}
+
+Let \(H_\tau=e^{\tau\Delta_N}\) be the scalar Neumann heat semigroup on
+\(L^2(\Omega)\), with \(-\Delta_N\) the operator of the gradient form on
+\(H^1(\Omega)\). On a smooth bounded connected domain this is a positive,
+irreducible, holomorphic \(C_0\)-semigroup mapping \(L^2(\Omega)\) into
+\(C(\bar\Omega)\) at each positive time. These facts follow from the Robin-form
+setting in \cite[\S4.2 and Theorem 4.5]{AEG}, taking the identity principal matrix
+and all lower-order and boundary coefficients zero. Symmetry gives
+\(H_\tau^*=H_\tau\), and \(H_\tau1=H_\tau^*1=1\) since the gradient form
+annihilates constants. We use \cite[Corollary 3.3]{AEG} with \(p=2\),
+for which the nonvanishing hypothesis for both actions is met by the constant
+function one. That result gives a continuous, strictly positive kernel on
+\(\bar\Omega\times\bar\Omega\) at each positive time. For every \(\theta_0>0\),
+there are constants \(0<b_0\le B_0\) such that
+\begin{equation}
+ b_0\int_\Omega g\,dx
+ \ \le\ H_\tau g(x)\ \le\
+ B_0\int_\Omega g\,dx
+ \quad
+ (\tau\ge\theta_0,\ g\in L^2(\Omega),\ g\ge0,\ x\in\bar\Omega).
+ \label{eq:kernel}
+\end{equation}
+At time \(\theta_0\) use the minimum and maximum of the kernel on the
+closed product. At a later time apply the positive constant-preserving
+operator \(H_{\tau-\theta_0}\) to the inequalities. Positivity and
+constant preservation also give contraction on bounded functions.
+
+For each \(i\), separate the reaction terms by the sign of
+\(y'_{r,i}-y_{r,i}\). A negative increment requires \(y_{r,i}\ge1\),
+so its term contains \(u_i\). Thus \(f_i(u)=P_i(u)-u_iL_i(u)\), where
+\(P_i\) and \(L_i\) are polynomials with nonnegative coefficients.
+To see nonnegativity of \(u\), let \(u^+\) and \(u^-\) denote
+its componentwise positive and negative parts. On \(\{u_i<0\}\) one has
+\(f_i(u^+)\ge0\). Testing with \(-u_i^-\), summing, and using the
+polynomial's Lipschitz bound on the solution range gives
+\[
+ \frac{1}{2}\frac{d}{dt}\sum_i\norm{u_i^-}_2^2
+ \ \le\ \sum_i\int_\Omega u_i^- \abs{f_i(u)-f_i(u^+)}\,dx
+ \ \le\ C\sum_i\norm{u_i^-}_2^2 .
+\]
+Diffusion contributes the nonpositive term
+\(-\sum_i d_i\norm{\nabla u_i^-}_2^2\). The chain rule uses the squared
+negative part, or its smooth approximation. The initial negative parts
+vanish, so the same holds for all times by the integrating factor.
+
+Take \(M\ge1\) bounding all concentrations and \(L\ge0\) bounding \(L_i\) on
+\([0,M]^N\) for every \(i\). Integration with the Neumann condition gives
+\(a_i'\ge-La_i\). The scalar Duhamel formula applied to \(e^{L(s-b)}u_i(s)\)
+gives
+\begin{equation}
+ u_i(s)\ \ge\ e^{-L(s-b)}H_{d_i(s-b)}u_i(b),\qquad s>b\ge0 .
+ \label{eq:loss}
+\end{equation}
+For a classical Neumann profile \(v\), the formula follows by differentiating
+\(H_{d_i(s-r)}v(r)\) for \(b<r<s\) and using strong \(L^2\) continuity
+at the endpoints. The initial endpoint follows by the continuous trace
+and the bounded reaction residual on each finite interval.
+The bound \eqref{eq:kernel} with \(b=0\) in \eqref{eq:loss} gives
+\(u_i(s,x)>0\) for \(s>0\) on \(\bar\Omega\).
+
+\begin{lemma}\label{lem:smoothing}
+Fix a nonempty subset \(R\) of species, \(\sigma>0\), and \(A,B\ge0\).
+Suppose \(v_i\ge0\) are classical Neumann profiles on \([b,b+\sigma]\)
+satisfying
+\[
+ \partial_s v_i-d_i\Delta v_i\le A\Bigl(1+\sum_{j\in R}v_j\Bigr),\qquad
+ \norm{v_i(b)}_1\le B \quad (i\in R).
+\]
+Then \(\max_{i\in R}\norm{v_i(s)}_\infty\) is bounded on
+\([b+\sigma/2,b+\sigma]\) in terms of \(A,B,\sigma,\Omega\) and the
+diffusivities and number of species.
+\end{lemma}
+
+\begin{proof}
+Iterate the positive Duhamel inequality using the constant
+coupling entries \(A\). A term with \(m\) couplings acts on an initial
+profile by a product of heat semigroups
+\(H_{d_{i_0}\delta_0}\cdots H_{d_{i_m}\delta_m}\) with
+\(\delta_j\ge0\) and \(\sum_j\delta_j=s-b\). Each factor is generated
+by the same scalar operator \(\Delta_N\). Thus the product equals
+\(H_\theta\) with
+\[
+ \theta=\sum_jd_{i_j}\delta_j\ \ge\ d_{\min}(s-b)
+ \ \ge\ d_{\min}\sigma/2,\qquad d_{\min}=\min_i d_i .
+\]
+Equation \eqref{eq:kernel} gives the same upper bound on the action of
+every such product on the initial data. There are at most \(\abs R^m\)
+paths to each output component, with time-simplex volume
+\((s-b)^m/m!\) per path. The constant forcing is bounded by the
+integrated exponential series, since each heat operator preserves one.
+After \(m\) iterations, the remaining integral applied to the profiles has
+supremum at most their finite bound on this fixed interval times
+\((A\abs R\sigma)^m/m!\). This tends to zero, leaving an upper bound
+independent of the initial supremum norms.
+\end{proof}
+
+\begin{proposition}\label{prop:comparison}
+There are constants \(c_0,C_0>0\), independent of time, such that
+\begin{equation}
+ c_0 a_i(t)\le u_i(t,x)\le C_0 a_i(t)
+ \qquad (t\ge1,\ x\in\bar\Omega,\ 1\le i\le N).
+ \label{eq:comparison}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix \(t\ge1\). At an induction step let \(E\) be the set of species for
+which we have
+\[
+ c_E a_j(t)\le u_j(s,x)\le C_Ea_j(t)
+ \qquad (j\in E,\ \ t-\sigma\le s\le t,\ \ x\in\bar\Omega).
+\]
+Start with \(E=\varnothing\) and \(\sigma=1\).
+If \(R=E^c\) is nonempty, put \(\mu=\max_{i\in R}a_i(t)>0\).
+Consider a production term \(p u^y\) in \(P_i\), \(i\in R\).
+If \(y_j>0\) for some \(j\in R\), this term is at most
+\(p M^{\abs y-1}u_j\), where \(\abs y=\sum_j y_j\).
+If all reactants are in \(E\), first use their lower bounds and
+integrate the loss inequality for the receiving species:
+\begin{align*}
+ a_i'(s)+La_i(s)&\ \ge\ p\,c_E^{\abs y}a(t)^y,\\
+ a_i(t)&\ \ge\
+ p\,\sigma e^{-L\sigma}c_E^{\abs y}a(t)^y .
+\end{align*}
+The same estimate holds for the empty reactant, using the empty product
+one. The upper bounds for \(E\) now give \(p u^y\le C a_i(t)\le C\mu\)
+throughout the interval.
+
+Consequently \(v_i=u_i/\mu\), \(i\in R\), obeys the upper inequality
+of Lemma~\ref{lem:smoothing}. Its initial mass is bounded by
+\(a_i(t-\sigma)/\mu\le e^{L\sigma}\), since \(a_i'\ge-La_i\).
+The lemma gives \(u_i\le C_1\mu\) on \([t-\sigma/2,t]\) for every
+\(i\in R\). Integrating the equation and using the production estimates
+and \(u_iL_i(u)\le LC_1\mu\) on that half-interval, we obtain
+\(\abs{a_i'}\le C_2\mu\) there. Choose \(i_*\in R\) with
+\(a_{i_*}(t)=\mu\), and set
+\(h=\min\{\sigma/2,1/[2(C_2+1)]\}\).
+Then \(a_{i_*}(t-h)\ge\mu/2\). On \([t-h/2,t]\), the heat time in
+\eqref{eq:loss} starting at \(t-h\) is at least \(d_{\min}h/2\).
+Equations \eqref{eq:loss} and \eqref{eq:kernel} give
+\(u_{i_*}\ge c_1\mu\) there, and the upper bound already holds there.
+
+Adjoin \(i_*\) to \(E\), reduce the window to \(h/2\), and use the
+smaller of the available lower constants and the larger of the upper
+constants. The estimates in this step depend only on the old
+\(c_E,C_E,\sigma\), the fixed reaction, domain and diffusion data, the
+bound \(M\), and the subset choices. There are finitely many such
+choices and the initial window is fixed, so every update is uniform
+in \(t\) and in the choice of maximizer. After \(N\) steps the bounds
+at time \(t\) are \eqref{eq:comparison}.
+\end{proof}
+
+\section{Mean dynamics and persistence}\label{sec:persistence}
+
+Neumann integration yields the exact equation
+\begin{equation}
+ a'(t)=\sum_r\kappa_r(t)a(t)^{y_r}(y'_r-y_r),\qquad
+ \kappa_r(t)=k_r\frac{\int_\Omega u(t,x)^{y_r}\,dx}{a(t)^{y_r}} .
+ \label{eq:mean}
+\end{equation}
+In particular \(a(t)-a(0)\in S\). The means are positive, and
+Proposition~\ref{prop:comparison} and volume one give
+\[
+ 0< k_r c_0^{\abs{y_r}}\le\kappa_r(t)\le
+ k_r C_0^{\abs{y_r}}<\infty \qquad(t\ge1).
+\]
+In the directed graph of complexes, each edge has a directed return path.
+Indeed, give each edge its weight \(k_rc_*^{y_r}>0\). The set of vertices
+reachable from the head of a given edge has no outgoing edge.
+If it excluded the tail, the edge would be incoming with positive
+weight, contradicting the sum of \eqref{eq:cb} over that set.
+This property of the graph is called \emph{weak reversibility}.
+
+The signs of the active affine slopes will order reaction terms in
+the mean equation. The following lemma restates the affine approximation
+in \cite[Lemma 2.1 and Corollary 2.2]{OpenAI}. Appendix~\ref{sec:affine}
+gives a condensed proof of that construction.
+
+\begin{lemma}\label{lem:affine}
+Let \(m\ge1\) be an integer, let \(\ell<u\), and let
+\(\eta:[\ell,u]^m\to(0,\infty)\).
+For \(0<\varepsilon<1\) set
+\(X_\varepsilon(p)=(\varepsilon^{p_1},\ldots,\varepsilon^{p_m})\).
+There is a finite family of slopes \(r_j\in[\ell,u]^m\), fixed
+independently of \(\varepsilon\), and offsets
+\(b_j(\varepsilon)=o(\varepsilon^\ell)\) with the following property.
+For all sufficiently small \(\varepsilon\) and all \(p\in[\ell,u]^m\),
+every term attaining the minimum of
+\(r_j\cdot X_\varepsilon(p)+b_j(\varepsilon)\) has
+\(\norm{p-r_j}_\infty<\eta(r_j)\).
+\end{lemma}
+
+The proof below follows the cut and invariant-set argument of
+\cite[Lemmas 3.1--3.2 and Proposition 3.3]{OpenAI}. We use common positive
+upper and lower bounds on the rates to obtain the cut estimate at
+every time.
+
+\begin{proposition}\label{prop:ode}
+Consider a finite weakly reversible graph of complexes in \(\R^N\)
+and continuous rates \(\kappa_e(t)\) with common bounds
+\(0<k_-\le\kappa_e(t)\le k_+<\infty\).
+Every positive \(C^1\) solution on \([t_0,\infty)\) of
+\[
+ x'=\sum_{e:y\to y'}\kappa_e(t)x^y(y'-y),
+ \qquad x^y=\exp(y\cdot\log x)
+\]
+lies in a compact subset of \((0,\infty)^N\).
+\end{proposition}
+
+\begin{proof}
+If there are no edges the path is constant. Otherwise let \(m_E\) be
+the edge count. Apply Lemma~\ref{lem:affine} on \([-1,1]^N\).
+Let \(V\) consist of the coordinate vectors and every nonzero difference
+of two complexes, including pairs in different connected components of
+the underlying undirected graph.
+At a slope \(r\), choose the tolerance
+\[
+ \eta(r)=\min\left(\{1/2\}\cup
+  \left\{\frac{\abs{r\cdot v}}{2\norm{v}_1}:v\in V,\ r\cdot v\ne0\right\}\right).
+\]
+For each \(x=X_\varepsilon(p)\) in the box
+\(B_\varepsilon=[\varepsilon,\varepsilon^{-1}]^N\), if \(r\) is an active
+slope and \(r\cdot v\ne0\), then \(p\cdot v\) has the same sign and
+\(\abs{p\cdot v}\ge H\). Here \(H>0\) is half the minimum of one and
+the nonzero \(\abs{r_j\cdot v}\) over the finite sets. In particular
+\begin{equation}
+ r\cdot y<r\cdot z \quad\Longrightarrow\quad
+ x^z\le\varepsilon^H x^y .
+ \label{eq:dominate}
+\end{equation}
+Choose \(\varepsilon\) small enough for the lemma,
+for \(\varepsilon^H m_E k_+<k_-\), and for
+\(\norm{\log x(t_0)/\log\varepsilon}_\infty<H\).
+
+Order the complexes by their distinct values of \(r\cdot y\).
+For a cut between consecutive levels, take any downward edge crossing
+it, if one exists. Its return path contains an upward crossing of
+that cut. The source \(y_{\mathrm{up}}\) of the upward edge has lower
+level than each downward source. By \eqref{eq:dominate}, the total
+downward flux is at most
+\(\varepsilon^H m_E k_+ x^{y_{\mathrm{up}}}\).
+The chosen upward edge alone contributes at least
+\(k_- x^{y_{\mathrm{up}}}\), so the net upward flux is nonnegative.
+This is immediate for a cut with no downward edges. The scalar product
+\(r\cdot x'\) is the sum of these net fluxes, each weighted by the
+positive gap between its two levels. This identity follows by
+decomposing the level difference of each edge into the signed gaps of
+its crossed cuts. Hence \(r\cdot x'\ge0\) for every active slope.
+The estimate uses the two rate bounds at each time.
+
+Let \(F(x)=\min_j\{r_j\cdot x+b_j(\varepsilon)\}\) and
+\(A_0=F(x(t_0))\). Write \(p_0=\log x(t_0)/\log\varepsilon\).
+If a slope active at \(x(t_0)\) had \(r_i\ne0\), the coordinate
+comparison would give \(\abs{p_{0,i}}\ge H\), contrary to the
+choice of \(\varepsilon\). An active constant branch has value \(A_0\),
+so \(F\le A_0\) everywhere. If \(F=A_0\) at a box boundary point,
+that constant branch would be active there. The tolerance for \(r=0\)
+requires \(\norm{p}_\infty<1/2\), whereas
+\(\norm{p}_\infty=1\) on the boundary. Therefore \(F<A_0\) there.
+
+While the path stays in the box, all active time derivatives are
+nonnegative. The right derivative of a finite minimum is the minimum
+of the active derivatives, since inactive terms have a strict gap.
+Hence \(F(x(t))\) is nondecreasing there. To justify this last step
+on any closed time subinterval, add \(\delta t\), \(\delta>0\). The
+result has strictly positive right derivative before the right endpoint,
+so its maximum is attained at that endpoint. Now let \(\delta\) tend to
+zero. A first boundary hit contradicts \(F<A_0\) there. It follows that
+the path remains in the closed box at value \(F=A_0\). The closed
+subset of the box with this value is compact, is contained in the
+positive orthant, and contains the path.
+\end{proof}
+
+Apply Proposition~\ref{prop:ode} to \eqref{eq:mean}, starting at \(t_0=1\).
+There is a positive lower bound for each mean on \(t\ge1\).
+Equation \eqref{eq:comparison} then gives a common positive lower bound
+for all \(u_i\) on \([1,\infty)\times\bar\Omega\).
+
+\section{Entropy and convergence}\label{sec:entropy}
+
+Put \(h(z\mid b)=z\log(z/b)-z+b\) for \(z\ge0\), \(b>0\), with
+\(0\log0=0\). Let \(c_*\) be the positive complex-balanced reference
+state from \eqref{eq:cb}. On the closed class \((a(0)+S)\cap[0,\infty)^N\),
+the sum \(\sum_i h(z_i\mid c_{*,i})\) is continuous, coercive,
+and strictly convex. Its unique minimizer \(c\) is positive.
+Indeed, if a coordinate of \(c\) vanishes, moving a small fraction
+\(\delta\) toward \(a(0)>0\) lowers the sum. The coordinates which
+start at zero have a total change \(C\delta\log\delta+O(\delta)\)
+with \(C>0\), and the remaining coordinates each contribute \(O(\delta)\).
+At the positive constrained minimum \(\log(c/c_*)\perp S\).
+In particular \((c/c_*)^{y_r}=(c/c_*)^{y'_r}\) for every edge.
+Multiplying the balances at \(c_*\) by the corresponding monomial
+ratios gives complex balance at \(c\), hence \(f(c)=0\).
+
+For the positive spatial solution on \(t\ge1\) set
+\[
+ \mathcal E(t)=\sum_i\int_\Omega h(u_i\mid c_i)\,dx,\qquad
+ m_y=(u/c)^y,\qquad A_r=k_r c^{y_r},\qquad
+ \Psi(p,q)=p\log(p/q)-p+q .
+\]
+The Neumann condition and complex balance give
+\begin{equation}
+ -\mathcal E'(t)=\mathcal D(t)
+ =\sum_i d_i\int_\Omega\frac{\abs{\nabla u_i}^2}{u_i}\,dx
+ +\sum_r A_r\int_\Omega\Psi(m_{y_r},m_{y'_r})\,dx .
+ \label{eq:entropy}
+\end{equation}
+Differentiation gives the reaction integrand
+\(\sum_r A_r m_{y_r}\log(m_{y_r}/m_{y'_r})\) in \(-\mathcal E'\).
+The added linear terms sum to zero pointwise by the balances at \(c\).
+The inequalities
+\(\Psi(p,q)\ge(\sqrt p-\sqrt q)^2\ge0\) follow by subtracting the
+square and writing the difference as \(2qs(s\log s-s+1)\), with
+\(s=\sqrt{p/q}\). Thus \(\mathcal E\) is nonincreasing and
+\(\int_1^\infty\mathcal D(t)\,dt\le\mathcal E(1)\).
+
+Choose \(t_n\ge n\) with \(\mathcal D(t_n)\le1/n\), which is possible
+by integrability. Passing to a subsequence gives \(a(t_n)\to q\)
+in the positive compact set from Proposition~\ref{prop:ode}.
+On the connected domain, Poincar\'e's inequality on \(H^1(\Omega)\)
+with the integral mean \cite[\S5.8.1, Theorem 1]{Evans} and \(u_i\le M\)
+give
+\[
+ \sum_i\norm{u_i(t_n)-a_i(t_n)}_2^2
+ \le C_P M(\min_i d_i)^{-1}\mathcal D(t_n)\longrightarrow0 ,
+\]
+where \(C_P\) is the squared Poincar\'e constant. Therefore
+\(u(t_n)\to q\) in \(L^2\). On the common positive compact box
+containing the profiles and \(q\), the square roots of the normalized
+monomials are Lipschitz. The reaction terms in \eqref{eq:entropy}
+yield \((q/c)^{y_r}=(q/c)^{y'_r}\) for every edge. Hence
+\(\log(q/c)\perp S\) and \(q-c\in S\). Their scalar product vanishes,
+and every term \((q_i-c_i)(\log q_i-\log c_i)\) is nonnegative
+with equality only for \(q_i=c_i\). Thus \(q=c\). If \(z\) is any
+positive equilibrium in the class, applying the reaction identity
+to its constant profile gives zero reaction dissipation, and the same
+orthogonality argument yields \(z=c\). This identifies \(c=c_\infty\).
+
+Along the subsequence, the entropy tends to zero by the Lipschitz
+bound for its integrands on the positive box. Since it is
+nonincreasing and nonnegative, \(\mathcal E(t)\to0\) as
+\(t\to\infty\). If \(M_1\) bounds all \(u_i\) and \(c_i\), then
+\(h(z\mid c_i)\ge (z-c_i)^2/(2M_1)\) on \(0<z\le M_1\), by
+\(h''(z\mid c_i)=1/z\) and \(h(c_i\mid c_i)=h'(c_i\mid c_i)=0\).
+It follows that \(u(t)\to c_\infty\) in \(L^2(\Omega)^N\), and hence
+in the \(L^1\) norm of Theorem~\ref{thm:main}.
+
+\appendix
+\section{Proof of the affine approximation}\label{sec:affine}
+
+We prove Lemma~\ref{lem:affine} with a sequential property used in the
+induction. If \(\varepsilon_n\to0^+\) and \(p^{(n)}\to p\in[\ell,u]^m\),
+every fixed term \(r_j\cdot X_{\varepsilon_n}(p^{(n)})+b_j(\varepsilon_n)\)
+that minimizes along the sequence satisfies
+\(\norm{p-r_j}_\infty<\eta(r_j)\).
+Here \(X_\varepsilon(q)=(\varepsilon^{q_i})_i\).
+The approximating \(p^{(n)}\) may be outside the cube, which allows
+restriction to a smaller cube when only the limiting coordinates
+have been placed in it. Write \(X=X_{\varepsilon_n}(p^{(n)})\)
+in the comparisons below.
+
+Fix a possible minimum coordinate \(s\in[\ell,u]\) of \(p\).
+We first build a family for limits with minimum \(s\), by induction
+on dimension. If \(m=1\) or \(s=u\), the slope \(s\mathbf 1\) with
+zero offset suffices for this fixed minimum. Otherwise that slope
+and offset form the type-zero family. For \(j=1,\ldots,m-1\),
+choose \(\beta_j\in(s,u)\) strictly decreasing with \(j\), with
+\(\beta_j-s<\eta(r)\) for all preceding type \(j-1\) slopes \(r\).
+For a \(j\)-element coordinate set \(U\), use induction on
+\([\beta_j,u]^U\) with the tolerance inherited by filling missing
+coordinates with \(s\). Complete these slopes with \(s\) and
+subtract \(\varepsilon^{\beta_j}\) from every offset. The resulting
+type \(j\) offsets on \(U\) equal
+\(-\varepsilon^{\beta_j}+o(\varepsilon^{\beta_j})\).
+
+Let a type \(j\) term with slope \(r\) and raised coordinate set \(U\)
+minimize in this local family along a sequence with limiting minimum
+\(s\). If \(j>0\), comparison with the base term implies
+\[
+ \sum_{i\in U}(r_i-s)\varepsilon_n^{p_i^{(n)}}
+ \le (1+o(1))\varepsilon_n^{\beta_j} .
+\]
+Every coefficient on the left is at least \(\beta_j-s>0\).
+Thus \(p_i\ge\beta_j\) on \(U\): if \(p_i<\beta_j\), the ratio
+\(\varepsilon_n^{p_i^{(n)}}/\varepsilon_n^{\beta_j}\) diverges.
+Within a fixed raised set \(U\), the common summands
+\(s\sum_{i\notin U}X_i-\varepsilon_n^{\beta_j}\) cancel.
+The restricted sequence has limit in \([\beta_j,u]^U\), so
+the sequential induction hypothesis gives the tolerance on \(U\).
+If \(j<m-1\) and an unraised coordinate \(i\) has \(p_i>\beta_{j+1}\),
+use any type \(j+1\) competitor on \(U\cup\{i\}\).
+Every limiting exponent on this larger set is above \(\beta_{j+1}\).
+The competitor value minus the base value is then
+\(-\varepsilon_n^{\beta_{j+1}}+o(\varepsilon_n^{\beta_{j+1}})\).
+The claimed minimizer has difference from the base bounded below by
+\(-\varepsilon_n^{\beta_j}+o(\varepsilon_n^{\beta_j})\) if \(j>0\),
+and has zero difference if \(j=0\). This contradicts minimality.
+Hence \(p_i\le\beta_{j+1}\) off \(U\) if \(j<m-1\), and its distance
+to \(s\) is at most \(\beta_{j+1}-s<\eta(r)\).
+If \(j=m-1\), the last coordinate equals \(s\) because the coordinates
+on \(U\) have larger limit. This proves the local assertion.
+
+For a fixed local term, the set of cube limits for sequences on which
+it minimizes locally is closed. To see this, if such limits tend
+to \(p\), choose from each realizing sequence a parameter below \(1/n\)
+and an exponent vector within \(1/n\) of the \(n\)-th limit.
+The finite union of these closed sets intersected with the
+corresponding bad regions \(\norm{p-r}_\infty\ge\eta(r)\)
+is compact and misses the slice \(\min_i p_i=s\). Thus the family
+works for limiting minima in an open interval
+\(I_s=(s-\rho_s,s+\rho_s)\). Shrink \(\rho_s\) so its offsets are
+\(o(\varepsilon^{s+\rho_s})\), using \(\beta_j>s\) for each
+nonzero type. For a singleton the offset is zero.
+
+Take a finite subcover of \([\ell,u]\) by such intervals,
+discard contained intervals, and order the centers as
+\(s_1<\cdots<s_J\). The ordered left and right endpoints and the
+cover property give adjacent overlaps. Choose
+\(q_j\in I_{s_j}\cap I_{s_{j+1}}\) strictly between \(s_j\)
+and \(s_{j+1}\), with \(q_0=\ell\) and \(q_J=u\). Then
+\([q_{j-1},q_j]\subset I_{s_j}\). In family \(j\), shift every offset
+by \(-\sum_{k<j}\varepsilon^{q_k}\); the new offsets are
+\(o(\varepsilon^\ell)\).
+
+Suppose a term of family \(j\) minimizes globally along the sequence.
+If \(j<J\) and \(\min_i p_i>q_j\), compare with the shifted base
+of family \(j+1\). The value difference is
+\[
+ (r-s_{j+1}\mathbf 1)\cdot X+b(\varepsilon_n)
+     +\varepsilon_n^{q_j}
+   =(1+o(1))\varepsilon_n^{q_j}>0 ,
+\]
+with \(b\) the original local offset, which is \(o(\varepsilon_n^{q_j})\)
+since \(q_j<s_j+\rho_{s_j}\). If \(j>1\) and
+\(\min_i p_i<q_{j-1}\), use the shifted base of \(j-1\).
+All slope differences are at least \(s_j-s_{j-1}>0\).
+The coordinate with the smallest limiting exponent makes the dot product
+with \(X\) dominate \(\varepsilon_n^{q_{j-1}}\), and hence dominate
+the relative shift \(-\varepsilon_n^{q_{j-1}}\) and the original
+\(o(\varepsilon_n^{q_{j-1}})\) offset. The difference is again
+positive. Thus the limiting minimum is in \([q_{j-1},q_j]\).
+The common shift within family \(j\) preserves its local minimizers,
+so the local assertion applies. Finally, if the
+claimed uniform property failed, take a sequence of violating
+exponent vectors in the cube with \(\varepsilon_n\to0\). Compactness
+and finiteness give a limiting vector and a fixed minimizing branch
+along a subsequence. This contradicts the strict sequential tolerance.
+
+\paragraph{AI use.}
+OpenAI Codex was used in developing the argument, checking the
+mathematical exposition, preparing the manuscript, and generating
+review feedback.
+
+\begin{thebibliography}{9}
+
+\bibitem{AIM484}
+AIM, \emph{Problem 484. Global attraction for complex-balanced
+reaction--diffusion with boundary equilibria}.
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/484-complex-balanced-pde-global-attractor.md}{Fixed statement}.
+
+\bibitem{AEG}
+W.~Arendt, A.~F.~M.~ter Elst, and J.~Gl\"uck,
+Strict positivity for the principal eigenfunction of elliptic operators
+with various boundary conditions,
+\emph{Advanced Nonlinear Studies} \textbf{20} (2020), 633--650.
+\href{https://doi.org/10.1515/ans-2020-2091}{doi:10.1515/ans-2020-2091}.
+
+\bibitem{Craciun}
+G.~Craciun, \emph{Toric differential inclusions and a proof of the global
+attractor conjecture}, arXiv:1501.02860v3.
+\href{https://arxiv.org/abs/1501.02860v3}{arXiv:1501.02860v3}.
+
+\bibitem{DFT}
+L.~Desvillettes, K.~Fellner, and B.~Q.~Tang,
+Trend to equilibrium for reaction-diffusion systems arising from complex
+balanced chemical reaction networks,
+\emph{SIAM Journal on Mathematical Analysis} \textbf{49} (2017), 2666--2709.
+\href{https://doi.org/10.1137/16M1073935}{doi:10.1137/16M1073935}.
+\href{https://arxiv.org/pdf/1604.04536v2#page=29}{Author version, Remark~3.6}.
+
+\bibitem{Evans}
+L.~C.~Evans, \emph{Partial Differential Equations},
+Graduate Studies in Mathematics, vol.~19,
+American Mathematical Society, 1998.
+
+\bibitem{FT}
+K.~Fellner and B.~Q.~Tang,
+Convergence to equilibrium of renormalised solutions to nonlinear
+chemical reaction-diffusion systems,
+\emph{Zeitschrift f\"ur angewandte Mathematik und Physik}
+\textbf{69} (2018), article 54.
+\href{https://doi.org/10.1007/s00033-018-0948-3}{doi:10.1007/s00033-018-0948-3}.
+
+\bibitem{NT}
+T.~L.~Nguyen and B.~Q.~Tang,
+Stability analysis of irreversible chemical reaction-diffusion systems
+with boundary equilibria,
+\emph{Zeitschrift f\"ur angewandte Mathematik und Physik}
+\textbf{77} (2026), article 199.
+\href{https://doi.org/10.1007/s00033-026-02847-0}{doi:10.1007/s00033-026-02847-0}.
+
+\bibitem{OpenAI}
+OpenAI, \emph{Boundedness and persistence of weakly reversible
+mass-action systems}, 25 September 2026.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Boundedness-and-persistence-of-weakly-reversible-mass-action-systems-September-25-2026/paper.pdf}{Author's preprint}.
+
+\end{thebibliography}
+\end{document}

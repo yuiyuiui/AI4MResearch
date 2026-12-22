@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Optimal cubature for Triebel-Lizorkin spaces of small mixed smoothness},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\title{Optimal cubature for Triebel--Lizorkin spaces\\ of small mixed smoothness}
+\author{Kaiwen Jin\\[3pt]\small\texttt{yui.ui.siki@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For functions supported in the unit cube with dominating mixed
+smoothness $1/p<s<1/\theta$, $1<\theta<p<\infty$, we prove that the
+optimal deterministic cubature error on the unit ball of
+$F^s_{p,\theta}(\R^d)$ has order
+$n^{-s}(\log n)^{(d-1)(1-s)}$ in each fixed dimension $d\ge3$.
+The lower bound holds for every choice of nodes and signed weights
+and matches the Frolov upper bound. Given the nodes, we construct
+a nonnegative function vanishing at all of them and control its
+stronger $F^s_{p,1}$ norm. We enlarge occupied dyadic rectangles until
+each remaining scale is detected by a change of average in its own
+coordinate. Multilinear interpolation preserves this property when
+the enlarged rectangles overlap.
+\end{abstract}
+
+\section{The cubature error}
+
+For numerical integration with dominating mixed smoothness, many
+rectangular grids have the same number of cells but very different
+side lengths. Their number contributes a power of $\log n$ to the error
+of an $n$-point rule. At small smoothness the known bound for Frolov
+cubature has a larger logarithmic power than the general lower bound
+of Ullrich and Ullrich \cite{UU}. We show that even arbitrary placement
+of the nodes and choice of real weights cannot improve the Frolov rate.
+
+We use the following norm. Let $\eta$ be a real even $C^\infty$ function
+equal to one on $[-1,1]$ and zero outside $[-2,2]$. Set $\eta_0=\eta$,
+$\eta_t=\eta(2^{-t}\,\cdot)-\eta(2^{1-t}\,\cdot)$ for integers $t\ge1$,
+and write $|a|=\sum_i a_i$ for $a\in\N_0^d$, where $\N_0=\{0,1,\ldots\}$.
+With Fourier transform $\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\,dx$
+and its distributional extension, put
+\[
+ \widehat{\Delta_a f}(\xi)=\widehat f(\xi)\prod_{i=1}^d\eta_{a_i}(\xi_i),
+ \qquad
+ \|f\|_{F^s_{p,\theta}}=
+ \left\|\left(\sum_{a\in\N_0^d}2^{s\theta|a|}
+                      |\Delta_a f|^\theta\right)^{1/\theta}
+ \right\|_{L^p(\R^d)} .
+\]
+Let $\mathcal B$ consist of the functions of norm at most one supported
+in $Q=[0,1]^d$. For $s>1/p$ we take their continuous representatives.
+For $n\ge2$ define
+\[
+ e_n=\inf_{\substack{x_1,\ldots,x_n\in Q\\ \lambda_1,\ldots,\lambda_n\in\R}}
+ \ \sup_{f\in\mathcal B}
+ \left|\int_Q f(x)\,dx-\sum_{m=1}^n\lambda_m f(x_m)\right|.
+\]
+
+For $1<\theta<p<\infty$ and $1/p<s<1/\theta$, the estimates of
+Ullrich and Ullrich \cite[Theorems 1.2(i) and 7.3(ii)]{UU} are
+\[
+ n^{-s}(\log n)^{(d-1)(1-1/\theta)}
+ \lesssim e_n\lesssim n^{-s}(\log n)^{(d-1)(1-s)} .
+\]
+Their supported class is given in \cite[(4.2)]{UU}, with the equivalent
+local means norm of Definition 4.3 and Remarks 4.5--4.6 there.
+They conjectured sharpness of the upper rate \cite[Remark 7.4]{UU}.
+The strict range in dimension at least three is also the subject of
+Problem 554 in \cite{AIM}.
+
+Fang's preprint \cite[Theorem 1]{Fang} gives the matching lower bound
+for the mixed Sobolev norm, equivalent to $F^s_{p,2}$, and also
+treats its critical case. For $\theta\ge2$ in our range one has
+$p>2$ and $s<1/2$, so the same lower bound follows by
+$\|\cdot\|_{\ell^\theta}\le\|\cdot\|_{\ell^2}$. When $\theta<2$
+this comparison goes the other way. We construct tests with absolute
+summability over the frequency rectangles, which works throughout
+the strict range.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$, $1<\theta<p<\infty$ and $1/p<s<1/\theta$.
+There is a constant $c>0$, depending only on $d,p,s,\eta$, such that
+for every $n\ge2$ and every set of at most $n$ nodes in $Q$ there is a
+nonnegative continuous function supported in the interior of $Q$,
+vanishing at those nodes, with
+\[
+ \|f\|_{F^s_{p,1}}\le1,\qquad
+ \int_Q f\ge c\,n^{-s}(\log n)^{(d-1)(1-s)} .
+\]
+Consequently $e_n\asymp n^{-s}(\log n)^{(d-1)(1-s)}$.
+\end{theorem}
+
+We use Fang's idea of a common exceptional set for many shapes
+\cite[Section 3]{Fang}. A difficulty with estimating the cost of each
+shape separately is that clustered nodes can concentrate many of
+the corrections on the same small set. In Section~\ref{sec:stop}
+we enlarge a rectangle in any direction where this costs little
+in the average density of the exceptional set. The resulting changes
+of average bound the number of relevant scales in each direction.
+Section~\ref{sec:hat} explains why this count still applies to
+continuous cutoffs at the intersections. Section~\ref{sec:finish}
+sums their Fourier estimates. We make no assertion here about the
+critical rate at $s=1/\theta$.
+
+\section{Which rectangles to enlarge}\label{sec:stop}
+
+Let $P\subset Q$ be any set of at most $n$ points.
+For a positive integer $J$ consider the layer
+\[
+ \mathcal J=\{j\in\N_0^d: |j|=J\},
+ \qquad K=\#\mathcal J=\binom{J+d-1}{d-1}.
+\]
+A rectangle of shape $j$ is a product of dyadic subintervals of $[0,1]$
+of lengths $2^{-j_i}$. We take the intervals half open and include the
+right endpoint of the unit interval in the last one. Thus every point
+belongs to a unique rectangle of each shape. Let $U$ be the union, over
+all $j\in\mathcal J$, of the rectangles of shape $j$ containing a point of
+$P$. Then
+\begin{equation}\label{eq:volume}
+ X=\mathbf 1_U,\qquad |U|\le nK2^{-J}.
+\end{equation}
+We will take $2^J$ to be a large constant times $nK$, up to a bounded
+factor. The idea is to obtain an integral of order $K$ at a cost of
+order $2^{sJ}$ in $F^s_{p,1}$. Each shape will contribute a function
+which vanishes on $P$ and agrees with the same fixed bump away from a
+small set.
+
+Let $E_{i,t}$ average in coordinate $i$ on dyadic intervals of length
+$2^{-t}$ in $[0,1]$, keeping every other coordinate fixed. Denote by
+$E_u=\prod_i E_{i,u_i}$ the rectangular average on $Q$. Use $u\le j$
+for coordinatewise comparison and $e_i$ for the $i$th coordinate vector.
+For a fixed $j\in\mathcal J$, mark a rectangle $R$ of shape $u\le j$
+if on $R$ we have
+\begin{equation}\label{eq:mark}
+ E_u X\ge\tfrac12,\qquad
+ E_u X-E_{u-e_i}X\ge b_{j_i-u_i}\quad (u_i>0),
+ \qquad b_l=\frac{1}{4d(1+l)^2}.
+\end{equation}
+The marks depend on $j$, while $X$ is common to the whole layer.
+
+Every occupied $j$-rectangle is contained in a marked rectangle.
+In fact, start at $u=j$, where the average is one. Whenever the second
+test in \eqref{eq:mark} fails for a coordinate $i$, replace the current
+rectangle by its parent in that coordinate. The loss in average is
+less than $b_{j_i-u_i}$, possibly negative. Each step reduces $|u|$,
+and for each $i$ a given value of $j_i-u_i$ is charged at most once.
+The total loss is at most $d\sum_{l\ge0} b_l<1/2$.
+At termination all required inequalities hold, including when some
+$u_i$ are zero.
+
+Let $M$ denote the uncentered strong maximal operator on $\R^d$, the
+supremum of averages of the absolute value over axis-parallel rectangles
+containing the argument. Functions defined on $Q$ are extended by zero
+when applying $M$. Write $3R$ for the closed concentric rectangle with
+each side tripled. The first test implies that every marked $R$ satisfies
+\begin{equation}\label{eq:away}
+ 3R\subset H=\{MX\ge 1/(2\cdot3^d)\},\qquad |H|\lesssim_d |U|.
+\end{equation}
+Indeed $M$ is bounded on $L^a$ for $1<a<\infty$, by iteration of the
+one-dimensional Hardy--Littlewood maximal theorem. Use $a=2$ here.
+
+The second test limits the number of possible side lengths near a point.
+Define
+\[
+ D_{i,t}X=(E_{i,t}-E_{i,t-1})X\quad(1\le t\le J),
+ \qquad
+ N_{i,l}(x)=1+\sum_{t=1}^J
+ \mathbf 1_{\{M(D_{i,t}X)\,\ge\,3^{-d}b_l\}}(x).
+\]
+If $x\in3R$ and $u_i=t>0$, then $t$ occurs in the count for
+$l=j_i-u_i$. Indeed, on $R$,
+\[
+ E_u X-E_{u-e_i}X=E_u(D_{i,t}X).
+\]
+The average of $|D_{i,t}X|$ on $3R$ is consequently at least
+$3^{-d}b_l$. The initial one in $N_{i,l}$ allows the level zero.
+
+\begin{lemma}\label{lem:count}
+For $1<a<\infty$ we have
+\[
+ \|N_{i,l}\|_{L^a(Q)}\lesssim_{a,d} (1+l)^4
+\]
+uniformly in $J$, $P$ and $i$.
+\end{lemma}
+
+\begin{proof}
+First put $Y_t=|D_{i,t}X|^2$. On each line parallel to coordinate $i$,
+the averages $E_{i,t}X$ form a martingale with values in $[0,1]$.
+Orthogonality of the future differences on each level-$t$ interval gives
+\[
+ E_{i,t}\Big(\sum_{v=t+1}^J Y_v\Big)
+ = E_{i,t}\big((E_{i,J}X-E_{i,t}X)^2\big)\le 1 .
+\]
+Including $Y_t$ increases the bound to at most two. Thus for each
+positive integer $m$,
+\[
+ \int_Q \Big(\sum_{t=1}^J Y_t\Big)^m
+ \le m!\sum_{1\le t_1\le\cdots\le t_m\le J}
+                 \int_Q Y_{t_1}\cdots Y_{t_m}
+ \le m!\,2^m.
+\]
+For the last inequality sum first in $t_m$ and condition on level
+$t_{m-1}$, at which the preceding factors are measurable. Repeat,
+using level zero for the last sum. Taking $m\ge a$ bounds the $L^a$
+norm of $\sum_t Y_t$.
+
+The next estimate is a form of the Fefferman--Stein maximal inequality
+(see \cite{FS} for background). We prove the precise version we use,
+\begin{equation}\label{eq:max}
+ \Big\|\sum_t (M g_t)^2\Big\|_{L^a(\R^d)}
+ \lesssim_{a,d}\Big\|\sum_t |g_t|^2\Big\|_{L^a(\R^d)}.
+\end{equation}
+Let $M_1$ be the one-dimensional uncentered maximal operator.
+For any nonnegative locally integrable weight $w$ and $\lambda>0$,
+\[
+ \int_{\{M_1g>\lambda\}} w
+ \le \frac{6}{\lambda}
+     \int_{\{|g|>\lambda/2\}} |g|\, M_1 w .
+\]
+Indeed, cover a compact subset of the level set by finitely many intervals
+with average of $|g|$ greater than $\lambda$. Select disjoint intervals
+in decreasing order of length, discarding those that meet a selected one.
+Their triples cover the compact set. On each selected $I$, the integral
+of $|g|$ over $I\cap\{|g|>\lambda/2\}$ is at least $\lambda |I|/2$,
+and $\int_{3I}w\le 3|I|\inf_I M_1w$. Exhaust the level set and integrate
+against $2\lambda\,d\lambda$ to get
+$\int (M_1g)^2w\lesssim\int |g|^2 M_1w$.
+Apply this on lines, sum over $t$, and use duality with $w$ in
+$L^{a/(a-1)}$ and the scalar maximal theorem. This proves
+\eqref{eq:max} for each directional maximal operator. Iterating proves
+it for $M$. Finally,
+\[
+ N_{i,l}\le 1+3^{2d} b_l^{-2}\sum_{t=1}^J (M(D_{i,t}X))^2,
+\]
+so the two estimates give the claim.
+\end{proof}
+
+\section{Continuous cutoffs for overlapping rectangles}\label{sec:hat}
+
+A product of cutoffs can vary rapidly in several coordinates when
+rectangles of different shapes cross. We need to know which side lengths
+account for that variation. We use multilinear interpolation on nested
+grids and take a mixed difference in the grid levels.
+
+Fix $j\in\mathcal J$ and keep its marks \eqref{eq:mark} throughout this
+section. For $k\le j$ let $G_k$ consist of the grid vertices in $Q$ at
+spacings $2^{-k_i}$. The tensor hats
+\[
+ \phi_{k,z}(x)=\prod_{i=1}^d (1-2^{k_i}|x_i-z_i|)_+,\qquad z\in G_k,
+\]
+form a partition of unity on $Q$. Here $v_+=\max(v,0)$.
+We describe interpolation by a finite probability space, separately
+for each $x\in Q$.
+
+In coordinate $i$, choose a vertex $Z_{i,j_i}$ with probabilities given
+by the one-dimensional hats at $x_i$. From level $t$ to $t-1$ keep
+a vertex already on the coarser grid, and otherwise choose either
+neighbor on that grid with probability $1/2$. Use independent choices
+for the coordinates and fresh choices at every step. For
+$Z_k=(Z_{1,k_1},\ldots,Z_{d,k_d})$ we have
+\begin{equation}\label{eq:law}
+ \mathbb P_x(Z_k=z)=\phi_{k,z}(x).
+\end{equation}
+Indeed the transition probability to a fixed coarser vertex is its hat
+evaluated at the finer vertex. Linear interpolation on the finer grid
+reproduces that coarser hat exactly. Induction and independence give
+\eqref{eq:law}. The coarsening paths also satisfy
+\begin{equation}\label{eq:move}
+ |Z_{i,u_i}-Z_{i,k_i}|\le\sum_{t=u_i+1}^{k_i}2^{-t}
+ =2^{-u_i}-2^{-k_i}\qquad (u\le k).
+\end{equation}
+
+Call level $u$ a hit if $Z_u$ is a vertex of some marked rectangle of
+shape $u$. On a single realization let $A_k$ be the indicator of a hit
+at some $u\le k$, and set $A_k=0$ if any index is negative.
+The continuous cutoff we seek is
+\[
+ B_j(x)=\mathbb E_x A_j .
+\]
+It lies in $[0,1]$ and equals one on $P$. In fact, each node is in a
+marked rectangle, and on the closure of that rectangle all vertices of
+positive probability at its level are vertices of the rectangle.
+A hit at $u$ also implies $x\in 3R$ for some marked $R$ of that shape
+by \eqref{eq:law}. Hence $B_j=0$ on $Q\setminus H$.
+
+For a fixed realization take the mixed differences
+\[
+ L_k=\sum_{\epsilon\in\{0,1\}^d}(-1)^{|\epsilon|} A_{k-\epsilon}.
+\]
+Summing successively in each coordinate gives $A_j=\sum_{k\le j}L_k$.
+The random variable $L_k$ depends only on the paths at levels at most
+$k_i$ in each coordinate. Thus its expectation with the paths started
+at $Z_k=z$ is a number $c_{j,k,z}$ independent of $x$. By
+\eqref{eq:law},
+\begin{equation}\label{eq:expansion}
+ B_j(x)=\sum_{k\le j}\sum_{z\in G_k} c_{j,k,z}\phi_{k,z}(x),
+ \qquad |c_{j,k,z}|\le 2^d .
+\end{equation}
+In particular $B_j$ is continuous. The probability law serves only to
+specify the coefficients of this deterministic function.
+
+For $k\le j$ let $V_{j,k}$ be the union in $Q$ of the closed supports of
+the hats in \eqref{eq:expansion} with $c_{j,k,z}\ne 0$.
+The following bound controls their overlap across the whole layer.
+
+\begin{lemma}\label{lem:offset}
+For each $r\in\N_0^d$ and $1<p<\infty$,
+\[
+ \Big\|\sum_{\substack{j\in\mathcal J\\j\ge r}}
+          \mathbf 1_{V_{j,j-r}}\Big\|_{L^p(Q)}
+ \lesssim_{d,p} \prod_{i=1}^d(1+r_i)^4 .
+\]
+\end{lemma}
+
+\begin{proof}
+If $c_{j,k,z}\ne0$, some paths starting at $z$ have $L_k\ne0$.
+For each $i$ with $k_i>0$ there must be a hit at an index $u\le k$
+with $u_i=k_i$. Otherwise, in the defining sum for $L_k$, the two terms
+that differ only in $\epsilon_i$ cancel for every choice of the remaining
+coordinates. The hits for different $i$ may involve different rectangles.
+
+For any $x$ in the closed support of this $k$-hat we have
+$|x_h-z_h|\le 2^{-k_h}$ in each coordinate $h$. By \eqref{eq:move},
+$|x_h-Z_{h,u_h}|\le 2^{-u_h}$. Thus $x\in 3R$ for the marked
+rectangle giving the hit. Since $u_i=k_i$, the coordinate level $k_i$
+is counted by $N_{i,j_i-k_i}(x)$. The same conclusion holds at level
+zero by convention.
+
+Now fix $r=j-k$. At each $x$ the number of possible vectors $k$
+is at most $\prod_i N_{i,r_i}(x)$, and $k$ determines $j$.
+H\"older's inequality with the $L^{dp}$ bounds of Lemma~\ref{lem:count}
+proves the estimate.
+\end{proof}
+
+\section{The norm of the test function}\label{sec:finish}
+
+Fix a single $\rho\in C_c^\infty((0,1))$ with $0\le\rho\le1$ and
+$\rho=1$ on $[1/4,3/4]$. In dimension $d$ take
+$\psi(x)=\prod_{i=1}^d\rho(x_i)$, so $\int_Q\psi\ge 2^{-d}$.
+We use the continuous, nonnegative function
+\[
+ f=\psi\sum_{j\in\mathcal J}(1-B_j),
+\]
+extended by zero off $Q$. It vanishes on $P$. By \eqref{eq:away},
+\begin{equation}\label{eq:mass}
+ \int_Q f\ge K\left(\int_Q\psi-|H|\right)
+ \gtrsim_d K
+\end{equation}
+provided $nK2^{-J}$ is small enough in terms of $d$ to ensure
+$|H|\le \tfrac12\int_Q\psi$.
+It remains to prove that the norm grows at most as $2^{sJ}$.
+
+Write $g_{j,k}=\psi\sum_z c_{j,k,z}\phi_{k,z}$ for the term of shape
+$k$ in $\psi B_j$. For any $S\subset\{1,\ldots,d\}$ put
+$\partial_S=\prod_{i\in S}\partial_{x_i}$, with the empty product the
+identity. The weak derivatives satisfy
+\begin{equation}\label{eq:derivative}
+ |\partial_S g_{j,k}|\lesssim
+ 2^{\sum_{i\in S}k_i}\mathbf 1_{V_{j,k}}
+ \qquad\text{almost everywhere on }\R^d .
+\end{equation}
+Each coordinate is differentiated at most once, so only bounded first
+derivatives of one-dimensional hats occur. At most $2^d$ hats at a
+given shape are nonzero off the grid hyperplanes, and $\psi$ vanishes
+near the boundary.
+
+We give the estimate for a single term against a nonnegative
+$w\in L^{p/(p-1)}(\R^d)$. Fix the Fourier index $a\in\N_0^d$ and take
+$S=\{i:a_i>k_i\}$. For $t>0$ the one-dimensional kernel of $\eta_t$
+is $2^t h(2^t\,\cdot)$ with
+$h=\mathcal F^{-1}[\eta-\eta(2\,\cdot)]$. It has integral zero, so
+$h$ has a Schwartz primitive. In each coordinate of $S$, use the
+scaled primitive and move the derivative to $g_{j,k}$. This gives
+\[
+ |\Delta_a g_{j,k}|
+ \lesssim 2^{-\sum_{i\in S}a_i}
+            W_a*|\partial_S g_{j,k}|,\qquad
+ W_a(x)=\prod_{i=1}^d 2^{a_i}(1+2^{a_i}|x_i|)^{-2}.
+\]
+Here the factor $2^{-a_i}$ comes from estimating the scaled primitive
+by the normalized kernel. The low frequency kernel $\mathcal F^{-1}\eta$
+requires no cancellation. Splitting each factor of $W_a$ into dyadic
+distance ranges gives $W_a*w\lesssim Mw$, since the resulting rectangular
+averages have summable geometric weights. By evenness of $W_a$,
+Tonelli's theorem and \eqref{eq:derivative},
+\[
+ \int_{\R^d}(W_a*|\partial_S g_{j,k}|)w
+ =\int_{\R^d}|\partial_S g_{j,k}|(W_a*w)
+ \lesssim 2^{\sum_{i\in S}k_i}\int_{V_{j,k}} Mw .
+\]
+Combining the powers of two gives
+\[
+ \int_{\R^d} 2^{s|a|}|\Delta_a g_{j,k}| w
+ \lesssim 2^{s|k|}
+ \prod_{i=1}^d 2^{-(1-s)(a_i-k_i)_+-s(k_i-a_i)_+}
+ \int_{V_{j,k}} Mw .
+\]
+Both exponents give summable tails for $0<s<1$. Summing in $a$ and
+then over the finite expansion \eqref{eq:expansion}, and using the
+$L^{p/(p-1)}$ bound for $M$ in duality, we obtain
+\begin{align*}
+ \Big\|\sum_{j\in\mathcal J}\psi B_j\Big\|_{F^s_{p,1}}
+ &\lesssim \Big\|\sum_{j\in\mathcal J}\sum_{k\le j}
+                2^{s|k|}\mathbf 1_{V_{j,k}}\Big\|_{L^p(Q)}\\
+ &\le 2^{sJ}\sum_{r\in\N_0^d}2^{-s|r|}
+       \Big\|\sum_{\substack{j\in\mathcal J\\j\ge r}}
+                   \mathbf 1_{V_{j,j-r}}\Big\|_{L^p(Q)}
+ \lesssim 2^{sJ}.
+\end{align*}
+The last step uses Lemma~\ref{lem:offset}. The argument applies first
+to finite Fourier sums and then by monotone convergence to the sum of
+absolute values. The fixed bump has finite $F^s_{p,1}$ norm by the
+same derivative estimate with $k=0$ and support $Q$. As
+$K\lesssim_d (1+J)^{d-1}\lesssim_{d,s}2^{sJ}$, we conclude
+\begin{equation}\label{eq:norm}
+ \|f\|_{F^s_{p,\theta}}\le \|f\|_{F^s_{p,1}}\lesssim 2^{sJ}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n\ge2$ take $L=\lceil\log_2 n\rceil$ and
+\[
+ J=L+\lceil(d-1)\log_2 L\rceil+A
+\]
+with a positive integer $A$ to be chosen. Since $J\le dL+A+1$,
+\[
+ K\lesssim_d (1+A)^{d-1}L^{d-1},\qquad
+ 2^A nL^{d-1}\le 2^J\le 4\cdot 2^A nL^{d-1}.
+\]
+Thus $nK2^{-J}\lesssim_d (1+A)^{d-1}2^{-A}$ uniformly in $n$.
+Fix $A$ depending only on $d$ so that \eqref{eq:mass} holds.
+With this choice, $K\asymp L^{d-1}$ and
+$2^J\asymp nL^{d-1}$. For the set $P$ of distinct nodes of any
+$n$-point rule, divide $f$ by its $F^s_{p,1}$ norm. The resulting
+function belongs to $\mathcal B$, and every choice of weights gives
+cubature value zero. By \eqref{eq:mass} and \eqref{eq:norm} its
+integral is at least
+\[
+ c K2^{-sJ}\gtrsim n^{-s}(\log n)^{(d-1)(1-s)}.
+\]
+Taking the infimum over the rules proves the assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AIM}
+S. Brunton, M. J. Colbrook, M. V. de Hoop, G. Stepaniants, A. Townsend
+and R. Ward, \emph{AIM --- Open Applied Problems}, 2026,
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/554-optimal-cubature-error-with-small-mixed-smoothness.md}{Problem 554, Optimal cubature error with small mixed smoothness},
+revision \texttt{b2ec0fa}.
+
+\bibitem{Fang}
+Y. Fang, \emph{Sharp deterministic cubature rates for Sobolev spaces of
+small mixed smoothness}, \href{https://hexagonmath.org/2611.01271v1}{Hexagon 2611.01271v1}, 2026.
+
+\bibitem{FS}
+C. Fefferman and E. M. Stein, \emph{Some maximal inequalities},
+\href{https://doi.org/10.2307/2373450}{Amer. J. Math. \textbf{93} (1971), 107--115}.
+
+\bibitem{UU}
+M. Ullrich and T. Ullrich, \emph{The role of Frolov's cubature formula
+for functions with bounded mixed derivative},
+\href{https://doi.org/10.1137/15M1014814}{SIAM J. Numer. Anal. \textbf{54} (2016), 969--993}.
+Numbering follows \href{https://arxiv.org/abs/1503.08846v2}{arXiv:1503.08846v2}.
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the argument, searched the literature, drafted
+the manuscript and checked the proof. An additional AI assistant
+contributed the interpolation and mixed difference construction.
+Two further AI assistants reviewed a draft, one for mathematical
+objections and source comparisons and one for readability. Codex
+revised the text after these reviews.
+\end{document}

@@ -1,0 +1,254 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,mathtools,booktabs,graphicx}
+\usepackage{microtype}
+\usepackage[svgnames]{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=MidnightBlue,citecolor=DarkGreen,urlcolor=DarkSlateBlue,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The ratio of the first two Dirichlet eigenvalues of a polygon},pdfauthor={Kaiwen Jin}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem*{mainthm}{Theorem}
+\newsavebox{\displaycase}
+\newcommand{\fitmath}[1]{\sbox{\displaycase}{$\displaystyle#1$}%
+ \ifdim\wd\displaycase>\dimexpr\linewidth-38pt\relax
+ \typeout{Wide formula \the\wd\displaycase\space line \the\inputlineno}%
+ \resizebox{\dimexpr\linewidth-38pt\relax}{!}{\usebox{\displaycase}}%
+ \else\usebox{\displaycase}\fi}
+\newcommand{\fittable}[1]{\sbox{\displaycase}{#1}%
+ \ifdim\wd\displaycase>\linewidth
+ \typeout{Wide table \the\wd\displaycase\space line \the\inputlineno}%
+ \resizebox{\linewidth}{!}{\usebox{\displaycase}}%
+ \else\usebox{\displaycase}\fi}
+\title{The ratio of the first two Dirichlet eigenvalues\\of a polygon}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among all simple bounded planar polygons with a given number of sides, which one maximizes the ratio of the second Dirichlet eigenvalue to the first? We give a computer-assisted proof of the polygonal Payne--P\'olya--Weinberger conjecture for every number of sides at least four, with equality precisely for regular polygons up to similarity. A moment inequality for the signed exterior turns excludes reflex and straight vertices. For convex polygons we compare with the regular polygon by changing the angular variable of its eigenfunctions on each concentric circle of the conformal disk. The same excess in a moment inequality controls the errors in the energy and the mass, even arbitrarily close to the regular polygon. An affine comparison treats quadrilaterals and a range of pentagons. We include the integer and interval calculations used in the finite estimates.
+\end{abstract}
+
+\section{Question and structure of the proof}
+Let $\lambda_j(P)$ denote the eigenvalues of the positive Dirichlet Laplacian on the interior of a simple bounded planar polygon $P$, in increasing order with multiplicity. Write $R_n$ for a regular polygon with $n$ sides. The ratio
+\[
+ \xi(P)=\frac{\lambda_2(P)}{\lambda_1(P)}
+\]
+is unchanged by translations, orthogonal transformations and dilation. We call two domains related by such maps similar.
+
+\begin{mainthm}
+For every integer $n\ge4$ and every simple bounded planar $n$-gon $P$,
+\begin{equation*}
+ \xi(P)\le \xi(R_n). \tag{1}\label{eq:1}
+\end{equation*}
+Equality holds if and only if $P$ is similar to $R_n$.
+\end{mainthm}
+
+There is no convexity, area or minimum angle assumption. We allow consecutive collinear sides with a straight interior angle. The polygon has a Jordan boundary. Self-intersections, holes and collapsed edges are outside the statement.
+
+Siudeja \cite[Conjecture 1.2, (1.13)]{Siu} formulated the quotient inequality. See also the statement in Arbon, Mannan, Psenka and Ragavan \cite[p.~516]{AMPR}, who proved the result for triangles, and problem 019 in \cite{AIM}. The formulation in Laugesen and Siudeja \cite[Conjecture 6.31]{LS} concerns triangles. We use the triangle theorem in the reduction of the quadrilateral domain.
+
+Arbon \cite[Theorem 1.3]{Arbon} states a local comparison at the square. An earlier unrefereed computation \cite[Theorem 1]{EP} claims the full quadrilateral case. There is overlap in tools, including a comparison near triangular shapes, a divergence constraint, inertia of trial matrices and separate treatment near the square. In particular, the one-function flux bound in Lemma 4.1 of \cite{EP} uses the same spectral sum as our continuous inequality. Here the quadrilateral proof uses a chart based on the two diagonals and a tensor Bernstein test for the exterior boxes. The nonpositive-turn comparison uses a conformal map. We do not use the conclusions of \cite{Arbon,EP} or assert priority for this case.
+
+\subsection{Why two comparisons are needed}
+The disk inequality of Ashbaugh and Benguria \cite{AB} bounds $\xi$ from above. In reciprocal variables the regular polygon differs from this benchmark by order $n^{-5}$, as shown in Section~\ref{sec:REGULAR}. To exclude a polygon attaining or exceeding the regular ratio, estimates with an absolute error of this order can be useful at first. They lose the distinction between the regular polygon and an arbitrarily close perturbation.
+
+Choose the Riemann map $f$ from the unit disk so that $f(0)$ maximizes the conformal radius. By scaling and rotating take $F=f'$ with $F(0)=1$, and choose the branch with $\log F(0)=0$. The eigenvalue problem becomes the disk energy form with mass density $|F|^2$. If $\zeta_j$ are the boundary points corresponding to the vertices and $w_j$ their signed turns divided by $2\pi$, then
+\begin{equation*}
+ \log F(z)=2\sum_{k\ge1}\frac{m_k}{k}z^k,\qquad
+ m_k=\sum_jw_j\bar\zeta_j^k,\qquad m_1=0.
+ \tag{2}\label{eq:2}
+\end{equation*}
+The first comparison bounds the size of this series using the physical ground state. Its coefficients cannot be arbitrarily small. In fact if just $m$ turns are positive then the power sum $\sum_{k\ge1}q^k|m_k|^2$ is at least $q^m/(1-q^m)$ for every $0<q<1$. This is the sum for a regular $m$-gon. Section~\ref{part:turns} uses the cost of losing even one positive turn to prove strict convexity of every possible competitor.
+
+For the second comparison use all $n$ nodes. On the circle of radius $e^{-t/n}$ the Hardy projection in Section~\ref{sec:BLASCHKE} separates a universal part of the moment series from a residual $R_t$. Its squared norm is precisely the power sum in excess of the regular value, with $q=e^{-2t/n}$. The same finite Blaschke product that gives this projection supplies a change of angle $e^{i\beta}=C_t(e^{i\theta})$. For uniform $\theta$, both $\beta$ and $n\theta$ are uniform modulo $2\pi$. Substituting $\beta$ for $n\theta$ in a periodic factor of a regular eigenfunction therefore preserves its distribution on each circle. The changes in energy due to the moving angle and in mass due to the density error can be estimated in terms of this same excess.
+
+By a regular dipole we mean a second eigenfunction of the regular polygon transforming by $e^{2\pi\mathrm i/n}$ under the rotation through $2\pi/n$. Conjugation gives its partner in the opposite rotation class. Splitting them into simple eigenvalues by a derivative formula would require care. We use two positive directions for a shifted compact operator or an explicit projection against the ground state. In particular, the comparison in \eqref{eq:122} couples the first-mode error directly to the second-mode trial. This removes a large common loss in their separate estimates.
+
+\subsection{Reading the estimates}
+The starting points are Sections~\ref{sec:SPECTRAL}, \ref{sec:BLASCHKE} and \ref{sec:INERTIA} for the normalization and moment inequalities. The disk-to-polygon estimates are independent of the later moving-angle comparison. After the test for nonpositive turns in Section~\ref{part:turns}, the quadrilateral argument in Section~\ref{part:four} can be read separately. For the remaining counts the basic comparison is in Sections~\ref{sec:PHASE}--\ref{sec:COMPARISON}. Subsequent sections retain the same identities and sharpen different error terms. The table in Section~\ref{part:close} gives the last step for each range of side counts.
+
+The analytic arguments needed at more than one count are collected in Appendix~\ref{app:analysis}. Appendix~\ref{app:boundary} supplies the weak tests and boundary limits in the physical polygon. Appendix~\ref{app:five} gives the details of the ground and angular contributions to the last comparison.
+
+We use the following integration conventions. Physical comparison uses Euclidean area. A circular mean always divides by $2\pi$. In the regular mode calculations and transport estimates both disk energy and mass are divided by $2\pi$, and the disk modes are scaled accordingly. All eigenvalue quotients and reciprocals are unchanged. A bar on a scalar denotes complex conjugation. A bar on an angular integrand can also denote its circular mean when the variable of integration is suppressed. We specify the local meaning at the corresponding formulas. In particular $M,L$ usually denote reciprocals in descending order, whereas $M_t$ is an analytic function. The letter $q$ denotes a local parameter, often the reciprocal regular ratio.
+
+\paragraph{Computation protocol.}
+The directory \texttt{certificate} contains the finite tests. Its \texttt{README.md} specifies the environment and \texttt{replay.sh} gives the order, including all precision arguments. Trial coefficients and proposed separating vectors need no accuracy guarantee. The proof uses the inequalities checked for the actual coefficients, with analytic truncation bounds for the infinite parts. Decimal bounds in inequalities stand for the displayed rationals. A parameter $n$ in a trial filename stands for its integer value. We keep the identifiers of estimates used by these calculations, so that equation tags need not be consecutive. A local estimate invoked for a smaller side count is used only under the explicitly verified bounds for that count.
+
+Two short rational computations accompany the main file. Run \texttt{python3 -B root\_check.py} for the Bessel signs in Appendix~\ref{app:bessel} and \texttt{python3 -B pivot\_fraction.py} for the scalar deductions in Appendix~\ref{app:ground}, with assertions enabled. The remaining calculations use the fifteen groups in the order given by the driver. In particular the group \texttt{five} runs \texttt{verify.py} at both working precisions for the variance and density inequalities.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Disk and polygon comparisons}\label{part:disk}
+We use reciprocals because the mass form depends linearly on the conformal density. The calculations below establish the benchmark, quantify its approach to the disk and isolate the defect of a discrete measure on the circle.
+
+\input{sections/spectral}
+\input{sections/regular}
+\input{sections/enclosures}
+\input{sections/uniform}
+\input{sections/blaschke}
+\input{sections/inertia}
+
+\section{Exclusion of reflex and straight vertices}\label{part:turns}
+We prove that a polygon satisfying \eqref{eq:3} has $n$ strictly positive turns. First we estimate the conformal radius of a domain whose ratio is close to that of a disk. This estimate uses the physical polygon before any assumption on its angles. For large $n$ we can then test the cost of losing one positive turn by a radial integral of the signed moment inequality. At smaller $n$ we need sharper projection and convolution estimates. The stability estimate of Section~\ref{sec:STABILITY} is a consequence for large $n$ and will also explain a decomposition used for smaller counts.
+
+\input{sections/quantitative}
+\input{sections/bootstrap}
+\input{sections/dual}
+\input{sections/stability}
+\input{sections/green}
+\input{sections/short}
+\input{sections/sign}
+\input{sections/radius}
+\input{sections/convolution}
+\input{sections/six}
+\input{sections/pentagon}
+\input{sections/capacity}
+\input{sections/quadrilateral}
+
+\input{sections/convexity}
+
+\section{Completion for quadrilaterals}\label{part:four}
+We may now assume strict convexity. The two diagonals give a chart with four parameters. A divergence identity tests the ground eigenvalue, while a three-dimensional trial space tests the second eigenvalue. Near the square, the vanishing terms in the resulting inequalities must be handled exactly.
+
+\input{sections/affine4_global}
+
+\section{Transport of regular modes for at least 64 sides}\label{part:large}
+Return to the conformal normalization of Section~\ref{sec:SPECTRAL}. The conclusions about the first two reciprocals and the positivity of turns are henceforth available for each putative competitor. We first prove exact identities for a fixed radius and then control their radial derivatives. The comparison is made successively for $n\ge4096$, $256\le n<4096$ and $64\le n<256$. In subsequent applications of an identity derived in one of these ranges we separate the identity itself from numerical estimates that require a lower bound on $n$.
+
+\input{sections/phase}
+\input{sections/transport}
+\input{sections/modes}
+\input{sections/comparison}
+\input{sections/medium}
+\input{sections/toeplitz}
+\input{sections/core}
+\input{sections/carrier}
+
+\section{Coupled spectral comparison for 15 through 63 sides}\label{part:middle}
+A positive logarithmic excess alone does not control the nonlinear mass in both trial functions. We keep the part of the error that the two trial equations have in common. For 32 through 63 sides this gives the test in Section~\ref{sec:SHARED}. For the next two ranges we use spectral moments to bound the allowable size of the discrepancy before applying that test. The range from 15 to 17 requires a separate estimate of the logarithmic density.
+
+\input{sections/mixture}
+\input{sections/projection}
+\input{sections/shared}
+\input{sections/interpolation}
+\input{sections/balance}
+\input{sections/twocounts}
+\input{sections/row}
+\input{sections/counts15}
+
+\section{The logarithmic radial coordinate and 8 through 14 sides}\label{part:cylinder}
+Here the energy of the nonconstant angular modes is estimated using their radial Green operators. We first handle 11 through 14 sides. To reach nine and ten we separate the Fourier contributions and the contributions of the turn weights and pair spacings. We describe the angular estimate needed at nine immediately after introducing the comparison that uses it. The resulting method also works at eight with different constants.
+
+\input{sections/sixth}
+\input{sections/cylinder}
+\input{sections/frobenius}
+\input{sections/ninth}
+\input{sections/adjoint9}
+\input{sections/frob_eight}
+\input{sections/adj9_eight}
+\input{sections/eighth}
+
+\section{The seven-sided comparison}\label{part:seven}
+We use the same conditional estimates with the available gap between prevertices for a competing heptagon. For the two angular terms we retain a common dependence on the distribution of the logarithmic excess.
+
+\input{sections/seventh}
+\input{sections/frob_seven}
+\input{sections/adj7_base}
+\input{sections/adj7_joint}
+\input{sections/heptagon}
+
+\section{The six-sided comparison}\label{part:six}
+The spectral estimate below restricts both the total logarithmic excess and the fraction carried by pairs of nodes. For one of the terms involving the moving angle, this leaves a problem about six points on a circle. The proof in Section~\ref{sec:phase6geo_proof} treats this finite-dimensional problem before the angular mass and projection estimates are combined.
+
+\input{sections/hexspec_budget}
+\input{sections/frob_six}
+\input{sections/phase6geo_proof}
+\input{sections/adj6_refined}
+\input{sections/hexagon}
+
+\section{The five-sided comparison}\label{part:five}
+We use two descriptions of the polygon. The first takes the Fourier coefficients of its five vertices. It gives a neighborhood of the regular affine class on which a flux comparison applies. The second uses angular moments of prevertices, which need not agree with the vertex moments. Sections~\ref{sec:FIVEBRIDGE}--\ref{sec:affine5link_proof} estimate the passage between these descriptions. They exclude part of the parameter range allowed by the spectral bounds. For the remaining range we integrate a signed mass estimate with one set of coefficients for each of four contributions to the logarithmic excess. Its cost and the cost of a projection error depend on the same density discrepancy, which we estimate jointly.
+
+\input{sections/affine5_global}
+\input{sections/affine5_spectrum}
+\input{sections/affine5ext_proof}
+\input{sections/pentspec_budget}
+\input{sections/pentspec_pairs}
+\input{sections/fivephase}
+\input{sections/fiveprice}
+\input{sections/fivegreen}
+\input{sections/fivebridge}
+\input{sections/pentspec6_geometry}
+\input{sections/affine5link_proof}
+\input{sections/adj5_method}
+\input{sections/adj5cert_proof}
+\input{sections/fivefinal}
+
+\section{Completion of the proof}\label{part:close}
+Let $P$ be any simple bounded planar $n$-gon with $n\ge4$ and $\xi(P)\ge\xi(R_n)$. Passing to reciprocals gives \eqref{eq:3}. The following table indicates where the contradiction for each kind of nonregular polygon is obtained. Each entry refers to the final comparison in its range, including the estimates on which it depends.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+\multicolumn{2}{c}{A nonpositive turn} & \multicolumn{2}{c}{Strictly convex and nonregular}\\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+Sides & Section & Sides & Section\\\midrule
+$4$ & \ref{sec:QUADRILATERAL} & $4$ & \ref{sec:affine4_global}\\
+$5$ & \ref{sec:PENTAGON} & $5$ & \ref{sec:FIVEFINAL}\\
+$6$ & \ref{sec:SIX} & $6$ & \ref{sec:HEXAGON}\\
+$7,8$ & \ref{sec:CONVOLUTION} & $7$ & \ref{sec:HEPTAGON}\\
+$9$--$21$ & \ref{sec:RADIUS} & $8$ & \ref{sec:EIGHTH}\\
+$22$--$127$ & \ref{sec:SIGN} & $9,10$ & \ref{sec:NINTH}, \ref{sec:ADJOINT9}\\
+$128$--$1023$ & \ref{sec:SHORT} & $11$--$14$ & \ref{sec:CYLINDER}\\
+$\ge1024$ & \ref{sec:DUAL} & $15$--$17$ & \ref{sec:LOG}\\
+&& $18,19$ & \ref{sec:TWOCOUNTS}\\
+&& $20$--$31$ & \ref{sec:BALANCE}\\
+&& $32$--$63$ & \ref{sec:SHARED}\\
+&& $64$--$255$ & \ref{sec:CARRIER}\\
+&& $256$--$4095$ & \ref{sec:MEDIUM}\\
+&& $\ge4096$ & \ref{sec:COMPARISON}\\
+\bottomrule
+\end{tabular}
+\end{center}
+A simple polygon with all turns strictly positive is strictly convex by Section~\ref{sec:hull}. In the moving-angle argument, vanishing excess implies a regular prevertex set and equal turns by Section~\ref{sec:INERTIA}. The Schwarz--Christoffel formula then gives a polygon similar to $R_n$. All other strictly convex cases give a strict inequality in the direction opposite to competition. It follows that $P$ is similar to $R_n$. Conversely, eigenvalues scale by the inverse square of the dilation, so every such polygon attains equality. This gives \eqref{eq:1} and its equality statement. \hfill$\square$
+
+\appendix
+\input{sections/analysis}
+\input{sections/domain}
+\input{sections/diskdetails}
+\input{sections/physical}
+\input{sections/exterior}
+\input{sections/signed}
+\input{sections/fivecharges}
+
+\begin{thebibliography}{10}
+\bibitem{Arbon} R. Arbon, \emph{Global and local bounds on the fundamental ratio of triangles and quadrilaterals}, 2022, \href{https://arxiv.org/abs/2207.05814}{arXiv:2207.05814}.
+\bibitem{AMPR} R. Arbon, M. Mannan, M. Psenka and S. Ragavan,
+\emph{A proof of the triangular Ashbaugh--Benguria--Payne--P\'olya--Weinberger inequality}, J. Spectr. Theory \textbf{12} (2022), 515--533. \href{https://doi.org/10.4171/JST/409}{doi:10.4171/JST/409}.
+\bibitem{AB} M. S. Ashbaugh and R. D. Benguria,
+\emph{A sharp bound for the ratio of the first two eigenvalues of Dirichlet Laplacians and extensions}, Ann. of Math. (2) \textbf{135} (1992), 601--628. \href{https://doi.org/10.2307/2946578}{doi:10.2307/2946578}.
+\bibitem{BLL} R. D. Benguria, H. Linde and B. Loewe, \emph{Isoperimetric inequalities for eigenvalues of the Laplacian and the Schr\"odinger operator}, Bull. Math. Sci. \textbf{2} (2012), 1--56. \href{https://doi.org/10.1007/s13373-011-0017-0}{doi:10.1007/s13373-011-0017-0}.
+\bibitem{AIM} MColbrook/AIM, \href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/019-polygonal-ppw.md}{Problem 019, The polygonal Payne--P\'olya--Weinberger ratio conjecture}, revision \texttt{b2ec0fac559f}.
+\bibitem{Lau} R. S. Laugesen, \emph{Spectral Theory of Partial Differential Equations}, lecture notes, \href{https://arxiv.org/abs/1203.2344}{arXiv:1203.2344}.
+\bibitem{Lawler} G. F. Lawler, \emph{Conformal mappings}, Chapter 1 of the \href{https://www.math.uchicago.edu/~lawler/bookmaster.pdf}{author's online manuscript}.
+\bibitem{SC} T. A. Driscoll and L. N. Trefethen, \emph{Schwarz--Christoffel Mapping}, Cambridge University Press, 2002, Chapter 2.
+\bibitem{EP} Anonymous, \href{https://github.com/ipitchford/square-maximises-dirichlet-ratio-quadrilaterals/blob/v0.1.0-candidate/paper/PAPER.md}{\emph{The square maximises the ratio of the first two Dirichlet eigenvalues among quadrilaterals}}, version 0.1.0-candidate, 3 October 2026, unrefereed. \href{https://evidencepress.org/releases/square-maximises-dirichlet-ratio-quadrilaterals/}{Release and erratum}.
+\bibitem{LS} R. S. Laugesen and B. A. Siudeja, \emph{Triangles and other special domains}, in A. Henrot (ed.), \emph{Shape Optimization and Spectral Theory}, De Gruyter, 2017. \href{https://doi.org/10.1515/9783110550887-006}{doi:10.1515/9783110550887-006}.
+\bibitem{Siu} B. Siudeja, \emph{Isoperimetric inequalities for eigenvalues of triangles}, \href{https://arxiv.org/abs/0707.3631}{arXiv:0707.3631}, Conjecture 1.2.
+\bibitem{HunterM} J. K. Hunter, \emph{Measure Theory}, \href{https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf}{UC Davis lecture notes}.
+\bibitem{HunterP} J. K. Hunter, \emph{Notes on Partial Differential Equations}, \href{https://math.ucdavis.edu/~hunter/pdes/pde_notes.pdf}{UC Davis}, June 18, 2014.
+\bibitem{Bullett} S. Bullett, \emph{Complex Analysis}, MTH6111, \href{https://webspace.maths.qmul.ac.uk/s.r.bullett/CA_sectionVnotes2011.pdf}{Part V}, 2010--11, Proposition 23.1.
+
+\end{thebibliography}
+
+\section*{Disclosure of AI assistance}
+OpenAI Codex developed the arguments, searched the literature, wrote and ran the computational checks, and drafted and reviewed the manuscript. The proposed proof awaits independent verification.
+\end{document}
+

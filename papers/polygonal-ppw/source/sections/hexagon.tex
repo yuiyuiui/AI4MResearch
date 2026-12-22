@@ -1,0 +1,272 @@
+\subsection{The six-sided comparison}\label{sec:HEXAGON}
+
+\textbf{Scope.} Use the notation of Section~\ref{sec:HEPTAGON} and its dependencies for $n$=6, $h=1/6$, $E>0$. From the sign exclusion the turns of a competitive simple hexagon must be positive. Write $X=E_2/E,\ Y=(E_3+E_4)/E,\ D=E_D/E,\ O=E_O/E,\ v=O/(D+O)$ with value zero on a zero denominator. The code \texttt{hexspec\_\allowbreak{}budget.py} gives
+\begin{equation*}
+\fitmath{E<.5321,\quad E(X+Y)<.4504,\quad 6(E_D+E_O)<3.193,\quad
+ d/H_*<1.293,\quad W>.502,\quad D_0\eta\le .070 .}\tag{203}\label{eq:203}
+\end{equation*}
+Here $\eta=\max(|W-1|,|W_0-1|)$ as in Section~\ref{sec:SIXTH}. The projection parameter in \eqref{eq:201} is separate. The spectral derivation is in Section~\ref{sec:hexspec_budget}. Sections~\ref{sec:frob_six} and~\ref{sec:phase6geo_proof}, using \texttt{phase6geo\_\allowbreak{}table.py} and \texttt{phase6geo\_\allowbreak{}exact.cpp}, give the uniform bound $r_0(t)\le\min(.040\tanh t,.027)$, improved to $.035,.024$ for $v\le.50$, where $r_0=\|R_t^0\|^2/E$. Also retain the row of Section~\ref{sec:frob_six} at budget four, with its separate coefficients. For the signed angular mass alone take the rows of Section~\ref{sec:adj6_refined} with its $j$ limited by both of these proofs. The mass calculation uses $E(X+Y)<.4504$ and $W,W_0\le 2.006\max(1,t^{-.944})$ from Section~\ref{sec:hexspec_budget}.
+
+\subsubsection{A direct bound via the Poisson kernel}
+We use $r=e^{-ht}$ and $d_t=e^{-t}$. Differentiating the product for $B_t$ at zero in the disk variable gives
+\begin{equation*}
+\fitmath{C_t'(0)=\frac{d_t(r^{-1}-r)}{1-d_t^2}\sum_i\bar\zeta_i.}
+\end{equation*}
+Work in the weighted area norm with measure $U^2dA/H_*^2$. In this subsection use $p=F-1$ for the analytic derivative increment, $p_0=(1-e^{-t}C)^{-2h}-1$ for the transported one, $s=\sqrt E$, $D_*=1.293$, $c_*=.330\sqrt D$. We have
+\begin{equation*}
+\fitmath{\|p\|\le D_*,\quad 1.270\le\|p_0\|^2\le1.271,\quad
+ |C_t'(0)|\le c_*s,\quad \|p-p_0\|\le K s,\qquad K^2=\gamma^2+B_1 .}\tag{206}\label{eq:206}
+\end{equation*}
+Use \eqref{eq:201} with the diagonal fraction alone, $n^5 L_0(2)>98$, $E_b=.5321$, $A_*=6.310$. The estimate of $K$ uses the exponential segment as after \eqref{eq:165} with the refined $w_1$ below.
+
+Let $\mathcal D$ be an upper bound on
+\begin{equation*}
+\fitmath{\frac1s\left|\int e^{i\theta}B(t)|p|^2\,\frac{U^2dA}{H_*^2}\right|}
+\end{equation*}
+for arbitrary measurable $|B|\le1$. We may take the minimum of $D_*^2/s$, $(D_*+1.128)K+.327c_*$ and the following expressions for any $0<u<1$, $\lambda=(1+u^2)/(2u)$, $0\le\alpha\le\lambda$,
+\begin{equation*}
+\fitmath{\begin{aligned}
+ w&=u\frac{u+c_*s}{1+u c_*s},\\
+ \mathcal R&=\frac{2u}{1-u^2}
+ [1.271+2w(.327+w(.127+w(.062+.034w/(1-w))))],\\
+ \mathcal D(u,\alpha)&=\frac{(\lambda-\alpha)D_*^2-1.270\alpha+\alpha^2\mathcal R}s+\alpha K^2 s .
+ \end{aligned}}\tag{207}\label{eq:207}
+\end{equation*}
+To verify it maximize the first harmonic at each radius by choosing $\chi=\cos(\theta-\theta_0(t))$. Complete a positive square to get
+\begin{equation*}
+\fitmath{\int\chi |p|^2\le(\lambda-\alpha)\|p\|^2+\alpha(\|p-p_0\|^2-\|p_0\|^2)
+ +\alpha^2\int\frac{|p_0|^2}{\lambda-\chi}.}
+\end{equation*}
+The measure is the same throughout. The inverse multiplier is the Poisson kernel at $u e^{i\theta_0}$ times $2u/(1-u^2)$. For fixed $t$ the harmonic extension of the regular angular profile of $|p_0|^2$ composed with $C$ is harmonic with exactly the pulled-back boundary values. Thus the integral is estimated by evaluating the regular extension at $C_t(u e^{i\theta_0})$, of modulus at most $w$ by Schwarz's lemma applied to $C_t(z)/z$ after a disk automorphism. At regular positive order $k$ the Fourier coefficient is
+\begin{equation*}
+\fitmath{\sum_{j\ge1}c_j c_{j+k}e^{-(2j+k)t},
+ \qquad c_j=(2h)_j/j! .}
+\end{equation*}
+These are nonnegative and decrease with $k$. Their integrals against the radial measure at $k=1,2,3,4$ are below $.327,.127,.062,.034$. This proves \eqref{eq:207} including the infinite tail. The direct second bound on $\mathcal D$ follows by expanding the difference of the two squares and using $|C_t'(0)|$ on the regular first harmonic. The code uses $\mu_0(nj+nk/2)$ for the radial integral before multiplying by $n^5$, with the same tail after $100-k$ as in \eqref{eq:201}, since $c_{j+k}\le c_j$. The zero coefficient gives the regular distance in \eqref{eq:206}.
+
+For the other angular factors put
+\begin{equation*}
+\fitmath{Z=\min\{(D_*+1.128)K+1.271c_*,D_*^2/s\},\qquad
+ R=\min\{K+1.128c_*,D_*/s\}.}
+\end{equation*}
+The charges of the terms independent of $y$ in \eqref{eq:201}, still in units $H_*s$, are bounded by
+\begin{equation*}
+\fitmath{\begin{aligned}
+ A_0&=.105 c_*+[H_*(1.004\mathcal D+.074 Z)+\sqrt2(4.59)h^{9/2} R]/.103,\\
+ P'_0&=.014 c_*+H_*(1.170\mathcal D+.195 Z)+\sqrt2(12.71+.157\cdot4.59)h^{9/2}R .
+ \end{aligned}}\tag{208}\label{eq:208}
+\end{equation*}
+Here $\mathcal D$ treats the radial mean, and $Z$ bounds the cost of the high part divided by its supremum. The latter estimate uses either the unsplit absolute value, or the difference bound of \eqref{eq:206} followed by the first harmonic of a transported product, as in \eqref{eq:201}. The high supremum bounds follow from $6H_bh^3$ and $(15+.157\cdot6)H_bh^3$. On the linear part in $p+\bar p$ the radial factors vanish by centering. For the remaining part use $R$ as in \eqref{eq:201}, with $\sqrt2$ in place of two by the real-part isometry on each of the analytic differences and on $p_0$, before Cauchy against the high modes. The first harmonic of the transported product costs the factor $|C_t'(0)|$ in this split. The terms from the unit weight use \eqref{eq:201} including the disk projections, and $\eta<.157$.
+
+\subsubsection{The signed radial main term}
+
+Use the exact five-source decomposition with the notation of \eqref{eq:203}. For $u=\sqrt{E(X+Y)/.505}\in[0,1]$ the charge in \eqref{eq:196} is replaced by
+\begin{equation*}
+\fitmath{\mathfrak M/E\ge
+ (.2723-.0126u)X+(.3173-.0189u)Y+
+ (.3475-.0327u)D+(.3458-.0256u)O .}\tag{209}\label{eq:209}
+\end{equation*}
+The signed weight uses $\rho$, with $q-\rho$ charged separately as after \eqref{eq:179}. In \eqref{eq:170} take the continuous piecewise affine $S$ on these knots, constant after 12.
+
+
+\begin{center}
+\small\fittable{\begin{tabular}{@{}ll@{}}
+\toprule
+$4t$ & $1000 S$ \\\midrule
+0, 1, 2, 3, 4, 5 & 190, 192, 195, 216, 255, 296 \\
+6, 8, 10, 12, 14, 16 & 328, 368, 386, 395, 403, 414 \\
+20, 24, 28, 32, 40, 48 & 453, 517, 611, 745, 1213, 2602 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+The sufficient lower endpoint for $\delta$ is now
+\begin{equation*}
+\fitmath{\frac{2h[S^2+(t/\sinh t)^2]}{(\mathcal C-1)S+tS'} .}
+\end{equation*}
+This follows by substitution into the square after \eqref{eq:170}, with no boundary terms at a change of slope. Bound the fraction from above on each cell of length $1/1024$ by the endpoint ranges of the factors with the Volterra lower bound on $\mathcal C$ in Section~\ref{sec:NINTH}. Beyond 12 the estimate uses $\mathcal C\ge4$. This gives $\delta<1$ everywhere, and on the finite interval its maximum is below .801. For $W_-$ in \eqref{eq:196} the log amplitude uses only $E(X+Y)$ by \eqref{eq:167}. Compute the lower bounds as there both at zero energy and at .505 using the same upper bounds on the integrating factors defining $f_k^-$. At each $t$ use the first bound multiplied by one minus $u$ times the logarithm of the ratio of the two bounds, by the exponential tangent inequality. Lower bounds on the affine expression in \eqref{eq:209} therefore need only be proved at $u=0,1$.
+
+Use the integrals in \eqref{eq:196}, cutting off the numerator at $T=12$, with the same formulas for $K,N$ and the low denominators. All factors in the two sums use endpoints giving lower numerators and upper denominators. The diagonal source is $D_t^*=n\sinh(2ht)/(4\sinh^2t)$ without its coefficient. For the off-diagonal sources let $y=\sinh^2(ht)$, $Z_\zeta=D_t^*y/(y+\zeta)$, $\zeta=\sin^2(\pi g/6)$ for an arc $g$ in normalized units. Thus $\zeta>.05$ by the spacing bound $.45$. Interpolate $Z_\zeta$ linearly on the geometric mesh starting at .05 with ratio 1.085 until above .92, then include 1. The interpolant lies between $Z_\zeta$ and $1.002 Z_\zeta$ since the relative excess is at most $(b-a)^2/(4ab)$ on $[a,b]$. Apply the integrated comparison at the knots with this factor and positive numerator weight. The knot interpolation concerns only the integral ratio, so the size of the nonnegative coefficient of each source is immaterial.
+
+Use $K\le 8t^4/3$ and the first-cell bound on $D_t^*$ of \eqref{eq:196}. Beyond $T$ use $K\le16n^3 At$, $A<.174$, and $D_t^*\le(n/2)e^{-2(1-h)t}/(1-e^{-2T})^2$. Since $t/T\le e^{(t-T)/T}$ this gives the last allowance in \texttt{hexagon\_\allowbreak{}mass.py}. The diagonal comparison uses the same two tail bounds without interpolation. The program checks every coefficient of \eqref{eq:209}.
+
+\subsubsection{Mode and weight bounds}
+
+Use \texttt{hexagon.json}, \texttt{hexagon\_\allowbreak{}regular.py}, \texttt{hexagon\_\allowbreak{}norm.py} and \texttt{hexagon\_\allowbreak{}radial.py} with the methods at \eqref{eq:139}, \eqref{eq:178}, \eqref{eq:189} and \eqref{eq:197}. The loose radial constants of \eqref{eq:173} are 1.062 and 2.713. In \eqref{eq:189} take
+\begin{equation*}
+\fitmath{-.130\le a\le .755,\quad -.327\le b\le1.993,\quad
+ -.199\le Gb-a\le1.265,\quad -.394\le\Delta\le3.432 .}\tag{210}\label{eq:210}
+\end{equation*}
+Use $5.822,15.898$ for the two untransported distances in units $h^{7/2}$. The error, derivative, unweighted norm and weighted norm pairs of \eqref{eq:139} are respectively
+\begin{equation*}
+\fitmath{(.0036,.0049),\quad (.774,.874),\quad (.765,.865),\quad (.652,.730).}
+\end{equation*}
+The first norm of \eqref{eq:178} alone costs $.092$. The high-mode argument in Section~\ref{sec:HEPTAGON} uses $\sigma=h+.35<m_*=\sqrt{(1-h)^2-15h^2}$ with $e^{-.35t}$ on the feedback, still justified by $s/(e^s-1)\le e^{-s/2}$ and the same Green integral. The uniqueness inequality $15[(n-1)^{-2}+4h^2/(n-1)]<1$ still holds. The exact denominators of \eqref{eq:174} through twelve and tail and feedback of \eqref{eq:184} give $H_b=2.626$.
+
+For the direct high modes the code uses $1+2.1h^3$ in place of $1+1.9h^3$ in \eqref{eq:174}, valid by \eqref{eq:210}. Use the phase bounds from \eqref{eq:203} in this form
+\begin{equation*}
+\fitmath{\begin{aligned}
+ j_0^2&=\min\{.12X+.34Y+D+O,(\sqrt{.038X+.132Y}+\sqrt{D+O})^2\},\\
+ g&=.038\quad(v\le .50),\qquad g=.044\quad(v>.50),\\
+ j^2&=\min(g/.044,.074j_0^2/.044),\qquad j_f=\min(j_0,.775j),\\
+ \nu(t)&=\min(.044\tanh t,.028),\qquad
+ r_0\le j^2\nu(t),\qquad J_*=.352,\quad L_*=.176 .
+ \end{aligned}}\tag{211}\label{eq:211}
+\end{equation*}
+The two caps for $r_0$ combine since $.024/.038$ and $.047/.074$ are below $.028/.044$. Also $.775^2>\max(.044/.074,.028/.047)$, which allows $j_f$ as the $j$ of Section~\ref{sec:adj6_refined}.
+
+For the signed angular estimate of Section~\ref{sec:adj6_refined} first verify the row file \texttt{hexagon\_\allowbreak{}weights.txt} using \texttt{hexagon\_\allowbreak{}bound.py}. As in Section~\ref{sec:HEPTAGON} this uses all 18 pairs, the pointwise errors \eqref{eq:184}, angles in 64 equal intervals and a suffix maximum down to the first interior endpoint. The first and last cells use \eqref{eq:174} and the half-circle bounds with \eqref{eq:210} instead of \eqref{eq:197}. For the two radial envelopes in \texttt{hexagon\_\allowbreak{}ade4.py} put $L_{\rm ang}(k)=L_1(k)-.395L_0(k)$. As in \eqref{eq:111} the four-exponential expressions for the two profiles are
+\begin{equation*}
+\fitmath{L_i(k)=\mu_i(k)-k^2\left[(n-k)\left(\frac{\mu_i(n-1)}{(n-1)^2}-\frac{\mu_i(n+1)}{(n+1)^2}\right)+\frac{\mu_i(2n-k)}{(2n-k)^2}\right].}
+\end{equation*}
+Thus $4n^5L_0(k)/k^2\le Q_k$ by Section~\ref{sec:phase6geo_proof}. On $k=2,3,4$ one has $0<L_{\rm ang}(k)<.605L_0(k)$ by the disk moment enclosures (the three ratios $L_{\rm ang}/L_0$ lie in $(.315,.404)$). Therefore
+\begin{equation*}
+\fitmath{\sum_{k=2}^4\frac{4n^5L_{\rm ang}(k)}{k^2}|m_k|^2
+ \le .605\,E(X+Y)<.42 .}
+\end{equation*}
+This proves that \eqref{eq:167} applies with $L_{\rm ang}$ replacing $L_0$ and budget $.42$. Take $2.39t^{-1.11}$ on the first cell by the pointwise bound of Section~\ref{sec:hexspec_budget}, and the smaller applicable upper bound on interior cells. This supplies the stated weight inputs of Section~\ref{sec:adj6_refined}. The ten rows $(d,f_2,f_3,f_4,f_D,f_O)$ there in units $10^{-5}$ give the entire angular loss
+\begin{equation*}
+\fitmath{C_2=\sqrt2 h^2 R_*\left[.00582j_f\gamma+
+ 10^{-5}\min_{\rm rows}\{dj_f^2+f_2X+\max(f_3,f_4)Y+f_DD+f_OO\}\right].}\tag{212}\label{eq:212}
+\end{equation*}
+Here $R_*=2(.847)(14.69)$. The term $C_2$ includes all angular mass corrections of \eqref{eq:179}. It does not use the tighter optional split calculations.
+
+For the projection and the nonlinear volume use \texttt{hexagon\_\allowbreak{}weights\_\allowbreak{}bound.py} with a separate weight table. Let $e\ge E(X+Y)$ be the selected budget, and in \eqref{eq:167} use $e$ as in \eqref{eq:209}. Take $w,l$ for the upper and lower bounds. The first power from \eqref{eq:168} with $v$ equal to the upper value at $t$=1 permits exponent 1.04 at every $e$ used. On interior cells use the smaller upper bound when both apply. The regular envelopes are $W_{0,\pm}=(1\mp e^{-t})^{-4h}$. With $\mathcal L$ the logarithmic mean use
+\begin{equation*}
+\fitmath{w_1=\max\{\mathcal L(W_{0,+},w)-1,\ 1-\sqrt{lW_{0,-}}\} .}
+\end{equation*}
+It bounds the absolute deviation of both the exponential segment mean and the Taylor factor $T$ from one. For the latter use monotonicity in both arguments, $w\ge W_{0,+}$ and the decreasing weight $2(1-s)$ on an increasing integrand for the upper estimate. Use $(l W_{0,-}^2)^{1/3}\ge\sqrt{l W_{0,-}}$ on the lower side. In \eqref{eq:190} for $w_3$ retain all 18 cosines and the radial enclosures as for \eqref{eq:212}. Bound the factor $\bar W$ by the two logarithmic means with paired lower and upper arguments. When the log difference has absolute value at most .001 use the geometric and arithmetic bounds instead. The first and last cell rules are those of \eqref{eq:190} with the new parameters. In particular $w-1$ dominates $1-l$ in the last cell and the tail, since $W_+W_-\ge1$ in \eqref{eq:167} by $f_k^+\ge f_k^-$.
+
+Apply \eqref{eq:199} to transform $w_3$. Here $2\beta=2.08>2$. Put $a_*=1/128$, $\delta=2\beta-2$, and use $w_3\le u_0 t^{-2\beta}$ through $a_*$. If $T_0$ bounds $\int_{a_*}^\infty s r^2 w_3\,ds$, the transformed weight on the first cell is at most
+\begin{equation*}
+\fitmath{t^{-\delta}\max\{u_0/(\delta(1-\delta)),\ T_0a_*^\delta+u_0/(1-\delta)\}.}
+\end{equation*}
+This follows by integrating the power separately below and above $t$. In the remaining prefix at the next cells use $u_0a_*^{1-\delta}/(1-\delta)$ for the first cell in the integral of $s^2r^2w_3$. Use \eqref{eq:199} thereafter. For the tail beyond 12 the transformed value decreases. Use the last interior upper bound there. Apply \eqref{eq:175} with $\nu$ of \eqref{eq:211}. For convenience the $Y$ integrals are first bounded using $.054,.034$ and then multiplied after the square root by $\sqrt{.028/.034}$ since $.044/.054$ is smaller. The checks give
+\begin{equation*}
+\fitmath{\gamma=.233j+\sqrt{1+(.233j)^2},\quad B_i=X_i+2Y_i j\gamma\quad (i=1,3).}\tag{213}\label{eq:213}
+\end{equation*}
+Use any applicable row of the following table. The $i=3$ columns are for the transformed weight.
+
+
+\begin{center}
+\small\fittable{\begin{tabular}{@{}lllll@{}}
+\toprule
+$1000e$ & $1000X_1$ & $1000Y_1$ & $X_3$ & $Y_3$ \\\midrule
+40 & 575 & 133 & 380 & 82 \\
+80 & 604 & 140 & 415 & 90 \\
+140 & 638 & 147 & 458 & 99 \\
+210 & 669 & 154 & 503 & 109 \\
+320 & 711 & 164 & 567 & 123 \\
+420 & 744 & 172 & 623 & 135 \\
+515 & 773 & 178 & 675 & 146 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+\subsubsection{Metric and radial costs}
+
+In \eqref{eq:179} take a metric cost of $.039j^2$. Apply \eqref{eq:49} to the exact angular derivative of $Q$ in units $h^4$, using the complex carrier profile before taking the real part. For the coefficients $a_l=lQ_l$ of the trial derivative divided by $i$, the squared weighted norm divided by $j^2E$ is bounded by the $t$ integral of
+\begin{equation*}
+\fitmath{4\frac{\nu(t)}{\tanh t}
+ \left[\sum a_l^2-\operatorname{sech}t\sum a_l a_{l+1}\right].}
+\end{equation*}
+This follows from $1/\omega=(1+e^{-2t}-2e^{-t}\cos\beta)/(1-e^{-2t})$. The trial error costs $\sqrt{.352}$ times its shifted gradient bound after division by $1-h$. Use the triangular inequality after taking the square root, multiply the resulting square by $.07(h/L_R)^2$ as in \eqref{eq:179}. The program \texttt{hexagon\_\allowbreak{}metric.py} integrates on cells of width $1/128$ through 16 using interval enclosures on the whole cell. On the tail use the sum of each polynomial's absolute terms at $e^{-16h}$ with at least $e^{-(1-h)(t-16)}$ decay, and bound the multiplier by $.352$.
+
+For $Y_*=\Re H^0$, keep the centered remainder instead of applying the full exponential norm bound after \eqref{eq:191}. In the measure $d\mu$ and angular mean one has
+\begin{equation*}
+\fitmath{\|(W_R-1-2hY_*)^\circ\|\le 8h^2(.204).}
+\end{equation*}
+Its angular norm squared equals twice the sum of $(w_k-2h e^{-kt}/k)^2$ over $k\ge1$, where $w_k$ are Fourier coefficients of $W_R$. These differences have nonnegative power series by expanding the exponential, so the angular norm is decreasing. In \texttt{hexagon\_\allowbreak{}center.py} integrate through 12 on cells of length $1/256$, using the same first and last bounds as after \eqref{eq:191}. On the other cells use the smaller of the old estimate and the following. Compute the mean of $W_R^2$ by the positive series of \eqref{eq:176}, with the indicated geometric tail. Subtract a lower bound on $w_0^2$ and on $2\sum_{k=1}^{16}(2w_k b_k-b_k^2)$ where $b_k=2h e^{-kt}/k$. Drop the remaining subtractions as $w_k\ge b_k$. The bound for the signed linear contribution thus uses .204 in place of .364 in the estimate of $m_b$.
+
+With $p=\Re(H_t-H^0)$ again, the deviation of $h^{-2}\overline{W-W_0}$ from $e_t$ is $2\overline{(T-1)p^2}$ plus the linear remainder just estimated as after \eqref{eq:131}. The correlation with $\Delta$ in \eqref{eq:210} can use
+\begin{equation*}
+\fitmath{\Delta(T-1)\ge-.394 w_1-1.44 ,}
+\end{equation*}
+by the upper bound for $T$ used in \eqref{eq:213} and $T\ge(.502\cdot 2^{-8h})^{1/3}$. Consequently the charge of the squared radial means and $q-\rho$ is at most
+\begin{equation*}
+\fitmath{C_0=h^3[.394(1+B_1)+1.44\gamma^2+
+ 8h\sqrt{2J_*}(.204)(3.432) j\gamma]+6h^5(2.65).}\tag{214}\label{eq:214}
+\end{equation*}
+The last term uses $m_b=1+B_1+8h\sqrt{2J_*}(.204)j\gamma<2.65$, with $D_0\le1$. In the angular error estimate for $m_b$ centering the remainder is valid because $p$ has zero mean.
+
+\subsubsection{Residual comparison}
+
+For \eqref{eq:200} take cutoff four. With $w$ from \eqref{eq:164}, use the bounds
+\begin{equation*}
+\fitmath{d'_2=.008434,\quad d'_3=.004129,\quad
+ p_2=.0341,\quad p_3=.0445,\quad p_D=.01249,\quad p_O=.0227,\quad S=.00978.}
+\end{equation*}
+Use the proof of \eqref{eq:200} with denominator 25. For $p_O$ use the decreasing polynomial majorant of Section~\ref{sec:EIGHTH} at four. For the diagonal integrate the exponentials of $D_t^*$ exactly and use
+\begin{equation*}
+\fitmath{\frac{2n^6}{6.310}\sum_{l=1}^\infty l
+ \left(\frac{w(nl)}{(nl-1)^2}-\frac{w(nl+2)}{(nl+1)^2}\right)\le p_D .}
+\end{equation*}
+This is the integral with $r^2P^2$ as a factor in the measure before the two integrations giving $K$, divided by the source integral without it. Beyond 100 use $w(k)\le180/(k+1)^7$, drop the subtracted term and use $nl-1\ge5nl/6$.
+
+In the diagonal term of \eqref{eq:200} for the low $B_k$ retain the subtraction $1/25$, giving weight $1-k^2/25$ on $\|B_k/k\|^2$. Thus in the series for $I_4$ replace $(l-4h)^{-1}$ by $\max_{1\le k\le4}\sqrt{1-k^2/25}/(l-kh)$ by the same multiplier proof. This gives $I_*=.0194$ for the diagonal term. Keep $I_2=.0153,I_4=.0301$ for the mixed terms. With $c_2^2=.68d'_2+8p_2/625,\ c_3^2=.28d'_3+32p_3/625$, take
+\begin{equation*}
+\fitmath{\begin{aligned}
+ \ell={}&[d'_2 X+d'_3 Y+2(p_D D+p_O O)/25+
+ (2L_* S/25+I_*^2)j^2+
+ 2j(I_2c_2\sqrt X+I_4 c_3\sqrt Y)]^{1/2}\\
+ &+\sqrt2h^4\sqrt{B_3}
+ +j\sqrt{J_*}\,h(.092+5.15h^2).
+ \end{aligned}}\tag{215}\label{eq:215}
+\end{equation*}
+
+Here is the calculation of 5.15. In \eqref{eq:185} use $X=Z-d Q_t$, $Y=d Q_\beta$ temporarily, with even and odd angular coefficients $X_l,Y_l$ in the normalized basis of \eqref{eq:177}. Put $s_x=\sum X_l^2$, $w_x=\sum X_l X_{l+1}$, likewise for $Y$, and $z_*=\sum(X_lY_{l+1}-X_{l+1}Y_l)$. Replace $f^2$ in \eqref{eq:185} by
+\begin{equation*}
+\fitmath{\frac{\min(\tanh t,.64)}4\max
+ \left\{\frac{s_x-w_x}{a}+(s_y+w_y)a+z_*,\
+ (s_x+w_x)a+\frac{s_y-w_y}{a}-z_*\right\},
+ \qquad a=\tanh(t/2).}
+\end{equation*}
+Indeed use \eqref{eq:177} for arbitrary odd $Y$ by the same conditional second moment. The mixed term is $2\overline{\sin\beta\,XY}=z_*$. We have $2\nu/J_*\le\min(\tanh t,.64)/4$. For any remainder the old norm multiplied by $\min(1,\sqrt{\min(\tanh t,.64)/(2a)})$ also suffices by \eqref{eq:49}. This angular bound is a seminorm, as the maximum of weighted $L^2$ norms, after taking the square root.
+
+In \texttt{hexagon\_\allowbreak{}dual\_\allowbreak{}full.py} use the trial, derivative and tail bounds of \eqref{eq:185} with $(c_0+c_1)$ replaced by 1.265 for $|Gb-a|$. The Fourier coefficients of the part with $W_R$ replaced by one are computed directly. Bound the extra term by the triangle bound there. From $t=1/8$ onward also use a second calculation and take the smaller result. Write $w=2hY_*$ and $k=-4h\log(1-e^{-t})$. Keep 16 positive and negative powers of $w$, denoting this truncation by $w_a$, with error
+\begin{equation*}
+\fitmath{u=4h e^{-17t}/[17(1-e^{-t})] .}
+\end{equation*}
+For $e^w-1-w$ use the degree four polynomial with $w_a$ in every power, omitting degrees zero and one. Its pointwise error is bounded by $\epsilon=e^k-\sum_{l=0}^4 k^l/l!+(e^k-1)u$. The polynomial for $W_R-1$ adds $w_a$ and has error $\epsilon+u$. Multiply the latter polynomial by
+$\lambda_1 G Q-\lambda_0 P+(Gb-a)U/h$ and the former by $\sigma_d/h^4$, with the $P$ and $Q$ of \eqref{eq:185}. Sum, multiply by $r^2$, remove the mean, add to the $X$ coefficients and use the conditional norm on the result. Bound the discarded terms using the same angular error estimate with $\epsilon,\epsilon+u$ and \eqref{eq:210}. The final one-dimensional primitive norm and the derivative-error allowance are below 4.453 and .697, with their sum below 5.15.
+
+\subsubsection{Ground gap and square completion}
+
+Take $M\le A+3.042d^2<.174$ from the bound on $SU$ and the variance estimate in Section~\ref{sec:hexspec_budget}. As before $A-qM>.1037$. The proof of \eqref{eq:181} with \eqref{eq:210}, \eqref{eq:211} and \eqref{eq:213} gives $m_D<3.23$, $\|f\|^2<1.001$, $Q_f-qM>.103$ and
+\begin{equation*}
+\fitmath{\int W y^2\le (M-Q_f+L)z^2\le.071 z^2,
+ \qquad z\le z_*=\sqrt{1.001(3.042 D_*^2+3.23 E_b)/.103}\ H_* .}
+\end{equation*}
+Use $E_b=.5321$ here. Retain $g_0,g_1$ as defined in that proof with the present mode constants. This gives the mixed constant $.295+(g_0+1.30g_1)h^{7/2}<.36$ and the two projection coefficients $A_1=.064,\ P_1'=.00364$ using $.43D_* H_* / .103$ and $.555(.43)D_* H_*$. The notation for these constants follows \eqref{eq:181}, with the $U$ projection of \eqref{eq:201}.
+
+Improve \eqref{eq:165} by retaining the full weighted norm on the right before splitting off the remaining potential. Put $a,b$ equal to the two disk frequencies. Thus
+\begin{equation*}
+\fitmath{\begin{aligned}
+ q s_y+q^2\langle\mathcal B H y,H y\rangle
+ &\ge q\left[M(1-q^2)z^2-(1-q)\int Wy^2-
+ \int\{qD_0 W+q^2M(b^2G^2-a^2)\}y^2\right],
+ \end{aligned}}\tag{216}\label{eq:216}
+\end{equation*}
+where $s_y$ is $s$ in \eqref{eq:122}. The term in braces is bounded above by
+$\tau=.395[1+.070+(.395 M_+14.69-1)_+-.393 A_-5.78]$
+using \eqref{eq:203}, $A_-=1/5.78319$ and $M_+=1/5.78318+3.042 D_*^2h^5$. Use \eqref{eq:147} as in \eqref{eq:165}, with $\tau$ in place of .85 and $.607(.071)$ in place of the perturbation loss. Thus $2(.395)\tau(.0682-1/26)<.007$ suffices for the coefficient on $|\langle v,y\rangle|^2$.
+
+The two unit-weight traces in \eqref{eq:201} have the same complex phase. Indeed $C_t'(0)$ is a positive real multiple of a fixed complex number, by differentiation of the product for $B_t$ in the disk variable at zero. Thus the signed combination in \texttt{hexagon\_\allowbreak{}project.py} is valid even when that direction is arbitrary.
+
+Use the unrounded values of $A_1,P_1'$, the mixed constant and the coefficient on $|\langle v,y\rangle|^2$ in the estimate of $d_*$ in \eqref{eq:181} with the replacements in \eqref{eq:216}. It gives $d_*>.0344$. Thus with \eqref{eq:208}
+\begin{equation*}
+\fitmath{\begin{aligned}
+ p_*&=(P_0')^2/.103+.007 A_0^2,\\
+ b_*&=.00364P_0'/.103+.007(.064)A_0+(.395)^2(3.23)(.36)H_*\sqrt E,\\
+ 0&\ge \mathfrak M/E-C_0-C_2-.039j^2-p_*-(.395\ell+b_*)^2/.0344 > .003 .
+ \end{aligned}}\tag{217}\label{eq:217}
+\end{equation*}
+The first inequality follows from \eqref{eq:122} by completing the square and using the pivot $U$. The second uses \eqref{eq:209} and the following closed-box check.
+
+The script \texttt{hexagon\_\allowbreak{}comparison.py} bisects in $X,Y,s=\sqrt E$ starting from $[0,1]^2\times[0,3/4]$. For $X+Y\le1$ and $X,Y$ endpoints $x_0,x_1,y_0,y_1$, take $1-x_0-y_0$ as an upper bound on $D+O$. In \eqref{eq:209} and the angular rows substitute $D=(1-v)(1-X-Y)$ and $O=v(1-X-Y)$ before interval evaluation. Use $v$ intervals $[0,1/4],[1/4,1/2],[1/2,1]$. Bound the coefficient on $1-X-Y$ at its worse endpoint, then use the signs of the two differences of coefficients for $X$ and $Y$. Use the two separate upper bounds on $j$ from \eqref{eq:211}, substituting $D+O=1-X-Y$ in its first square. The envelopes for $E(X+Y)$ use the minimum of the upper cell endpoints' product and .4504. The costs otherwise use upper bounds only.
+
+In \eqref{eq:207} for an interval $[s_0,s_1]$ with $s_0>0$, take $u$ at the midpoint times .35, .50, .65, .80 or .95, choose fixed admissible $\alpha$ as in the script, bound $\mathcal R$ by its value at the upper endpoint, and take the larger of the two resulting endpoint expressions. Indeed $A/s+Bs$ has its maximum at an endpoint for $B\ge0$, by convexity if $A\ge0$ and monotonicity otherwise. At $s_0=0$ use only the direct difference bound in \eqref{eq:207} and both difference bounds of \eqref{eq:208}. Thus no singular formula is used on the zero face. A box with $x_0+y_0\ge1$ is skipped. The finite union of retained closed boxes contains $X+Y<1$ in the original ranges and hence the boundary as well. The three $v$ ranges used 278, 124 and 100 terminal boxes with lower margins above .003009, .003226 and .003283.
+
+This proves the six-sided comparison. Only strictly convex pentagons remain.

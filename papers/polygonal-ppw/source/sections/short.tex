@@ -1,0 +1,75 @@
+\subsection{A shorter radial loss and the positive-turn bound from 128 sides}\label{sec:SHORT}
+
+Fix $n\ge128$, $h=1/n$ and suppose a simple polygon $P$ competes with the regular member. Keep Section~\ref{sec:BOOTSTRAP}, Section~\ref{sec:DUAL} and Section~\ref{sec:STABILITY} notation, changing the weight to
+\begin{equation*}
+\fitmath{d\beta=2t^2dt,\qquad
+ w=e^{-2ht}(1-8.5 h^2 t^2)_+,\qquad
+ \mathcal I_P=\int_0^\infty w n^2\overline{|F-1|^2}\,d\beta .}
+\end{equation*}
+We prove
+\begin{equation*}
+\fitmath{M-A\le 15h^5,\qquad
+ \mathcal I_P\le n^5 I(n)+112h^2,\qquad
+ \mathcal I_P-\mathcal I_R\le166 h^2 .}\tag{68}\label{eq:68}
+\end{equation*}
+
+\subsubsection{Ground trial}
+
+The disk-scaled deficit of Section~\ref{sec:GREEN} is at most $340 h^5$ by Section~\ref{sec:REGULAR}. The fourth column with constant .125 gives the first assertion in \eqref{eq:68}, by $A(e^{85 h^5}-1)<15 h^5$. This estimate is for the maximal conformal radius normalization. Thus the argument of \eqref{eq:23} applies with
+\begin{equation*}
+\fitmath{A-L>.1045,\quad d\le4 h^{5/2},\quad z\le13 h^{5/2},\quad
+ N\le1+2.57z,\quad c\le1040 h^5.}
+\end{equation*}
+Indeed $M\le A+15h^5$ and $L\le \rho_n M$ with $\rho_n<.3945$. In \eqref{eq:23}, the second and third terms together dominate $.099 z^2$. Reserve $.089 z^2$ for the mixed term containing $t_k$. Completing that square costs at most $.9\sum t_k |p_k|^2$ since $(2/25)/.089<.9$. The linear terms in $z$ from $2\sqrt{12}d^2$, the replacement of $\rho N$ by $\rho$ on $d^2$ and the replacement of $\eta MN$ by $\eta M$ have combined coefficient at most $132h^5$. This uses $\eta M\le1.551h^5$. The remaining $.01 z^2$ thus suffices with loss $435600 h^{10}$. Including the projection $.107 c^2$ and $\eta(M-A)$ gives
+\begin{equation*}
+\fitmath{A\eta \ge \sum_{k\ge2}(\mu_k-\rho c_k-.9 t_k)|p_k|^2-560000 h^{10}.}\tag{69}\label{eq:69}
+\end{equation*}
+
+The new radial minorant is
+\begin{equation*}
+\fitmath{\mu_k-\rho c_k-.9 t_k\ge
+ (1-\rho)\int_0^\infty 2 x^2 e^{-2(k+1)x}(1-8.5x^2)_+\,dx .}\tag{70}\label{eq:70}
+\end{equation*}
+For $x_0=r^2$ put $C(x_0)=g(r)/r$ as in Section~\ref{sec:QUANTITATIVE}. Its second derivative is positive by the check below. Since $g(1)=1$ and $g'(1)=0$ by the disk equations and common boundary derivative, $C(1)=1,C'(1)=-1/2$. Thus $C^2\ge 2-x_0$ by the tangent line and $D_0=1-g^2\le(1-r^2)^2$. In particular $t_k\le\sum_{i=0}^4(-1)^i\binom{4}{i}c_{k+i}$. For $l=k+1\le50$ check \eqref{eq:70} with this substitution by the finite series. For $l\ge51$ divide by $1/(2l^3)$. On the left use the lower bound
+\begin{equation*}
+\fitmath{1-\rho-\frac{15}{l^2}-\frac{.9(360)}{l^4}}
+\end{equation*}
+by Section~\ref{sec:REGULAR} and $D_0^2\le16x^4$. The right side is at most $(1-\rho)(1-3(8.5)(.999)/l^2)$ since the normalized gamma integral of order five through $2l/\sqrt{8.5}$ exceeds .999. This suffices by multiplication.
+
+In \texttt{regular\_\allowbreak{}check.py} notation, sharpen the estimate for $L_n-Q_1$ to $61 h^7$. Indeed the residual norm coefficient in Section~\ref{sec:UNIFORM} is below 1.692 for $n\ge128$, and the reciprocal class gap exceeds $.0681-1.02/49$. This gives $A\eta\le(1-\rho)I(n)+67h^7$ as in Section~\ref{sec:REGULAR}. Insert \eqref{eq:70} into \eqref{eq:69}, divide by $(1-\rho)h^5$, and use $(67+560000/128^3)/.606<112$. The truncation loss for the regular moment is at most $8.5(6.3)h^2$ as in Section~\ref{sec:STABILITY}. This proves \eqref{eq:68}.
+
+Numerical check of \eqref{eq:70}. Run \texttt{short\_\allowbreak{}radial.py} with arguments '168 2048'. It uses the disk Bessel data in \texttt{ab\_\allowbreak{}weights.py}, verifies $C''>0$ on the closed mesh including both endpoints and integrates squared polynomial approximations by the normalized moments of Section~\ref{sec:REGULAR} through series index 36 with absolute moment tail $10^{-34}$ before dividing by the zero-order moment. The tail follows by the last-term check and absolute coefficient sum as there. The smallest enclosed difference in \eqref{eq:70}, after scaling by $2l^3/(1-\rho)$, exceeds .003.
+
+\subsubsection{An improved dual transfer}
+
+Take the case of at most $n-1$ positive turns and put $\alpha=1-h$, $a_*=127/128$. Use \eqref{eq:26}, $u=\alpha t$, $z=e^{-u}$, $l(u)=\log((1+z)/(1-z))$ and
+\begin{equation*}
+\fitmath{U(u)=2l(u),\qquad
+ V(u)=\frac{4\sqrt2}{a_*}\left(l(u)/2+(\sqrt{\pi u}+\pi/2)z\right).}
+\end{equation*}
+The two components of the test satisfy $\|T_t^0\|_\infty\le U(u)$ and $\|T_t^1\|_\infty\le V(u)$. For the first improve the derivative bound of Section~\ref{sec:DUAL} by applying it to $B$, since $G_s=(d_s^2-d_s B_s)/(1-d_s^2)$. This yields $4\int_t^\infty e^{-s}/(1-e^{-2s})ds=2l(t)$. For the second use the odd-harmonic sum in Section~\ref{sec:DUAL}. The first series there sums to $l(u)/2$. The series with a square root is bounded by its first term plus the integral from zero, at most $\sqrt{\pi u}e^{-u}+(\pi/2)e^{-u}$ by shifting the integration variable inside the Gaussian tail. In particular for $t\ge6h$,
+\begin{equation*}
+\fitmath{2h\|T_t\|_\infty\le .46.}
+\end{equation*}
+To justify evaluating $U+V$ at $u=6a_*/128$ for the estimate with the $h$ factor, use the following monotonicities. On $u\le6a_*/128$ use $h\le u/(6a_*)$ and observe that $u(U+V)$ increases (use $u/\sinh u\le1<l(u)$). On $u\ge6a_*/128$ the derivative of $\sqrt{\pi u}e^{-u}$ is at most $\sqrt\pi/(2\sqrt u)$ for $u\le1/2$, while $(1/2+a_*/(2\sqrt2))/\sinh u$ is at least $.81/u$ there. For larger $u$ all terms decrease.
+
+For $v=1+2hY$ the log remainder bound used in \eqref{eq:27} therefore has coefficient $1.35$ in place of $.86^{-2}$ after factoring out the cubic Taylor coefficient. Indeed the factor is at most $1+.46/2+.3(.46)^2/(1-.46)<1.35$ by the series of $v\log v$. To integrate, the following estimates hold on $0<t<\infty$:
+\begin{equation*}
+\fitmath{\int U S_\alpha d\beta\le3.05,\qquad
+ \int (U+V)^2 S_\alpha d\beta\le240,\qquad
+ \int (S_\alpha-S_1)d\beta\le11h.}
+\end{equation*}
+The last follows as in Section~\ref{sec:DUAL}. For the others change variable to $u$, majorize $S_\alpha$ by $4 a_*^{-2}(z^2+z^4/4+.4z^6)$ by the inverse-square sum and use $d\beta\le2a_*^{-3}u^2 du$. The program \texttt{short\_\allowbreak{}dual.py} with argument '1024' checks the integrals on $[1/1024,16]$ by outward interval bounds on each positive factor. Each missing tail costs less than .001 by $U+V\le20+5\log(3/u)$ near zero and $U+V\le40\sqrt{u}e^{-u}$ above 16. By the cubic estimate of Section~\ref{sec:DUAL} and Cauchy the total loss in \eqref{eq:27} after integration is at most
+\begin{equation*}
+\fitmath{\frac23(1.35)h(3.05+\sqrt{240(11h)})\le6.84h.}
+\end{equation*}
+The remaining bounds are $\int t^2 S_\alpha d\beta\le6.5$, $\int(1+t^2)(S_\alpha-S_1)d\beta\le57h$ by the formulas there. The omission through $6h$ costs at most $1008 h^3$ since $S_\alpha\le7$. Arguing as for \eqref{eq:28} therefore gives
+\begin{equation*}
+\fitmath{\mathcal I_P\ge\int e^{-2ht} S_1\,d\beta+(10-6.84)h-(8.5\cdot6.5+57)h^2-1008h^3 .}
+\end{equation*}
+Also $n^5 I(n)\le\int e^{-2ht} S_1\,d\beta+h$ by the harmonic sum in Section~\ref{sec:DUAL} with $8e^{4/128}\sum_{j\ge2}j^{-4+4/128}<1$ (first term and integral). This contradicts \eqref{eq:68} since
+\begin{equation*}
+\fitmath{10-6.84-1 > (8.5\cdot6.5+57+112)/128+1008/128^2 .}
+\end{equation*}
+
+\textbf{Result.} For $n\ge128$ a competing bounded simple planar $n$-gon has strictly positive exterior turns. Thus a nonconvex or straight-angle member has Dirichlet second-to-first ratio strictly below the regular $n$-gon value. No assertion for arbitrary convex $n$-gons follows just from this argument.

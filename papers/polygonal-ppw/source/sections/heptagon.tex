@@ -1,0 +1,166 @@
+\subsection{The seven-sided comparison}\label{sec:HEPTAGON}
+
+Use \eqref{eq:193}–\eqref{eq:194} from Section~\ref{sec:SEVENTH} for a nonregular competitor. The notation and normalization are those of Section~\ref{sec:EIGHTH}. In particular $h=1/7$, $H_*=h^{5/2}$, $E>0$, $X=E_2/E$, $Y=(E_3+E_4+E_5)/E$, $Z=(E_D+E_O)/E$. The prior exclusions give positive turns. We will apply \eqref{eq:181} with changes to the signed radial gain, the angular and volume costs, the split at frequency five, and the ground projection.
+
+The proof and computation of Section~\ref{sec:frob_seven} with \eqref{eq:193}–\eqref{eq:194} give \eqref{eq:171} with
+\begin{equation*}
+\fitmath{(A_*,a,b,J_*,L_*)=(6.676,.058,.044,.464,.232),\qquad
+ j=\min\left(\sqrt{.10X+.40Y+Z},\sqrt{.023X+.136Y}+\sqrt Z\right).}\tag{195}\label{eq:195}
+\end{equation*}
+The last estimate of \eqref{eq:171} will follow from \eqref{eq:175} below. We may use $\nu=\min(.0625\tanh t,.045)$ for $r_0/j^2$ and the looser bound of Section~\ref{sec:adj7_base}. All regular bounds use \texttt{seventh.json} as in Section~\ref{sec:SEVENTH}.
+
+\subsubsection{Keeping the radial gain by source}
+
+For the leading term $\mathfrak M$ of \eqref{eq:179}, normalized as in \eqref{eq:135}, we have
+\begin{equation*}
+\fitmath{\mathfrak M/E\ \ge\ .271X+.314Y+.335Z .}\tag{196}\label{eq:196}
+\end{equation*}
+Use the second part of Section~\ref{sec:NINTH} with mesh width $1/512$. Put $m=rU/h$, $a_t=(1-e^{-2t})^{4h}$. Write $y$ for the adjoint $V(2ht)/(2h)$ from \eqref{eq:170}, with $S(t)=1/(1+t/2.5)$. Define
+\begin{equation*}
+\fitmath{K(t)=16\int_0^t(t-u)m^2(u)\,du
+ =4n^3\int_0^t P_0(2hu)\,du,\qquad
+ N(t)=4n^3(1-\rho)\frac{1-\delta}{1+\delta}W_- a_t y(t).}
+\end{equation*}
+Here $P_0$ is the ground primitive in \eqref{eq:182}. The identities for $\mathscr M_p$ and $\mathscr R_p$ at \eqref{eq:114} give $\mathfrak M\ge\int N\|R_t\|^2 dt$. Indeed the factor on $\mathscr M_p$ is $(1-\rho)n^5/4$, and $d\tau=2h\,dt$. Also $E=\int K\|R_t\|^2dt$. Bound $N$ below through 14 by the left endpoints of the last two increasing factors, the density bound and the upper endpoint for $\delta$ as in Section~\ref{sec:NINTH}. Beyond 14 drop $N$. For $K$ use right endpoints in the primitive. The Volterra propagation including $\mathcal C>2.1$ and $\delta<1$ is in \texttt{seventh\_\allowbreak{}mass.py}.
+
+For the first four sources $p_k$ in \eqref{eq:32} take the integral of $Np_k$ from below, dropping the first cell and using opposite endpoints for numerator and denominator in the hyperbolic formula of \eqref{eq:111}. With $u(j)=\mu_0(j)/j^2$ the denominator is
+\begin{equation*}
+\fitmath{\int Kp_k=4n^5\sum_{\ell\ge0}(\ell+1)
+ [u(n\ell+k)-(n-k)(u(n\ell+n-1)-u(n\ell+n+1))-u(n\ell+2n-k)].}
+\end{equation*}
+This follows by expanding $(1-e^{-2t})^{-2}$. The terms starting at $\ell=L=48$ cost at most $2(1+1/L)/(3(L-1)^3)$ by dropping negative differences and using $\mu_0(j)\le1/(2j^3)$. The four lower quotients exceed $.271,.314,.333,.341$.
+
+For the remaining source $S$ (diagonal and off-diagonal) use $D=n\sinh(2ht)/(4\sinh^2t)$. By \eqref{eq:32}, $S/D$ increases and $S/p_5$ decreases, since each summand has the form of a nonnegative constant times $D\sinh^2(ht)/(\sinh^2(ht)+\zeta)$ for $0\le\zeta\le1$ and $p_5$ is proportional to $D\sinh^2(ht)$. Thus it suffices to bound the integral of $(N-.335K)D$ on every suffix of $[0,3]$ and of $(N-.335K)p_5$ on every prefix of $[3,\infty)$ from below by zero, by superposition of interval indicators. Use the lower and upper sums for each whole cell with the numerator of the source and its denominator bounded independently. Within any cell with a partial endpoint the bound on the difference is a constant times the partial width, so it suffices to test its ends. In the first cell $[0,l]$ use $K\le8t^4/3$, $D\le(1+(hl)^2)/(2t)$ by the hyperbolic series. Beyond $T=14$ use $K\le16n^3 A t$ and $p_5\le e^{-10ht}/(1-e^{-2T})^2$. The smallest quotients of the nonempty sums with these two endpoint allowances exceed .33509 and .33566, proving \eqref{eq:196}.
+
+\subsubsection{Regular enclosures}
+
+Use \eqref{eq:139}–\eqref{eq:140} and \eqref{eq:178} for the first flux norm alone. Their values in \texttt{seventh\_\allowbreak{}data.py} are checked by \texttt{seventh\_\allowbreak{}norm.py}. With the angular frequencies shifted by $i=0,1$, the Hardy argument still bounds the weighted norm by the shifted gradient times $\sqrt{(1-h)^{-2}+64h^2}$, since $W_R\le 1+4h/t$ and we may use angular Poincaré and radial Hardy on the respective summands followed by Cauchy. Likewise the uniqueness test of \eqref{eq:141} holds with
+\begin{equation*}
+\fitmath{15[(n-1)^{-2}+4h^2/(n-1)]<1 .}
+\end{equation*}
+Indeed in $x$ variables bound $\int W_R |u|^2$ by $\|u\|^2+8h^2\|u\|\|u_x\|$ and use the angular gap $n-1$ on the high orders.
+
+For \eqref{eq:173}, \texttt{seventh\_\allowbreak{}norm.py} verifies the loose values $.90,2.25$. Use these in \eqref{eq:185}, checked by \texttt{seventh\_\allowbreak{}dual.py} to cost at most $15.52$. For \eqref{eq:189}, \texttt{seventh\_\allowbreak{}radial.py} gives
+\begin{equation*}
+\fitmath{-.098\le a\le.669,\qquad -.232\le b\le1.745,\qquad
+ -.138\le Gb-a\le1.095,\qquad -.275\le\Delta\le2.989 .}\tag{197}\label{eq:197}
+\end{equation*}
+Use the computation of Section~\ref{sec:EIGHTH} without changing its truncations. For the final $m_b$ use .346 as the replacement for $\sqrt{V_m}$ in \eqref{eq:179}, by \texttt{seventh\_\allowbreak{}mean.py} with the method of Section~\ref{sec:EIGHTH}.
+
+In \eqref{eq:174} and \eqref{eq:184} put $m_*=\sqrt{(1-h)^2-15h^2}$, $\alpha=m_*-h$, $\sigma=h+.5<m_*$. Retain the actual denominators for all pairs through twelve. In the feedback replace the denominator $m_*+h$ by $m_*+\sigma$ and include a factor $e^{-t/2}$ in the pointwise estimate. Indeed $s/(e^s-1)\le e^{-s/2}$, and the comparison for this input is
+\begin{equation*}
+\fitmath{\frac{e^{ht}}{t}G_{m_*}[e^{-\sigma s}](t)
+ =e^{-t/2}\frac{1-e^{-(m_*-\sigma)t}}{t(m_*^2-\sigma^2)}
+ \le e^{-t/2}/(m_*+\sigma).}
+\end{equation*}
+In \eqref{eq:184} use the same change with the indicated larger $m$. Keep the high direct tail factor of \eqref{eq:184} also for the tail above twelve with 19 changed to 13. These bounds give $H_b=1.825$.
+
+\subsubsection{Joint weights and the angular estimate}
+
+Use \eqref{eq:190} with \eqref{eq:197} and all 18 pairs. Put $R_i=\sum_{l=1}^{18}z_{i,l}\cos(l\beta)+[-E_i,E_i]$ in the notation of \eqref{eq:184}, an enclosure for the high part of the real mode in units $h^3 U$. Bound $w_1$ as in Section~\ref{sec:EIGHTH}. For $w_2$ use the positive part of
+\begin{equation*}
+\fitmath{2[q(1+h^3a)R_0-(G+h^3 b)R_1]+h^3(qR_0^2-R_1^2)}
+\end{equation*}
+times the upper bound for $T$ there. This follows by expanding the square and dropping the nonnegative imaginary square from the dipole. Use $2W_0(e^d-1-d)/d^2$ with $d=\log(w/W_0)$ and $W_0$ at its upper endpoint, since the integral defining $T$ increases in both weights. Near $d=0$ use $(2W_0+w)/3$. In $w_3$ use $b_*=GR_1-R_0+[-.138,1.095]$ and the two endpoints for $\bar W$ as in \eqref{eq:190}, sufficient by convexity.
+
+The radial cells and first and last cell rules of Section~\ref{sec:EIGHTH} apply with \eqref{eq:193}, \eqref{eq:195} and \eqref{eq:197}. On interior cells use 64 equal angle intervals in $[0,\pi]$. Evaluate each cosine on the interval and use separate endpoints for the factors in $(1-e^{-t})^2+2e^{-t}(1-\cos\beta)$. The check in \texttt{seventh\_\allowbreak{}bound.py} reconstructs the four columns of \texttt{seventh\_\allowbreak{}weights.txt} by suffix maxima except on the first cell, rounding up to units of $10^{-6}$ and checking the rounding. Multiply the first row by $1.000001t^{-b'}$ with $b'=0,.874,.874,1.748$ in the four columns.
+
+Use \eqref{eq:175} with these weights, replacing the last by a Schur integral below. The signed estimate of Section~\ref{sec:adj7_joint} applies with \eqref{eq:195} and the spacing derived in Section~\ref{sec:frob_seven} from \eqref{eq:194}. Its fourth row gives, for $R_*=2(.847)(14.69)$, a joint loss in \eqref{eq:179} of at most
+\begin{equation*}
+\fitmath{\sqrt2 h^2 R_*[.00583j\gamma+.01285j^2+.10450].}\tag{198}\label{eq:198}
+\end{equation*}
+This replaces $h^3 B_2$ and the $R_*\mathcal A$ contribution together since the six coefficients in that row are bounded by .10450 and the fractions sum to one. The other square in \eqref{eq:179} still uses the weighted norms $W_f,W_g$.
+
+\subsubsection{Nonlinear volume}
+
+Keep the last column $w_3$ for the squared error of \eqref{eq:190} and put
+\begin{equation*}
+\fitmath{\widetilde w_3(t)=\int_0^\infty\frac{\min(t,s)}t\,s r(s)^2 w_3(s)\,ds .}
+\end{equation*}
+The corresponding volume charge in $\ell$ is at most
+\begin{equation*}
+\fitmath{\sqrt2h^4\sqrt{X_3+2Y_3 j\gamma},\qquad
+ (X_1,X_2,X_3,Y_0,Y_1,Y_2,Y_3)=(.624,13.61,578,.302,.185,3.89,164).}\tag{199}\label{eq:199}
+\end{equation*}
+Here $X_3,Y_3$ are for $\widetilde w_3$. In fact Cauchy in angle and the real-part isometry bound the absolute pairing before division by $H_*\sqrt E$ by $\sqrt2 h^6\int m\Gamma r\sqrt{w_3}\|y(t)\|_{\rm ang}dt$, where $y$ is now the ground remainder of \eqref{eq:122}. Use $\|y(t)\|_{\rm ang}\le\int_0^t\|y_s\|_{\rm ang}ds$ and $\|\partial_t y\|\le\sqrt h z$. Squaring the resulting primitive norm gives the kernel $\min(t,s)$ acting on $m\Gamma r\sqrt{w_3}$. For the two factors $m\Gamma/(r\sqrt{w_3})$ use Young's inequality with factors $s/t,t/s$ after taking $r^2w_3$ at both variables outside. This bounds the square by $\int\widetilde w_3\Gamma^2d\mu$. Positivity permits truncation. This proves the charge by \eqref{eq:175}.
+
+For the decreasing function $\widetilde w_3$ take left endpoints. Integrate $s^j w_3(s)$ for $j=1,2$ exactly on each cell, including the first where $2\beta=1.748<2$. Use the upper endpoint for $r^2$ in these integrals. Beyond 12 integrate $s e^{-2hs}$ exactly with the final weight. Apply \eqref{eq:175} as in Section~\ref{sec:CYLINDER} with exponent zero for this transformed column. This is \texttt{seventh\_\allowbreak{}schur\_\allowbreak{}bound.py}.
+
+\subsubsection{Subtraction in the linear residual}
+
+In \eqref{eq:164} split at five. Use the quantities $S,p_i,d'_i$ in \eqref{eq:180} with the improved charges of Section~\ref{sec:EIGHTH}. Thus $p_2=w(3)/L_0(2)$, $p_3$ is the maximum of $w(k+1)/L_0(k)$ on $3\le k\le5$ and $p_6$ is the decreasing-polynomial estimate at five for the diagonal and off-diagonal terms. Write $I_k$ for I evaluated with cutoff $k$ in the proof of \eqref{eq:164}. Put
+\begin{equation*}
+\fitmath{c_2^2=(1-8/36)d'_2+8p_2/36^2,\qquad
+ c_3^2=(1-18/36)d'_3+50p_3/36^2 .}
+\end{equation*}
+For the square of the cost of the entire retained linear volume density of \eqref{eq:164} we may use
+\begin{equation*}
+\fitmath{d'_2 X+d'_3Y+\frac{2p_6}{36} Z+
+ (2L_*S/36+I_5^2)j^2+
+ 2j(I_2 c_2\sqrt X+I_5 c_3\sqrt Y).}\tag{200}\label{eq:200}
+\end{equation*}
+Here $c_3$ is local to this calculation.
+
+To verify this, work on $L^2(dx)$ with the Dirichlet inverse $G_k=(-\partial_x^2+k^2)^{-1}$ in angular order $k$. Denote the positive Fourier coefficients of $H_t,JH^0$ at $k$ by $H_k,U_k$ respectively. Set
+\begin{equation*}
+\fitmath{F_k=\sqrt{2/(h^3E)}\, r^2 D_0 U H_k,\qquad
+ B_k=\sqrt{2/(h^3E)}\, r^2 D_0 U U_k.}
+\end{equation*}
+The squared cost is $\sum_{k\ge1}\langle G_k(F_k-B_k),F_k-B_k\rangle$ by \eqref{eq:132} and real symmetry. Bound the high part by the full squared $L^2$ norm divided by 36 less the low squared $L^2$ norm divided by 36. After \eqref{eq:164} the full term contributes at most $(2p_6 Z+2L_* S j^2+\sum_{k\le5}\|F_k\|^2)/36$, by $p_k(t)\le e^{-2kt/n}$ in \eqref{eq:111}. In the low subtraction this last sum cancels.
+
+We have $\sum_{l\le k}\|B_l/l\|^2\le I_k^2j^2$ as in \eqref{eq:164}. The diagonal cost from low $B_k$ is thus at most $I_5^2j^2$. For the mixed pairing use Cauchy with $B_k/k$ and
+\begin{equation*}
+\fitmath{\|k(G_k-1/36)F_k\|^2
+ \le(1-2k^2/36)\langle G_kF_k,F_k\rangle+k^2\|F_k\|^2/36^2,}
+\end{equation*}
+since $k^2G_k\le1$. The right side summed within a low group is bounded by the corresponding $c_i^2$ times its fraction. Indeed the estimates on $\langle G_kF_k,F_k\rangle$ are those of \eqref{eq:132}, and $\|F_k\|^2$ costs at most $2p_i$ times the individual fraction. For $k=3,4,5$ increase the first coefficient to $1-18/36$ before applying upper estimates. Now $H_1=0$ and the unmixed low $F_k$ cost uses \eqref{eq:132} once more. This proves \eqref{eq:200}.
+
+\subsubsection{The ground projection}
+
+Use the same denominator $.104$ for the projection on $U$, since $\langle\mathcal B U,U\rangle=A+d^2-qM>.1044$. Put $S=\mathcal T-\mathcal T_0$ locally, and let $a=\langle v,y\rangle$, $b=g+qHy$. Pair the actual ground equation with $v$ as in Section~\ref{sec:LOG}. Since $\langle Hy,U\rangle=\rho a$ and $UHy=vy$ we have
+\begin{equation*}
+\fitmath{\begin{aligned}
+ a&=\frac{\langle S v,f\rangle+\langle S v,y\rangle}{M-B}-\langle v,f\rangle,\\
+ \langle\mathcal B b,U\rangle
+ &=(A-qM)\langle g,U\rangle-q(B-qM\rho)\langle v,f\rangle\\
+ &\quad+\langle S g,U\rangle+\eta\langle S v,f\rangle+(q+\eta)\langle S v,y\rangle,\qquad
+ \eta=\frac{q(B-qM\rho)}{M-B}<.157 .
+ \end{aligned}}\tag{201}\label{eq:201}
+\end{equation*}
+The pointwise products in this calculation use real $U$ and $y$. The code \texttt{seventh\_\allowbreak{}project.py} also gives $q+\eta<.553$ and $d_R^2<1.36 h^5$ by summing the first regular binomial squares times $\mu_0(nl)$, with tail bounded in units $h^5$ from $l=100$ by $2e^{4h}99^{4h-4}/(4-4h)$.
+
+Let $c^2=Z(1+\sqrt{E_b/221}+\sqrt{E_b/A_*})/(2A_*)$ as after \eqref{eq:191}, since $n^5L_0(2)>221$ and $E_b=.623$. Thus $|C'(0)|\le c\sqrt E\sinh(ht)/(h\sinh t)$. In units of $H_*\sqrt E$,
+\begin{equation*}
+\fitmath{|\langle v,f\rangle|\le .069c,\qquad |\langle g,U\rangle|\le .095c .}
+\end{equation*}
+Indeed a regular angular factor transported by $C$ contributes to the complex first harmonic only from order one, since $C(0)=0$. For the unit trial in sector $i=0,1$, use the polynomial $T$ in original order $i-n$ and the disk profile $D$ of the opposite sector with reciprocal $A_{1-i}$. The exact regular coefficient is nonnegative by \eqref{eq:112}. After division by $c$ the bound on the pairing uses
+\begin{equation*}
+\fitmath{\frac1{A_{1-i}H_*}\int_0^\infty r^{n+1}\frac{1-r^2}{1-r^{2n}} DT\,dt .}
+\end{equation*}
+This follows from the disk equation and the displayed bound on $|C'(0)|$. The regular trial replacement error is at most $\sqrt{6.5}\varepsilon_i/[(1-ih)A_{1-i}]$ by \eqref{eq:143} and angular Poincaré on this order, since $D\le\sqrt2 ht$. Use the disk series of \eqref{eq:139}, charging $10^{-22}$ by the same truncation estimate and the unit trial norm. For the polynomial $(1-r^2)DT=\sum_l b_l r^l$, summation of the geometric series gives $-\tfrac12\sum_l b_l\psi((l+n+1)/(2n))$ before the leading factor, with $\psi$ the digamma function. Indeed, take the geometric sum through index $N-1$. With $r=e^{-t/n}$ each term integrates to $n/(l+n+1+2nj)$ for $0\le j<N$. Subtract $1/(2(j+1))$ inside the sum, since $\sum b_l=0$. The resulting series converges absolutely and gives the stated formula by $\psi(x)=-\gamma+\sum_{j\ge0}((j+1)^{-1}-(j+x)^{-1})$ for $x>0$, with Euler constant $\gamma$ \href{https://dlmf.nist.gov/5.7.E6}{(DLMF 5.7.6)}. In passing to the integral limit the numerator vanishes at $r=1$ and cancels the denominator there, while $r^{n+1}$ gives exponential decay at infinity. This is the calculation in \texttt{seventh\_\allowbreak{}project.py}. It bounds the sum of the first two terms in the second line of \eqref{eq:201} in modulus by $.012c$ in the same units.
+
+Use the estimates of \eqref{eq:165} separately on $\langle S v,f\rangle$ and $\langle S g,U\rangle$. With $K^2=\gamma^2+B_1$, put
+\begin{equation*}
+\fitmath{Z_*=(1.167+1.508)K+1.36c,\qquad Y_*=K+1.167c.}
+\end{equation*}
+In the same units the costs are
+\begin{equation*}
+\fitmath{s_i=[1+(c_i+\lambda_i H_b)h^3]H_*Z_*+2L_i h^{9/2}Y_*,}
+\end{equation*}
+respectively, with $c_i=.669,1.745$, $\lambda_i=6,14.69$ upper bounds and $L_i$ the corresponding unweighted norm bounds from \eqref{eq:165}, here $6(.816),14.69(.888)$. This uses a single regular factor in either pairing. For $|p|^2$ use the two different derivative distances for the difference and $d_R^2$ for the transported product. For the two linear factors use $d_R$ for the transported part. With $D=1.508$ we can therefore take in the notation of \eqref{eq:181}
+\begin{equation*}
+\fitmath{A_0=.069c+s_0/.104,\quad A_1=.43 D H_*/.104,\qquad
+ P'_0=.012c+s_1+.157s_0,\quad P'_1=.553(.43)D H_*.}
+\end{equation*}
+All other projection estimates, including the cutoff .25 for $\omega$, are those of Section~\ref{sec:EIGHTH} and \eqref{eq:181}. We only use $j=1$ for global prerequisites such as $m_D,z_*,g_0,g_1$.
+
+\subsubsection{Comparison and replay}
+
+Use \eqref{eq:179} with \eqref{eq:196} and the joint loss \eqref{eq:198}. The first loss as in Section~\ref{sec:EIGHTH} is $h^3[.275+2.989(m_b-1)]+8h^5m_b$. Use the square root of \eqref{eq:200} plus \eqref{eq:199} and $j\sqrt{J_*}h(.079+15.52h^2)$ for $\ell$. In \eqref{eq:181} use \eqref{eq:201}'s charges. The interval test gives
+\begin{equation*}
+\fitmath{d_*>.0315,\qquad
+ 0\ge\mathcal P-p_*-(\bar q\ell+b_*)^2/d_*>.0285 .}\tag{202}\label{eq:202}
+\end{equation*}
+For this last step \texttt{seventh\_\allowbreak{}core.py} covers the closed fraction triangle by cells of side $1/160$ using upper endpoints of each of the three fractions separately and writing \eqref{eq:196} as $.335-.064X-.021Y$.
+
+Thus no nonregular heptagon satisfies \eqref{eq:3}.

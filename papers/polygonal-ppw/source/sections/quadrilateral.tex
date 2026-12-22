@@ -1,0 +1,111 @@
+\subsection{The four-sided signed test}\label{sec:QUADRILATERAL}
+
+Use the Schur argument and expansion of \eqref{eq:148}--\eqref{eq:149}, replacing the pentagon constants as specified below. Take $n=4,\ H_*=1/32,\ q=2/5,\ Q=qM$ and $g=(q-\rho)A/H_*^2$. Assume $L\le Q$ and at least one exterior turn nonpositive. Then \eqref{eq:150} applies. Write
+\begin{equation*}
+\fitmath{X=D^2,\quad Z=\|w\|/H_*,\quad S_0=s/H_*^2,\quad
+ Y=X+S_0=(M-A)/H_*^2<16,\qquad d_0=A+H_*^2 X-Q>0 .}
+\end{equation*}
+Here $d_0$ is the exact pivot, $M=A+H_*^2Y$. The gap estimate gives $d_0 Z^2\le S_0\le MZ^2$.
+
+\subsubsection{A sharper trace bound}
+
+In the mixed term of \eqref{eq:149} one may replace $1.20$ by $.80$, independently of the count. It suffices to show
+\begin{equation*}
+\fitmath{\left|\int D_0 U |p|^2w\,dA\right|\le .40d^2\|w\| .}\tag{152}\label{eq:152}
+\end{equation*}
+Let $P(y)=(1-y)^2(1-.34y)$ and let $B_{km}$ be the squared dual norm of $P(r^2)U r^{2k}e^{im\theta}$ divided by $c_k^2$. On the radial subspace orthogonal to $U$ the squared dual norm of $D_0U r^{2k}$ divided by $c_k^2$ is at most $B_{k0}-(1-\mu_k/c_k)^2$. This uses the positive half-line kernel for the full space and subtracts the exact component along $U$ before applying \eqref{eq:121} to the full norm.
+
+For $m\ge1$, the squared dual norm of $D_0U r^{2k+m}e^{im\theta}$ divided by $c_k c_{k+m}$ is at most $\sqrt{B_{k1}B_{k+m,1}}$. Replace $D_0$ by $P$ and the Green kernel by its value in order one, then use Cauchy in the two radial variables. With $u_k=\sqrt{c_k}|p_k|$, a second Cauchy inequality bounds the squared norm in order $m$ of the actual source by
+\begin{equation*}
+\fitmath{\left(\sum_{k\ge2} B_{k1}\sum_{j\ge3} B_{j1}\right)^{1/2}
+ \sum_{k\ge2} u_k^2 u_{k+m}^2.}
+\end{equation*}
+At zero the corresponding first factor is $\sum_{k\ge2}(B_{k0}-(1-\mu_k/c_k)^2)$ and the second is $\sum u_k^4$. Both first factors are below $.16$. Add the squares over all orders, including negative orders, to obtain \eqref{eq:152}. This proof works first for finite $p$ and then by truncation against compactly supported tests and density, with orthogonality imposed by subtracting the $U$ component, which converges by the disk moments.
+
+The code \texttt{quadrilateral\_\allowbreak{}check.py} computes $B_{km}$ for $m=0,1$, $2\le k\le127$ by the formula in Section~\ref{sec:RADIUS} with radial exponent $2k$ and Green order $m$. Use the polynomial of Section~\ref{sec:SIX} in the source. The error bound $10^{-30}$ on the numerator is as there. Above this range $B_{km}\le62/(k+1)^3$. Indeed the evaluation norm $\sqrt x$ for $x=-\log r$, the bound $P U\le4\sqrt2 x^3$ and $c_k\ge.74/[2(k+1)^3]$ give the constant $[\Gamma(9/2)/(2\cdot.74)]^2<62$ by integrating $x^{7/2}e^{-2(k+1)x}$. The two computed first factors including the tails are below .090 and .158.
+
+\subsubsection{A projection estimate using slack in the gap}
+
+Use $a_0,a$ as in \eqref{eq:148}, and write $|a_0|\le H_*^2 A_0$ for a bound specified below. Put
+\begin{equation*}
+\fitmath{t^2=S_0/d_0-Z^2,\qquad t\ge0,\qquad
+ d_0=\frac{(1-q)(A+H_*^2X)}{1+qH_*^2(Z^2+t^2)},\qquad S_0=d_0(Z^2+t^2).}
+\end{equation*}
+With $I_1=H_*^{-2}\int V^2|p|^2$, define
+\begin{equation*}
+\fitmath{\Delta=g+qY-I_1+H_*^2A_0^2/d_0 .}
+\end{equation*}
+Then $\Delta\ge0$ and
+\begin{equation*}
+\fitmath{|a|/H_*^2\le J=\min\left\{\frac{A_0+.42\sqrt X Z}{M-B},
+       \frac{A_0}{d_0}+t\sqrt{\frac{\Delta}{(1-q)M}}\right\}.}\tag{153}\label{eq:153}
+\end{equation*}
+The first part is \eqref{eq:148}'s mixed estimate with $\sqrt{M-d_0}+1/\sqrt{80}<.42$. For the second part let $\mathcal P$ project onto $U^\perp$ and $u=\mathcal P T U$. The Schur complement
+\begin{equation*}
+\fitmath{\mathcal C=\mathcal P(Q-T)\mathcal P+u\otimes u/d_0}
+\end{equation*}
+is positive semidefinite on this subspace by the same index test as before. Here $u\otimes u$ maps $f$ to $\langle f,u\rangle u$. In particular $\langle\mathcal C v,v\rangle\le H_*^2\Delta$. The ground equation gives
+$\mathcal C w=(M-Q)(u/d_0-w)$, hence $\langle\mathcal C w,w\rangle=(M-Q)H_*^2 t^2$. Applying Cauchy to $v$ and $w$ yields \eqref{eq:153}.
+
+For $x=|p_2|$ use
+\begin{equation*}
+\fitmath{x\le b_*=\min\left\{\sqrt{X/C_2},\frac{H_*^2}{.0227}
+       [g+qY+2H_*^2X^2/d_0]\right\},
+ \quad I_1\ge l_3 X-(l_3-l_2) C_2 b_*^2,\quad l_j=\mu_j/c_j .}
+\end{equation*}
+Use the real dipole test as at \eqref{eq:148} and monotonicity of the radial multiplier. We have $b_*<1$ throughout the boxes kept in the computation.
+
+\subsubsection{The moments at three and six}
+
+Now there are at most three positive atoms. Centering gives $m_1=0$. Rotate so $m_3=1.5p_3$ is real nonnegative. The moment matrix on indices 0 through 3 has inner block the identity on 1,2, and outer diagonal entries 1 and off-diagonal $m_3$. The cross block is an anti-diagonal matrix of entries of modulus $x$. Its Schur complement has diagonal $1-x^2$ and cannot be positive definite. Hence $p_3\ge(2/3)(1-x^2)_+$. With $C_k=c_k/H_*^2$ as before, the checks give $C_2>C_3$ and $4C_3/9>2.9$. Consequently
+\begin{equation*}
+\fitmath{X\ge C_2x^2+(4/9)C_3(1-x^2)_+^2\ge 4C_3/9>2.9.}
+\end{equation*}
+This lower bound holds before any subdivision. The right side of the first inequality is increasing in $x^2$ on $[0,\infty)$.
+
+Let $d_k=\sqrt{C_k}|p_k|$ and let $E=\sum_{3\nmid k}d_k^2$. In $a_0$ only pairs of adjacent orders occur, so $|a_0|/H_*^2\le\sum d_kd_{k+1}$. Cauchy on each of the three residue classes modulo three gives the upper bound $\sqrt{2(X-E)E}+E/2$. This expression increases up to $E=2X/3$, where it is $X$. Thus one may use
+\begin{equation*}
+\fitmath{T_*=\max\{(4/9)C_3(1-b_*^2)^2,X/3\},\qquad
+ A_0=\sqrt{2T_*(X-T_*)}+(X-T_*)/2.}
+\end{equation*}
+Indeed $X-E\ge C_3 p_3^2$. In the code take $A_0=X$ when the lower estimate on $T_*$ is at most $X/3$, including roundoff.
+
+On indices $1,2,3$ the moment matrix is positive definite because $x<1$. Adjoining indices 0,6, the Schur complement on these last two is negative semidefinite by the positive index bound. Use the vector $(1,-1)$ so the third inner component vanishes by reality of $m_3$. This gives
+\begin{equation*}
+\fitmath{2(1-\Re m_6)\le\frac{|m_5|^2}{1-x^2}+|m_2-\bar m_4|^2 .}
+\end{equation*}
+In addition to the moments at \eqref{eq:149}, $m_5=(5/2)(p_5-p_2p_3)$ and $m_6=3p_6-3p_2p_4-1.5p_3^2+p_2^3$ by the logarithm series.
+
+For one of the pairs $(c,r)$ below let $R_k$ be the rates defined before \eqref{eq:149}, $L_k=C_k R_k$, and write $\mathcal L=\sum L_k|p_k|^2$. We always have $\mathcal L\ge R_3 X-(R_3-R_2)C_2 b_*^2$ since $R_k>R_3>R_2$ for $k\ge4$. When $b_*\le u=.14$ and $X\le v_*^2 C_3$ for $v_*=.81$, let $d=|p_4|,\ e=|p_5|$ in this paragraph. Then
+\begin{equation*}
+\fitmath{3\Re p_6\ge 5/3-(4/3+u)x^2-3xd
+ -\frac{3.125(e+xv_*)^2}{1-u^2}-\frac12((1+u)x+2d)^2 .}
+\end{equation*}
+Use $p_3\le v_*$ and $p_3^2\ge4(1-2x^2)/9$. Bound $|p_6|^2$ by its affine lower support at $5/9$. With $m=4L_3/9,\ w=10L_6/27,\ f=3.125w/(1-u^2)$, completing both squares in $d$ and $e$ gives
+\begin{equation*}
+\fitmath{\mathcal L\ge m+25L_6/81+\min(0,h_2)b_*^2 ,}
+\end{equation*}
+
+\begin{equation*}
+\fitmath{h_2=L_2-2m-w[4/3+u+(1+u)^2/2]-
+ \frac{(3+2(1+u))^2w^2}{4(L_4-2w)}
+ -\frac{f v_*^2 L_5}{L_5-f}.}
+\end{equation*}
+Both denominators are positive by the coefficient checks. In particular contributions of order four and five pay for the possible loss in order six.
+
+\subsubsection{Finite enclosure}
+
+Use the larger applicable lower bound for $\mathcal L$. As in \eqref{eq:149}, \eqref{eq:152}, \eqref{eq:153}, competitiveness requires
+\begin{equation*}
+\fitmath{\begin{aligned}
+ 0\ge{}& \mathcal L+[(2c-qN)d_0-c^2(B+.607/26)-r]Z^2
+ +(2c-qN)d_0 t^2 \\
+ &-.607c^2(.06)H_*^2J^2-.80cH_* XZ-(qN-\rho)X-gN\\
+ &-\frac{H_*^2}{d_0}[(1-c)A_0+cM(1-q\rho)J]^2 . 
+\end{aligned}}\tag{154}\label{eq:154}
+\end{equation*}
+Here $N=1+.59cH_* Z+1.64c^2 H_*^2 Z^2$ and $Q-B=H_*^2(g+qY)$. Unlike \eqref{eq:149}, the last equation uses $q$ on all of $Y$, so the charge on $X$ is $qN-\rho$.
+
+Run \texttt{quadrilateral\_\allowbreak{}check.py} without arguments in the single-thread environment in the computation protocol. The 164-bit Arb checks use $(c,r)=(.4,.013),(.45,.017),(.5,.012),(.38,.009)$, in that order, with the same tail test above index 127 as in Section~\ref{sec:PENTAGON}. The initial box is $[2.875,16]\times[0,13]^2$ in $X,Z,t$, using $d_0\ge(1-q)A-16qH_*^2$ and $S_0<16$. The code uses separate endpoints in $d_0,S_0$, the latter increasing with $X,Z^2+t^2$. Discard when $Y>16$ or $S_0>MZ^2$, when the angular anchor exceeds $X$, or when $\Delta<0$ throughout the box. For $A_0$ use the upper endpoint of $X$ and lower endpoint of $T_*$, using the maximum $X$ if that endpoint falls below a third of the upper value of $X$. Otherwise use the upper endpoint on each cost in \eqref{eq:154}, a lower endpoint on each positive term and the minimum endpoint product for the signed $Z^2$ term. Require the lower bound to exceed .001 for one test. If undecided, bisect a widest interval with the lengths of the last two divided by two. All boxes pass by depth 20.
+
+\textbf{Conclusion on the turns.} Any simple bounded planar polygon with at least four sides that satisfies \eqref{eq:3} is strictly convex. This includes polygons presented with extra straight vertices, which fail \eqref{eq:3} by the same argument.

@@ -1,0 +1,801 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Failure of intermediate-time recovery for rounded expanding circle maps},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\title{Failure of intermediate-time recovery for rounded expanding circle maps}
+\author{Kaiwen Jin\\[-2pt]\small\texttt{yui.ui.siki@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an expanding circle map, how long does a uniform grid of initial
+conditions reproduce the physical measure when every step is rounded
+to the nearest grid point? In each degree $d\ge2$ we find a nonempty
+$C^2$ open set on which recovery fails for a residual set of maps
+already at time $\lceil(\log N)^2\rceil$ on infinitely many grids
+of size $N$. The same discrepancy persists at every later time on
+those grids. We construct small perturbations for which a positive
+fraction of the grid can reach a collection of short periodic orbits.
+A second moment estimate counts paths in the same perturbed map,
+and choosing edges that decrease distance to the orbits realizes the
+capture by deterministic rounding.
+\end{abstract}
+
+\section{Introduction}
+
+An expanding map rapidly separates nearby initial conditions. A small
+rounding error can therefore destroy the accuracy of a single orbit
+while leaving the distribution of an ensemble apparently unchanged.
+We study the ensemble obtained by starting once at every point of a
+uniform grid and rounding after each iteration.
+
+Fix $d\ge2$. Let $\mathcal E_d$ consist of the degree $d$ maps of
+$\mathbb T=\mathbb R/\mathbb Z$ with two continuous derivatives and
+$f'>1$, with the usual $C^2$ topology. Write $\mu_f$ for the unique
+absolutely continuous invariant probability of $f$, its physical
+measure. For $N\ge1$ set
+\[
+ E_N=\{i/N:0\le i<N\},\qquad
+ \lambda_N=N^{-1}\sum_{x\in E_N}\delta_x,\qquad
+ f_N=P_N\circ f|_{E_N},
+\]
+where $P_N$ chooses a nearest grid point with any fixed convention
+at ties. Denote the distribution at time $m$ by
+$\nu_{N,m}^f=(f_N^m)_*\lambda_N$.
+
+Lanford \cite[Sec.~3]{Lanford} discussed time averages over a number of
+steps large compared with $\log N$ and small compared with $\sqrt N$.
+The first scale allows rounding errors to become macroscopic. The
+second is suggested by the time to a first repetition in a random
+mapping model. Guih\'eneuf \cite[Conjecture~12.13]{Gui} records a
+single-iterate conjecture in this regime. In the formulation of
+\cite{AIM}, does there exist a residual subset of $\mathcal E_d$
+on which
+\begin{equation}\label{eq:question}
+   \nu_{N,m(N)}^f\ \stackrel{*}{\rightharpoonup}\ \mu_f
+   \quad\text{for every sequence with}\quad
+   \frac{\log N}{m(N)}\longrightarrow0,\quad
+   \frac{m(N)}{\sqrt N}\longrightarrow0\ ?
+\end{equation}
+Residual means containing a countable intersection of open dense
+sets. The convergence tests all continuous functions on the circle.
+
+For the map $x\mapsto 2x$ and $N=2^j$, all grid points reach zero
+after $j$ steps. Such an example leaves the residual question open.
+For general expanding maps the short-time estimate of Guih\'eneuf
+\cite[Theorem~12.15]{Gui} gives convergence when $m$ tends to infinity
+and $\log N>c_0(f)m$. For generic maps Guih\'eneuf and Monge
+\cite[Theorem~A and Corollaries~1.1--1.2]{GM1} determine precise
+asymptotics in Cram\'er distance at fixed times. Their mesh thresholds
+can depend on the iteration time. Their subsequent simulations
+\cite[Sec.~4]{GM2} address the effect of orbit mergers at intermediate
+times. We show that the prescribed observation time
+$\lceil(\log N)^2\rceil$ can already give a different distribution
+on a subsequence of grids.
+
+\begin{theorem}\label{thm:main}
+For every $d\ge2$ there exist a nonempty open set
+$\mathcal U\subset\mathcal E_d$, a continuous function
+$\varphi:\mathbb T\to[0,1]$, a number $\delta>0$ and a residual
+subset $\mathcal R$ of $\mathcal U$ such that for every $f\in\mathcal R$
+\[
+   \int\varphi\,d\mu_f<\delta/2,\qquad
+   \inf_{m\ge\lceil(\log N)^2\rceil}
+       \int\varphi\,d\nu_{N,m}^f\ge\delta
+       \quad\text{for infinitely many }N .
+\]
+The indicated grids have no rounding ties.
+\end{theorem}
+
+In particular the answer to \eqref{eq:question} is negative. The
+choice $m(N)=\lceil(\log N)^2\rceil$ for $N\ge2$ satisfies both limits, and
+any residual subset of $\mathcal E_d$ must meet $\mathcal R$ by
+the Baire category theorem, applied in the open set $\mathcal U$.
+The result concerns a subsequence of meshes and gives no lower bound
+on its density. It also implies a negative answer in the ordinary $C^2$ topology to
+\cite[Question~14]{GM2}. Indeed, for fixed $N$ the Cesàro limit of
+$\nu_{N,m}^f$ as $m$ increases exists by eventual periodicity and
+retains the same lower bound on the indicated grids.
+
+\medskip
+The difficulty in constructing a counterexample is to direct a fixed
+fraction of the initial ensemble by arbitrarily small $C^2$ changes.
+Moving one value by a mesh width with a bump supported on one mesh
+interval would cost order $N$ in the second derivative. Instead we
+make a short part of the map affine with rational slope. For suitable
+grids a whole residue class there lands at ties, which arbitrarily
+small changes can resolve separately. If many sites have some path
+through these choices to a prescribed family of periodic orbits,
+choosing a shortest path at each site makes all of them reach the
+family under a single map.
+
+To show there are enough paths, we also translate the map by random
+integer multiples of the mesh width on much longer intervals, smoothing
+the transitions. Two paths then share translations whenever they use
+the same intervals. Expansion confines nearby encounters to consecutive
+visits, during which the rounded map is locally injective. Long stretches
+of agreement force many coincident choices at ties. Together these
+facts let us bound a second moment uniformly even as the affine
+interval shrinks.
+
+Section~\ref{sec:graph} gives the perturbations and the finite graph.
+Sections~\ref{sec:one} and~\ref{sec:two} estimate the probabilities
+for one and two paths. Section~\ref{sec:baire} places the periodic
+orbits and proves the theorem. We use circle distance, normalized
+length, closed metric balls $B(x,s)$ and natural logarithms unless
+a base is shown.
+
+\section{A finite reachability problem}\label{sec:graph}
+
+We first describe the maps we can arrange on one fine grid. Throughout the proof let
+\[
+   \lambda=d-\tfrac18,\qquad D=d+\tfrac18 .
+\]
+In particular $\lambda>3/2$ and $D<\lambda^2$. Take a small open ball
+$\mathcal V$ about the circle map with lift
+\[
+   x\longmapsto dx+\frac{\sin(2\pi x)}{32\pi}.
+\]
+Every $f\in\mathcal V$ satisfies $\lambda<f'<D$ and a common bound on
+$\|f''\|_\infty$. Fix a short interval $J$ about zero in a local lift.
+By taking $J$ small and then shrinking $\mathcal V$, we can arrange that
+$f''$ has opposite signs at its endpoints and $f'>2$ on neighborhoods
+of both $\bar J$ and $f(\bar J)$, for every $f\in\mathcal V$.
+The latter condition will make even a one-site separation grow after a
+choice between two nearest points.
+
+\subsection{Choices at grid points}
+
+Every nonempty open subset of $\mathcal V$ contains a map $f$ whose lift
+on a nonempty open interval $I\Subset J$ is
+\begin{equation}\label{eq:affine}
+        f(x)=\frac pq x+\frac{u}{2^v},
+       \qquad (p,q)=1,\quad q>0,\quad u\text{ odd},\quad v\ge1 .
+\end{equation}
+Indeed, take a point $z$ inside $J$ where the second derivative vanishes.
+On $|x-z|<h$ replace the map by its tangent line, using a smooth cutoff
+supported in $|x-z|<2h$. The differences from the tangent line in
+orders $0,1,2$ are $o(h^2),o(h),o(1)$ there, respectively. The change
+therefore tends to zero in $C^2$. At fixed small $h$ approximate the
+two coefficients as in \eqref{eq:affine} with the same cutoff.
+
+Fix such an $f$. Take $N$ through the odd multiples of $2^{v-1}$.
+At every point in
+\[
+ A=\{i/N\in I:\ i\equiv 0\pmod q\}
+\]
+the value $Nf(i/N)$ is a half-integer. Here $i$ is read in the chosen
+lift of $I$. At points of $A$ allow both nearest grid values, and
+elsewhere take a single nearest value, choosing the lower one in case
+of equality. Denote these options by $F_0(x),F_1(x)$, identical off
+$A$. Adding an integer number of mesh units preserves these choices.
+
+Our targets will be grid approximations of a union $\mathcal P$ of
+periodic orbits of $f$. The set may vary with $N$. For now suppose
+that for some fixed $\beta_0$ it has size $M$ and separation satisfying
+\begin{equation}\label{eq:targets}
+  (\log N)^{10}\le M\le(\log N)^{\beta_0},\qquad
+  \min_{s\ne s'\in\mathcal P}\dist(s,s')\ge(\log N)^{-\beta_0}.
+\end{equation}
+Write $\hat s$ for a nearest grid point to $s$, and $S$ for the set of
+these $M$ points. On $S$ prescribe the permutation
+$\hat s\mapsto\widehat{f(s)}$. We call $S$ the target set.
+
+For the perturbation away from $S$, take
+\begin{equation}\label{eq:scales}
+ H=1/\lceil N^{1/4}\rceil,\qquad w=N^{-1/3},\qquad
+ L=\lfloor N^{1/8}\rfloor,\qquad R=N^{-1/8}.
+\end{equation}
+Partition the circle into intervals of length $H$ with a common
+offset. In each cell $C$ choose an integer $U_C\in[-L,L]$. Admit a
+grid point $x$ as a departure point if its distance to the cell
+boundaries exceeds $w$ and its distance to $\mathcal P$ exceeds $R$.
+From such a point in $C$ draw the edges to
+\begin{equation}\label{eq:edges}
+                F_i(x)+U_C/N\pmod1,\qquad i=0,1.
+\end{equation}
+Elsewhere keep only the prescribed permutation on $S$, leaving all
+remaining sites without outgoing edges. For a path to count it suffices
+to reach $S$. Its continuation then stays there.
+
+\begin{proposition}\label{prop:reach}
+There is a constant $\delta>0$ depending only on the bounds in
+$\mathcal V$ with the following property. Fix $f\in\mathcal V$
+satisfying \eqref{eq:affine} on $I$ and fix $\beta_0>0$.
+For every sufficiently large odd multiple $N$ of $2^{v-1}$ and every
+union $\mathcal P$ of full periodic orbits of $f$ satisfying
+\eqref{eq:targets}, some offset and some choices of the integers
+$U_C$ allow at least $\delta N$ sites to reach $S$ in at most
+$T=\lceil(\log N)^2\rceil$ steps.
+\end{proposition}
+
+The threshold for $N$ may depend on $I$ and $q$. The lower bound
+$\delta$ is independent of both. This distinction matters because the
+affine interval may shrink each time we pass to a smaller open set.
+
+\subsection{Realizing paths with a single map}\label{sec:realization}
+
+For a fixed graph, give each site that can reach $S$ its shortest
+distance to $S$ in the graph. At every site of finite positive distance
+choose an edge decreasing the distance by one. This realizes all the
+bounds on arrival time simultaneously, including for paths that merge.
+On $S$ retain the prescribed edges.
+
+We can realize these choices by a strict nearest-point discretization of
+a map $g$ arbitrarily close to $f$ in $C^2$ as $N$ grows, uniformly in
+the choices. First add $U_C/N$ on each cell except within $w$ of its
+boundary, cutting the addition off smoothly to zero there. This costs
+$O(L/(Nw^2))=o(1)$ in $C^2$. At each $\hat s$ correct the value to
+$\widehat{f(s)}$ exactly, using a smooth bump of radius $H$. The
+required displacement is $O((L+D)/N)$. The supports are disjoint by
+\eqref{eq:targets}, miss all admitted departure points, and the cost
+is $O((L+D)/(NH^2))=o(1)$. Finally, at each remaining tie use a bump of
+radius $1/(4N)$ and height $\pm N^{-3}$ to select the chosen side, or
+either side if no edge was specified. These bumps together cost
+$O(N^{-1})$ in $C^2$. They leave all other grid values unchanged.
+All roundings are now strict, so the entire discrete map persists in an
+open neighborhood of $g$.
+
+\subsection{A random choice of the graph}
+
+Take the offset uniform modulo $H$ and the $U_C$ independent and
+uniform on the integers in $[-L,L]$, independently of the offset.
+Call this information the environment. Starting at a uniform grid
+point, use an independent fair bit at each step in \eqref{eq:edges}.
+We will count only paths that first hit $S$ at step $T$ and satisfy
+additional restrictions. Given the environment and the initial point,
+let $Z$ be the probability over the bits of such a path. Then
+\begin{equation}\label{eq:CS}
+   \Pr(Z>0)\ \ge\ \frac{(\mathbb E Z)^2}{\mathbb E Z^2}.
+\end{equation}
+A positive value of $Z$ ensures reachability in the graph. Write
+$\pi=M/N$. We will prove
+\begin{equation}\label{eq:moments}
+       \mathbb E Z\ge c\pi,\qquad
+       \mathbb E Z^2\le C\pi\,\mathbb E Z .
+\end{equation}
+Here and below, unless otherwise stated, $c,C$ denote positive
+constants depending only on the uniform bounds in $\mathcal V$.
+All estimates hold for sufficiently large $N$ with $f,I,q,\beta_0$ fixed.
+Averaging the fraction of reachable sites over the environment then
+proves Proposition~\ref{prop:reach}.
+
+\section{Counting arrivals}\label{sec:one}
+
+\subsection{Independent translations}
+
+Consider first the chain on $E_N$ that uses a new independent uniform
+integer in $[-L,L]$ at each step, with the same two rounding options and
+fair bits, without restrictions on departures. Denote by $P$ its
+forward operator on densities with respect to $\lambda_N$. Thus a point
+mass has density $N$ at its site. Every path of this chain, or of the
+graph before arrival, has one-step error at most
+\[
+                     e=(L+1)/N
+\]
+relative to $f$. We will also use the following bounds for the
+distribution of the chain.
+
+\begin{lemma}\label{lem:fresh}
+For $0\le n\le T$ we have $c\le P^n1\le C$. For any arc $V$,
+\begin{equation}\label{eq:spread}
+        \|P^n\mathbf1_V\|_\infty\le C(|V|+N^{-1}+\lambda^{-n}).
+\end{equation}
+In particular for $n\ge\lceil\log N/\log\lambda\rceil$ up to $T$, the
+density from any probability distribution is bounded by $C$.
+The invariant probability $\mu_f$ has density between $c$ and $C$
+with respect to length, also for maps in $\mathcal V$ without
+\eqref{eq:affine}.
+\end{lemma}
+
+\begin{proof}
+For a composition $G$ of $n$ maps $x\mapsto f(x)+a_j$ with arbitrary
+translations, cut the range circle at one point. On each full inverse
+branch the ratio of any two values of $G'$ at the corresponding
+preimages is bounded by
+\[
+  \exp\left(\|(\log f')'\|_\infty\sum_{k=1}^\infty\lambda^{-k}\right).
+\]
+Indeed the backward images of the cut interval have lengths at most
+$\lambda^{-k}$ after $k$ steps. Each inverse derivative is therefore
+comparable to the length of its branch interval. The branch intervals
+partition the circle up to endpoints, each of length at most
+$\lambda^{-n}$. The pushforward of length has density between $c$ and
+$C$, and the pushforward of length restricted to an arc $V$ has
+density at most $C(|V|+2\lambda^{-n})$, including the two possible
+boundary intervals. For $a_j=0$ the same two-sided bounds on
+pushforwards of length hold for every Cesàro limit. Such a limit is
+invariant and absolutely continuous, hence equals $\mu_f$.
+
+To transfer the bounds to the grid, spread each site's mass uniformly
+over its centered mesh interval. Let $E$ denote this embedding of
+densities. On the circle let $\mathcal L$ push densities forward by
+$f$, and let $K_b$ convolve with the uniform probability on
+$[-b/N,b/N]$. Fix an integer $a>D+3$. For nonnegative grid densities
+$h$ we have, almost everywhere,
+\begin{equation}\label{eq:sandwich}
+ \frac{2(L-a)}{2L+1}K_{L-a}\mathcal L Eh
+ \ \le\ EPh\ \le\
+ \frac{2(L+a)}{2L+1}K_{L+a}\mathcal L Eh .
+\end{equation}
+For a unit mass at $x$, each possible rounding gives after translation
+and spreading a constant density $N/(2L+1)$ on an interval of radius
+$(L+1/2)/N$ centered at that rounding. For $z$ in the input mesh
+interval, the center differs from $f(z)$ by at most $(D+1)/(2N)$.
+Thus the box of radius $(L-a)/N$ about $f(z)$ lies inside the output
+interval, which lies inside the larger box. Integrating over $z$ and
+the bits proves \eqref{eq:sandwich}.
+
+Positivity allows iteration of both comparisons. The scalar factors to
+power $n\le T$ are $1+o(1)$ since $T/L\to0$. The continuous iterates
+are averages over the compositions $G$ above. Spreading the sites of
+$V$ enlarges it by at most one mesh width in total. This proves
+\eqref{eq:spread} and the bounds for $1$. Applying \eqref{eq:spread}
+to a singleton and multiplying by $N$ proves the assertion for point
+masses, and then for arbitrary initial laws by linearity.
+\end{proof}
+
+\subsection{Restrictions on a path}
+
+Two estimates will be needed when paths use the same cell. Define
+\[
+ r=\left\lfloor\frac{\log N}{64\log D}\right\rfloor,\qquad
+ \alpha=\frac{\log\lambda}{128\log D}.
+\]
+Over $2r$ steps even $D^{2r}R$ tends to zero as a negative power of $N$.
+On the other hand, for any arc $V$ of length $O_D(H)$,
+\begin{equation}\label{eq:gain}
+     \|P^n\mathbf1_V\|_\infty\le N^{-\alpha}
+                    \qquad (r\le n\le T)
+\end{equation}
+by \eqref{eq:spread}, since $\lambda^{-r}\le\lambda N^{-2\alpha}$.
+Fix an integer $J_0>4/\alpha$. In the first part of the trajectory
+use the $8J_0$ consecutive blocks of departure times
+\[
+    [kb,(k+1)b),\qquad 0\le k<8J_0,\qquad
+    b=\left\lfloor T/(16J_0)\right\rfloor .
+\]
+These blocks end by time $T/2$. Write $u_N=\lceil 5\log_2 N\rceil$.
+
+For each $s\in\mathcal P$ choose a preimage $y_s$ under $f$ distinct
+from its predecessor on the periodic orbit. Distinct preimages have
+distance at least $1/D$ by the lift and the derivative bound. We count
+paths $X=(X_0,\ldots,X_T)$ with the following properties.
+\begin{enumerate}
+\item For some $s\in\mathcal P$,
+$X_T=\hat s$ and $\dist(X_{T-1},y_s)\le L/(4DN)$.
+\item All $X_i$ with $i<T$ are admitted departure points and their
+pairwise distances exceed $R$.
+\item Every one of the $8J_0$ blocks has at least $u_N$ visits to $A$.
+\end{enumerate}
+Call these paths good. In particular the departure cells of a good
+path are distinct because $R>H$. For a specified good path and fixed
+offset, its probability in the random graph averaged over the shifts
+and bits is exactly its probability for the chain $P$. Indeed each
+departure uses a different independent shift. This identity applies
+to the sum over good paths as well.
+
+\begin{lemma}\label{lem:first}
+The probability of a good path from the uniform law, averaged over
+the environment and bits, is at least $c\pi$.
+\end{lemma}
+
+\begin{proof}
+Work with the unrestricted chain and an independent offset. The first
+condition has probability at least $cM/N$. For each $s$ the indicated
+arc at $y_s$ contains at least $cL$ sites, each of probability at least
+$c/N$ at time $T-1$ by Lemma~\ref{lem:fresh}. For either rounding
+option at each such site exactly one translation leads to $\hat s$,
+since the required shift is at most $L/4+1$ mesh units. These events
+are disjoint for distinct final sites. Also $\Pr(X_T\in S)\le C\pi$.
+
+We show that the other restrictions cost $o(\pi)$ among these
+arrivals. The offset excludes a given path with probability at most
+$2Tw/H=o(1)$ due to cell boundaries. To treat the separation conditions
+we use the consequence of the one-step error bound
+\begin{equation}\label{eq:follow}
+  \dist(X_{i+k},f^k(z))
+   \le D^k\big(\dist(X_i,z)+e/(D-1)\big).
+\end{equation}
+
+\emph{Near a target before arrival.}
+For $T-i\ge r$ the part of the law at $i$ within $R$ of
+$\mathcal P$ has density bounded by $C$ times the sum of the
+indicators of the $M$ arcs. At time $T$ its density is at most
+$CM(R+N^{-1}+\lambda^{-r})$ by \eqref{eq:spread}. Multiplication by
+$\pi$ and summation over $i$ gives $o(\pi)$. For $1\le T-i<r$, a
+visit within $R$ of $s'\in\mathcal P$ forces $f^{T-i}(s')=s$ on the
+first condition, by \eqref{eq:follow} and the separation in
+\eqref{eq:targets}. It then puts $X_{T-1}$ within $o(1)$ of the
+periodic predecessor of $s$, contrary to the choice of $y_s$.
+
+\emph{Two nearby departures.}
+Fix $i<j<T$ and write $l=j-i$, $k=T-j$. If $l\ge r$, at each
+possible value $x$ of $X_j$, bound the joint density there with
+$\dist(X_i,x)\le R$ by applying $P^l$ to $C\mathbf1_{B(x,R)}$
+and evaluating at $x$. This gives a uniform bound
+$C(R+N^{-1}+\lambda^{-r})$. Propagation for the last $k$ steps
+increases the bound by at most a constant, by Lemma~\ref{lem:fresh}.
+
+If $l<r$, a close pair requires $\dist(f^l(X_i),X_i)\le 2R$ by
+\eqref{eq:follow}. This set is covered by $d^l-1$ arcs of length
+$O(R)$, since the lift of $f^l-\mathrm{id}$ has degree $d^l-1$
+and derivative at least $\lambda^l-1$. When $k\ge r$, propagation
+from $i$ to $T$ consequently gives a density bound
+\[
+ C d^l(R+N^{-1}+\lambda^{-(l+k)})
+ \le C\big[D^r(R+N^{-1})+(D/\lambda^2)^r\big].
+\]
+Both bounds decay as negative powers of $N$, so the cost at $S$ over
+all pairs with $\max(l,k)\ge r$ is $o(\pi)$.
+
+If $l,k<r$, the two close departures give
+$\dist(X_{T-l},X_T)\le D^k(R+2e/(D-1))$. Apply
+\eqref{eq:follow} again from $T-l$ with $z=s$. We get
+$\dist(f^l(s),s)=O(D^{2r}R)$, so $f^l(s)=s$ by
+\eqref{eq:targets}. As before $X_{T-1}$ would be near the periodic
+predecessor. This rules out the last case.
+
+\emph{Visits to the affine interval.}
+For any continuous $\psi$, averages of $\psi(X_j)$ on each of our
+blocks converge in probability to $\mu_f(\psi)$. To see this, fix a
+positive integer $h$ and divide the block into pieces of $h$ steps,
+discarding a remainder of length less than $h$. By \eqref{eq:follow}
+each piece average differs by $o(1)$, uniformly for fixed $h$, from
+the $h$-term average under $f$ starting at its first point. The law
+there has density at most $C$ relative to $\lambda_N$. The triangle
+inequality and Riemann sums thus bound the limsup of the expected
+absolute deviation of the block average by
+\[
+ C\int_{\mathbb T}\left|\frac1h\sum_{a=0}^{h-1}\psi(f^a x)
+                       -\mu_f(\psi)\right|\,dx .
+\]
+This tends to zero by the ergodic theorem. Uniqueness of the absolutely
+continuous invariant probability implies its ergodicity by restriction
+to invariant sets, and Lemma~\ref{lem:fresh} gives equivalence with
+length.
+
+Choose $0\le\psi\le1$ nonzero and supported in an open arc whose
+closure maps into $I$. At each visit to this support the conditional
+probability that the next site belongs to $A$ is at least $1/(2q)$
+for large $N$, by counting one residue class among $2L+1$ consecutive
+sites in $I$. The differences of the indicators of these arrivals
+from their conditional expectations given the past are martingale
+differences whose sum on the block has variance at most $b$.
+Omit the last departure so the successor still belongs to the block.
+With probability tending to one, at least $b\mu_f(\psi)/2$ of the
+remaining departures are in the support. Their contribution to the
+sum of conditional probabilities is at least $b\mu_f(\psi)/(4q)$.
+Chebyshev's inequality now gives at least $b\mu_f(\psi)/(8q)$ visits
+to $A$ with probability tending to one.
+Since $b/\log N\to\infty$, failure of the third condition has probability
+$o(1)$. It is known by time $\lfloor T/2\rfloor$, from which the
+conditional probability of ending in $S$ is at most $C\pi$ by
+Lemma~\ref{lem:fresh}. Its cost is therefore $o(\pi)$ as required.
+\end{proof}
+
+\section{Two paths with the same translations}\label{sec:two}
+
+To compute $\mathbb E Z^2$ start $X$ and $Y$ at the same uniform site,
+with the same offset and translations, but independent sequences of
+fair bits. Condition on a good $X$, revealing the offset, its bits
+and the translations in all its departure cells. For any fixed such
+history the translations in the other cells retain their product law.
+Indeed the event specifying the history tests only the revealed cells.
+Call these cells fixed.
+
+We can now use a substochastic transition operator $Q$ for $Y$.
+Kill departures at all sites that are not admitted. On the remaining
+sites use the specified shifts on fixed cells and a fresh uniform shift
+at each step on all other cells, always with a new bit. As with $P$,
+the operator acts on densities relative to $\lambda_N$. The probability
+of a good $Y$ from $X_0$ is exactly the one obtained with $Q$, since a
+good $Y$ never repeats a departure cell. We may bound this probability
+by enlarging events \emph{after} passing to $Q$. In particular a path
+in an enlarged event can reuse a cell with a fresh shift.
+
+\subsection{Visits near the first path}
+
+For $0\le j<T$ put $B_j=B(X_j,2H)$ and let $\mathcal B$ be their union.
+Recall from \eqref{eq:scales} that $H$ is the cell length and $H=o(R)$.
+The balls are disjoint, and each contains the whole cell of its center.
+A contact at time $i<T$ means $Y_i\in\mathcal B$. A run of contacts
+is a maximal string of consecutive contact times. Outside $\mathcal B$
+the transitions of $Q$ are bounded by those of $P$. We will use the
+following facts for surviving paths.
+
+\begin{lemma}\label{lem:contacts}
+Suppose $Y_i\in B_j$.
+\begin{enumerate}
+\item A contact at $i+l<T$ with $1\le l\le r$ forces $j+l<T$ and
+$Y_{i+a}\in B_{j+a}$ for every $0\le a\le l$. Thus a gap between
+successive runs has at least $r$ noncontact departure times.
+\item If $Y_T\in S$ and $1\le T-i\le r$, then $j=i$ and
+$Y_T=X_T$.
+\item For any nonnegative density supported in $B_j$, one step of
+$Q$ does not increase its supremum and leaves it supported in an
+arc of length $O_D(H)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Up to $r$ steps while both paths are defined, their distance with the
+indicated time offset is at most
+$D^a(2H+2e/(D-1))=o(R)$ at step $a$. If $X$ reaches its target first,
+the other path would have a forbidden departure within $R$ of
+$\mathcal P$. If $Y$ reaches a target while $X$ is still at a
+departure, this contradicts the same separation for $X$.
+At simultaneous arrival the targets must agree by \eqref{eq:targets}.
+At a later contact the only possible center is $X_{j+l}$ by separation
+of the $X$ departures.
+
+For the intermediate times let $\Delta$ denote the distance of the
+two offset points. On these short arcs the distance at the next step
+is at least $\lambda\Delta-2e$. Once $\Delta>2H$, it must strictly
+increase as long as the preceding $o(R)$ estimate applies, since
+$e=o(H)$. This proves the assertion about consecutive contacts.
+
+To prove the last assertion, realize one transition simultaneously at
+all admitted points in $B_j$, with one common random shift per free
+cell and a common bit. Only the one-point marginals are needed for
+the action on densities. Two distinct sites in the same cell have
+unrounded images separated in the local lift by more than one grid
+spacing, and receive identical shifts. Admitted sites in different
+cells are separated by at least $2w$, whereas $e=o(w)$. Thus the
+resulting partial map is strictly increasing in the lift and
+injective on $B_j$, its image lying in an arc of length at most
+$4DH+2e$. The supremum bound holds for each realization and hence
+for their average.
+\end{proof}
+
+\subsection{The cost of a return}
+
+We first estimate arrivals when the second path starts with a bounded
+density at any time $t\le T$. Contacts and runs here are counted only
+in $[t,T)$. Record each run by its first and last times and its first
+center index $j$. Its other center indices are forced by
+Lemma~\ref{lem:contacts}.
+
+For any prescribed record of $h\ge1$ runs, starting with density bounded
+by $A_0$, the density restricted to that record at the start of its
+last run is bounded by
+\begin{equation}\label{eq:runs}
+                    C A_0 N^{-\alpha(h-1)}.
+\end{equation}
+This is an unnormalized density, so restrictions on paths can only
+decrease it. Before the first run we use the bound on $P^n1$ from
+Lemma~\ref{lem:fresh}. Within a run each transition, including the
+transition out of its last contact, preserves the supremum bound and
+the latter transition gives support of length $O_D(H)$. The at least
+$r$ intervening noncontact departures before the next run are bounded
+by fresh steps. Equation~\eqref{eq:gain} thus gives a factor
+$N^{-\alpha}$ per gap, proving \eqref{eq:runs}. The bound also applies
+if we stop recording at the first contact of the last run.
+
+Even a point mass has $A_0=N$. Summing \eqref{eq:runs} for the first
+$J_0+1$ runs, stopping at the start of the last of them and bounding
+all subsequent probabilities by one, gives
+\begin{equation}\label{eq:many}
+ \Pr_Q(\text{at least }J_0+1\text{ runs})
+       \le C(T+1)^{3(J_0+1)}N^{1-\alpha J_0}=o(N^{-2}).
+\end{equation}
+Here $\Pr_Q$ denotes path probabilities under $Q$ from the stated
+initial distribution. There are at most $(T+1)^3$ choices per run.
+
+\begin{lemma}\label{lem:suffix}
+Starting with density $1$ at any time $t\le T$, the probability under
+$Q$ of ending in $S$ at $T$ is at most $C\pi$.
+\end{lemma}
+
+\begin{proof}
+With no contacts the assertion follows from the bound for $P^{T-t}1$.
+By \eqref{eq:many} we need only consider records with $1\le h\le J_0$.
+Let $i$ be the last contact. If $T-i>r$, the final free steps give
+one more gain as in \eqref{eq:runs}. The probability at $S$ is then
+at most $C N^{-\alpha h}\pi$ per record. If $T-i\le r$, only $X_T$
+can be hit, by Lemma~\ref{lem:contacts}. The supremum bound after
+the last run increases by at most a constant under the remaining
+free steps. Thus this case costs at most $C N^{-\alpha(h-1)}/N$
+per record. Summing over records with contacts costs at most
+\[
+ C\sum_{h=1}^{J_0}(T+1)^{3h}
+ \left(N^{-\alpha h}\pi+\frac{N^{-\alpha(h-1)}}N\right)=o(\pi).
+\]
+Indeed $(T+1)^3=o(M)$ and $(T+1)^3N^{-\alpha}\to0$.
+\end{proof}
+
+
+\subsection{Starting at the same site}
+
+In our second moment the initial density bound is $N$, so we still
+need to show that a second good path either spends enough time away
+from $\mathcal B$ or has small probability. Only a long run of
+contacts in the first part of the trajectory can prevent this.
+
+\begin{lemma}\label{lem:coin}
+For $Y$ started at $X_0$, the probability under $Q$ that $Y$ is good
+and some run contains at least $3b$ consecutive contact times in
+$[0,8J_0b)$ is $o(N^{-2})$.
+\end{lemma}
+
+\begin{proof}
+Such a run contains a whole designated block and at least $b$
+further consecutive contact times after the block. Fix that block
+and the index of the center at its beginning. All subsequent centers
+through those contacts are prescribed. We compare $Y$ at each time
+to its center on $X$, measuring their distance now in grid units
+as an integer $m\le 2NH$.
+
+If $m\ge2$, at the next step the distance grows by a factor at least
+$\rho>1$ independent of $N$. In the same cell it is at least
+$\lambda m-1\ge(\lambda-1/2)m$. In different cells $m\ge 2Nw$, and
+the lower bound is $\lambda m-2L-1$. These estimates hold in a local
+lift since the points are within $2H$. For $m=1$ the two sites must
+be in the same cell and the next distance is at least one.
+
+Consider any time in the block with $Y_i\in A$. Unless $Y_i$ and
+its center agree both at this time and at the next, the distance at
+the next step is at least one. If it is exactly one, the two new
+points are in the same cell in the neighborhood of $f(\bar I)$
+where $f'>2$. Their following distance is at least two, as rounding
+loses at most one grid unit. From then on geometric growth would end
+the run within $O(\log N)$ steps, whereas $b/\log N\to\infty$.
+Consequently each such visit must coincide with the corresponding
+visit of $X$ and use the same bit. At coincidence the shift is fixed
+and the two options are distinct.
+
+For the fixed block and center index, test this necessary condition
+at the successive visits of $Y$ to $A$ in the block, without conditioning
+on the run occurring. Each visit is known before its bit is drawn.
+If the site fails to coincide with its prescribed center, the event
+under consideration is impossible. Otherwise the chance of matching
+the required bit is $1/2$. Iterating the conditional bound up to
+$u_N$ tests gives at most $2^{-u_N}$, since goodness requires at least
+this many visits. Summing over at most $8J_0 T$ choices of block and
+initial center proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:reach}]
+By \eqref{eq:many} and Lemma~\ref{lem:coin}, apart from probability
+$o(N^{-2})$ a good second path has at most $J_0$ runs and each meets
+the designated prefix in fewer than $3b$ consecutive times. Each
+therefore meets at most four of its $8J_0$ blocks. At least one whole
+block has no contact.
+
+Fix one such possible block. Until its beginning use only that the
+total mass is at most one. The $b$ noncontact steps are dominated by
+$P^b$, which brings this mass to density at most $C$ by
+Lemma~\ref{lem:fresh}. By Lemma~\ref{lem:suffix} the probability of
+ending in $S$ with this block free of contacts is at most $C\pi$.
+Summing over the fixed number $8J_0$ of blocks bounds the conditional
+probability of a good $Y$ by $C\pi$, uniformly in the revealed good
+history of $X$. Thus
+\[
+ \mathbb E Z^2=\Pr(X,Y\text{ good})
+       \le C\pi\,\Pr(X\text{ good})=C\pi\,\mathbb E Z .
+\]
+Lemma~\ref{lem:first} supplies the first inequality of
+\eqref{eq:moments}, and \eqref{eq:CS} completes the proof.
+\end{proof}
+
+\section{Trapping mass on infinitely many grids}\label{sec:baire}
+
+It remains to put enough separated periodic points in a fixed small
+part of the circle. We make this choice after obtaining $\delta$ in
+Proposition~\ref{prop:reach}. Let $C_*$ bound the invariant densities
+throughout $\mathcal V$ as in Lemma~\ref{lem:fresh}.
+
+Each $f\in\mathcal V$ has a fixed point $z_f$ close to zero, varying
+continuously with $f$, since the lift minus the identity has derivative
+at least $\lambda-1$. Use the lift fixing $z_f$ and the interval
+$[z_f,z_f+1]$. Its $d$ inverse branches on this interval, given by
+$x\mapsto f^{-1}(x+j)$ in the lift for $0\le j<d$, are contractions
+with constants at most $\lambda^{-1}$. A word of length $k$ specifies
+the closed interval obtained by composing the indicated inverse
+branches in word order and applying them to $[z_f,z_f+1]$.
+Its length is at most $\lambda^{-k}$.
+
+Choose a fixed integer $k\ge2$ so large that
+$(k+1)\lambda^{-k}<\delta/(8C_*)$. For the central map of $\mathcal V$
+take the $k+1$ intervals for binary words of length $k$ with at most
+one $1$. We may choose a continuous $0\le\varphi\le1$ which equals
+one on a neighborhood of their union and has support of length less
+than $\delta/(2C_*)$. By continuous dependence of these finitely many
+intervals, in a smaller nonempty open ball $\mathcal U$ their union
+for every $f\in\mathcal U$ stays a fixed positive distance from
+$\{\varphi<1\}$. In particular $\mu_f(\varphi)<\delta/2$ throughout
+$\mathcal U$.
+
+Set $m_0=\lceil 11\log_2\log N\rceil$ and $n=km_0$. Form words by
+concatenating $m_0$ blocks, each either $0^k$ or $10^{k-1}$.
+Repeat each word periodically and include all cyclic shifts. Every
+length-$k$ segment contains at most one $1$, even across the join.
+The fixed point of each length-$n$ inverse composition gives a periodic
+point of $f$ with this itinerary, and $f$ acts by the shift. Distinct
+words of length $n$ give distinct points here. Indeed the interiors
+of the branch intervals of order $n$ are disjoint. An endpoint fixed
+modulo one by $f^n$ must be $z_f$ modulo one, with only the two
+constant boundary codes, and the word $(d-1)^n$ is excluded.
+
+Take $\mathcal P$ to be the resulting set. Then
+$2^{m_0}\le M\le n2^{m_0}$. All its points are fixed by $f^n$ and
+distinct ones are separated by at least $D^{-n}$, since the increasing
+lift of $f^n-\mathrm{id}$ takes integer values at them and has derivative
+at most $D^n$. This also holds across the cut by periodicity of the
+lift derivative. Thus \eqref{eq:targets} holds for some fixed $\beta_0$
+depending on $k,d$. For all large $N$ the rounded targets lie in
+$\{\varphi=1\}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In any nonempty open subset of $\mathcal U$, first choose $f$ as in
+\eqref{eq:affine}. For arbitrarily large $N$ among the odd multiples
+of $2^{v-1}$ apply Proposition~\ref{prop:reach} with the preceding
+periodic points.
+Section~\ref{sec:realization} gives $g$ in the same open subset whose
+strict discretization sends at least $\delta N$ sites into $S$ by
+time $T$ and permutes $S$. Hence for this $N$,
+\[
+    \int\varphi\,d\nu_{N,m}^g\ge\delta
+                         \qquad\text{for every }m\ge T.
+\]
+The same statement holds in an open neighborhood of $g$ since the
+whole grid map is unchanged. For each integer $a\ge1$, the union of
+all such neighborhoods in $\mathcal U$ with $N\ge a$ is open and dense
+there. Their intersection gives the required residual set. For each
+map in the intersection the same test function has integral less than
+$\delta/2$ against its absolutely continuous invariant probability,
+proving the asserted failure of recovery.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{AIM}
+AIM --- Open Applied Problems,
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/605-intermediate-time-recovery-of-the-physical-measure-under-deterministic-rounding.md}{\emph{Intermediate-time recovery of the physical measure under deterministic rounding}},
+Problem 605, revision \texttt{b2ec0fac559f} (2026).
+
+\bibitem{Gui}
+P.-A. Guih\'eneuf, \emph{Spatial discretizations of generic dynamical
+systems}, \href{https://arxiv.org/abs/1603.06480}{arXiv:1603.06480}
+(2016), manuscript dated 25 October 2018.
+
+\bibitem{GM1}
+P.-A. Guih\'eneuf and M. Monge,
+\href{https://doi.org/10.1088/1361-6544/ace817}{Cram\'er distance and
+discretisations of circle expanding maps I: theory},
+\emph{Nonlinearity} \textbf{36} (2023), 4810--4843.
+\href{https://arxiv.org/abs/2206.07991v3}{arXiv:2206.07991v3}.
+
+\bibitem{GM2}
+P.-A. Guih\'eneuf and M. Monge,
+\href{https://doi.org/10.1080/14689367.2023.2236036}{Cram\'er distance
+and discretizations of circle expanding maps II: simulations},
+\emph{Dynamical Systems} \textbf{39} (2024), 108--140.
+\href{https://arxiv.org/abs/2206.08000v4}{arXiv:2206.08000v4}.
+
+\bibitem{Lanford}
+O.~E. Lanford III,
+\href{https://doi.org/10.1080/10586458.1998.10504377}{Informal remarks
+on the orbit structure of discrete approximations to chaotic maps},
+\emph{Experimental Mathematics} \textbf{7} (1998), 317--324.
+
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the mathematical argument, searched the
+literature, drafted the manuscript and checked the proof. Other AI
+sessions contributed to the exploration and reviewed a draft for
+mathematical objections and readability. Codex revised the text in
+light of those reports. Independent human verification is pending.
+\end{document}

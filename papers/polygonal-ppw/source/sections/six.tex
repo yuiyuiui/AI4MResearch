@@ -1,0 +1,35 @@
+\subsection{The six-sided convolution test}\label{sec:SIX}
+
+Use the same notation and conventions as Section~\ref{sec:CONVOLUTION}. The five adjustments below suffice at $n=6$. Keep $H=6^{-5/2}$ and all normalizations there. The claim only excludes a nonpositive turn of a competing hexagon.
+
+1. Set $g_6=.990$, $b=.21$. The regular check now uses \texttt{trial\_\allowbreak{}6\_\allowbreak{}14\_\allowbreak{}9.json} at 256 bits and $P$ equal to 950. Thus $\epsilon<.047$, $M_*<.175$, $L_0>.1038$, $D_*<16$, $M-L<.107$ and $M-B>.104$. Take $J=(D^2+.426DZ)/.104$, since $\sqrt{M_*-L_0}+1/\sqrt{40}<.426$. Use $g_*=g_6(1+H^2 m/A)$ instead of $g_n M_*/A$ throughout, with the same $m=\min(D_*,D^2+M_* Z^2)$.
+
+2. For $y=r^2$ use the strengthened bound on the disk multiplier
+\begin{equation*}
+\fitmath{D_0\le (1-y)^2(1-.34y)=P(y).}\tag{121}\label{eq:121}
+\end{equation*}
+Indeed the function $(g/r)^2$ of $y$ has second derivative greater than .68 by checking the normalized Bessel factors as in Section~\ref{sec:SHORT}. Its value and derivative at 1 are 1 and $-1$. The second-order lower bound gives \eqref{eq:121} after multiplication by $y$. In $J_k$ at $2\le k\le12$ use the coefficients of $P(y)\sum f_i y^i$ in the Green calculation of Section~\ref{sec:RADIUS} instead of those of $(1-y)^2\sum f_i y^i$. Retain the older estimates at larger $k$. The same mesh of 4096 cells covering $[0,1]$ verifies
+\begin{equation*}
+\fitmath{2\left(\int u^2(g^2-\rho)^2/30\right)^{1/2}/B<.59 .}
+\end{equation*}
+Here the program uses squared radius and the normalized factor from \texttt{ab\_\allowbreak{}weights.py}. Thus the argument after \eqref{eq:107} gives $N=1+.59HZ+1.64H^2Z^2$ as upper bound.
+
+3. In the nonlinear mixed term $\|D_0p w\|_2\le .60 d z$. To prove this use the same Cauchy bound on $p$ as in Section~\ref{sec:CONVOLUTION}. Split $w$ into angular modes, using orthogonality after that substitution. In normalized angular measure evaluation of a mode at $x=-\log r$ has squared energy-dual norm $G_k(x,x)$, by the half-line Green kernel. At nonzero frequency this is at most $(1-e^{-2x})/2$. In the zero angular mode we have orthogonality to the disk ground $U(x)=\sqrt2\,w_0(e^{-x})$ of unit energy in normalized angular measure, with $w_0$ from Section~\ref{sec:REGULAR}. Projecting the evaluation vector off $U$ leaves squared norm $x-U(x)^2$. Thus the trace bound needed in Section~\ref{sec:CONVOLUTION} uses $P(e^{-2x})^2$ from \eqref{eq:121} and each of these two evaluation factors in place of $x$. The nonzero and zero mode upper bounds are .34896 and .19912 respectively. For $P(y)^2=\sum a_l y^l$ integrate each term using
+\begin{equation*}
+\fitmath{\int_0^\infty e^{-2(m+1)x}[x-U(x)^2]dx=\frac1{4(m+1)^2}-c_m,\qquad
+ \int_0^\infty e^{-2(m+1)x}(1-e^{-2x})dx/2=\frac1{4(m+1)(m+2)}.}
+\end{equation*}
+Use the original trace tail from index 128 since each evaluation factor is at most $x$.
+
+4. For the quadratic term in \eqref{eq:23}, keep the bound from the integration by parts in Section~\ref{sec:BOOTSTRAP} in the simpler form
+\begin{equation*}
+\fitmath{\int W|(v/u)w|^2-B\|(v/u)w\|_H^2
+ \ge -B z^2-(1-\rho)\int w^2 .}
+\end{equation*}
+By spectral expansion, $\int w^2\le z^2/26+2(B-1/26)H^4 J^2$. Indeed $w$ is real, its disk dipole projection has squared norm at most $2H^4 J^2$ and all remaining disk eigenvalues off the ground exceed 26. Hence in \eqref{eq:120} omit the term $-2.6HD Z^2$ and instead subtract $.607(Z^2/26+.06H^2J^2)$.
+
+5. In \eqref{eq:119} take orders through 12, with $\sqrt{D'}\sigma^{12}/(13(1-\sigma))$ as remainder. Use 416 in place of 384 for the convolution cutoff and exponential estimate. The integer parameter rows are in \texttt{six\_\allowbreak{}check.py}. Early trial lower targets for some negative $\xi$ failed the log check and were reduced before repeating the checks. The full test now excludes a nonpositive turn. Specifically, on the right of \eqref{eq:120} with the above substitutions replace 1.72 by 1.20 as in step 3. On $[0,4]\times[0,13]$ with $256^2$ closed cells the computed lower margin exceeds .008. The domain cutoff and variable endpoints use exactly the same reasoning as for \eqref{eq:120}.
+
+Run \texttt{six\_\allowbreak{}check.py} without arguments in the environment given in the computation protocol. The 164-bit Arb tests except for the indicated regular inputs use the bounds above.
+
+Thus every competitor with at least 6 sides has strictly positive exterior turns.

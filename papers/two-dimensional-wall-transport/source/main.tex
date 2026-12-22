@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{24,70,116}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfauthor={Kaiwen Jin},
+pdftitle={The sharp logarithmic correction to wall-to-wall heat transport in two dimensions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Pe}{\mathrm{Pe}}
+\newcommand{\Nu}{\mathrm{Nu}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\setlength{\emergencystretch}{1em}
+\title{The sharp logarithmic correction to wall-to-wall\\heat transport in two dimensions}
+\author{Kaiwen Jin\\[-1pt]\small\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}
+\date{\vspace{-4ex}}
+\begin{document}
+\maketitle\vspace{-1.5ex}
+\begin{abstract}
+How much heat can a steady incompressible flow carry between two
+isothermal walls at a given viscous dissipation? For two-dimensional
+no-slip flows of enstrophy at most $\Pe^2$, we prove that the Nusselt
+number is at most $C\Pe^{2/3}/(\log\Pe)^{4/3}$ for large $\Pe$.
+This matches the branching construction of Tobasco and Doering and
+confirms the scaling conjectured by Kumar for steady planar transport. The proof
+tests the heat equation at geometrically spaced heights above one wall.
+By varying a cutoff in the stream function with the height, we place
+the derivatives of these cutoffs in disjoint sets.
+\end{abstract}
+
+\section{Wall-to-wall transport}
+
+In wall-to-wall optimal transport one prescribes the intensity of a flow
+and asks how well it can stir a passive scalar between two plates
+\cite{HCD}. We measure intensity by the root mean square velocity
+gradient, so that its square measures viscous dissipation in units of
+the viscosity. The velocity can be chosen freely subject to this budget,
+incompressibility and the boundary conditions.
+
+Let $\Omega_L=(\mathbb R/L\mathbb Z)\times(0,1)$ with horizontal coordinate
+$x$, height $z$ and normalized measure $d\mu=L^{-1}dx\,dz$.
+For $L>0$ and P\'eclet number $\Pe>0$, let $\mathcal A_L(\Pe)$ consist
+of the steady fields $u\in H^1(\Omega_L;\mathbb R^2)\cap L^\infty$ with
+\[
+ \nabla\cdot u=0,\qquad u|_{z=0,1}=0,\qquad
+ \int_{\Omega_L}|\nabla u|^2\,d\mu\le\Pe^2 .
+\]
+Let $T_u$ be the weak solution of
+\[
+ u\cdot\nabla T_u=\Delta T_u,\qquad
+ T_u(x,0)=1,\qquad T_u(x,1)=0 .
+\]
+The Nusselt number $\Nu(u)=\int_{\Omega_L}|\nabla T_u|^2\,d\mu$ is
+the mean upward heat flux in units of the conductive flux, as one sees
+by taking $\Phi=1-z$ in \eqref{eq:flux} below.
+
+The branching construction of Tobasco and Doering \cite{TD} and the
+bounds of Doering and Tobasco \cite[Theorem 1.2 and Section 5]{DT}
+give, for each fixed $L$ and all sufficiently large $\Pe$,
+\[
+ c\frac{\Pe^{2/3}}{(\log\Pe)^{4/3}}
+ \le \sup_{u\in\mathcal A_L(\Pe)}\Nu(u)\le C\Pe^{2/3}.
+\]
+The lower bound comes from planar rolls that branch into successively
+finer rolls near the walls. The upper bound also holds in three dimensions,
+where Kumar \cite[Theorem 1.1]{K} attained its order with branching pipes.
+Does the logarithm in the planar construction reflect a limitation of
+the design or of steady two-dimensional transport itself?
+
+Kumar conjectured that the planar supremum is $o(\Pe^{2/3})$ and,
+more strongly, that the lower bound gives its exact order
+\cite[Conjectures 1.3 and 1.4]{K}.
+The estimate of Souza, Tobasco and Doering \cite{STD} under a separability
+assumption and the numerical branching flows of Alben \cite{Alben}
+concern particular classes of flows. We prove the conjectured upper bound
+for the entire class.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $C>0$ and $\Pe_0>1$ such that for every
+$L>0$, $\Pe\ge\Pe_0$ and $u\in\mathcal A_L(\Pe)$,
+\[
+ \Nu(u)\le C\,\frac{\Pe^{2/3}}{(\log\Pe)^{4/3}} .
+\]
+\end{theorem}
+
+For each fixed $L>0$ and all sufficiently large $\Pe$, the construction
+of \cite[Section 5]{DT} gives a smooth $u\in\mathcal A_L(\Pe)$ with
+$\Nu(u)\ge c\,\Pe^{2/3}/(\log\Pe)^{4/3}$ for an absolute $c>0$. Section~3 recalls
+why the construction has these properties.
+
+Kumar \cite[(1.4)--(1.6)]{K} uses the power $P=\Pe^2$ and places the
+walls at $z=\pm1/2$.
+Thus the optimal order at fixed period is $P^{1/3}/(\log P)^{4/3}$
+in his variables. In particular, for smooth flows of period one the
+supremum $M_2(\Pe)$ in \cite{AIM} satisfies
+$M_2(\Pe)/\Pe^{2/3}\to 0$ as $\Pe\to\infty$.
+
+A test profile depending only on height, as in \cite[(2.10)]{DT},
+does not distinguish two from three dimensions. In the plane we can
+also cut off in the stream function without creating any additional
+advective derivative. The cutoff limits the size of a horizontal
+primitive of the weighted vertical velocity, at the cost of a new
+term from diffusion. We separate the derivatives of the height cutoffs
+by using disjoint horizontal strips. We separate the derivatives of the
+stream function cutoffs by using disjoint ranges of its absolute value.
+We can then add logarithmically many identities for the same flux while
+summing squared norms within each family of derivatives. The argument uses
+steadiness throughout and gives no estimate of this order for
+time-dependent stirring.
+\section{The upper bound}
+
+Write $\|\cdot\|_2$ for the norm in $L^2(\Omega_L,d\mu)$.
+All constants $C$ in the proof are independent of the period and of the flow.
+Fix an admissible $u=(v,w)$ and set $T=T_u$. The weak equation says that
+\[
+ \int_{\Omega_L} (\nabla T-uT)\cdot\nabla\varphi\,d\mu=0
+\]
+for every periodic $H^1$ function $\varphi$ of zero trace on the two walls.
+The drift is bounded, and its bilinear form is skew-symmetric by
+incompressibility and the boundary condition. Thus, after subtracting $1-z$, the coercive weak problem gives a
+unique $T\in H^1$. Since $\int_{\Omega_L}u\cdot\nabla(T^2/2)\,d\mu=0$,
+testing with $\varphi=T-\Phi$ gives
+\begin{equation}\label{eq:flux}
+ \Nu(u)=\int_{\Omega_L}(\nabla T-uT)\cdot\nabla\Phi\,d\mu
+\end{equation}
+for every periodic $\Phi\in H^1$ with the same wall values as $T$.
+The cancellation follows first for smooth functions and then by $H^1$
+approximation, using $u\in L^\infty$.
+
+\subsection*{Cutting off the stream function}
+We use the periodic stream function
+\[
+ \psi(x,z)=\int_0^z v(x,t)\,dt,\qquad
+ \psi_z=v,\qquad \psi_x=-w .
+\]
+The last identity follows from $v_x=-w_z$ and $w(x,0)=0$.
+In particular $\psi\in H^2\cap W^{1,\infty}$ and
+$\|D^2\psi\|_2=\|\nabla u\|_2\le\Pe$.
+We have $\psi=\psi_z=0$ at the bottom. Its constant value at the top is
+unrestricted.
+
+Fix smooth cutoffs $\eta$ on $[0,\infty)$ and $g$ on $\mathbb R$ with values
+in $[0,1]$. Take $\eta=1$ on $[0,1]$, $\eta=0$ on $[2,\infty)$, and
+$g(s)=\eta(|s|)$. For $0<h\le 1/2$ and $r>0$, put
+\[
+ \eta_h(z)=\eta(z/h),\qquad g_r(s)=g(s/r),\qquad
+ \Phi_{h,r}(x,z)=\eta_h(z)g_r(\psi(x,z)).
+\]
+This profile has the required wall values. Since $u\cdot\nabla\psi=0$,
+advection differentiates only the height cutoff. Moreover, with
+$G_r(s)=\int_0^s g_r(t)\,dt$,
+\[
+ u\cdot\nabla\Phi_{h,r}
+   =\eta_h' w g_r(\psi)=-\eta_h'\partial_x G_r(\psi),
+ \qquad |G_r|\le 2r.
+\]
+After integration by parts in $x$, \eqref{eq:flux} becomes
+\begin{equation}\label{eq:single}
+ \Nu(u)=\int_{\Omega_L}\nabla T\cdot(A_{h,r}+B_{h,r})\,d\mu,
+ \quad
+ A_{h,r}=\eta_h'\begin{pmatrix}-G_r(\psi)\\g_r(\psi)\end{pmatrix},\qquad
+ B_{h,r}=\eta_h\nabla(g_r(\psi)).
+\end{equation}
+Here $A_{h,r}$ is supported in $h\le z\le 2h$. The bound on the primitive
+gives
+\begin{equation}\label{eq:A}
+ \|A_{h,r}\|_2^2\le C\frac{1+r^2}{h}.
+\end{equation}
+
+The cost of cutting off $\psi$ is confined to $r\le|\psi|\le 2r$.
+To estimate it, write $S_h=\{(x,z)\in\Omega_L:z<2h\}$. We claim that
+\begin{equation}\label{eq:B}
+ \|B_{h,r}\|_2^2\le \frac{C}{r}\int_{S_h}|D^2\psi|\,d\mu .
+\end{equation}
+Indeed, the primitive $F_r(s)=\int_0^s |g_r'(t)|^2\,dt$ satisfies
+$|F_r|\le C/r$. Hence
+\begin{align*}
+ \|B_{h,r}\|_2^2
+ &\le\int_{S_h}\nabla(F_r(\psi))\cdot\nabla\psi\,d\mu\\
+ &=-\int_{S_h} F_r(\psi)\Delta\psi\,d\mu
+     +\frac{1}{L}\int_0^L F_r(\psi(x,2h))\,\psi_z(x,2h)\,dx .
+\end{align*}
+The bottom term vanishes since $F_r(0)=0$. To control the upper face we
+use no slip at the bottom,
+\[
+ \frac{1}{L}\int_0^L|\psi_z(x,2h)|\,dx
+ \le\int_{S_h}|\psi_{zz}|\,d\mu .
+\]
+This proves \eqref{eq:B}. These integrations use only the Sobolev chain
+rule, integration by parts for $H^2$ functions and the fundamental theorem
+of calculus on vertical lines.
+
+\subsection*{Adding the flux identities}
+In \eqref{eq:A} the part $r^2/h$ due to advection stays constant across
+heights if $r$ is proportional to $\sqrt h$. For a positive integer $N$
+and $R>0$, set
+\[
+ h_j=16^{-j},\qquad r_j=R\sqrt{h_j},\qquad 1\le j\le N .
+\]
+The intervals $[h_j,2h_j]$ are pairwise disjoint, as are the intervals
+$[r_j,2r_j]$ because successive $r_j$ differ by a factor of four.
+Thus the $A_{h_j,r_j}$ have disjoint supports, and separately so do the
+$B_{h_j,r_j}$. Add \eqref{eq:single} over $j$ before applying
+Cauchy--Schwarz. Since $\|\nabla T\|_2^2=\Nu(u)>0$, we obtain
+\begin{align}
+ N^2\Nu(u)
+ &\le \left\|\sum_{j=1}^N(A_{h_j,r_j}+B_{h_j,r_j})\right\|_2^2
+ \le 2\sum_{j=1}^N\big(\|A_{h_j,r_j}\|_2^2+\|B_{h_j,r_j}\|_2^2\big)
+ \notag\\
+ &\le C\left(16^N+NR^2+\frac1R\int_{\Omega_L}|D^2\psi|\,K\,d\mu\right),
+ \qquad
+ K=\sum_{j=1}^N h_j^{-1/2}\mathbf 1_{S_{h_j}} .
+ \label{eq:sum}
+\end{align}
+Although the strips in $K$ are nested, their normalized overlaps decay
+geometrically. In fact,
+\[
+ \|K\|_2^2
+ =\sum_{i,j=1}^N\frac{2\min(h_i,h_j)}{\sqrt{h_i h_j}}
+ =2\sum_{i,j=1}^N4^{-|i-j|}
+ \le C N .
+\]
+By Cauchy--Schwarz and the enstrophy bound, \eqref{eq:sum} gives
+\[
+ N^2\Nu(u)\le C\left(16^N+NR^2+\frac{\Pe\sqrt N}{R}\right).
+\]
+Balance the last two terms by taking $R=(\Pe/\sqrt N)^{1/3}$.
+For $\Pe\ge 16^3$ take $N=\lfloor\log_{16}(\Pe^{2/3})\rfloor$,
+so $16^N\le\Pe^{2/3}$ and $N\ge\log_{16}(\Pe)/3$. We conclude that
+\[
+ \Nu(u)\le C\Pe^{2/3}N^{-4/3}
+       \le C\frac{\Pe^{2/3}}{(\log\Pe)^{4/3}} .
+\]
+
+\section{Sharpness}
+
+We give the period and amplitude choices for the lower bound of
+Doering and Tobasco \cite[Theorem 1.2 and Section 5]{DT}.
+Take both horizontal periods there equal to $L$. The unscaled velocity
+is $(-\partial_z\psi,0,\partial_x\psi)$ in their sign convention, with
+$\psi=\psi(x,z)$. The unused coordinate drops out of all normalized
+integrals, and the temperature is independent of it by uniqueness.
+Write $U=(V,W)$ for the planar velocity.
+
+Set $\varepsilon=\Pe^{-2}$ and $d=(\varepsilon\log(1/\varepsilon))^{1/6}$.
+For each fixed $L$, take $\Pe$ large enough that $d<1/8$ and $\pi d\le L$.
+As in \cite[(5.26)--(5.28)]{DT}, use
+\[
+ k=\lceil L/(\pi d)\rceil,\qquad
+ \ell_1=\frac{L}{2\pi k},\qquad
+ \ell_j=2^{1-j}\ell_1,\qquad z_j=1-(\ell_j/d)^2 .
+\]
+The wavenumbers $1/\ell_j$ fit the period. To keep the comparisons
+independent of $L$, we impose \cite[(5.24)]{DT} directly, taking
+\[
+ n=1+\lfloor\log_2(\ell_1/d^2)\rfloor,\qquad
+ d/4\le\ell_1\le d/2,\qquad d^2\le\ell_n<2d^2 .
+\]
+This choice of $n$ replaces the unnumbered rounding formula after
+\cite[(5.28)]{DT}. Now $z_1\ge 3/4$, and the layer thicknesses are
+\[
+ \delta_j=z_{j+1}-z_j=\tfrac34(\ell_j/d)^2\quad (j<n),
+ \qquad \delta_n=1-z_n=(\ell_n/d)^2 .
+\]
+They decrease, $\delta_j\ge\ell_j$ for $j<n$, and
+$\ell_n\le\delta_n<2\ell_n$. These are the required comparisons
+in \cite[(5.13)--(5.16)]{DT}.
+
+For smooth joins in \cite[(5.7)--(5.8)]{DT}, choose a smooth step $a$
+from zero to one on $[0,1]$, constant near both ends, with
+$a(1-t)=1-a(t)$. Then $f(t)=\cos(\pi a(t)/2)$ satisfies
+$f(t)^2+f(1-t)^2=1$. For the wall cutoff use $1-a+b\rho$, where
+$\rho\in C^\infty_c(0,1)$ is nonnegative and nonzero. Choose $b>0$ so that
+$\int_0^1(1-a(t)+b\rho(t))^2\,dt=1$. The integral starts below one at
+$b=0$ and tends to infinity. Both cutoffs are constant near the endpoints,
+so the reflected and joined fields are smooth.
+
+The construction gives a no-slip $U$ and a zero-trace test $\xi=W$ with
+$\int_{\Omega_L}W\xi\,d\mu=1$ \cite[Lemma 5.1]{DT}.
+Let $\Delta_D^{-1}$ denote the periodic inverse Laplacian with zero
+Dirichlet values at the walls. By \cite[Corollary 5.1]{DT}, with
+$\ell(z)=d\sqrt{1-z}$ interpolating the $\ell_j$,
+\begin{align*}
+ E &:=\|\nabla\Delta_D^{-1}\nabla\cdot(U\xi)\|_2^2
+        +\varepsilon\|\nabla U\|_2^2\|\nabla\xi\|_2^2\\
+ &\le C\left[\ell_n+\int_{z_1}^{z_n}|\ell'|^2\,dz
+   +\varepsilon\left(\ell_1^{-2}+\int_{z_1}^{z_n}\ell^{-2}\,dz
+   +\ell_n^{-1}\right)^2\right] \\
+ &\le C\left[d^2\log(1/\varepsilon)
+       +\varepsilon d^{-4}\log^2(1/\varepsilon)\right]
+ \le C\varepsilon^{1/3}\log^{4/3}(1/\varepsilon).
+\end{align*}
+Here both integrals reduce to multiples of
+$\log((1-z_1)/(1-z_n))\le C\log(1/\varepsilon)$.
+
+Finally set $\lambda=\Pe/\|\nabla U\|_2$ and $u=\lambda U$.
+In \cite[Theorem 3.1, (3.3)]{DT} the test $t\xi/\lambda$ gives
+$\Nu(u)-1\ge 2t-t^2 E$ for every real $t$.
+Taking $t=1/E$ gives the claimed lower bound since
+$\log(1/\varepsilon)=2\log\Pe$.
+
+\begin{thebibliography}{9}
+
+\bibitem{Alben}
+S.~Alben, Transition to branching flows in optimal planar convection,
+\emph{Phys. Rev. Fluids} \textbf{8} (2023), 074502.
+\doi{10.1103/PhysRevFluids.8.074502}.
+
+\bibitem{DT}
+C.~R.~Doering and I.~Tobasco, On the optimal design of wall-to-wall heat
+transport, \emph{Comm. Pure Appl. Math.} \textbf{72} (2019), 2385--2448.
+\doi{10.1002/cpa.21832}. Numbering follows
+\href{https://arxiv.org/abs/1712.08945v2}{arXiv:1712.08945v2}.
+
+\bibitem{HCD}
+P.~Hassanzadeh, G.~P.~Chini and C.~R.~Doering, Wall to wall optimal
+transport, \emph{J. Fluid Mech.} \textbf{751} (2014), 627--662.
+\doi{10.1017/jfm.2014.306}.
+
+\bibitem{K}
+A.~Kumar, Three dimensional branching pipe flows for optimal scalar transport
+between walls, \emph{Nonlinearity} \textbf{37} (2024), 115011.
+\doi{10.1088/1361-6544/ad789e}. Numbering follows
+\href{https://arxiv.org/abs/2205.03367v1}{arXiv:2205.03367v1}.
+
+\bibitem{STD}
+A.~N.~Souza, I.~Tobasco and C.~R.~Doering,
+Wall-to-wall optimal transport in two dimensions,
+\emph{J. Fluid Mech.} \textbf{889} (2020), A34.
+\doi{10.1017/jfm.2020.42}.
+
+\bibitem{TD}
+I.~Tobasco and C.~R.~Doering, Optimal wall-to-wall transport by
+incompressible flows, \emph{Phys. Rev. Lett.} \textbf{118} (2017), 264502.
+\doi{10.1103/PhysRevLett.118.264502}.
+
+\bibitem{AIM}
+\emph{AIM --- Open Applied Problems},
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/160-two-dimensional-wall-transport.md}{Problem 160, Sharp enstrophy-limited heat transport in two dimensions},
+revision \texttt{b2ec0fac559f}.
+
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex agents developed the argument, searched the literature
+and drafted the manuscript. Two further Codex agents examined the draft
+for readability and mathematical objections. The drafting agent revised
+the text and checked the final argument.
+
+\end{document}

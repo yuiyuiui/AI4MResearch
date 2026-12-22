@@ -1,0 +1,222 @@
+\subsection{Comparison on the log cylinder for 11 through 14}\label{sec:CYLINDER}
+
+Under the hypotheses of Section~\ref{sec:SIXTH} we use the actual regular modes and the coupled trial \eqref{eq:122}. This is a continuation of Section~\ref{sec:LOG}. Write $q=\rho_n$, $M,A,B,\rho,h,G,\mathcal B,H_*,U,V$ as there. Take $\bar q=.3945$ in all positive costs and $H_*=h^{5/2}$. Define $X,Y,Z,j$ by \eqref{eq:171} and assume $E>0$. All symbols in the calculations below are used within their respective sections. In particular $V$ again denotes the disk dipole profile, not an adjoint. The cap on $E$ will be written $E_b$. Files \texttt{cylinder\_\allowbreak{}data.py} and the two tables of Section~\ref{sec:SIXTH} give the input numbers. Assertions on the four rows in the programs for the regular modes, angular integral and weighted estimates below include two additional counts 9,10. Only 11–14 are used in this conclusion.
+
+\subsubsection{Regular radial component}
+
+Use the same unit regular trials as \eqref{eq:169} with the sign of \eqref{eq:112}. Use \eqref{eq:139}–\eqref{eq:140} for their bounds, now with the actual row in \texttt{sixth\_\allowbreak{}regular.py}. For $i=0,1$ let $\lambda$ be the actual regular eigenvalue, $Z_d=U,V$ respectively, $Z$ the regular mode with carrier removed and $T$ its similarly stripped energy-normalized trial. Denote by $s$ the mean of $T$, by $\varepsilon$ the trial error in energy, by $A_i$ the disk reciprocal and by $\mathcal G_i f=G_i[r^2f]$ the half-line Green inverse with the radial area weight. Then
+\begin{equation*}
+\fitmath{|Z_0-Z_d|\le c_i h^3 U,\qquad
+ (c_0,c_1)=(.594,1.526)\text{ at 11},\quad (.546,1.401)\text{ at 12 through 14}.}\tag{173}\label{eq:173}
+\end{equation*}
+For these smaller constants retain signs in the exact decomposition
+\begin{equation*}
+\fitmath{Z_0-Z_d=\mathcal G_i(\lambda s-Z_d/A_i)
+ +\lambda\mathcal G_i(Z_0-s)+\lambda\mathcal G_i(((W_R-1)Z)_0).}
+\end{equation*}
+The third term is nonnegative by \eqref{eq:112} and the positive Fourier coefficients of the weight, using $\overline W_R\ge1$. For the first term replace $Z_d$ by its Bessel series truncation from \eqref{eq:139}, at cost $<10^{-32} U$ by the same series tail and the kernel estimate below. If the input polynomial has coefficients $a_k$ at powers $i+2k$, its Green output is $r^i(1-r^2)\sum_{j=0}^D b_j r^{2j}$ with
+\begin{equation*}
+\fitmath{b_j=\sum_{k\ge j}a_k/[(i+2k+2)^2-i^2] .}
+\end{equation*}
+All Bernstein coefficients $\sum_{j\le l} b_j \binom{l}{j}/\binom{D}{j}$ are negative, hence the first polynomial term and the third actual term together cost at most the larger absolute bound.
+
+For the latter, $G_i(x,y)/U(x)\le e^{(1-i)y}/\sqrt2$. For $i=0$ this follows from the estimate for $\min(x,y)$ in \eqref{eq:112}, and for $i=1$ from the explicit kernel. Integrate the nonnegative mean against this majorant, then replace $Z$ by $T$ in that mean. Before multiplying by $\lambda/\sqrt2$ the replacement costs at most $8h^{5/2}\varepsilon$, by $|W_R-1|\le4h/(e^t-1)$, Hardy for the error divided by $x$ and $2(\zeta(2)-\zeta(3))<1$. For trial coefficients $t_{k,j}$ in order $k$ and radial power $j$, use the regular binomials $c_m^{\rm bin}$ and integrate the finite sum
+\begin{equation*}
+\fitmath{w=\sum_{k,j}t_{k,j}\sum_{m={\bf1}_{k=0}}^{80}
+ \frac{c_m^{\rm bin}c_{m+l}^{\rm bin}}{1+i+n(2m+l)+j},\qquad l=|k|/n .}
+\end{equation*}
+The remaining error is at most $T_*=2h^4e^{4h}T_{\sup}80^{4h-3}/(3-4h)$, using the summed trial sup bound after division by $1-r^2$ from Section~\ref{sec:ENCLOSURES}, $c_m^{\rm bin}\le2he^{2h}m^{2h-1}$ and $\int_0^1(1-r^2)r^{2mn}dr\le1/(2m^2n^2)$. This upper estimate for the third term dominates the absolute estimate from the polynomial by $-2\min B_l<\lambda w$ for the above Bernstein coefficients $B_l$.
+
+For the middle term, let $\delta$ be the energy distance of the trial to the disk mode and $s_i=30,49$. Both trial and regular mode are energy unit vectors. The projection of their difference along the disk mode is bounded by $\varepsilon(\delta+\varepsilon/2)$. On the radial part the area norm of the error is bounded by $D_i\varepsilon$, with
+\begin{equation*}
+\fitmath{D_i^2=1/s_i+(A_i-1/s_i)(\delta+\varepsilon/2)^2.}
+\end{equation*}
+Cauchy then gives the bound $\lambda K_i D_i\varepsilon U$, $K_0=\pi/\sqrt{12}$ by \eqref{eq:112} with unit weight, $K_1=1/2$ by the Green bound. This proves \eqref{eq:173} by direct evaluation with
+\begin{equation*}
+\fitmath{n^3\lambda[(w+T_*+8h^{5/2}\varepsilon)/\sqrt2+K_iD_i\varepsilon]+10^{-25}\le c_i.}
+\end{equation*}
+
+\subsubsection{High modes and localization}
+
+Write $H_b=1.347$ at 11 and $1.309$ above 11. The two modes satisfy $\sum_{l\ne0}|Z_l|\le\lambda h^3 H_b U$. As in \eqref{eq:146} bound the direct term and the feedback in units $\lambda h^3\sqrt2 ht e^{-ht}$. For $1\le l\le12$ let $m=\sqrt{(l\pm ih)^2-\bar\lambda h^2}$, $i=0,1$ the carrier index, $\bar\lambda=6,15$ respectively, and $p=l+2d+2h$. Using $|Z_0|\le(1+1.9h^3)\sqrt2 ht$, the direct bound for the indicated sign is $e^{-(m-h)t}(x_l+y_l t)$ where
+\begin{equation*}
+\fitmath{(x_l,y_l)=\frac{1+1.9h^3}h\sum_{d\ge0}c_d^{\rm bin}c_{d+l}^{\rm bin}
+ \left((m+p)^{-2},[2(m+p)]^{-1}\right).}\tag{174}\label{eq:174}
+\end{equation*}
+This is the same derivative of the free Green integral as in \eqref{eq:146}. After 40, bound the two sums before the leading factor by $h^2e^{4h}40^{4h-k}/(k-4h)$, with $k=3,2$ respectively. Take the supremum over a suffix of times by evaluating at the left endpoint or stationary point. Above 12 use the \eqref{eq:146} tail estimate with $A_l=2e^{2h}l^{2h-1}$, $\alpha=\sqrt{(1-h)^2-15h^2}-h$, replacing 1.012 by $e^{\alpha-1}/\alpha$. Here $m+p\ge2l$ follows from $(l-h)^2-15h^2-(l-2h)^2=2h(l-9h)\ge0$, with equality possible at nine for the first pair. Also $m-h\ge l\alpha$ and the zeta tails are bounded by integrals from 12. Denote by $D_1(t),D_2(t),D(t)$ the resulting first pair, second pair and total direct bounds, taking the larger of the two carriers in each case.
+
+The feedback factor can use $f=60h^3/(m_*+h)$, $m_*=\alpha+h$. Indeed sum in absolute value using the nonnegative coefficients of $W_R-1$, whose sum is at most $4h/(e^t-1)$. Bound $u/(e^u-1)$ by one, leaving
+\begin{equation*}
+\fitmath{\frac{e^{ht}}t G_{m_*}[e^{-hu}](t)
+ =\frac{1-e^{-(m_*-h)t}}{(m_*^2-h^2)t}\le\frac1{m_*+h}.}
+\end{equation*}
+Use the same uniqueness test as in \eqref{eq:141}. Add $F_b=fD(0)/(1-f)$ in all absolute estimates and use $H=D(0)+F_b\le H_b$.
+
+For an angular supremum denote by $w$ the upper bound from \eqref{eq:167}–\eqref{eq:168}, using the smaller of the two available bounds at $t\ge1$. Thus $w\ge1$ and $\eta\le w-1$. The two half-circle lower bounds on $\delta/h^3$ as defined for \eqref{eq:131} are $-d_0,-d_1$ in the order $\cos\beta\le0,\cos\beta\ge0$. Set
+\begin{equation*}
+\fitmath{\begin{aligned}
+ d_i&=30(1+c_1h^3)(D_{i+1}+F_b)
+ +\bar q[12(1+c_0h^3)X_i+h^3(6H)^2],\quad X_0=F_b,\ X_1=H,\\
+ b_\sigma&=c_0+c_1+21F_b+\max(15D+6D_2,6D+15D_2,15D_1).
+ \end{aligned}}
+\end{equation*}
+Indeed the cosine-kernel argument preceding \eqref{eq:161} makes the real direct terms nonpositive on the first half-circle, bounded below by minus the first pair. On the second half their negative parts cost at most the second pair. Consequently $|\sigma-\sigma_d|\le b_\sigma h^3 U$, retaining the sign in the subtraction on the first half. Use the four weights
+\begin{equation*}
+\fitmath{w_0=1,\quad w_1=w-1,\quad w_2=\max(d_0(2+w)/3,d_1 w),\quad w_3=(b_\sigma w)^2 .}
+\end{equation*}
+For $l=0,\ldots,3$ the bounds used are
+\begin{equation*}
+\fitmath{\frac1E\int w_l\Gamma^2 d\mu\le X_l+2Y_l j\gamma,\quad
+ \gamma=Y_0j+\sqrt{1+(Y_0j)^2},\quad \|\Gamma\|_\mu\le\gamma\sqrt E .}\tag{175}\label{eq:175}
+\end{equation*}
+Here $X_0=1$ in new notation. The other columns are as follows.
+
+
+\begin{center}
+\small\fittable{\begin{tabular}{@{}llllllll@{}}
+\toprule
+$n$ & $X_1$ & $X_2$ & $X_3$ & $Y_0$ & $Y_1$ & $Y_2$ & $Y_3$ \\\midrule
+11 & .420 & 28.02 & 781 & .383 & .161 & 10.18 & 309 \\
+12–14 & .351 & 25.82 & 600 & .384 & .132 & 9.28 & 231 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+For the proof, $e_t/e_*(t)$ increases with $e_*(t)=\int_t^\infty(s-t)s/\sinh^2s\,ds=\operatorname{Li}_2(e^{-2t})-t\log(1-e^{-2t})$ by the monotonicity for $\|R_s\|^2$ used at \eqref{eq:126} and the same transport of ratios as in \eqref{eq:111}. For a decreasing majorant of $w_l$, again called $w_l$, we can use
+\begin{equation*}
+\fitmath{X_l\ge\frac{\int_0^{12}w_l e_*\,d\mu}{\int_0^{12} e_*\,d\mu},\quad
+ Y_l^2\ge16\int_0^\infty\frac{A_l^2\min(a t,b)}{\mu'(t)(e^{2t}-1)}dt,\qquad A_l(t)=\int_0^t w_l\,d\mu .}
+\end{equation*}
+Indeed integrate \eqref{eq:74}'s differential inequality against $A_l$, using \eqref{eq:171} and Cauchy against $\Gamma$ with the original measure. First do this with $l=0$ and solve the quadratic. Boundary terms vanish by \eqref{eq:126}'s proof since $2\beta<3$. This proves \eqref{eq:175}.
+
+In \texttt{localized.py} use cells of width $1/128$ through 12, evaluating \eqref{eq:174} on suffixes at the preceding multiple of $1/32$ and the density estimates at left endpoints. Take suffix maxima of the resulting weights, retaining the final value thereafter. In the first cell use $w_l\le u t^{-b'}$ with $b'=0,\beta,\beta,2\beta$ respectively, where $u$ uses $w$ replaced by $v$ in the weights (by $v$ itself for $w_1$), times 1.000001. Bound $A_l$ there by $\phi t^{3-b'}$, $\phi=2u/(3-b')$, using $\mu'\le2t^2$. The denominator contribution can be dropped and $e_*(0)=\zeta(2)$ used in the numerator. Use $1/\mu'\le e^{4ht}/(2t^2)$ and $e^{2t}-1\ge2t$ for the first cell in $Y_l^2$. On all other cells use endpoints separately for the increasing $U$ and decreasing $r^2$ in $\mu'$, and separate endpoints for all other monotone factors. After $T=12$ use $A_l(t)\le[A_l(T)/T^3+2w_l(T)/3]t^3$, the same inverse density estimate and the exponential integral bound in \eqref{eq:159}. This describes all integrals of \eqref{eq:175}.
+
+\subsubsection{The linear angular term}
+
+Set $R_*=2(.847)(14.69)$, $U_R,V_R$ the true regular modes after removing the carrier, and
+\begin{equation*}
+\fitmath{\Phi=\frac{2r}{h^4 R_*}(W_R[G\Re V_R^\circ-q U_R^\circ])^\circ .}
+\end{equation*}
+Here and in the error bound below, $\circ$ subtracts the angular mean. The following is the linear mass estimate before the square and mean corrections. The factor $R$ used in \eqref{eq:171} is unrelated.
+\begin{equation*}
+\fitmath{\left|\int_0^\infty\frac{rU}h\overline{p\Phi}\,dt\right|
+ \le \frac{\gamma j E}{\sqrt2}\,\mathcal A,\qquad
+ \mathcal A=.328\ (n=11),\quad .347\ (12\le n\le14).}\tag{176}\label{eq:176}
+\end{equation*}
+As in \eqref{eq:131} $p=\Re P$ for the complex log discrepancy, so $\|p\|_{\rm ang}=\Gamma/\sqrt2$. For $C=e^{i\beta}$ the moving inner function, let $a_l=\Re\langle P,C^l\rangle$ in the angular norm. Then
+\begin{equation*}
+\fitmath{a_l=-2\overline{p(J-1)\cos l\beta},\qquad
+ a_l'=-2l\overline{pK\sin l\beta}.}
+\end{equation*}
+The first identity follows from \eqref{eq:41}. For the second differentiate the uncorrected $H_t$ pairing, using $\partial_t H_t=-2M_t$. Its first contribution cancels the derivative of the regular pairing. The second is $\Re\langle P,ilKC^l\rangle$ since $K$ has conditional mean zero. As $K C^l=(il)^{-1}\partial_t C^l$ is analytic with zero constant term, the real formula follows.
+
+Replace the true modes in $\Phi$ temporarily by their trials. In \eqref{eq:42}, add the zero integral of $(\psi a_1)'/(\sqrt2 h)$, where
+\begin{equation*}
+\fitmath{\psi=-.22\sqrt2 h t^3(1+t)e^{-(1+3h)t},\quad d=\psi'/(rU),\quad y=\psi/(rU).}
+\end{equation*}
+The product vanishes at the endpoints by logarithmic growth at zero and exponential decay at infinity. The new factor paired with $-p$ is
+\begin{equation*}
+\fitmath{(J-1)X+K Y,\quad X=\Phi_{\rm trial}+\sqrt2d\cos\beta,\quad Y=\sqrt2 y\sin\beta .}
+\end{equation*}
+Thus it suffices to bound its angular and $t$ norm divided by $j\sqrt E$. For the conditional law put $\omega=1+2\Re G_t$ in the notation of Section~\ref{sec:PHASE}, $N=\|R_t^0\|^2$ and $\eta$ as in \eqref{eq:156}. Its conditional square has expectation
+\begin{equation*}
+\fitmath{\frac{2N}\omega (X^2+Y^2)+\frac2\omega\Re[\eta B(X+iY)^2].}
+\end{equation*}
+Here $B$ denotes the inner product of Blaschke factors, $\Im(B/\omega)=-\sin\beta$. After angular averaging, evenness of $X$ and oddness of $Y$ eliminate $\Im\eta$. Bound by the maximum over $\eta=\pm N$. Write $s=\overline{X^2}$, $w=\overline{\cos\beta\, X^2}$ and $z=\overline{\cos(2\beta)X}$ with averages in uniform $\beta$. Dividing by $2N$ the two expressions are
+\begin{equation*}
+\fitmath{(s-w)\coth(t/2)+y^2\tanh(t/2)-\sqrt2 yz,\quad
+ (s+w)\tanh(t/2)+y^2\coth(t/2)+\sqrt2 yz .}\tag{177}\label{eq:177}
+\end{equation*}
+Use zero cost for $N=0$. Take $N/(j^2 E)\le\min(a t,b,J_*\tanh(t/2)/4)$ by \eqref{eq:171}. For the error in replacing the modes add
+\begin{equation*}
+\fitmath{\frac{2\sqrt{J_*}}{R_*}
+ \left(14.69\epsilon_g\sqrt{(1-h)^{-2}+64h^2}+\bar q 6\epsilon_f\sqrt{1+64h^2}\right)}
+\end{equation*}
+to the norm, where $\epsilon_f,\epsilon_g$ are the shifted error constants in \eqref{eq:140}. This follows from \eqref{eq:49}, Poincaré and Hardy as after \eqref{eq:140}. In units $h^4$, the unscaled mode error in shifted gradient is at most the corresponding eigenvalue times that constant. The direct trial test uses the energy-normalized trials themselves.
+
+The code \texttt{angular\_\allowbreak{}pair.py} uses exact interval cells of length $1/128$ from $1/64$ through 14. Expand each trial as $r^k p(r^2)$ and translate $p$ to a nearby multiple of $1/16$ before interval evaluation. Use the normalized factors in \texttt{ab\_\allowbreak{}weights.py} to compute $U=(1-r^2)f_0(r^2)/(\sqrt2 f_0(1))$ and $G$. The trial trigonometric polynomial before multiplication by $W_R$ has degree $m$ at most nine. For angular averages use the coefficients in order $k\ge0$ of $W_R^\nu$ with $\nu=1,2$, through order $m+2$ or $2m+1$ respectively. With $z=e^{-t}$ they are $z^k\sum_{j\ge0}c_j c_{j+k}z^{2j}$ for $c_j=(2\nu h)_j/j!$. The tail starting at $M$ is bounded by $z^{2M}/(1-z^2)$ before the leading factor, and the choice of $M$ for tightness is immaterial. Compute the mean and first two cosine averages of the product and the mean and first cosine average of its square. Center before adding $d$. Formula \eqref{eq:177} then uses no discretization of the angular variable.
+
+For $0<t<a=1/64$, the bound before multiplying by $W_R$ is $bt$ in angular norm with $b$ from the derivative bound of each $p$ on $[e^{-2ha},1]$ using $p(1)=0$ and $1-e^{-2ht}\le2ht$. Thus use $b\,2^{4h}t^{1-4h}$ after multiplication. Since $rU\ge\sqrt2 hte^{-2ht}$, $\sqrt{d^2+y^2}\le .81t$. Bound the total squared integral here by $J_*$ times the square of the sum of the two $L^2$ norms. After $T=14$ bound $W_R$ by $(1-e^{-T})^{-4h}$, integrate the trial squares termwise without the $r$ and $G$ factors, and use $\sqrt{d^2+y^2}\le .88 t^3e^{-t}$ with $t^6\le T^6e^{6(t-T)/T}$. Add the three squared contributions, take the square root and add the trial error. This proves \eqref{eq:176}.
+
+\subsubsection{Regular norms in the residual}
+
+Write $P_0=M_R U_R^\circ$, $Q=L_R V_R^\circ$, $Q_r=\Re Q$ and $D=P_0-Q_r$ as at \eqref{eq:139}. In units $h^4$, the following are upper bounds, with full cylinder gradient in the original regular coordinates.
+\begin{equation*}
+\fitmath{\begin{aligned}
+ \|\nabla P_0-G\nabla Q_r\|+2\|t G_t \nabla Q_r\|&\le F_b,\\
+ \|t[(r^2\lambda_1-1)G Q_r-r^2\lambda_0 P_0]\|+
+ 4h(9\|Q\|+6\|\nabla D\|)&\le C_b .
+ \end{aligned}}\tag{178}\label{eq:178}
+\end{equation*}
+Here $G_t$ is the $t$ derivative of the disk ratio, and $F_b$ is a new constant. At 11 take $.331,13.34$, then $.311,15.31$ at 12 through 14. These estimates use a paired polynomial approximation so the cancellation occurs inside the norm. In \texttt{sixth\_\allowbreak{}regular.py} form $g(r)=r\sum_{j=0}^{12}u_j r^{2j}$ using the formal quotient at zero of the two normalized factors of \texttt{ab\_\allowbreak{}weights.py}, with the midpoint chosen at each recurrence. For $G=r c(r^2)$, write the denominator in that quotient as $f$ and the numerator as $b$, and let $p$ be the polynomial in $r^2$. Use the absolute coefficient sums of $pf-b$ and its derivative, with $10^{-27}$ added to each for the series tails, justified by the ratio bound in Section~\ref{sec:REGULAR} at degree 36 and $\sum(j+1)|u_j|<100$. Check $f>.4,|f'|<1$ by interval cells. Thus $|G-g|,|r G_r-r g'|<10^{-6}$.
+
+Use the trials of \eqref{eq:140} for $P_0,Q_r$ and replace $G$ by $g$. For the third norm (the first in the second line) use eigenvalues $5.78,14.68$, each within .01. Evaluate all squares by polynomial integration as at \eqref{eq:140}. Let $e_0,e_1$ be the shifted error constants there with the second divided by $1-h$. In the first norm add $e_0+e_1$ for trial error, and in the second before doubling add $.75e_1$ by \eqref{eq:163}. For the third add $(15e_1+6e_0)n/(2e)$ by the sup of $tr^2$, $G\le2r$, and $|\lambda_1r^2-1|G\le\max(15r^2,2r)$. Polynomial and eigenvalue errors are added before these trial errors, multiplying the absolute bounds just proved by the corresponding trial norms. In \eqref{eq:123}'s angular density use \eqref{eq:178} since $t|W_R-1|\le4h$ and $|\lambda_1G-\lambda_0|\le9$.
+
+\subsubsection{Assembly}
+
+Here $x_i,y_i$ are the numerical constants $X_i,Y_i$ from \eqref{eq:175}. Put $B_i=x_i+2y_i j\gamma$ for $i=1,2,3$. For $m(t)=-\log(1-e^{-t})$ use $V_m\ge\int m^4e^{8hm}d\mu$ and $B_m\ge\|t^4 m^2e^{4hm}\|$ in $t$ measure, with the same split and polynomial integrals as after \eqref{eq:142}, now taking $a=8h$ at the current $n$. Set
+\begin{equation*}
+\fitmath{m_b=1+B_1+8h\sqrt{2J_*}\, j\gamma\sqrt{V_m},\qquad
+ R_b=c_1(2+c_1h^3)+\bar q c_0(2+c_0h^3).}
+\end{equation*}
+The mean absolute value estimate after \eqref{eq:131} costs $m_b E$, using \eqref{eq:175} on $\eta$. Let $W_f,W_g$ bound $\|r W_R P_0\|,\|r W_R Q\|$ and $d_f,d_g$ bound $\|\partial_\beta P_0\|,\|\partial_\beta Q\|$, all in units of $h^4$. Use \eqref{eq:139} with fields W0,W1,du,dv in \texttt{cylinder\_\allowbreak{}data.py}. Write $l=14.69$. From \eqref{eq:162}, \eqref{eq:173}, \eqref{eq:175} and \eqref{eq:176}, the left side of \eqref{eq:131}, divided by $E$, is at least
+\begin{equation*}
+\fitmath{\begin{aligned}
+ \mathcal P={}&C[m_2 X+m_3Y+m_6 Z]-(R_bh^3+8h^5)m_b-h^3 B_2\\
+ &-\sqrt2 h^2 j\gamma\left[R_*\mathcal A+\sqrt{J_*}h^3
+ ((2c_1+lH_b)lW_g+\bar q(2c_0+6H_b)6 W_f)\right]-.069 L_* (l d_g h j)^2 ,
+ \end{aligned}}\tag{179}\label{eq:179}
+\end{equation*}
+where $m_k=L_1(k)/L_0(k)-\bar q$ for the current $n$ as in \eqref{eq:111}. Indeed $B_2$ charges the nonnegative Taylor remainder against the negative part of $\delta$ exactly as in \eqref{eq:161}–\eqref{eq:162}. For the angular linear part use \eqref{eq:176}, bounding the remaining mean corrections and one factor of each square by \eqref{eq:173}–\eqref{eq:174}. The last term uses \eqref{eq:44} and the positive first cosine coefficient as after \eqref{eq:142}.
+
+For \eqref{eq:163} take cutoff 6 and $\alpha=.20$. Compute $w(k),I$ and the upper bound $S$ for $\int r^2D_0^2 S(t)d\mu$ as in that proof with $L_*$ from \eqref{eq:171}, replacing 9 by 6. Write $p_i$ for the moment ratios of $P(r^2)^2$ there starting with $i=2,3,6,7$ at the actual $n$, and $d_i'$ for the maximum of $2J_k/L_0(k)$ on the three groups $2,\ 3$ through 5, and 6 only. Use
+\begin{equation*}
+\fitmath{\begin{aligned}
+ \ell={}&\left[d'_2 X+d'_3Y+d'_6 Z+
+ \frac{2}{49}\{\alpha(p_2X+p_3Y)+\max(\alpha p_6,p_7)Z+L_*S j^2\}
+ +(1/\alpha-1)(6Ij/7)^2\right]^{1/2}+Ij\\
+ &+\sqrt2(.263)(e_*\gamma+h^3\sqrt{B_3})+
+ j\sqrt{J_*} h\big[F_b+2h^2(C_b+\sqrt2h(8\cdot 2.64 B_m+4(c_0+c_1)1.05))\big] .
+ \end{aligned}}\tag{180}\label{eq:180}
+\end{equation*}
+Here $e_*$ is the cap on $D_0\eta$ in Section~\ref{sec:SIXTH}. The first line follows from \eqref{eq:164}, using the exact low moments. The second uses \eqref{eq:175} for the logarithmic mean and the squared product $(w|\sigma-\sigma_d|/(h^3 U))^2$ in \eqref{eq:163}, with $\|y\|_{\rm area}\le.263 z$ for $y\perp f$ as justified below. The flux and angular costs are \eqref{eq:178} and the two scalar terms of \eqref{eq:163}.
+
+Use the projection in Section~\ref{sec:LOG} with the following cost accounting. Write $\gamma_1=\gamma|_{j=1}$, $K^2=\gamma_1^2+B_1|_{j=1}$ and use $j=1$ in this paragraph. The cap $K$ bounds $\|U(p-p_0)\|_2/(H_*\sqrt E)$ with $p$ now the analytic increment $F-1$, as at \eqref{eq:165}. By the estimates for $f^2$ after \eqref{eq:142},
+\begin{equation*}
+\fitmath{\begin{aligned}
+ m_f={}&(1+c_0h^3)^2m_b+(2+2c_0h^3+6H_bh^3)
+ (6 H_b h^3 K^2+\sqrt{2J_*}\gamma_1 h^2 6 W_f),\\
+ m_D={}&m_f+.174 L_*(6 d_f h)^2,\quad
+ |Q_f-M_R|\le m_Dh^5 E .
+ \end{aligned}}
+\end{equation*}
+Use \eqref{eq:44} for the energy correction. Then $Q_f-qM>.104$ by $A-\bar q(A+12h^5)>.1045$, $\|f\|^2<1.001$ and
+\begin{equation*}
+\fitmath{z\le z_*=\sqrt{1.001(12+m_D E_b)/.104}\, H_*,\qquad
+ |M-M_R|\le m_D h^5 E+ M z^2 .}
+\end{equation*}
+Let $g_0,g_1$ bound the distances to the disk modes in energy in units $h^{7/2}$. Add $L_*E_b$ times the respective square of $6 d_f,l d_g$ to the squared untransported distance bounds rf,rg in the data. This follows by applying \eqref{eq:44} to the difference itself. Thus $\|y\|_{\rm area}^2\le(.0682+.174g_0^2h^7)z^2<.263^2z^2$ by energy orthogonality to $f$ and the disk gap. This still implies $\|Hy\|\le1.30z$.
+
+Use all pairings of \eqref{eq:165} with $D\ge\max(d,d_R)/H_*$ from the field $D$, $c=1/\sqrt{A_*},\ F_*=1+(c_1+lH_b)h^3$, and $L_f,L_g$ equal to 6 and $l$ times the fields $U$,$V$ (unweighted cylinder norm caps on $P_0,Q$ in units $h^4$). Take $.104$ as lower gap, $\sqrt{.069+(12+m_D E_b)h^5}+1/\sqrt{40}<.43$ for the mixed pairing as in \eqref{eq:119}, and $.069$ as upper bound for $qM$. Denote the resulting bounds for $|a|$ and $|\langle\mathcal B b,f\rangle|$ by $A_0 H_*\sqrt E+A_1 z$ and $P_0' H_*\sqrt E+P_1' z$ respectively. Their formulas are the four lines aa,ab,pa,pb in \texttt{cylinder\_\allowbreak{}scalar.py}. Use \eqref{eq:165}'s perturbation estimate by minimizing over cutoffs $u=.01,.02,\dots,1$,
+\begin{equation*}
+\fitmath{\omega=\min[(1+\sqrt v\,u^{-\beta/2})D H_*+h^2 v u^{2-\beta}/(2-\beta)] .}
+\end{equation*}
+With $c_* =.295+(g_0+1.30g_1)h^{7/2}$ as in \eqref{eq:165}, retain all cross terms before completing the square.
+\begin{equation*}
+\fitmath{\begin{aligned}
+ d_*={}&.393[.1729(1-\bar q^2)-.85(1/26+.174g_0^2h^7)-\omega]
+ -(P_1')^2/.104-.024 A_1^2-2\bar q^2(.174)c_* z_*,\\
+ p_*={}&(P_0')^2/.104+.024 A_0^2,\\
+ b_*={}&P_0'P_1'/.104+.024 A_0 A_1+\bar q^2 m_D c_* H_* \sqrt{E_b}.
+ \end{aligned}}
+\end{equation*}
+In particular $d_*>.025$. Thus \eqref{eq:122} implies the contradiction
+\begin{equation*}
+\fitmath{0\ge \mathcal P-p_*-(\bar q\ell+b_*)^2/d_*>.065 .}\tag{181}\label{eq:181}
+\end{equation*}
+For the last comparison use \texttt{cylinder\_\allowbreak{}scalar.py} with cells of side $1/96$ over the closed triangle as in \eqref{eq:166}. Use the upper endpoints separately for $X,Y,Z$, writing the mass as $C[m_6-(m_6-m_2)X-(m_6-m_3)Y]$. The minimum computed lower bound is above .06599 at 11.
+
+This proves the comparison from 11 to 14 sides. The next refinements will cover nine and ten.
+
+\textbf{Endpoint convention for the replay.} In \eqref{eq:175} $X_0=1$ is the exact estimate for $e_t$ from the definition of $E$. For $l=0$ the inflation on the first cell only enters $Y_0$. The other three columns use it for both estimates. The rows at nine and ten can be strengthened as described separately in Section~\ref{sec:NINTH}.

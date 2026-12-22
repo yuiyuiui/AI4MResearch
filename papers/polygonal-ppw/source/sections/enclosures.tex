@@ -1,0 +1,55 @@
+\subsection{Finite bounds for regular eigenfunctions}\label{sec:ENCLOSURES}
+
+Use the normalized disk measure $r\,dr\,d\theta/(2\pi)$ and the same normalization in the energy. Thus energy-unit vectors are multiplied by $\sqrt{2\pi}$ from their values for Euclidean area, and the operator and eigenvalues are unchanged. Set $\delta_2=1-r^2$. To compute a ground or dipole sector mode we use the following finite expansions and residual bounds. A list of rational trial coefficients only specifies the input to the inequalities.
+
+A trial in class $j$ is a finite sum of angular modes $k=mn+j$. In absolute frequency $p=|k|$ the radial functions in the code are
+\begin{equation*}
+\fitmath{Z_{p,l}=\frac{\sqrt{(2l+p+2)/2}}{l+1}(1-r^2)r^p P_l^{(1,p)}(2r^2-1).}
+\end{equation*}
+They have unit energy and are orthogonal. Indeed the negative radial Laplacian of the numerator function before normalization is $4(l+1)(l+p+1)r^p P_l^{(1,p)}$ by the Jacobi ODE and Jacobi orthogonality evaluates the integral. More explicitly, in $y=r^2$ the polynomial is
+\[
+ P_l^{(1,p)}(2y-1)=\frac{(-1)^l}{l!\,(1-y)y^p}
+ \frac{d^l}{dy^l}\big[(1-y)^{l+1}y^{l+p}\big].
+\]
+Integrating by parts $l$ times gives orthogonality against lower degrees in $(1-y)y^pdy$. Against itself the resulting integral is its leading coefficient $\binom{2l+p+1}{l}$ times $\int_0^1 (1-y)^{l+1}y^{l+p}dy$, hence $(l+1)/[(2l+p+2)(l+p+1)]$. The radial measure is $dy/2$. The differential equation also follows by differentiating this formula. 
+For the sup bound, use the Euclidean tensor inner product on the symmetric power of degree $2s+p$. Rotate the two coordinate vectors with cosine $r$. The diagonal entry at the normalized monomial $X^{s+p}Y^s$ is the coefficient of the same monomial in
+$(rX+\sqrt{1-r^2}Y)^{s+p}(-\sqrt{1-r^2}X+rY)^s$. It equals
+\[
+ \sum_{k=0}^s(-1)^k\binom{s+p}{k}\binom{s}{k}
+ r^{2s+p-2k}(1-r^2)^k
+ =r^p P_s^{(0,p)}(2r^2-1)
+\]
+by the binomial expansion of the Jacobi polynomial. The rotation is orthogonal for this inner product, so the modulus of this entry is at most one. The Christoffel–Darboux identity at one, or direct coefficient comparison, gives
+\begin{equation*}
+\fitmath{(l+p+1)P_l^{(1,p)}=\sum_{s=0}^l (2s+p+1)P_s^{(0,p)}.}
+\end{equation*}
+Thus the weighted polynomial is bounded by $l+1$. The module \texttt{disk\_\allowbreak{}forms.py} accumulates the resulting bounds on the trial divided by $\delta_2$ and its Laplacian. Trial numbers in JSON are only guesses, decoded into Arb balls and renormalized by the energy where necessary.
+
+Hereafter in this calculation $W=W_n$ and $U,v=e^{i\theta}V$ are energy-unit modes of the regular polygon in rotation classes zero and one, respectively. Thus $U$ and $V$ are $2\pi/n$-periodic in angle. The radial disk factors in Section~\ref{sec:SPECTRAL} have the same letters only in the disk computation.
+
+For a unit trial $f$ of a regular mode write $Q=\int W|f|^2$ and let $\mu$ be the midpoint of its enclosure. Use
+\begin{equation*}
+\fitmath{\epsilon^2=\int \delta_2^2 |W f+\mu\Delta f|^2.}
+\end{equation*}
+By integration by parts and the disk Hardy inequality, $\|(T_n-\mu)f\|_H\le\epsilon$. Let $g$ bound the next reciprocal eigenvalue in the class from above as in Section~\ref{sec:REGULAR}. The finite trial test in \texttt{hessian\_\allowbreak{}check.py} requires $\mu>g$ and $s=\epsilon/(\mu-g)<0.05$. Since $|Q-\mu|\le\epsilon$, these tests give $Q-g\ge(1-s)(\mu-g)>0$ even when the midpoint differs from $Q$. For the largest reciprocal $K$ in this class the spectral expansion gives
+\[
+ (K-Q)(Q-g)\le\|(T_n-Q)f\|_H^2
+ =\|(T_n-\mu)f\|_H^2-(Q-\mu)^2\le\epsilon^2.
+\]
+Thus $Q\le K\le Q+\epsilon^2/(Q-g)$. On the complement of the top mode all eigenvalues differ from $\mu$ by at least $\mu-g$, so the energy norm of the projection there is at most $s$. Choose the phase of the unit top mode with positive overlap. Its distance from $f$ is bounded by $s\sqrt{2/(1+\sqrt{1-s^2})}\le1.001s$. Write these energy errors as $\eta_U,\eta_V$. For the errors in $U$ and the full $v$ these bounds also apply to the angular part of the energy norm, namely the $L^2$ norm of $r^{-1}\partial_\theta$ of the error in normalized disk area. For the periodic factor $V$ alone use $\eta'_V=n\eta_V/(n-1)$, from $|mn|/|mn+1|$.
+
+\subsubsection{Polynomial integration and tails}
+
+Write $F_n(z)^p=\sum_s c_s(p) z^{ns}$ with $c_s(p)=(2p/n)_s/s!$. For $W^p$ alone take $h=0$ and $a_s=b_s=c_s(p)$ in the following expression. With additional radial factors the code sums terms of the form
+\begin{equation*}
+\fitmath{r^h \sum_{s,t\ge0} a_s b_t z^{ns}\bar z^{nt}.}
+\end{equation*}
+Here $z=r e^{i\theta}$, $h$ includes the explicit shifts by $\pm j$, and the series products use real coefficients. Retain both indices through $P$. For a test monomial $r^l e^{ik\theta}$ one must have $t-s=k/n$. The radial factor integrates to $1/(2+l+h+n(s+t))$. The reversed-polynomial convolution in Forms.moment evaluates these positive denominators grouped by residues of $l$ modulo $2n$. A nonpositive denominator is skipped only when the corresponding coefficient vanishes, checked explicitly. Reflection allows combining opposite $k$ for all real-even multipliers.
+
+Let $m_*$ be the largest absolute angular index divided by $n$ in the test polynomial. The omitted terms that survive angular integration satisfy $s+t\ge c=\max(P,2P+2-m_*)$. Put $x=-\log r$ and $q=e^{-nx/2}$. Extract $\exp(-ncx/2)$ and bound the rest using absolute series sums at $q$. Omit every pair with $s>P$ or $t>P$ and $s+t<c$ by its zero angular integral. For each remaining pair integrate against the full test polynomial before taking absolute values. Thus the bound by $C\delta_2^k$ below applies to the entire test, including its cancellations. The remaining $W^p$ terms sum in absolute value to at most $(1-q)^{-4p/n}$ after this extraction since $W^p$ has nonnegative binomial coefficients.
+
+Suppose the test function is bounded by $C\delta_2^k$. Use the decay rate $T=nc/2+2$ or any smaller positive value. Bound $\delta_2\le2x$, substitute $y=Tx$ and use
+\begin{equation*}
+\fitmath{(1-q)^{-1}\le 1+2/(nx)\le(1+2T/n)\max(1,1/y).}
+\end{equation*}
+For $y<1$ integrate $y^{k-4p/n}$, dropping $e^{-y}$, at cost $1/(1+k-4p/n)$. For $y>1$ use $k!$ for the integral of $y^ke^{-y}$. Multiply by the constant factors and add a symmetric error. For this computation in \texttt{disk\_\allowbreak{}forms.py} use $p=1,2$ and the indicated test bounds in \texttt{hessian\_\allowbreak{}check.py}, with assertion checks at every evaluation of the two sectors. The name of that module refers to a more general calculation. Only its regular mode enclosures are needed here.

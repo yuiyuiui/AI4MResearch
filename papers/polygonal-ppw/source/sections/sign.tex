@@ -1,0 +1,92 @@
+\subsection{The positive-turn threshold at 22}\label{sec:SIGN}
+
+This sharpens Section~\ref{sec:SHORT} for $22\le n\le127$. We use its notation and the same ground trial as \eqref{eq:23} in Section~\ref{sec:BOOTSTRAP}. Write $h=1/n$, $H=h^{5/2}$ and $\eta=\rho_n-\rho$, where $\rho_n=\lambda_1(R_n)/\lambda_2(R_n)$ and $\rho=B/A$ is the disk reciprocal ratio. We assume the competitor's reciprocal ratio is at most $\rho_n$. In particular $\lambda_2/\lambda_1\ge 5/2$ by Section~\ref{sec:REGULAR}. The goal of this step is to eliminate nonpositive turns, keeping $n$ explicit.
+
+\subsubsection{An upper bound from the spectrum}
+
+The script \texttt{sign\_\allowbreak{}certificate.py} uses the method of Section~\ref{sec:REGULAR} to bound
+\begin{equation*}
+\fitmath{A\eta < h^5 D_n,\qquad D_n<1.30.}
+\end{equation*}
+Here $D_n$ in this subsection is a scalar. In the program it is the return of regular\_upper, namely an upper bound for $n^5[(L_R-B)-\rho(M_R-A)]$. The regular circumradius estimate uses $1+6h^2$ by $c_m\le2h e^{2h}m^{2h-1}$ and the series bound $1+1/(1-2h)$. Keep the upper dipole variance bound and the lower ground trial as in Section~\ref{sec:REGULAR} with $P$ equal to 56 up to 28 sides and 30 thereafter. Thus the disk-scaled deficit before conformal normalization is $\epsilon\le a^2\eta/\rho^2<340h^5<.0007$.
+
+Use the maximal-radius normalization as in Section~\ref{sec:SHORT}. The last column of Section~\ref{sec:GREEN} gives $M-A\le15h^5$. Consequently \eqref{eq:23} applies with
+\begin{equation*}
+\fitmath{\begin{gathered}d\le4H,\quad z\le13H,\quad
+ N\le 1+2.57z\le1.015,\quad A-L>.1045,\quad M-L<.107,\\ c\le13.5d^2+11.3dz+1.28z^2\le1040H^2.\end{gathered}}
+\end{equation*}
+These constants require only $M\le A+15h^5$, $L\le\rho_n M$ and the disk inequalities in that proof. In the upper estimate for $M-L$ one can also use the universal disk ratio $L\ge\rho M$. In \eqref{eq:23} use $\mu_k/c_k>.722$ from the script at two and monotonicity, and $t_k/c_k\le.115$ from \texttt{ab\_\allowbreak{}moments.py} at mesh 4096. Since $\rho N<.400$ we have
+\begin{equation*}
+\fitmath{(2-\rho N)s-(B+2.6d)z^2\ge .094 z^2 .}
+\end{equation*}
+Set $d_0=d/H$, $z_0=z/H$. By $\eta MN\le1.32 H^2$ and $H\le22^{-5/2}$, \eqref{eq:23} implies
+\begin{equation*}
+\fitmath{.322 d_0^2+.094z_0^2-.192 d_0z_0-.059z_0\le 1.343.}
+\end{equation*}
+Here $2\sqrt{12}d^2/H\le .059$ and $.107 c^2/H^2<.023$. Minimizing over each variable separately gives $d_0<2.7,\ z_0<5.19$. In particular $d_0^2\le7.3,z_0^2\le27,c\le300H^2$.
+
+Now reserve $.064 z^2$ for the linear mixed term containing $t_k$ at cost $1.25\sum t_k |p_k|^2$. The remaining $.030 z^2$ absorbs the terms linear in $z$ from $2\sqrt{12}d^2$, $\rho(N-1)d^2$ and $\eta M(N-1)$ with total coefficient at most $63H^2$, since $(2\sqrt{12}+2.57\rho)7.3+2.57(1.301)<63$. The loss including projection and $\eta(M-A)$ is at most
+\begin{equation*}
+\fitmath{(63^2/.12+.107\cdot300^2+120)h^{10}<43000 h^{10}.}
+\end{equation*}
+Use \eqref{eq:70} with coefficient $1.25$ in place of $.9$. The first 48 tests are enclosed in \texttt{sign\_\allowbreak{}certificate.py} and the analytic tail in Section~\ref{sec:SHORT} works with the higher coefficient since $15+1.25(360)/51^2<(1-\rho)25.5(.999)$. This yields, with $w=e^{-2ht}(1-8.5h^2t^2)_+$ and $d\beta=2t^2dt$,
+\begin{equation*}
+\fitmath{(1-\rho)\mathcal I_P\le D_n+43000 h^5,\qquad
+ \mathcal I_P=\int w n^2\overline{|F-1|^2}d\beta.}\tag{90}\label{eq:90}
+\end{equation*}
+All quantities here use the stretched radius $t=-n\log r$. The bar is normalized angular mean.
+
+\subsubsection{Scaling only the correction in the dual}
+
+If at most $n-1$ turns are positive, take $\alpha=1-h$ and the analytic test $T^0+kT^1$ of Section~\ref{sec:DUAL}, where $0\le k\le1$ can be chosen separately for each $t$. Write
+\begin{equation*}
+\fitmath{S=S_1(t),\quad \Delta=S_\alpha(t)-S,\quad B_k=S+k^2\Delta .}
+\end{equation*}
+From \eqref{eq:26} before applying the isometry adjoint,
+\begin{equation*}
+\fitmath{\Re\langle H_t,T^0+kT^1\rangle\ge S+k\Delta,\qquad
+ \|T^0+kT^1\|^2\le B_k,\qquad \|T^1\|^2\le\Delta.}
+\end{equation*}
+Here $H_t=n\log F$ and the two components are orthogonal before applying the adjoint. Put $u=\alpha t,\ l(t)=\log\coth(t/2)$. The corresponding sup bounds are
+\begin{equation*}
+\fitmath{U=2l(t),\quad V=\frac{4\sqrt2}{\alpha}
+ \left(l(u)/2+\sqrt{\pi u}e^{-u}+\frac\pi2\operatorname{erfc}\sqrt u\right).}
+\end{equation*}
+Use the derivative estimate of Section~\ref{sec:SHORT} for $U$. In the odd harmonic sum in Section~\ref{sec:DUAL} for $V$, the decreasing summand $\sqrt{\pi u/(2j+1)}e^{-(2j+1)u}$ beyond the first term is bounded in sum by its integral over real $j\ge0$, giving the erfc term. Both $U$ and $V$ decrease with $t$ (the erfc derivative cancels one term). $V$ increases with $h$.
+
+For $Y=\Re(T^0+kT^1)$ a two-step split gives
+\begin{equation*}
+\fitmath{2\overline{|Y|^3}
+ \le C_k= U(B_k+k\sqrt{B_k\Delta})+k^2(U+kV)\Delta .}
+\end{equation*}
+Indeed expand one factor using $|Y|\le U+k|\Re T^1|$, then split one more in the second summand. Use Cauchy and the real-part isometry. When $z=2h(U+kV)<1$, take
+\begin{equation*}
+\fitmath{T(z)=6((1-z)\log(1-z)+z-z^2/2)/z^3 .}
+\end{equation*}
+This increasing scalar is the sum of the absolute Taylor coefficients in the cubic remainder of $(1+y)\log(1+y)$, after dividing by $|y|^3/6$, at radius $z$. Applying the tangent inequality of \eqref{eq:27} at $1+2hY$ therefore gives
+\begin{equation*}
+\fitmath{n^2\overline{|F-1|^2}\ge S+h\left[(2k-k^2)\Delta/h-\tfrac23 T(z) C_k\right].}\tag{91}\label{eq:91}
+\end{equation*}
+We can always replace the bracket by $-S/h$ from nonnegativity. This works at signed turns of any magnitude permitted by the geometry. It does not truncate the logarithm of the polygon.
+
+\subsubsection{Finite comparison}
+
+Use $\int w S d\beta\ge B(n)$ where
+\begin{equation*}
+\fitmath{B(n)=2\sum_{j=1}^{59}\frac{1-25.5h^2/(j+h)^2}{j^2(j+h)^3} .}
+\end{equation*}
+This is termwise integration without the positive part, retaining only the first 59 harmonics. For a group $L\le n\le N$, bound the weighted integral of the bracket of \eqref{eq:91} below by $b_{L,N}$. The function $\Delta$ and the quotient $\Delta/h$ increase with $h$ and decrease with $t$ by the series $4\sum_{j\ge1} j^{-2}e^{-2jt}[(1-h)^{-2}e^{2jht}-1]$ or the original difference. Hence on each interval $[t,s]$ use $(s,1/N)$ for the positive term, $(t,1/L)$ for the cost. The code selects $k$ from tenths by a floating diagnostic and reevaluates the bound at that rational $k$ with Arb. No optimality is required. Multiply a positive lower bound by $w(s,1/L)$ and a negative one by $w(t,1/N)$. The fallback $-NS(t)$ also bounds the weighted bracket. Integrate $d\beta$ exactly on the cell. Below $1/D$ or above 12 use the fallback and $S\le7$ or $S\le4e^{-2t}/(1-e^{-2t})\le 4.01e^{-2t}$ respectively.
+
+The last tail uses $\int_{12}^{\infty}t^2e^{-2t}dt=e^{-24}(72+6+1/4)$. Use the bound $S\le4.01e^{-2t}$ there and the corresponding factor $8.02$ including $d\beta$.
+
+Use the following arguments in the sign calculation.
+
+Run \texttt{sign\_\allowbreak{}certificate.py} at 164 bits on the triples $(22,22,2048)$, $(23,24,1024)$, $(25,28,512)$, $(29,36,256)$, $(37,48,256)$, $(49,64,256)$, $(65,95,256)$ and $(96,127,256)$.
+
+The triples give $L$,$N$,$D$. Use step $1/D$ through 2, $4/D$ to 6 and $16/D$ to 12. The code imports \texttt{regular\_\allowbreak{}check.py} (including its root and tail checks), \texttt{short\_\allowbreak{}radial.py} and \texttt{ab\_\allowbreak{}weights.py}. The positive dual tests use 164-bit Arb elementary functions, dilogarithm and erfc. In \texttt{sign\_\allowbreak{}certificate.py} the smallest lower endpoint of
+\begin{equation*}
+\fitmath{n^5[(1-\rho)(B(n)+b_{L,N}/n)-D_n]-43000}
+\end{equation*}
+exceeds 15628. This contradicts \eqref{eq:90} throughout.
+
+\textbf{Restricted result.} For every bounded simple polygon with $n\ge22$, the inequality $\lambda_2(P)/\lambda_1(P)\ge\lambda_2(R_n)/\lambda_1(R_n)$ forces all exterior turns strictly positive. Here $R_n$ is the regular $n$-gon and eigenvalues are Dirichlet with multiplicities. Apply Section~\ref{sec:SHORT} above 127.

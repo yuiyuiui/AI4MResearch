@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{25,64,98}
+\usepackage[colorlinks=true,allcolors=navy,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Global uniqueness for semilinear Galerkin equations in three dimensions},pdfauthor={Kaiwen Jin},pdflang={en}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\dist}{dist}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Global uniqueness for semilinear Galerkin equations\\ in three dimensions}
+\author{Kaiwen Jin\\[2pt]\small\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove global uniqueness of the piecewise affine Galerkin solution of a
+semilinear convection--diffusion Dirichlet problem on a convex polyhedron
+in three dimensions, even when the drift destroys coercivity. The result
+holds on all sufficiently fine meshes of any conforming, shape-regular,
+quasi-uniform tetrahedral family. The reaction is nondecreasing with an
+$L^2$ bound in space on its Lipschitz coefficient for each bounded interval
+of state values. No global growth bound or acuteness condition is required.
+The proof gives a stability estimate uniform over all nonnegative $L^2$
+potentials. To keep the reaction term nonnegative we adjust a multiplier
+on connected sets of tetrahedra where the discrete function changes sign.
+On large components the distribution of zeros yields a logarithmic estimate
+that controls the cost of this adjustment.
+\end{abstract}
+
+\section{The discrete state equation}
+
+The state in an elliptic control problem should be determined by its control.
+For a convection--diffusion equation with a nondecreasing reaction, the
+continuous comparison principle gives uniqueness even when the drift destroys
+coercivity. The Galerkin equations pose a different problem. A superlevel
+truncation of a piecewise affine function need not lie in the same finite
+element space. In particular, convergence of one branch of discrete states
+leaves open the possibility of other solutions with large amplitudes.
+
+Casas, Mateos and R\"osch \cite[Theorems 3.5 and 3.7]{cmr} proved uniqueness
+on sufficiently fine meshes if a single $L^2$ function bounds both the
+reaction and its Lipschitz constant globally. Under a local Lipschitz
+hypothesis they obtained a unique solution in every sufficiently large
+fixed $L^\infty$ ball, with a mesh threshold depending on the ball.
+Their question about uniqueness among \emph{all} discrete states is
+Problem~496 in the AIM collection \cite{aim}.
+Colbrook \cite{colbrook} established global uniqueness in two dimensions.
+In three dimensions the same work excludes extra branches bounded in
+$H^1_0$ and gives global uniqueness for separable reactions with a strictly
+positive coefficient almost everywhere, as well as under an energy
+domination condition. We prove global uniqueness in
+three dimensions for the full class of reactions in the question.
+
+Let $\Omega\subset\mathbb R^3$ be a bounded convex polyhedron.
+Write $H=H^1_0(\Omega)$ with $\|v\|_H=\|\nabla v\|_2$, where unmarked
+$L^p$ norms are over $\Omega$. For a real matrix $A=(a_{ij})$ with Lipschitz
+entries on $\overline\Omega$, suppose
+\[
+ \xi^{\mathsf T}A(x)\xi\ge\Lambda|\xi|^2
+ \qquad (x\in\overline\Omega,\ \xi\in\mathbb R^3)
+\]
+for some $\Lambda>0$. No symmetry is required. Let $b\in L^p(\Omega)^3$
+with $p\ge3$ and $\operatorname{div}b\in L^2(\Omega)$, and put
+\[
+ a(v,w)=\int_\Omega \big(\nabla v^{\mathsf T}A\nabla w+(b\cdot\nabla v)w\big)\,dx
+ \qquad (v,w\in H).
+\]
+Take any conforming, shape-regular, quasi-uniform family of tetrahedral
+meshes, with maximum diameter $h\to0$. Let $V_h\subset H$ be the space of
+continuous functions affine on each tetrahedron. We use exact integrals.
+
+The key estimate is uniform in the potential, as in the planar result
+of \cite[Theorem~1.2]{colbrook}. In particular the potential can vary
+with the mesh without any bound on its norm.
+\begin{theorem}\label{thm:main}
+There are $h_0>0$ and $C<\infty$, depending only on $\Omega$, $A$, $b$
+and the mesh family, such that for $h<h_0$, every nonnegative
+$q\in L^2(\Omega)$ and every $z_h\in V_h$ satisfy
+\begin{equation}\label{eq:stab}
+ \|z_h\|_H\le C
+   \sup_{v_h\in V_h,\ \|v_h\|_H\le1}
+     \left|a(z_h,v_h)+\int_\Omega qz_h v_h\,dx\right|.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:nonlinear}
+Let $u\in L^2(\Omega)$ and let $f(x,t)$ be measurable in $x$ and continuous
+and nondecreasing in $t$, with $f(\cdot,0)\in L^2(\Omega)$. For each $M>0$
+suppose there is a nonnegative $\phi_M\in L^2(\Omega)$ such that almost
+everywhere in $\Omega$
+\[
+ |f(x,s)-f(x,t)|\le\phi_M(x)|s-t|\qquad (|s|,|t|\le M).
+\]
+Then for every $h<h_0$ from Theorem~\ref{thm:main} there is exactly one
+$y_h\in V_h$ satisfying
+\begin{equation}\label{eq:nonlinear}
+ a(y_h,v_h)+\int_\Omega f(x,y_h)v_h\,dx=\int_\Omega u v_h\,dx
+ \qquad (v_h\in V_h).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Write $F_h:V_h\to V_h^*$ for the left side of \eqref{eq:nonlinear}
+as a function of $y_h$, with the dual norm induced by $\|\cdot\|_H$.
+This map is well-defined and continuous since bounded sets on a fixed mesh
+are bounded in $L^\infty$ and the local Lipschitz bounds apply on such sets.
+For any $y_h,w_h\in V_h$ use the secant
+\[
+ q(x)=\frac{f(x,y_h(x))-f(x,w_h(x))}{y_h(x)-w_h(x)}
+\]
+where the denominator is nonzero, setting $q=0$ elsewhere. This function is
+nonnegative and bounded by $\phi_M$ for any $M$ exceeding the two supremum
+norms. Theorem~\ref{thm:main} gives
+\[
+ \|y_h-w_h\|_H\le C\|F_h(y_h)-F_h(w_h)\|_{V_h^*}.
+\]
+Thus $F_h$ is injective and its inverse on its image is Lipschitz.
+The image is closed since a convergent sequence in the image has Cauchy
+preimages. It is also open by invariance of domain \cite[Theorem~2B.3]{hatcher},
+as the two finite-dimensional spaces have equal dimension. Hence the image
+is all of $V_h^*$.
+\end{proof}
+
+A potential $q$ can concentrate wherever the test function and $z_h$ have
+opposite signs. To prove the planar analogue of \eqref{eq:stab},
+Colbrook \cite[Lemma~1.4]{colbrook} cuts off triangles on which a normalized
+function has large oscillation. In three
+dimensions a unit gradient norm allows order $h^{-1}$ tetrahedra with
+oscillation of order one. Cutting off a ball of radius $h$ around each
+of them at a cost of order $h$ in squared gradient norm need not give
+a vanishing error. We instead look at connected components of tetrahedra
+on which the function changes sign. On small components a smooth multiplier
+can be made constant. On large components, the zeros spread over many mesh
+lengths give a logarithmic estimate for the function in a neighborhood of
+the component. Section~\ref{sec:tests} uses this estimate to build tests
+with the correct sign. Section~\ref{sec:proof} recovers the superlevel
+inequalities after passage to the limit.
+
+\section{Tests that preserve the sign on every tetrahedron}\label{sec:tests}
+
+Write $I_h$ for interpolation at all mesh vertices, including those on the boundary.
+Consider $z_h\in V_h$ with $\|\nabla z_h\|_2\le 1$. We would like to test with
+$\eta z_h$, where $\eta$ is a smooth nonnegative function. The difficulty with
+$I_h(\eta z_h)$ occurs exactly where $z_h$ takes both signs. On such a tetrahedron,
+an affine test whose product with $z_h$ is nonnegative must vanish on the interior
+part of the plane $z_h=0$. It must therefore be a nonnegative multiple of $z_h$.
+Even a small variation in the multiplier at the four vertices can move this plane.
+
+The following lemma allows us to lose some of the diffusion energy in constructing
+the test. The factor $\chi_h$ will be small only where it is inexpensive to suppress
+$z_h$ in $L^2$. We need a bound on $z_h\nabla\chi_h$, with no separate smallness
+requirement on $\nabla\chi_h$.
+
+\begin{lemma}\label{lem:test}
+Let $h\to0$, $z_h\in V_h$ and $\|\nabla z_h\|_2\le 1$. For each fixed smooth
+$\eta\ge 0$ on a neighborhood of $\overline\Omega$ there exist $t_h\in V_h$
+and continuous piecewise affine functions $0\le\chi_h\le1$ such that
+\begin{align}
+ z_h t_h &\ge 0 \quad\text{on }\overline\Omega, \label{eq:sign}\\
+ \|(1-\chi_h)z_h\|_2+\|z_h\nabla\chi_h\|_2 &\longrightarrow 0,\label{eq:cost}\\
+ \|t_h-\eta\chi_h z_h\|_{H^1(\Omega)} &\longrightarrow 0.\label{eq:approx}
+\end{align}
+\end{lemma}
+
+Call a closed tetrahedron \emph{mixed} if $z_h$ has both a strictly positive
+and a strictly negative vertex value on it. Group the mixed tetrahedra into
+components by joining any two that share a vertex. We identify a component
+with the union of its tetrahedra and measure its diameter in Euclidean distance.
+We shall keep the nodal multiplier constant on each component. This costs little
+on small components. To handle a large component we exploit the presence of
+zeros of $z_h$ along its entire length.
+
+\subsection{A local estimate along a connected set of mixed tetrahedra}
+
+All geometric constants denoted by $C$ are independent of the component,
+the mesh size and the number of length scales. We use
+$|K|\ge c h^3$ and $\operatorname{diam}K\le h$ on every tetrahedron $K$,
+as well as the shape regularity bound. Extend $z_h$ by zero to $\mathbb R^3$.
+This extension belongs to $H^1(\mathbb R^3)$.
+
+\begin{lemma}\label{lem:tube}
+Let $r\ge 4h$ and let $D$ be the union of any components of diameter at least $2r$.
+Then
+\begin{equation}\label{eq:tube}
+ \int_{\{\dist(x,D)\le 3r\}} |z_h|^2\,dx
+ \le C r^2\big(1+\log(r/h)\big)\int_{\mathbb R^3}|\nabla z_h|^2\,dx .
+\end{equation}
+The set of integration on the left is empty if $D$ is empty.
+\end{lemma}
+
+\begin{proof}
+Fix $x_0\in D$. Some point of its component is at distance at least $r$
+from $x_0$. By connectedness the component meets every sphere of intermediate
+radius. For $i=0,\ldots,N-1$, where $N=1+\lfloor r/(4h)\rfloor$,
+choose a mixed tetrahedron $K_i$ meeting the sphere of radius $4ih$ centered
+at $x_0$, taking the center itself for $i=0$. These tetrahedra lie in
+$B=B(x_0,4r)$ and satisfy
+\[
+ \dist(K_i,K_j)\ge (4|i-j|-2)h \qquad(i\ne j).
+\]
+Denote an average over a set $E$ by $(\,\cdot\,)_E$. Since $z_h$ is affine
+with a zero in each $K_i$,
+\[
+ |(z_h)_{K_i}|\le h|\nabla z_h|_{K_i}
+        \le C h^{-1/2}\|\nabla z_h\|_{L^2(K_i)},
+\]
+where $|\nabla z_h|_{K_i}$ denotes the constant length of the gradient there.
+As $Nh\ge r/4$, disjointness gives
+\begin{equation}\label{eq:mean-zero}
+ \left|\frac1N\sum_i (z_h)_{K_i}\right|
+ \le C r^{-1/2}\|\nabla z_h\|_{L^2(B)} .
+\end{equation}
+
+To compare this average with $(z_h)_B$, we use the estimate
+\[
+ |z_h(x)-(z_h)_B|\le C\int_B \frac{|\nabla z_h(y)|}{|x-y|^2}\,dy
+ \qquad (x\in B).
+\]
+Indeed, integrate the derivative on the segments from $x$ to $w\in B$ and
+average in $w$. On changing variables to $y=x+t(w-x)$ the kernel is bounded by
+$|x-y|\,|B|^{-1}\int_{|x-y|/(8r)}^1 t^{-4}\,dt$.
+The zero extension is Lipschitz for each fixed mesh, so this calculation
+also applies to balls meeting the boundary.
+
+Set $F(y)=N^{-1}\sum_i (|\,\cdot-y|^{-2})_{K_i}$. In three dimensions,
+\[
+ \int_{\mathbb R^3}\frac{dy}{|x-y|^2|x'-y|^2}=\frac{C_*}{|x-x'|}
+ \qquad (x\ne x').
+\]
+Translation, rotation and scaling reduce the integral to unit separation,
+where both singularities and the tail are integrable.
+The double average of $|x-x'|^{-1}$ over $K_i\times K_j$ is bounded by
+$C/[h(1+|i-j|)]$. For $i=j$ this follows by integrating over a ball of
+radius $h$ about $x$ and using $|K_i|\ge c h^3$. For $i\ne j$ use the separation.
+Thus
+\begin{equation}\label{eq:kernel}
+ \|F\|_{L^2(\mathbb R^3)}^2
+ \le \frac{C}{N^2 h}\sum_{i,j=0}^{N-1}\frac{1}{1+|i-j|}
+ \le \frac{C(1+\log(r/h))}{r}.
+\end{equation}
+Averaging the segment estimate over the $K_i$ bounds the difference of the
+two means by $C\|F\|_{L^2(\mathbb R^3)}\|\nabla z_h\|_{L^2(B)}$. Together with
+\eqref{eq:mean-zero} and the Poincar\'e inequality on $B$, this proves
+\[
+ \int_B |z_h|^2 \le C r^2(1+\log(r/h))\int_B|\nabla z_h|^2 .
+\]
+Take a maximal $r$-separated subset of $D$ as centers. The balls of radius
+$4r$ cover the $3r$-neighborhood up to their boundaries and have bounded
+overlap by packing. Summing proves \eqref{eq:tube}.
+\end{proof}
+
+\subsection{A cutoff near large components}
+
+Fix a positive integer $m$ and put
+\[
+ r_j=2^{j+1}h\quad (1\le j\le m),\qquad H_m=\sum_{j=1}^m \frac1j .
+\]
+Suppose $D$ is the union of all components of diameter at least $2r_m$.
+If $D$ is empty, take $\chi_h=1$. Otherwise write $d(x)=\dist(x,D)$ and let
+\[
+ \psi(s)=\min\{1,(s-1)_+\},\qquad
+ \chi_h=\frac1{H_m}\sum_{j=1}^m\frac1j I_h\big[\psi(d/r_j)\big].
+\]
+This function takes values in $[0,1]$, vanishes on $D$ and equals one for
+$d\ge 2r_m+h$. Hence \eqref{eq:tube} gives
+\begin{equation}\label{eq:outer}
+ \|(1-\chi_h)z_h\|_2\le C r_m\sqrt m .
+\end{equation}
+On any tetrahedron the $j$th interpolant has gradient bounded by $C/r_j$,
+by nodal differences and shape regularity. Where this gradient is nonzero,
+the whole tetrahedron lies in $r_j-h\le d\le 2r_j+h$. These enlarged annuli
+have bounded overlap in $j$ since $r_1=4h$. We obtain
+\begin{align}
+ h\|\nabla\chi_h\|_\infty &\le C/H_m,\label{eq:slope}\\
+ \|z_h\nabla\chi_h\|_2^2
+ &\le \frac{C}{H_m^2}\sum_{j=1}^m\frac1{j^2r_j^2}
+          \int_{\{d\le 3r_j\}}|z_h|^2
+ \le \frac{C}{H_m} .\label{eq:weighted}
+\end{align}
+Indeed, \eqref{eq:tube} applies to the same $D$ at each radius $r_j$,
+and $1+\log(r_j/h)\le Cj$. This single power of $j$ is the reason for
+using increments proportional to $1/j$ in the cutoff.
+
+\subsection{Choosing the component sizes and adjusting nodal values}
+
+\begin{proof}[Proof of Lemma~\ref{lem:test}]
+A mixed tetrahedron contributes at most $C\int_K|\nabla z_h|^2$ to the sum of
+$h|z_h(P)|^2$ over its four vertices $P$, since $|z_h(P)|\le h|\nabla z_h|_K$.
+Thus, if $\mathcal V(G)$ denotes the set of vertices of a component $G$,
+\begin{equation}\label{eq:mass}
+ \sum_G \mu_h(G)\le C,\qquad
+ \mu_h(G)=h\sum_{P\in\mathcal V(G)} |z_h(P)|^2 .
+\end{equation}
+This allows us to discard one range of component sizes. We need a wide gap
+between the two sizes defining this range. The lower one bounds the distance
+over which we must make $\eta\chi_h$ constant. The upper one determines how
+many scales we can use to make $\chi_h$ vary slowly.
+
+Measure diameters in units of $h$. Starting at $R_1=1$, choose increasing
+integers $m_\ell$ so large that
+\begin{equation}\label{eq:choices}
+ H_{m_\ell}\ge \ell(1+R_\ell),\qquad
+ R_{\ell+1}=2^{m_\ell+2}>R_\ell .
+\end{equation}
+These choices are made independently of $h$. Let $n=n(h)\to\infty$ sufficiently
+slowly that
+\[
+ h R_{2n}\sqrt{m_{2n}}\longrightarrow 0 .
+\]
+For example, for small $h$ take the largest $n$ such that
+$h R_{2n}\sqrt{m_{2n}}\le 1/n$.
+Among $\ell=n,\ldots,2n-1$ choose an index for which
+\begin{equation}\label{eq:middle}
+ \sum_{R_\ell h\le\operatorname{diam}G<R_{\ell+1}h}\mu_h(G)\le C/n .
+\end{equation}
+Such an index exists by \eqref{eq:mass}. Take $m=m_\ell$ in the cutoff
+construction, so $2r_m=R_{\ell+1}h$. Equations \eqref{eq:outer} and
+\eqref{eq:weighted} now give \eqref{eq:cost}.
+
+Start with $s_h=I_h(\eta\chi_h z_h)$. We first check that
+\begin{equation}\label{eq:interp}
+ \|s_h-\eta\chi_h z_h\|_{H^1(\Omega)}\le C_\eta(h+1/H_m).
+\end{equation}
+On a tetrahedron $K$ the gradient interpolation error is bounded by
+$Ch\|D^2(\eta\chi_h z_h)\|_{L^\infty(K)}$ by Taylor expansion at a vertex.
+Since both $\chi_h$ and $z_h$ are affine there, the bound is at most
+\[
+ C_\eta h(1+\|\nabla\chi_h\|_\infty)
+ \big(\|z_h\|_{L^\infty(K)}+\|\nabla z_h\|_{L^\infty(K)}\big).
+\]
+Use \eqref{eq:slope} and the equivalence of the supremum and normalized
+$L^2$ norms of affine functions on $K$. Squaring and integrating gives
+\eqref{eq:interp} after summation and Poincar\'e's inequality, since the
+error has zero trace.
+
+At each vertex $P$ set $t_h(P)=\alpha(P)z_h(P)$. Choose the nonnegative
+multipliers as follows.
+\begin{itemize}
+\item Off the mixed components keep $\alpha(P)=(\eta\chi_h)(P)$.
+\item On each component $G$ of diameter less than $R_\ell h$, pick one vertex
+$P_G$ and put $\alpha(P)=(\eta\chi_h)(P_G)$ throughout $\mathcal V(G)$.
+\item On all other components put $\alpha(P)=0$.
+\end{itemize}
+The vertex sets of distinct components are disjoint. On every mixed tetrahedron
+$t_h$ is a nonnegative scalar multiple of $z_h$, and on all other tetrahedra
+the nodal signs suffice by barycentric interpolation. This proves \eqref{eq:sign}.
+
+The last rule changes no values on $D$. On the small components,
+\[
+ |\alpha(P)-(\eta\chi_h)(P)|
+ \le C_\eta R_\ell(h+1/H_m)
+\]
+by \eqref{eq:slope} and convexity of $\Omega$. On the intermediate components
+of \eqref{eq:middle} the change in multiplier is at most $\|\eta\|_\infty$.
+For any $v_h\in V_h$, element scaling and bounded vertex degree give
+$\|\nabla v_h\|_2^2\le C h\sum_P |v_h(P)|^2$. Consequently
+\[
+ \|\nabla(t_h-s_h)\|_2^2
+ \le C_\eta\left[R_\ell^2(h+1/H_m)^2+1/n\right]\longrightarrow 0
+\]
+by \eqref{eq:choices} and the choice of $n$. This and \eqref{eq:interp}
+prove \eqref{eq:approx}.
+\end{proof}
+
+\section{Proof of the stability estimate}\label{sec:proof}
+
+Suppose the estimate in Theorem~\ref{thm:main} fails. On a sequence of
+meshes with $h\to0$ we can find $q_h\ge0$ in $L^2(\Omega)$ and $z_h\in V_h$
+such that $\|\nabla z_h\|_2=1$ and
+\begin{equation}\label{eq:res}
+ \left|a(z_h,v_h)+\int_\Omega q_h z_h v_h\right|
+ \le \varepsilon_h\|\nabla v_h\|_2\qquad(v_h\in V_h),
+ \qquad \varepsilon_h\to0 .
+\end{equation}
+After a subsequence, $z_h\rightharpoonup z$ in $H^1_0(\Omega)$ and
+$z_h\to z$ in $L^2(\Omega)$. For any sequence $v_h$ bounded in $H^1_0$
+and converging to $v\in H^1_0$ in $L^2$, we have
+\begin{equation}\label{eq:compact}
+ b v_h\longrightarrow b v\quad\text{in }L^2(\Omega)^3 .
+\end{equation}
+Indeed, this holds for bounded $b$ and the error of a bounded approximation
+in $L^3$ is controlled by the uniform $L^6$ bound on $v_h$.
+Testing \eqref{eq:res} with $z_h$ and using ellipticity and $q_h\ge0$ gives
+\[
+ \Lambda\le \varepsilon_h-\int_\Omega (b\cdot\nabla z_h)z_h .
+\]
+By \eqref{eq:compact} the integral converges to $\int_\Omega(b\cdot\nabla z)z$.
+In particular $z\ne0$.
+
+\subsection*{An inequality for every smooth nonnegative multiplier}
+Fix $\eta\ge0$ smooth on a neighborhood of $\overline\Omega$ and take the
+functions of Lemma~\ref{lem:test}. Since $\chi_h z_h\to z$ in $L^2$ and
+$z_h\nabla\chi_h\to0$ in $L^2$, we have
+\[
+ \chi_h\nabla z_h=\nabla(\chi_h z_h)-z_h\nabla\chi_h
+           \rightharpoonup \nabla z\quad\text{in }L^2(\Omega)^3 .
+\]
+Here $\chi_h z_h$ is bounded in $H^1_0$ by the product rule and $0\le\chi_h\le1$.
+Moreover $t_h\to\eta z$ in $L^2$ and
+\[
+ \nabla t_h=\eta\chi_h\nabla z_h+\chi_h z_h\nabla\eta+o_{L^2}(1) .
+\]
+Thus $t_h$ is bounded in $H^1_0$. The sign property gives
+$a(z_h,t_h)\le\varepsilon_h\|\nabla t_h\|_2$.
+
+Write $S=(A+A^{\mathsf T})/2$. In the diffusion term the part involving
+$\eta\chi_h\nabla z_h$ satisfies
+\begin{align*}
+ \liminf_{h\to0}\int_\Omega \eta\chi_h\,\nabla z_h^{\mathsf T}S\nabla z_h
+ &\ge \liminf_{h\to0}\int_\Omega \eta
+        \big|S^{1/2}(\chi_h\nabla z_h)\big|^2 \\
+ &\ge \int_\Omega \eta\,\nabla z^{\mathsf T} S\nabla z .
+\end{align*}
+The first inequality uses $\chi_h\ge\chi_h^2$ and the second uses weak
+lower semicontinuity. The term with $\chi_h z_h\nabla\eta$ passes to the
+limit by strong $L^2$ convergence of this factor, and the drift passes by
+\eqref{eq:compact}. We conclude that
+\begin{equation}\label{eq:mult}
+ a(z,\eta z)\le0\qquad\text{for all such }\eta .
+\end{equation}
+
+\subsection*{From multipliers to superlevels}
+We justify the use of a bounded multiplier even when $z$ is unbounded.
+Extend $z$ by zero. Suppose $\theta\in L^\infty(\mathbb R^3)$ is nonnegative
+and $\theta z$ is the zero extension of an element of $H^1_0(\Omega)$.
+For a nonnegative smooth compactly supported mollifier $\rho$ of unit integral
+let $\rho_\delta(x)=\delta^{-3}\rho(x/\delta)$ and
+$\eta_\delta=\rho_\delta*\theta$. Then $\eta_\delta z\to\theta z$ in $L^2$
+by almost everywhere convergence and domination. To see that the products
+are bounded in $H^1_0$, write
+\[
+ z(x)\nabla\eta_\delta(x)
+ =\nabla(\rho_\delta*(\theta z))(x)
+ +\int_{\mathbb R^3}\nabla\rho_\delta(y)\theta(x-y)
+                 [z(x)-z(x-y)]\,dy .
+\]
+The first term is bounded in $L^2$ by $\|\nabla(\theta z)\|_{L^2(\mathbb R^3)}$.
+The $L^2$ norm of the integral is at most
+\[
+ \|\theta\|_{L^\infty(\mathbb R^3)} \|\nabla z\|_{L^2(\mathbb R^3)}
+      \int_{\mathbb R^3}|y||\nabla\rho_\delta(y)|\,dy ,
+\]
+by the $H^1$ translation estimate. The last integral is independent of
+$\delta$. Thus $\eta_\delta z\rightharpoonup\theta z$ in $H^1_0(\Omega)$,
+and by continuity of $a(z,\cdot)$ we have $a(z,\theta z)\le0$.
+
+For $k>0$ choose $\theta=(z-k)_+/z$ on $\{z>k\}$ and zero elsewhere.
+This gives $a(z,(z-k)_+)\le0$. The same reasoning applies to $-z$
+since \eqref{eq:mult} is unchanged by a sign reversal.
+We finish with the continuous comparison argument of \cite[Lemma~1.1]{colbrook}.
+For $w=z$ or $w=-z$ set $v_k=(w-k)_+$ and
+$E_k=\{w>k,\ |\nabla w|>0\}$. Ellipticity, H\"older's inequality and Sobolev
+embedding yield
+\[
+ \Lambda\|\nabla v_k\|_2^2
+ \le -\int_{E_k}(b\cdot\nabla v_k)v_k
+ \le C\|b\|_{L^3(E_k)}\|\nabla v_k\|_2^2 .
+\]
+If $M=\operatorname*{ess\,sup}_\Omega w>0$, let $k$ increase to $M$
+from below, allowing $M=+\infty$. The sets $E_k$ shrink to a null set,
+since a Sobolev function has zero gradient almost everywhere on each
+level set and is finite almost everywhere. For some $0<k<M$ we therefore
+have $C\|b\|_{L^3(E_k)}<\Lambda$, forcing $v_k=0$ by its zero trace.
+This contradicts the definition of $M$. Both $z$ and $-z$ are nonpositive,
+contrary to $z\ne0$. This proves Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+
+\bibitem{aim}
+AIM, \emph{Global uniqueness of fine-mesh semilinear Galerkin solutions},
+Open Applied Problems, Problem~496,
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/496-semilinear-galerkin-global-uniqueness.md}{revision \texttt{b2ec0fac559f}}.
+
+\bibitem{cmr}
+E.~Casas, M.~Mateos and A.~R\"osch,
+\emph{Numerical approximation of control problems of non-monotone and
+non-coercive semilinear elliptic equations}, Numer. Math. \textbf{149}
+(2021), 305--340. \href{https://doi.org/10.1007/s00211-021-01222-7}{doi:10.1007/s00211-021-01222-7}.
+
+\bibitem{colbrook}
+M.~J. Colbrook, \emph{Global uniqueness of semilinear Galerkin solutions:
+the planar case and three-dimensional restrictions},
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/research/solutions/496-galerkin-uniqueness-partial/main.pdf}{AIM manuscript}, 4 November 2026.
+The manuscript credits AI with the solutions.
+
+\bibitem{hatcher}
+A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\end{thebibliography}
+
+\section*{AI disclosure}
+OpenAI Codex developed the argument, searched the literature, checked the
+derivations and prepared the manuscript. An auxiliary AI session examined possible obstructions.
+Two further AI sessions reviewed a draft for readability and for mathematical
+and bibliographic objections. Codex revised and checked the final text.
+No human review or formal verification is claimed.
+\end{document}

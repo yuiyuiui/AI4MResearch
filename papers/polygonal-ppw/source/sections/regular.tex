@@ -1,0 +1,82 @@
+\subsection{The regular comparison values}\label{sec:REGULAR}
+
+For $n$ at least four put $r_n=\rho_n=\lambda_1(R_n)/\lambda_2(R_n)$. The following analytic estimates and finite ball-arithmetic check give $r_n>r_{n+1}$ for all such $n$.
+
+Use the notation of Section~\ref{sec:SPECTRAL} and write $M_n=M_R$ and $L_n=L_R$ for the two largest reciprocals. We now use $c_m$ for a binomial coefficient of the regular derivative in place of the disk moment of Section~\ref{sec:SPECTRAL}. For $n\ge5$ the normalized Schwarz--Christoffel derivative of Section~\ref{sec:SPECTRAL} is
+\begin{equation*}
+\fitmath{F_n=\sum_{m\ge0} c_m z^{mn},\qquad c_m=(2/n)_m/m!,\qquad W_n=|F_n|^2.}
+\end{equation*}
+The circumradius is $\sum c_m/(mn+1)<1.2$. Each summand decreases with $n$. At five the first 101 terms suffice with the bound $c_m\le (2/5)e^{2/5}m^{-3/5}\le m^{-3/5}$ from the product for $c_m$. Thus the tail is at most $100^{-3/5}/3$.
+
+The ground and the two dipoles are isolated in the rotation classes $0,1,-1$ modulo $n$. The inscribed disk gives three trial modes in these classes at eigenvalues at most $b^2/R_{\rm in}^2$. The circumscribed disk puts the fourth eigenvalue at least at $j_{2,1}^2/R_{\rm out}^2$ and $\cos(\pi/n)^2 j_{2,1}^2>b^2$. In class zero the next eigenvalue is at least $30/1.44$ and in class one it is at least $49/1.44$, by the circumscribed disk and $j_{0,2}^2>30$, $j_{1,2}^2>49$, $j_{4,1}^2>49$. Domain inclusions in the physical plane preserve classes and the SC map intertwines rotations.
+
+To identify the fourth disk eigenvalue here, $J_2=2J_1/x-J_0$ is negative at the second zero of $J_0$, since $J_1=-J_0'$ is negative there. Thus $j_{2,1}<j_{0,2}$, and the other orders follow by the radial quotient and the bounds below.
+
+For the Bessel zero checks, $J_1$ has consecutive positive zeros spaced more than $\pi$, and its first exceeds $\pi$ by comparison of $\sqrt r J_1(r)$ with the sine, or the one-dimensional Dirichlet inequality. $J_1(7)<0$ thus places its second zero above 7, with the first bracket given by the code. $J_0'=-J_1$ and $J_0(\sqrt{30})<0$ give the ground and next radial identifications. Monotonicity in order by the radial quotient places the second zeros of orders 2 and 4 above 7, so $J_2(5)>0$ and $J_4(7)>0$ give the stated first-zero bounds. The program \texttt{regular\_\allowbreak{}check.py} verifies all these signs and gives, in particular,
+\begin{equation*}
+\fitmath{5.78318<a^2<5.78319,\qquad 14.68197<b^2<14.68198,\qquad .393<\rho<.394 .}
+\end{equation*}
+
+\subsubsection{Intervals}
+
+For $i=0,1$ let $A_i=A,B$ respectively, $w_i=\sqrt\pi U,\sqrt\pi V$ respectively, $e_i=w_i(r)e^{\mathrm i\,i\theta}/\sqrt\pi$ with $\mathrm i=\sqrt{-1}$ and $i$ the index. Put
+\begin{equation*}
+\fitmath{\mu_i(k)=2\int_0^1 w_i(r)^2 r^{2k+1}dr,\quad I_i=\sum_{m\ge1} c_m^2\mu_i(mn),\quad Q_i=A_i+I_i.}
+\end{equation*}
+Let $T_n$ be the mass operator with weight $W_n$ on the energy space $H$, still using Euclidean area. Here $Q_i$ is the quotient of the energy unit vector $e_i$ for the reciprocal problem. The largest reciprocal eigenvalue $K_i$ in class $i$ satisfies
+\begin{equation*}
+\fitmath{Q_i\ \le K_i\le Q_i+\frac{\|(T_n-T_0)e_i\|_H^2-I_i^2}{Q_i-1.44/s_i},\qquad (s_0,s_1)=(30,49).}
+\end{equation*}
+Indeed the variance equals the numerator in the correction and is at least $(K_i-Q_i)(Q_i-1.44/s_i)$ by the spectral decomposition. The class-zero and class-one extrema equal $M_n,L_n$.
+
+The radial ODE in $x=-\log r$ gives $0\le w_1(e^{-x})\le w_0(e^{-x})\le x$ by the monotone ratio from the disk comparison and concavity for the ground. Thus $\mu_i(k)\le 1/(2(k+1)^3)$ and omitting $m>P$ from $I_i$ costs at most $n^{-5}/P^2$ using $c_m\le 2/n$. For the residual $b_i=(T_n-T_0)e_i$, solve $-\Delta b_i=(W_n-1)e_i$ with zero boundary values. Pairing this right hand side with $b_i$ gives $\|b_i\|_H^2$. Expand the right hand side as a sum indexed by integers $p,q\ge0$, $p+q>0$. The angular order is $k=|(p-q)n+i|$, the nonnegative radial factor on the log cylinder including the area Jacobian is bounded by
+\begin{equation*}
+\fitmath{c_p c_q\ x e^{-a x}/\sqrt{\pi},\qquad a=(p+q)n+2.}
+\end{equation*}
+By Appendix~\ref{app:separate}, in each angular mode the positive Green kernel for $-\partial_x^2+k^2$ on the half-line with Dirichlet at zero is $(e^{-k|x-y|}-e^{-k(x+y)})/(2k)$, with limit $\min(x,y)$ at zero frequency. Its double integral against $xe^{-ax}ye^{-by}$ is
+\begin{equation*}
+\fitmath{G(a,b,k)=\partial_a\partial_b\frac1{(a+b)(a+k)(b+k)}.}
+\end{equation*}
+This follows by integrating the displayed kernel and differentiating. Hence an upper bound for the squared norm of terms with $p+q\le P$ is twice the sum of $c_pc_q c_{p'}c_{q'}G(a,b,k)$ over those ordered pairs with $p-q=p'-q'$, where $b$ is the exponent for the primed pair. The factor two is the angular integral. For fixed positive log radius, the analytic expansions converge absolutely. The norm estimate for the omitted terms below is summable over total degree. It proves convergence in the energy dual, where the limit agrees with the original functional by testing first on compactly supported smooth functions. The triangle inequality bounds the omitted norm by
+\begin{equation*}
+\fitmath{\sqrt{5/2}\,\frac{8}{3}n^{-7/2}P^{-3/2}.}
+\end{equation*}
+Indeed $G(a,a,k)\le G(a,a,0)=5/(4a^5)$, and at fixed $s=p+q$ the sum of coefficients is $(4/n)_s/s!\le 4/n$.
+
+A lower correction in class one is useful at small $n$. Take also two unit-energy vectors $\sqrt{(k+2)/(4\pi)}\,r^k(1-r^2)e^{i(1\pm n)\theta}$, $k=|1\pm n|$. Their off-diagonal entries with the disk dipole $v=e_1$ are at least
+\begin{equation*}
+\fitmath{z_k=\frac{\sqrt{k+2}}{n(j+1)(j+2)(j+3)},\qquad j=(n+k+1)/2.}
+\end{equation*}
+Only the $c_1$ term is needed and $w_1(r)\ge r(1-r^2)/2$. For this last bound return to $b=j_{1,1}$ and set $h=r(1-r^2)/2$. The derivative of $r(w_1 h'-h w_1')$ is $r^2 w_1(-4+b^2(1-r^2)/2)$, changing sign once from positive to negative. The Wronskian vanishes at both ends, so $h/w_1$ increases to one. Using the two added components with coefficients $z_k/Q_1$ and dropping their positive semidefinite block yields
+\begin{equation*}
+\fitmath{L_n\ge Q_1+\frac{Q_1\sum z_k^2}{Q_1^2+\sum z_k^2}.}
+\end{equation*}
+This expression increases in $Q_1>0$.
+
+\subsubsection{Finite check and reproducibility}
+
+The checked interval algorithm in \texttt{regular\_\allowbreak{}check.py} takes $P=28$ and uses 180-bit Arb through python-flint 0.9.0. The normalized Bessel series $\sum_{j\ge0}(-\lambda r^2/4)^j i!/[j!(j+i)!]$ is truncated at degree 34 in $r^2$. The first omitted terms and tails on the relevant range are bounded by twice the last term by the coefficient ratio. The script checks these inequalities. At the ground and dipole roots the sup error in the square of the truncated series is below $10^{-34}$ by the absolute coefficient sum. Multiply by $r^{2i}$, integrate powers and divide by the moment of order zero, multiplying by $A_i$. The sign brackets for $a^2,b^2$ have width $10^{-20}$. Their left endpoints are $5.78318596294678452117$ and $14.68197064212389325721$. For evaluation use balls about those endpoints with radius $1.01\cdot10^{-20}$, rounded outwards. Write $I_i^-$ for a nonnegative lower endpoint of the partial sum through $P$ and $I_i^+$ for an upper endpoint after adding the tail. Use $(I_i^-)^2$ in the subtraction in the numerator and $A_i^-+I_i^--1.44/s_i>0$ in the denominator. The additive term has upper bound $A_i^++I_i^+$. Here $A_i^\pm$ are endpoints for $A_i$. The lower bound for $r_n$ divides the improved dipole lower bound by the ground upper bound. Its upper bound uses the opposite endpoints. Every comparison uses interval endpoints at full precision. $r_4=2/5$ by separation. All 56 comparisons $4\le n\le59$ passed, including $r_5-r_6>8.79\cdot 10^{-5}$.
+
+\subsubsection{Analytic tail}
+
+For $n\ge60$ set $I=\sum c_m^2/(2(mn+1)^3)$ with $m\ge1$. Then $1.9 n^{-5}\le I\le 2.5 n^{-5}$ from the first term and $\zeta(3)<1.25$, respectively. Also
+\begin{equation*}
+\fitmath{I(1-\Lambda_i/n^2)\le I_i\le I,\qquad \Lambda_i=1/A_i.}
+\end{equation*}
+Indeed $w_i(e^{-x})\ge x-\Lambda_i x^3/6$ by the ODE and $w_i\le x$. Squaring with nonnegativity gives $w_i^2\ge x^2-\Lambda_i x^4/3$ globally. Integration yields the bounds.
+
+For $p+q=m$ with precisely one of $p,q$ zero, the exponent is $a=mn+2$ and the angular order is $k=|\pm mn+i|$. Use $a\ge mn$, $a+k\ge2mn$ to bound $G(a,a,k)\le5/(32(mn)^5)$. Summing squares over these distinct harmonics bounds their norm by $\sqrt{(5/2)\zeta(5)}n^{-7/2}$. The positive-positive terms together have norm at most $4\sqrt{5/2}\,n^{-9/2}\sum_{s\ge2}(s-1)s^{-5/2}$, by the preceding Green estimate. The sum is at most 3. Using $\zeta(5)\le 1+1/32+1/64$, the full norm is at most $2.1 n^{-7/2}$. The class gaps from the preceding intervals thus give
+\begin{equation*}
+\fitmath{0\le M_n-Q_0\le36 n^{-7},\qquad 0\le L_n-Q_1\le115 n^{-7}.}
+\end{equation*}
+Use $A(r_n-\rho)=(A/M_n)(L_n-\rho M_n)$ with $1/A_1<15$, $1/A_0<6$, $A>.1729$ and $.393<\rho<.394$ from the root brackets. This gives 
+\begin{equation*}
+\fitmath{(1-\rho)I-54 n^{-7}\le A(r_n-\rho)\le (1-\rho)I+122 n^{-7}.}
+\end{equation*}
+For example the lower numerator loss is at most $(15\cdot2.5+0.4\cdot36)n^{-7}$ and multiplying by $A/M_n$ costs less than $n^{-7}$ further. With $I(n)$ denoting I at $n$,
+\begin{equation*}
+\fitmath{I(n+1)\le I(n)\left(\frac n{n+1}\right)^2\left(\frac{n+1}{n+2}\right)^3\le (1-4/n)I(n),}
+\end{equation*}
+termwise by the product for $c_m$, followed by elementary multiplication for $n\ge60$. Thus $A(r_n-r_{n+1})\ge (0.6\cdot 4\cdot1.9 n-176)n^{-7}>0$. Combined with the finite check this gives strict monotonicity.
+
+\textbf{Result.} For each integer $n\ge4$ the Dirichlet ratio $\lambda_2(R_{n+1})/\lambda_1(R_{n+1})$ is strictly larger than $\lambda_2(R_n)/\lambda_1(R_n)$, where $R_m$ is any regular $m$-gon and eigenvalues count multiplicity. The same comparison at three follows from $7/3<5/2$.

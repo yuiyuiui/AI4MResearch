@@ -1,0 +1,628 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\curl}{curl}
+\hypersetup{pdftitle={Small-time null controllability of the no-slip Navier--Stokes equations by an interior force},pdfauthor={Kaiwen Jin},pdfsubject={Controllability of incompressible viscous flow},pdfkeywords={Navier--Stokes equations, no-slip boundary, localised distributed control}}
+
+\title{Small-time null controllability of the no-slip Navier--Stokes equations by an interior force}
+\author{Kaiwen Jin\\\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that an interior force can stop a three-dimensional incompressible viscous flow in any prescribed positive time. The vessel is an arbitrary bounded connected smooth domain, the velocity satisfies no slip on the entire wall, and the force is square integrable and supported in a fixed nonempty interior open set. The initial velocity is arbitrary in the solenoidal energy space and the controlled trajectory is a Leray--Hopf solution. Rapidly oscillating pressure fields generate an averaged flow whose trajectories visit the control set, where a transported covector field can be damped. Standing oscillations compensate the mean tangential trace that the viscous wall layer requires of the slow comparison field. An energy estimate with oscillatory quadratic corrections transfers the small terminal velocity of the comparison flow to a no-slip solution. Local null controllability gives exact rest.
+\end{abstract}
+
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification.} 35Q30, 93B05, 93C20.\\
+\textbf{Keywords.} Navier--Stokes equations, null controllability, interior control, no-slip boundary, boundary layers.
+
+\section{Introduction}
+
+Consider an incompressible viscous fluid in a stationary vessel. The question is whether a body force confined to a prescribed open subset of the vessel can bring an arbitrary finite-energy initial flow to rest at a prescribed time. We use the distributed-force formulation of Lions' question described by Fern\'andez-Cara \cite[\textit{Una conjetura}]{FernandezCara2026} and recorded as Problem 255 in the AIM catalogue \cite{AIM255}.
+
+For small initial data, Fern\'andez-Cara, Guerrero, Imanuvilov and Puel obtained exact controllability to a reference trajectory with a localized body force \cite[Theorem~1.2]{FGIP2004}. Coron, Marbach and Sueur proved small-time global controllability with controls on part of the boundary and a Navier slip-with-friction condition on the remaining wall \cite{CMS2020}. In a two-dimensional rectangle, Coron, Marbach, Sueur and Zhang used controls on the lateral boundaries and an auxiliary distributed force, with no slip on the horizontal boundaries \cite{CMSZ2019}. Nersesyan and Rissel used return trajectories and a transport reduction for global approximate control by a localized force on the two-dimensional flat torus \cite{NersesyanRissel2025}. Here the vessel is three-dimensional, the entire wall has zero velocity, and the endpoint is exactly zero.
+
+Let \(C^\infty_{c,\sigma}(\Omega)^3\) consist of smooth compactly supported divergence-free vector fields. Write
+\[
+ H=\overline{C^\infty_{c,\sigma}(\Omega)^3}^{\,L^2(\Omega)^3},
+ \qquad V=H\cap H^1_0(\Omega)^3.
+\]
+A forced Leray--Hopf solution refers to the weak solution with the energy inequality
+\begin{equation}
+ \frac12\|u(t)\|_2^2+\int_s^t\|\nabla u(r)\|_2^2\,dr
+ \le \frac12\|u(s)\|_2^2+
+      \int_s^t\int_\Omega f(r,x)\cdot u(r,x)\,dx\,dr
+ \label{eq:physical-energy}
+\end{equation}
+for \(s=0\) and almost every \(s>0\), and all \(t\in[s,T]\). The datum and the terminal velocity are values of the weakly continuous \(H\)-representative.
+
+\begin{theorem}\label{thm:main}
+Let \(\Omega\subset\mathbb R^3\) be a bounded connected smooth domain, \(\varnothing\ne\omega\Subset\Omega\) an open set, and \(T>0\). For every \(a_0\in H\), there exist \(f\in L^2((0,T)\times\omega)^3\), extended by zero, and a forced Leray--Hopf solution
+\[
+ u\in C_{\mathrm w}([0,T];H)\cap L^\infty(0,T;H)\cap L^2(0,T;V)
+\]
+of
+\[
+ \partial_t u-\Delta u+(u\cdot\nabla)u+\nabla p=f,\qquad
+ \operatorname{div}u=0,\qquad u(0)=a_0 .
+\]
+Its terminal velocity is \(u(T)=0\) in \(H\).
+\end{theorem}
+
+The proof selects a controlled weak trajectory for each datum. The norm of the force may depend on \(\Omega,\omega,T,a_0\).
+
+The first step is to transport a covector field by an effective flow. Rapidly oscillating pressure fields, made solenoidal by a correction inside the control set, produce Lie brackets after time averaging. These brackets approximate translations in short interior tubes. Finite forward-and-return paths carry the compact interior region through the control set while returning the final map to the identity. Damping the transported covector in the control set makes its projected terminal velocity small.
+
+For the actual no-slip equation the pressure oscillation must be restored at the wall. Its quadratic interaction with the restoring layer produces a mean tangential velocity. This mean cannot be estimated as a small high-frequency error. We choose pressure pairs for which the mean is orthogonal to all wall Killing fields, and use single-field standing oscillations to compensate it without changing the effective transport. Finally, two quadratic corrections to the relative energy remove the fast bulk strain. The resulting estimate transfers approximate stopping to an actual Leray--Hopf solution. A small-data local control then brings it exactly to rest.
+
+The proof starts with pressure approximation and the wall calculation. The next sections construct the effective motions and their no-slip comparison, derive the energy estimate, and complete the control at a good energy restart.
+
+\section{Notation and pressure fields}\label{notation-and-pressure-fields}
+
+Let \(\Gamma=\partial\Omega\) and \(d(x)=\operatorname{dist}(x,\Gamma)\), the inward normal coordinate in a sufficiently small collar. On real \(L^2(\Omega)^3\) write \(P\) for the orthogonal Helmholtz projection onto \(H\). Its complementary space consists of exact gradients \cite[\S1]{Giga1983}. For \(v\in H^1(\Omega)^3\), \(Pv=v-\nabla q\), where \(q\) has mean zero and solves \(\Delta q=\operatorname{div}v\), \(\partial_nq=v\cdot n\). The data satisfy the compatibility condition by the divergence theorem. We use the Neumann regularity estimate
+\[
+ \|q\|_{H^{j+2}}\le C_j\bigl(\|\Delta q\|_{H^j}
+       +\|\partial_nq\|_{H^{j+1/2}(\Gamma)}+\|q\|_{H^1}\bigr),
+ \qquad j=0,1,\ldots .
+\]
+This follows by applying \cite[Corollary 3.8, (74)]{ChengShkoller2017} to \(q-\Delta q\), starting with \(j=0\) and iterating. For compatible data the \(H^1\) norm of the mean-zero solution is bounded by the weak Neumann formulation and Poincaré. In particular \(P\) is bounded on \(H^1\), and \(P\) preserves smoothness up to the wall. For a vector distribution that acts on \(V\), its projected residual denotes this restriction to \(V\).
+
+\[
+L_U v=(U\cdot\nabla)v+(\nabla U)^Tv,\qquad
+ (\nabla U)_{ij}=\partial_jU_i,\qquad
+ [U,V]=(U\cdot\nabla)V-(V\cdot\nabla)U .
+\]
+
+Thus \(L_U\nabla q=\nabla(U\cdot\nabla q)\), and direct differentiation gives \([L_U,L_V]=L_{[U,V]}\). For a periodic function \(b\), \(\langle b\rangle=(2\pi)^{-1}\int_0^{2\pi} b(\theta)\,d\theta\). The periodic zero-mean primitive of a zero-mean function is normalized to have mean zero. The real velocity associated with a complex positive-frequency coefficient \(a\) is \(\Re(ae^{im\theta})\), \(m>0\). Complex differentiation and contraction in a mode calculation are bilinear before the displayed conjugation or real part.
+
+Choose a closed ball \(B_{\rm in}\) inside an open ball \(B\Subset\omega\) and rectangular boxes \(Q\Subset\widetilde Q\Subset B_{\rm in}^{\circ}\). For smooth \(r\) supported in \(Q\) with integral zero, let \(p_r\) be the mean-zero smooth solution of \(\Delta p_r=r,\ \partial_n p_r=0\). There is a compactly supported vector field \(w_r\) in \(\widetilde Q\) with \(\operatorname{div}w_r=r\). To construct it, let \(r_1(x_2,x_3)=\int r(x_1,x_2,x_3)\,dx_1\) and \(r_2(x_3)=\int r_1(x_2,x_3)\,dx_2\). Choose smooth unit-integral bumps \(\zeta_i\) in the coordinate intervals of \(\widetilde Q\). Use the primitives
+
+\[
+\begin{split}
+ (w_r)_1&=\int_{-\infty}^{x_1}(r(s,x_2,x_3)-\zeta_1(s)r_1(x_2,x_3))\,ds,\\
+ (w_r)_2&=\zeta_1(x_1)\int_{-\infty}^{x_2}(r_1(s,x_3)-\zeta_2(s)r_2(x_3))\,ds,\\
+ (w_r)_3&=\zeta_1(x_1)\zeta_2(x_2)\int_{-\infty}^{x_3}r_2(s)\,ds .
+ \end{split}
+\]
+
+Each primitive is compactly supported, with cancellation at its upper endpoint. Thus \(U_r=\nabla p_r-w_r\) is smooth, solenoidal and tangent to the wall. It is a harmonic gradient off \(\widetilde Q\), and its trace is a surface gradient.
+
+
+\begin{lemma}[Local pressure approximation and wall traces]\label{lem:runge}
+Let \(D\Subset\Omega\setminus\overline{\widetilde Q}\) with \(\Omega\setminus\overline D\) connected. For each \(\psi\) harmonic near \(\overline D\) and each finite \(k\), the pair \((\nabla\psi,0)\) is in the \(C^k(\overline D)^3\times(C^k(\Gamma)/\mathbb R)\) closure of \((\nabla p_r,p_r|_\Gamma)\). The wall traces alone are dense in \(C^k(\Gamma)/\mathbb R\).
+\end{lemma}
+\begin{proof}
+
+
+For the first assertion let \(\Lambda\) be a continuous linear functional annihilating the displayed pressure pairs and set \(\ell(F)=\Lambda(\nabla F|_{\overline D},[F|_\Gamma])\). In particular \(\ell\) kills constants. For smooth volume datum \(h\), put \(L(h)=\ell(G_N(h-\overline h))\), where \(G_N\) is the mean-zero Neumann inverse of \(\Delta\). Smooth elliptic continuity makes \(L\) a continuous functional on \(C^\infty(\overline\Omega)\), hence a distribution on interior tests. If \(F\) is smooth with homogeneous Neumann derivative, then \(L(\Delta F)=\ell(F)\) by uniqueness up to constants. Testing with \(F\) compactly supported in \(\Omega\setminus\overline D\) shows that \(L\) is harmonic there. To see regularity directly, mollify \(L\) on a ball in that region. The mollifications are smooth harmonic functions. Convolution by a fixed smooth radial unit-mass bump of smaller radius leaves them unchanged on a smaller ball by the mean-value property. Passing to the limit in distributions there shows \(L\) agrees with its convolution with the fixed bump and is smooth. The source tests of zero integral in \(Q\) make \(L\) constant on \(Q\), hence on the relative exterior by harmonic unique continuation \cite[\S2.9]{Schmidt2026}. Extend \(\psi\) to a smooth compactly supported \(F\) agreeing near \(\overline D\). Its Laplacian is supported away from \(\overline D\) and has integral zero. Thus \(\ell(F)=L(\Delta F)=0\).
+
+For the second assertion take \(\ell(F)=\mu(F|_\Gamma)\) with \(\mu(1)=0\), where \(\mu\) is an annihilator of the wall traces. The same argument makes \(L\) equal to integration against a constant \(c\) on interior tests. The functional \(S=L-c\int_\Omega\) therefore vanishes on compact interior tests, and \(|S(h)|\le C\|h\|_{C^M}\) for some integer \(M\). If all boundary normal jets through order \(M\) of \(h\) vanish, multiplication by a cutoff to \(d\le\delta\) gives \(C^M\) norm \(O(\delta)\) by Taylor's formula. Its complement is an interior test. Thus \(S\) depends only on those jets and can be written \(\sum_{j=0}^M \mu_j(\partial_d^j h|_\Gamma)\) by extending each jet using a fixed cutoff times \(d^j/j!\). Choose a smooth \(F\) supported in the collar with jets through \(M+1\) zero and with \(\partial_d^{M+2}F=g\) arbitrarily on the wall. The scalar Laplacian has coefficient one on \(\partial_{dd}\) in the collar. Hence \(\Delta F\) has jets through \(M-1\) zero and jet \(M\) equal to \(g\). The identity \(S(\Delta F)=\mu(F|_\Gamma)=0\) kills \(\mu_M\). Descending through the same tests gives \(S=0\). Finally take arbitrary smooth boundary value for \(F\) with homogeneous Neumann derivative. The identity gives \(\mu(F|_\Gamma)=0\). Hahn--Banach proves both closure assertions.
+
+
+\end{proof}
+
+\section{Curved-wall oscillation and mean streaming}\label{curved-wall-oscillation-and-mean-streaming}
+
+Fix for now a finite list of the fields \(U_i=U_{r_i}\), compactly time-supported smooth real envelopes \(h_i(t)\) on \((0,\tau)\), and zero-mean trigonometric polynomials \(b_i\). Its dimensionless fast field and actual scaled field are
+
+\[
+\mathcal U(t,\theta,x)=\sum_i h_i(t)b_i(\theta)U_i(x),\qquad
+ X_\varepsilon(t,x)=\varepsilon^{-1}\mathcal U(t,t/\varepsilon^2,x).
+\]
+
+Set \(y=d/\varepsilon\) in a tubular collar of \(\Gamma\), where \(x=q-dn(q)\), \(n\) is outward, \(M_d=I-dD_\Gamma n\), and \(J=\det M_d>0\) on the tangent plane. For every layer estimate in this section the full list and the physical interval are fixed when \(\varepsilon\to0\). Constants can depend on them.
+
+Write \(\mathcal U|_\Gamma=\sum_{m>0}\Re(a_m e^{im\theta})\) and \(\lambda_m=\sqrt{im}\) with positive real part. Define the leading tangential layer and the linear force by
+\[
+ L_-=-\sum_{m>0}\Re(a_m e^{im\theta-\lambda_m y}),\qquad
+ F_{{\rm lin},\varepsilon}=(\partial_t-\Delta)X_\varepsilon-\nabla\partial_t p_{{\rm fast},\varepsilon},
+\]
+where \(p_{{\rm fast},\varepsilon}=\varepsilon^{-1}\sum_i h_i b_i p_{r_i}\) is evaluated at \(\theta=t/\varepsilon^2\) before differentiation. Off \(\widetilde Q\) the field \(X_\varepsilon\) is its harmonic gradient, so \(F_{{\rm lin},\varepsilon}\) is supported in \(\widetilde Q\).
+
+\begin{lemma}[Linear restoration]\label{lem:linear-wall}
+There is a smooth solenoidal correction \(E_\varepsilon\), supported in time away from both endpoints, such that \(V_\varepsilon=X_\varepsilon+E_\varepsilon\) has zero velocity trace. The restriction of \((\partial_t-\Delta)V_\varepsilon-F_{{\rm lin},\varepsilon}\) to \(V\) is \(O(\sqrt{\varepsilon})\) in \(L^2(0,\tau;V')\). Let \(B_\varepsilon\) be the harmonic Neumann gradient used to cancel the normal trace of the restoring layer. It has a smooth leading term \(B_0(t,\theta,x)\) of zero phase mean. The part of \(E_\varepsilon\) localized to the collar satisfies
+\begin{equation}
+\|d(E_\varepsilon-B_\varepsilon)\|_\infty
+ \le \sup_{t,\theta,q,y} y|L_-|+o(1).
+ \label{eq:lin-hard}
+\end{equation}
+\end{lemma}
+\begin{proof}
+
+
+A Cartesian tangent layer \(L(q,d)\) cut off inside the collar is made divergence-free by
+
+\begin{equation}
+N(q,d)=-J(q,d)^{-1}\int_d^\delta
+       \operatorname{div}_\Gamma(J(q,r)M_r^{-1}L(q,r))\,dr.
+ \label{eq:normal-primitive}
+\end{equation}
+
+Indeed the divergence in the tubular volume form is \(J^{-1}(\operatorname{div}_\Gamma(JM_d^{-1}L)-\partial_d(JN))\) for \(L+Nn\). The integral of \(N(q,0)\) over each wall component is zero. Add the harmonic gradient with Neumann trace \(-N(q,0)\) to restore impermeability. Its time derivative is an exact gradient and its vector Laplacian is zero.
+
+For the leading normal component take
+
+\[
+ N_0=-\int_y^\infty\operatorname{div}_\Gamma L_-(z)\,dz .
+\]
+
+Both \(L_-\) and \(N_0\) solve \((\partial_\theta-\partial_{yy})F=0\), and \(L_-(0)=-\mathcal U|_\Gamma\). Derivatives commute with the integral by exponential decay and the term at infinity vanishes. Let \(B_0\) be the gradient of the harmonic potential of zero spatial mean with outward Neumann datum \(-N_0(0)\). It has zero phase mean by linearity. The scalar Laplacian in Cartesian components has the form
+
+\[
+\partial_{dd}+(\partial_d\log J)\partial_d+\Delta_{\Gamma_d}.
+\]
+
+The terms of order \(\varepsilon^{-3}\) for the tangent profile \(\varepsilon^{-1}L_-\) and of order \(\varepsilon^{-2}\) for \(N_0 n\) cancel. Since the direction \(n(q)\) is fixed along a ray, the order-\(\varepsilon^{-2}\) curvature term left in \(\partial_t-\Delta\) is the tangent field \(-(\partial_dJ)(q,0)\partial_y L_-\). Choose a decaying tangent \(L_0\) such that
+
+\[
+(\partial_\theta-\partial_{yy})L_0=(\partial_dJ)(q,0)\partial_y L_-,
+ \qquad L_0(0)=-(B_0)_{\tan}.
+\]
+
+The nonzero Fourier modes solve decaying scalar ODEs. The forcing of each is a polynomial times \(e^{-\lambda_m y}\); multiplying by an extra power of \(y\) when necessary gives a decaying particular solution, and a homogeneous multiple enforces the trace. Apply \eqref{eq:normal-primitive} to a fixed cutoff of \(\varepsilon^{-1}L_-+L_0\), and add its exact harmonic normal companion \(B_\varepsilon\). Substitution \(r=\varepsilon z\) and Taylor expansion of \(JM_r^{-1}\) give \(N=N_0+O(\varepsilon e^{-cy})\), with up to two \(y\) derivatives and the needed independent \(t,\theta,q\) derivatives. The discarded tail beyond the cutoff is exponentially small. Smooth Neumann estimates give \(B_\varepsilon-B_0=O(\varepsilon)\) in any fixed spatial and independent time and phase derivative norm.
+
+The tangential trace discrepancy is \(O(\varepsilon)\). For a prescribed smooth tangent trace \(g\) and width \(\ell\), set
+\begin{equation}
+ L(q,d)=J(q,d)^{-1}M_d\,p(d/\ell)g(q),
+ \qquad JM_d^{-1}L=p(d/\ell)g ,
+ \label{eq:trace-lift}
+\end{equation}
+where \(p\) is smooth, supported in \([0,2)\), \(p(0)=1\), and \(\int_0^\infty p=0\). The balanced trace lift consists of this tangent field and the normal primitive \eqref{eq:normal-primitive}. The primitive has zero normal boundary value because the integrated tangent divergence is zero pointwise. When \(g=O(\varepsilon)\) in the same independent time and phase norms and \(\ell=\varepsilon\), the tangent and normal amplitudes are \(O(\varepsilon)\) and \(O(\varepsilon^2)\). Its full time derivative and spatial Laplacian cost \(O(\varepsilon^{-1})\) on this layer. Use this lift to cancel the trace discrepancy exactly in \(E_\varepsilon\).
+
+For the residual assertion, the non-gradient terms that remain are bounded by \(C\varepsilon^{-1}e^{-cd/\varepsilon}\). For example, the curvature coefficient remainder is \(O(d)\) times a normal derivative of size \(O(\varepsilon^{-2}e^{-c y})\), and the differentiated \(O(\varepsilon e^{-cy})\) normal remainder has size \(O(\varepsilon^{-1}e^{-c y})\). Surface derivatives of the smooth normal and frame do not differentiate \(d/\varepsilon\). The \(V'\) bound follows by Hardy and \(\|d\varepsilon^{-1} e^{-cd/\varepsilon}\|_2=O(\sqrt\varepsilon)\). The Hardy inequality used here follows in the collar by integrating \(\int_0^\delta |v|^2/d^2\,dd\) by parts with a cutoff and \(v(0)=0\), then applying Cauchy--Schwarz. Poincaré bounds the fixed interior term. In \eqref{eq:lin-hard} the leading field is the cutoff of \(\varepsilon^{-1}L_-\). Each remaining collar profile contributes \(o(1)\) after multiplication by \(d\).
+
+
+\end{proof}
+
+\begin{lemma}[Nonlinear streaming and its actual trace]\label{lem:streaming}
+The leading tangential quadratic wall source admits a decaying half-line correction. For one positive frequency with complex wall coefficient \(a_m\), the slow tangent trace required by this correction is \eqref{eq:stream}. Distinct positive frequencies have no mixed mean trace. The leading normal wall source is a pressure modulo an error tending to zero in \(L^2(0,\tau;V')\).
+\end{lemma}
+\begin{proof}
+
+
+Apply the supported skew feedback \((\operatorname{curl}X_\varepsilon)\times u\). At fixed \(\varepsilon\), evaluation along the solution gives a physical \(L^2\) force as shown in Proposition~\ref{lem:energy}. Writing \(u=V_\varepsilon+w\), the fast term in the \(w\) equation is \(L_{X_\varepsilon}w\), and the known quadratic source is \(V_\varepsilon\times\operatorname{curl}E_\varepsilon\), up to the previously estimated linear residual. In fact \((v\cdot\nabla)v=\nabla|v|^2/2-v\times\operatorname{curl}v\) and \((w\cdot\nabla)X_\varepsilon-(\nabla X_\varepsilon)^Tw=(\operatorname{curl}X_\varepsilon)\times w\). With \(V_o=X_\varepsilon+B_\varepsilon\), this source is
+
+\[
+-(V_\varepsilon\cdot\nabla)V_\varepsilon+(V_o\cdot\nabla)V_o
+       +\nabla\bigl((|V_\varepsilon|^2-|V_o|^2)/2\bigr)
+       -(V_\varepsilon-V_o)\times\operatorname{curl}X_\varepsilon .
+\]
+
+The last term vanishes when the fixed wall collar is chosen disjoint from \(\widetilde Q\), as we do. The leading convective difference is \(\varepsilon^{-2}(F_{\tan}+F_n n)\), with exponentially decaying profiles. Its normal component can be removed by the pressure \(\varepsilon^{-1}\int_y^\infty F_n(z)\,dz\) with a fixed collar cutoff. The outward derivative is \(-\partial_d\), so this gradient has the indicated leading normal component, while its tangent contribution costs \(O(\varepsilon^{-1}e^{-cy})\).
+
+At one positive frequency write \(A=a_m\), \(G(y)=1-e^{-\lambda_m y}\). The leading tangent velocity is \(\varepsilon^{-1}\Re(A G e^{im\theta})\). For the outward normal velocity, the leading complex coefficient \(N^{(0)}\) solves
+\[
+\partial_y N^{(0)}=(\operatorname{div}_\Gamma A)G,\qquad N^{(0)}(0)=0.
+\]
+Thus \(N^{(0)}=(\operatorname{div}_\Gamma A)(y-G/\lambda_m)\). The leading outer profiles replace \(G\) with \(1\), with the constant in the outward normal coefficient coming from the harmonic Neumann field. At leading tangent order the convection is the intrinsic \(\nabla^\Gamma\) applied to two tangent factors and the product of the outward normal velocity with \(-\partial_d\) of the tangent velocity. The embedded curvature term from two tangent factors is normal. Smooth variation of the surface connection contributes \(O(d)\) times the two factors of size \(\varepsilon^{-1}\), with a decaying factor in the difference. Connection terms mixing one normal and one tangent factor also cost at most \(O(\varepsilon^{-1})\) with a decaying factor in the difference. The outer tangent Taylor error is \(O(1+y)\), the normal Taylor error is \(O(\varepsilon(1+y)^2)\), and the inner profile errors obey the differentiated exponential estimates of Lemma~\ref{lem:linear-wall}. Thus the omitted non-gradient terms are \(O(\varepsilon^{-1}e^{-cy})\) after reducing \(c\).
+
+Solve \((\partial_\theta-\partial_{yy})\ell=F_{\tan}\) with decaying profiles. At a nonzero frequency impose \(\ell(0)=0\), and use the half-line exponential Green kernel. At frequency zero the decaying solution is \(-\int_y^\infty(z-y)\langle F_{\tan}(z)\rangle\,dz\). The slow field must have tangential trace \(-\ell(0)=\int_0^\infty y\langle F_{\tan}(y)\rangle\,dy\). For one mode this trace equals
+
+\begin{equation}
+\mathcal S(A,m)=-\frac1{2m}\Re
+       \left\{\tfrac12\nabla^\Gamma_A\bar A
+             +(1-\tfrac32i)(\operatorname{div}_\Gamma A)\bar A\right\}.
+ \label{eq:stream}
+\end{equation}
+
+Indeed the tangent advection contributes \(-\tfrac12\Re(\nabla_A^\Gamma\bar A)\int y(|G|^2-1)\,dy\), and outward normal advection contributes \(\tfrac12\Re((\operatorname{div}_\Gamma A)\bar A\int y(y-G/\lambda_m)\overline{G_y}\,dy)\). The moments are \(1/(2m)\) and \((-1+3i/2)/m\), respectively, by elementary exponential integration using \(\lambda_m^2=im\), \(|\lambda_m|^2=m\). Distinct positive frequencies have no mixed mean. Restoring \(\ell\)'s exact divergence by \eqref{eq:normal-primitive} costs a normal component of size \(O(\varepsilon e^{-cy})\) and a harmonic gradient of size \(O(\varepsilon)\). The remaining tangential trace can be canceled by the balanced lift \eqref{eq:trace-lift}. The harmonic gradient's time derivative and fast Lie derivative are gradients and its Laplacian vanishes.
+
+
+\end{proof}
+
+\section{Effective controls and two independent adjustments on the wall}\label{effective-controls-and-two-independent-adjustments-on-the-wall}
+
+\begin{lemma}[Realizing a pressure bracket with removable streaming]\label{lem:local-bracket}
+A local constant displacement on a convex tube as in Lemma~\ref{lem:runge} is approximated arbitrarily in \(C^1\) by a pressure bracket. The mean wall trace of the pressure pair can be made orthogonal to every intrinsic wall Killing field, for either bracket orientation.
+\end{lemma}
+\begin{proof}
+
+
+Let \(\alpha_i'=b_i\) be the zero-mean primitives and \(c_{ij}=\langle\alpha_i b_j\rangle=-c_{ji}\). The effective drift in the projected covector equation will be
+
+\begin{equation}
+W(t)=\frac12\sum_{ij}h_i(t)h_j(t)c_{ij}[U_i,U_j].
+ \label{eq:bracket}
+\end{equation}
+
+The origin of this mean is verified in Proposition~\ref{lem:consistency}. An envelope \(h\) shared by \(\sqrt{2m}\cos(m\theta)U\) and \(\sqrt{2m}\sin(m\theta)V\) gives \(h^2[U,V]\), since \(c_{12}=1\). Reversing the second sign negates the bracket. A standing oscillation on its own frequency gives zero bracket, as do mixed coefficients at different frequencies.
+
+Let \(\mathcal K\) be the space of intrinsic Killing fields of \(\Gamma\), with the direct sum on the wall components. It is the kernel of \(D_\Gamma X=\operatorname{sym}\nabla_\Gamma X\). The symbol \(v\mapsto\operatorname{sym}(\xi\otimes v)\) is injective for \(\xi\ne0\), so \(D_\Gamma^*D_\Gamma\) is elliptic and self-adjoint and has finite-dimensional smooth kernel \cite[Theorem 8.11]{Grubb2009}. A smooth field orthogonal to \(\mathcal K\) is the divergence of a smooth symmetric tensor: solve \(-D_\Gamma^*D_\Gamma X=b\) on the orthogonal complement and use \(\operatorname{div}_\Gamma D_\Gamma X=-D_\Gamma^*D_\Gamma X\).
+
+For wall gradients \(A=U|_\Gamma\), \(B=V|_\Gamma\), formula \eqref{eq:stream} splits into the two diagonal fields proportional to
+
+\[
+-\operatorname{div}_\Gamma(A\otimes A-\tfrac14|A|^2g_\Gamma)
+\]
+
+and the corresponding \(B\) term, plus a fixed signed multiple of
+\((\operatorname{div}_\Gamma B)A-(\operatorname{div}_\Gamma A)B\).
+The diagonal formula follows from \(\nabla_A^\Gamma A=\nabla_\Gamma |A|^2/2\). The diagonals pair to zero with all of \(\mathcal K\) by integration by parts. For fixed \(U\) the remaining pairings are finitely many linear functionals of \(V\).
+
+Consider a short directed segment of displacement \(c\) in a convex tube \(D\Subset\Omega\setminus\overline{\widetilde Q}\), with connected exterior. Choose a unit vector \(e\) and symmetric trace-free matrix \(M\) with \(Me=c\), obtained by filling the first row and column in coordinates with first vector \(e\), then choosing the remaining diagonal to make the trace zero. The harmonic gradients \(e\) and \(M(x-x_*)\) have bracket \(c\). Apply Lemma~\ref{lem:runge} to choose \(U\) close to \(e\) in \(C^2(\overline D)\), and keep it fixed. Choose finitely many pressure fields whose pairing vectors span the range of the linear Killing-pairing map on \(V\). Apply Lemma~\ref{lem:runge} to approximate \(M(x-x_*)\) while making the \(C^2(\Gamma)\) pressure trace modulo constants arbitrarily small. Its pairing vector tends to zero. Subtract the linear combination of the fixed spanning fields that cancels it exactly. The coefficients tend to zero, so this does not obstruct the local \(C^2\) approximation. We obtain an actual pressure pair whose bracket approximates \(c\) in \(C^1(\overline D)\) and whose mean trace is orthogonal to \(\mathcal K\), for either bracket orientation.
+
+
+\end{proof}
+
+\begin{lemma}[The mean trace and the Hardy-weighted bound]\label{lem:compensation}
+For a fixed finite prescribed bracket schedule with wall means orthogonal to Killing fields, standing pressure modes can make the mean tangential trace arbitrarily small in each fixed \(C^k\) norm without changing the effective drift. Lacunary frequency copies can then make the leading Hardy factor arbitrarily small, with the effective drift and the compensated mean unchanged.
+\end{lemma}
+\begin{proof}
+
+
+Given a smooth compensating tangent field orthogonal to \(\mathcal K\), write it as \(-\operatorname{div}_\Gamma S\) for a symmetric \(S\). The map \(T\mapsto T-\tfrac14(\operatorname{tr}_{g_\Gamma}T)g_\Gamma\) is invertible on a surface. Add a constant multiple of \(g_\Gamma\) to its inverse image of \(S\) to make that inverse image positive definite. The corresponding change in \(S\) has zero divergence. Approximate the positive tensor by finite sums of squares of smooth gradients. One elementary construction uses a partition in squares on small coordinate charts. At each chart center choose three constant covectors whose squares form a basis of symmetric tensors and whose positive cone contains the tensor at the center. For the identity use three equally spaced directions. The general positive definite case follows by a linear change of coordinates. On a small chart the three coefficients stay positive and smooth. For a local summand \(a^2\,d\psi\otimes d\psi\), use the gradient squares of \(k^{-1}a\cos(k\psi)\) and \(k^{-1}a\sin(k\psi)\). Their sum equals the desired square plus \(k^{-2}da\otimes da\). The amplitudes are supported inside the charts. The approximation therefore holds in each fixed \(C^k\) norm. Use the wall-only density from Lemma~\ref{lem:runge} to approximate the potentials by actual pressure traces. A standing mode with wall amplitude \(\sqrt{2m}A\) at a distinct frequency \(m\) has streaming trace exactly the diagonal displayed in Lemma~\ref{lem:local-bracket} and zero effective bracket. Adding standing modes with the same slow envelope makes the remaining mean trace arbitrarily small in the required finite norm and preserves the drift \eqref{eq:bracket}.
+
+For the Hardy bound, write each complex positive-frequency amplitude with its envelope as \(\sqrt m\,a(t,q)\). Replace that frequency by \(N\) copies, with amplitude \(\sqrt{m_j/N}\,a\), preserving the quadrature signs within each copy and using distinct frequencies across copies and terms. The primitive in \(c_{ij}\) contributes \(m^{-1}\) for a same-frequency pair. Both means in \eqref{eq:bracket} and \eqref{eq:stream} are therefore quadratic in the amplitudes and divided by frequency. Each copy contributes \(1/N\) of the original means. Choose the square roots of all frequencies separated successively by factors at least two. The leading term of \eqref{eq:lin-hard} satisfies
+
+\[
+\sup_{y,q,t,\theta} y|L_-|
+ \le C N^{-1/2}\max\|a\|_\infty
+       \sup_{y>0}\sum_j y\sqrt{m_j}e^{-c y\sqrt{m_j}}
+ \le C' N^{-1/2}\max\|a\|_\infty .
+\]
+
+Indeed the summands with \(y\sqrt{m_j}\le1\) are bounded by a geometric sum, and those above one decay exponentially over a geometrically separated sequence. This permits Hardy smallness after fixing the physical time and compensation. The list is then finite and fixed before taking any \(\varepsilon\) limit.
+
+
+\end{proof}
+
+\section{Finite core visits and an exact transported endpoint}\label{finite-core-visits-and-an-exact-transported-endpoint}
+
+\begin{proposition}\label{lem:return}
+For each \(\delta>0\) with \(K_\delta=\{x\in\Omega:d(x)\ge\delta\}\) nonempty, a finite bracket schedule and a smooth cutoff in the control set can be fixed using the geometry alone. The time integral of that cutoff along trajectories has a uniform positive lower bound on \(K_\delta\), and the flow returns to the identity. For each smooth solenoidal no-slip datum the projected covector equation then has a smooth interior force for which the terminal \(H\) norm is at most the initial \(L^2\) norm outside \(K_\delta\).
+\end{proposition}
+\begin{proof}
+
+
+Fix the core and use the balls \(B_{\rm in}\subset B\) chosen in Section~\ref{notation-and-pressure-fields}. Each point in \(K_\delta\setminus B\) admits a finite polygonal path to a point in \(B\setminus B_{\rm in}\) staying in \(\Omega\setminus B_{\rm in}\). One can detour any segment meeting the closed ball in a slightly larger spherical shell contained in \(\Omega\). Compactness of each polygon allows a fixed small convex tube around each segment, away from \(\Gamma\) and \(\widetilde Q\). The exterior of each tube in \(\Omega\) is connected since a path through a compact interior convex ellipsoid can be detoured along an arbitrarily small enlargement within \(\Omega\).
+
+Use Lemma~\ref{lem:local-bracket} to choose a pressure bracket approximately equal to the displacement in each tube. Parametrize a straight segment by \(s\in[0,1]\) and choose error plus initial displacement less than its tube margin. An integrating bound for the difference from the linear path then holds up to any first tube exit, excluding such an exit. Choose the successive accuracy bounds so a neighborhood of the starting label reaches \(B\). Use smooth nonoverlapping positive squared envelopes of integral one, then a zero-velocity dwell, then the same fields with the reverse envelopes and signs. The flow of this full block is exactly the identity on all labels, since the negative flows undo the forward flows in reverse order. It visits \(B\) for an open neighborhood of the selected label. A finite cover of \(K_\delta\) by these neighborhoods and by \(B\) gives a finite concatenation on \(0\le s\le1\). Let \(\widehat W(s)\) denote its effective drift, \(\Phi_s\) its flow. Choose a nonnegative smooth \(\chi_s(x)\) supported in \(\omega\) and away from the time endpoints, positive on \(\overline B\) in the relevant dwells, including an interior-only dwell for initial labels there. Compactness and the finite dwell margins give
+
+\[
+\Phi_1=\mathrm{id},\qquad
+ I(s,\Phi_s(x))=\int_0^s\chi_\sigma(\Phi_\sigma(x))\,d\sigma,\qquad
+ I(1,x)\ge m_\delta>0\quad (x\in K_\delta).
+\]
+
+Tangent smooth vector fields have flows preserving \(\overline\Omega\) and its boundary. Each effective bracket has wall mean orthogonal to \(\mathcal K\) by Lemma~\ref{lem:local-bracket}, including its reverse.
+
+For a smooth solenoidal no-slip datum \(a\), let \(a^{f}(s,\Phi_s(x))=D\Phi_s(x)^{-T} a(x)\), identifying covectors with their Euclidean components. The chain rule and the variational ODE for \(D\Phi_s\) give \(\partial_s a^f+L_{\widehat W}a^f=0\). Choose a smooth \(\kappa\) with \(0\le\kappa\le1\), equal to one near zero and zero for arguments \(\ge m_\delta/2\). Then \(a^c=\kappa(I)a^f\) has forcing \(g=\kappa'(I)\chi_s a^f\), supported in the control set and in the interior of the schedule. Put \(Z^0(s)=P a^c(s)\). Projection and preservation of gradients give
+
+\[
+Z^0_s+P L_{\widehat W}Z^0=P g,\quad Z^0(0)=a,\quad
+ \|Z^0(1)\|_2\le \|a\|_{L^2(\{d<\delta\})}.
+\]
+
+The last bound uses \(\Phi_1=\mathrm{id}\) and \(D\Phi_1=I\) on \(\Omega\). The projected field \(Z^0\) is smooth up to the wall and tangent by Section~\ref{notation-and-pressure-fields}.
+
+
+\end{proof}
+
+\section{A no-slip comparison in the physical Navier--Stokes equation}\label{a-no-slip-comparison-in-the-physical-navierstokes-equation}
+
+For the fixed time interval and finite family of pressure modes define the force law
+\begin{equation}
+ f_\varepsilon(u)=F_{{\rm lin},\varepsilon}
+                  +(\operatorname{curl}X_\varepsilon)\times u+f_s ,
+ \label{eq:force-law}
+\end{equation}
+where \(f_s\) is any smooth time-dependent force supported in the control set. Both fast physical terms are supported in \(\widetilde Q\). At fixed \(\varepsilon\), evaluating the feedback along the solution gives a physical \(L^2\) force by Proposition~\ref{lem:energy}.
+
+\begin{proposition}[No-slip comparison and its residual]\label{lem:consistency}
+Let \(Z\) be smooth, solenoidal and impermeable, with tangential trace equal to the mean streaming trace of the pressure modes and \(Z(0)\) no slip. There is a smooth solenoidal no-slip comparison \(u^*_\varepsilon\) equal to \(Z\) at both time endpoints. With \eqref{eq:force-law} its projected residual is
+\begin{equation}
+\begin{split}
+ P[\partial_tu^*_\varepsilon-\Delta u^*_\varepsilon+
+        (u^*_\varepsilon\cdot\nabla)u^*_\varepsilon-f_\varepsilon(u^*_\varepsilon)]
+   &=r_{\mathrm{slow}}+o(1)_{L^2(0,\tau;V')},\\
+ r_{\mathrm{slow}}
+   &=P[Z_t-\Delta Z+(Z\cdot\nabla)Z+L_{W(t)}Z-f_s].
+\end{split}
+\label{eq:residual}
+\end{equation}
+The difference from the outer fast field decomposes as
+\begin{equation}
+u_\varepsilon^*-X_\varepsilon=B_0+b_\varepsilon+c_\varepsilon,\qquad
+ \|b_\varepsilon-Z\|_{L^\infty_tL^4_x}\longrightarrow0,\qquad
+ \|d\,c_\varepsilon\|_\infty\le \sup y|L_-|+o(1).
+ \label{eq:drift-split}
+\end{equation}
+Here \(c_\varepsilon=E_\varepsilon-B_\varepsilon\) is the localized linear restoration and \(B_0\) is the zero-phase-mean harmonic field of Lemma~\ref{lem:linear-wall}.
+\end{proposition}
+\begin{proof}
+
+
+Use the restored linear field \(V_\varepsilon\) of Lemma~\ref{lem:linear-wall} and the quadratic layer of Lemma~\ref{lem:streaming}. Denote the latter by \(C_\varepsilon\), including its exact normal primitive and harmonic completion. Its leading tangential trace is minus that of \(Z\), with a remaining trace of order \(\varepsilon\). The harmonic portion is an exact gradient of order \(\varepsilon\), so its linear contribution projects out and \(P L_{X_\varepsilon}\) annihilates it. On smooth solenoidal tangent fields use \(\mathcal A_i=P L_{U_i}|_H\). Define the smooth impermeable bulk correctors by
+
+\begin{equation}
+\begin{split}
+ Y_1&=-\sum_i h_i\alpha_i\,\mathcal A_i Z,\\
+ \partial_\theta Y_2&=-\left\{\sum_j h_j b_j\,\mathcal A_jY_1+
+         P[(B_0\cdot\nabla)Z+(Z\cdot\nabla)B_0]
+                        -P L_{W(t)} Z\right\},
+ \end{split}
+ \label{eq:phase-correctors}
+\end{equation}
+
+with the second primitive of zero phase mean. This is well-defined: the \(B_0\) term has zero mean, while
+
+\[
+\left\langle\sum_j h_j b_j\mathcal A_jY_1\right\rangle
+  =-\sum_{ij}h_i h_j c_{ij}\mathcal A_j\mathcal A_i Z
+  =\frac12\sum_{ij}h_i h_j c_{ij}[\mathcal A_i,\mathcal A_j]Z
+  =P L_{W(t)}Z .
+\]
+
+In the last equality \(\mathcal A_i\mathcal A_j=P L_{U_i}L_{U_j}\) on a smooth solenoidal field, because the difference inside the first \(L_{U_i}\) is a gradient. Smoothness of the projected fields follows from Section~\ref{notation-and-pressure-fields}.
+
+The full reference is
+
+\begin{equation}
+u_\varepsilon^*=V_\varepsilon+Z+C_\varepsilon
+                    +\varepsilon Y_1+\varepsilon^2 Y_2+R_\varepsilon^b .
+ \label{eq:comparison}
+\end{equation}
+
+The sum \(V_\varepsilon+Z+C_\varepsilon\) restores the wall through the leading streaming trace. The terms containing \(Y_1,Y_2\) remove oscillations of the smooth bulk transport. The balanced lift \(R_\varepsilon^b\) from \eqref{eq:trace-lift} cancels the last \(O(\varepsilon)\) tangent trace, including the traces of \(Y_1,Y_2\). The reference is solenoidal and exactly no slip. It starts at \(Z(0)\) and ends at \(Z(\tau)\), since all envelopes and their derivatives vanish near the endpoints.
+
+The order-\(\varepsilon^{-1}\) smooth bulk transport of \(Z\) is canceled by \(\partial_\theta Y_1/\varepsilon\). The product of the fast Lie derivative and \(\varepsilon Y_1\) is the first term in \eqref{eq:phase-correctors}. Its mean is \(P L_W Z\). Its oscillating part and the convection involving \(Z,B_0\) are canceled by \(\partial_\theta Y_2\). The remaining smooth bulk differences are \(O(\varepsilon)\), including the terms with \(B_\varepsilon-B_0\). The order-\(\varepsilon^{-2}\) localized tangent source is canceled by \(C_\varepsilon\)'s half-line heat equation and the leading normal source by the pressure of Lemma~\ref{lem:streaming}. The other localized Stokes terms are \(O(\varepsilon^{-1}e^{-cy})\) by Lemma~\ref{lem:linear-wall} or by applying the heat operator to an order-one tangent streaming profile with an \(O(\varepsilon)\) normal component. The harmonic corrections have gradient time derivatives and zero Laplacian.
+
+The remaining convection terms with at least one layer have the same \(O(\varepsilon^{-1}e^{-cy})\) bound. The fast tangent components have size \(O(\varepsilon^{-1}(1+y))\) in the layer and the fast normal components have size \(O(1+y)\). The order-one streaming profile has tangent derivatives of order one, normal derivatives of order \(\varepsilon^{-1}\), and its normal velocity is \(O(\varepsilon)\). The slow normal velocity is \(O(d)\) since it is impermeable. The small smooth bulk correctors have normal velocity \(O(\varepsilon d)\), and the small balanced lift has normal size \(O(\varepsilon^2)\). A normal derivative of the leading tangential layer has size \(O(\varepsilon^{-2})\) and is contracted against a slow or corrective normal factor of size \(O(\varepsilon(1+y))\). In each term at least one factor decays in \(y\). Contractions with \((\nabla X_\varepsilon)^T\) cost \(O(\varepsilon^{-1})\) times the small or order-one layer, since \(X_\varepsilon\) is smooth in space at fixed phase. The fast Lie derivative of the harmonic portion is a gradient. Hardy gives the vanishing error in \eqref{eq:residual}.
+
+For \eqref{eq:drift-split}, take \(b_\varepsilon=Z+C_\varepsilon+\varepsilon Y_1+\varepsilon^2 Y_2+R_\varepsilon^b+B_\varepsilon-B_0\). The order-one exponentially decaying tangent layer of \(C_\varepsilon\) has \(L^4_x\) norm \(O(\varepsilon^{1/4})\), and the remaining terms in \(b_\varepsilon-Z\) tend to zero directly. The bound on \(c_\varepsilon\) is \eqref{eq:lin-hard}.
+
+
+\end{proof}
+
+\section{Corrected relative energy against an actual solution}\label{corrected-relative-energy-against-an-actual-solution}
+
+\begin{proposition}[Energy estimate]\label{lem:energy}
+Use the comparison of Proposition~\ref{lem:consistency}, and suppose that \(\|d\,c_\varepsilon\|_\infty\) is below a domain-dependent threshold for all sufficiently small \(\varepsilon\). For any initial value in \(H\) there is a Leray--Hopf solution \(u_\varepsilon\) with physical force \(f_\varepsilon(u_\varepsilon)\). Write \(z=u_\varepsilon-u^*_\varepsilon\) and fix a split \(r_{\mathrm{slow}}=r_1+r_2\) in \(L^1(0,\tau;H)+L^2(0,\tau;V')\). Then
+\begin{equation}
+ \sup_{0\le t\le\tau}\|z(t)\|_2+\|\nabla z\|_{L^2_tL^2_x}
+ \le C_*\bigl(\|z(0)\|_2+\|r_1\|_{L^1H}+\|r_2\|_{L^2V'}\bigr)+o(1).
+ \label{eq:stability}
+\end{equation}
+The constant \(C_*\) depends only on \(\Omega\), an upper bound for \(\int_0^\tau\|\nabla W(t)\|_\infty\,dt\), and an upper bound for \(\tau(1+\|Z\|_{L^\infty_tL^4_x}^8)\). The \(o(1)\) is for a fixed interval, initial value and finite family of modes.
+\end{proposition}
+\begin{proof}
+
+
+Use the positive self-adjoint Dirichlet Stokes operator \(A\) with form \(\|\nabla v\|_2^2\) on \(V\), and fix \(0<s<1/2\). The form gives \(D(A^{1/2})=V\). With \(\vartheta=s/2<1/4\), the fractional-domain identification gives \(D(A^{s/2})=H^s(\Omega)^3\cap H\) with equivalent norms \cite[Theorem 3]{Giga1981}\cite[Theorem 3.1 and Lemma 5.5]{HajdukRobinson2021}. The Helmholtz projection is bounded in the ambient \(H^s(\Omega)^3\) by interpolation of its \(L^2\) and \(H^1\) bounds from Section~\ref{notation-and-pressure-fields}.
+
+At fixed \(\varepsilon\), add the feedback in \eqref{eq:force-law} to the Stokes Galerkin equations. It is bounded in \(L^2_tL^2_x\) by \(C_\varepsilon\|u_\varepsilon\|_{L^\infty_tH}\) and has zero work pointwise. The Galerkin energy bound uses only the two prescribed force terms. The evolution equation gives a uniform \(L^{4/3}_tV'\) bound on the time derivative using \(\|P\operatorname{div}(u\otimes u)\|_{V'}\le C\|u\|_4^2\) and interpolation. The Galerkin compactness argument \cite[Remark 4 and Theorem 3]{BerselliSpirito2021} then gives a subsequence with strong \(L^2_tH\) convergence and weak \(H\) convergence at every time, the latter by equicontinuity of the pairings with each Stokes eigenfunction and the \(L^\infty_tH\) bound. The same strong convergence passes the bounded feedback in the weak equation, and its value on the limit is a physical \(L^2\) force.
+
+On the same subsequence take strong \(H\) convergence at almost every starting time \(s\). At \(s=0\) use strong convergence of the Galerkin projections of the datum. Pass in the energy equality on any \([s,t]\) from those starting times. Both terminal kinetic energy and dissipation are lower semicontinuous by the weak convergence, the prescribed work converges by strong \(L^2_tH\) convergence, and the feedback work remains zero. This proves \eqref{eq:physical-energy} for the same solution at all the stated starting times. The argument with zero force also gives an unforced continuation with this property.
+
+Subtract \eqref{eq:comparison} from the actual equation and cross test against the smooth no-slip comparison to obtain the relative energy inequality. The projected difference equation contains diffusion \(Az\), fast drift \(\varepsilon^{-1}\sum_j h_jb_j\mathcal A_jz\), the two cross-convective terms with \(B_0+b_\varepsilon+c_\varepsilon\), and \((z\cdot\nabla)z\). Its forcing is the negative of the residual in \eqref{eq:residual}. In estimates put the fast \(o(1)_{L^2V'}\) part of that residual with \(r_2\) and denote their sum by \(\widetilde r_2\).
+
+Here are the needed operator estimates. Define \(D_j=U_j\cdot\nabla\), \(S_i=P\operatorname{sym}(\nabla U_i)|_H\), the symmetric part of \(\mathcal A_i\). For smooth solenoidal tangent \(v\) and smooth \(q\), two integrations by parts give
+
+\[
+(D_jv,\nabla q)
+   =-\int v_\alpha (U_j)_\beta\partial_{\beta\alpha}q
+   =\int v_\alpha\,\partial_\alpha (U_j)_\beta\,\partial_\beta q .
+\]
+
+Thus \((I-P)D_jv=(I-P)((\nabla U_j)v)\). On arbitrary smooth fields \(P L_{U_j}(I-P)=0\) because Lie transport preserves gradients. The two blocks of the ambient commutator are therefore
+\[
+ [P,D_j]=P D_j(I-P)-(I-P)D_jP
+       =-P(\nabla U_j)^T(I-P)-(I-P)(\nabla U_j)P.
+\]
+The right side is bounded on \(L^2\) and on \(H^s\). Set
+
+\[
+T_{ij}= S_i\mathcal A_j+\mathcal A_j^*S_i.
+\]
+
+On smooth vectors in \(H\) this is the restriction to \(H\) of the projected ambient expression
+\([S_i,D_j]+S_i(\mathcal A_j-D_j)+(\mathcal A_j-D_j)^*S_i\).
+The difference \(\mathcal A_j-D_j\) is bounded on \(H^s\) by the gradient identity just proved, and \([S_i,D_j]\) is bounded by expanding \(S_i=P\operatorname{sym}(\nabla U_i)P\) on ambient fields. Thus \(T_{ij}\) is bounded and symmetric on \(H\) and bounded on \(D(A^{s/2})\). Expanding \(S_i=(\mathcal A_i+\mathcal A_i^*)/2\) in forms shows
+
+\begin{equation}
+\sum_{ij}h_i h_j c_{ij}T_{ij}
+ =\operatorname{sym}\sum_{ij}h_i h_j c_{ij}\mathcal A_i\mathcal A_j
+ =\operatorname{sym}P L_{W(t)} .
+ \label{eq:energy-mean}
+\end{equation}
+
+The mixed terms cancel in pairs by antisymmetry of \(c_{ij}\).
+
+For any of these bounded symmetric operators \(B\), put \(J_\varepsilon=e^{-\varepsilon^2 A}\), \(B^\varepsilon=J_\varepsilon B J_\varepsilon\). The spectral theorem gives
+
+\begin{equation}
+\begin{split}
+ |(v,(B^\varepsilon-B)v)|&\le C_B\varepsilon^{1+s}\|\nabla v\|_2^2,\\
+ \|(B^\varepsilon-B)v\|_2&\le C_B\varepsilon^s\|v\|_{H^s},\\
+ \varepsilon\|\nabla B^\varepsilon v\|_2
+  &\le C_B\varepsilon^s\|v\|_2^{1-s}\|\nabla v\|_2^s .
+ \end{split} \label{eq:stokes-regularization}
+\end{equation}
+
+For the first inequality expand \(J_\varepsilon B J_\varepsilon-B\), assigning the factor \(I-J_\varepsilon\) between \(D(A^{1/2})\) on \(v\) and \(D(A^{s/2})\) on \(Bv\) or \(BJ_\varepsilon v\). The spectral supremum for \(A^{-(1+s)/2}(I-J_\varepsilon)\) is \(O(\varepsilon^{1+s})\). The second inequality uses the bound on \(A^{-s/2}(I-J_\varepsilon)\); the third uses \(\|A^{(1-s)/2}J_\varepsilon\|=O(\varepsilon^{s-1})\) and spectral interpolation between \(H\) and \(V\). This proves the estimates at the required trace threshold.
+
+Let \(p_{ij}\) be the normalized periodic primitive of \(\alpha_i b_j-c_{ij}\). Let \(K_{\mathrm h}(t,\theta)\) be the normalized periodic primitive of the strain \(P\operatorname{sym}(\nabla B_0)|_H\) of the harmonic Neumann field. This strain has zero phase mean by Lemma~\ref{lem:linear-wall}. Correct the relative energy by
+
+\begin{equation}
+\mathcal E_\varepsilon
+ =\tfrac12\|z\|_2^2+
+    \varepsilon\sum_i h_i\alpha_i(z,S_i^\varepsilon z)
+    +\varepsilon^2\sum_{ij}h_i h_j p_{ij}(z,T_{ij}^\varepsilon z)
+    +\varepsilon^2(z,K_{\mathrm h}^\varepsilon z).
+ \label{eq:corrected-energy}
+\end{equation}
+
+It is positive and equivalent to \(\|z\|_2^2/2\) with an additive \(O(\varepsilon)\|z\|_2^2\) error at fixed dictionary. Differentiation of the bounded quadratic corrections is valid at the actual weak solution. Insert finite-rank Stokes projections in them and use the projected difference equation. For fixed \(\varepsilon\) the projections converge in the relevant operator norms owing to the two smoothing factors and their time derivatives. The pairings with the \(L^1H+L^2V'\) residual converge using \(z\in L^\infty H\cap L^2V\), and the convective derivative is in \(L^{4/3}V'\) plus the finite linear terms. Retain the relative energy inequality for the uncorrected first term. Weak lower semicontinuity of the full positive quadratic form gives the endpoint bound for all times.
+
+The phase derivative of the \(S_i^\varepsilon\) term cancels the \(\varepsilon^{-1}\) strain in the energy, with \(o(1)\|\nabla z\|_2^2\) error from \eqref{eq:stokes-regularization}. Applying the fast drift in the two slots of that correction produces
+\(-\sum h_i h_j\alpha_i b_j(z,T_{ij}z)\), up to \(o(1)\|\nabla z\|_2^2\) by the second line of \eqref{eq:stokes-regularization} and \(\|\mathcal A_j z\|_2\le C\|\nabla z\|_2\). The phase derivative of the \(T_{ij}^\varepsilon\) term removes the zero-mean part. Formula \eqref{eq:energy-mean} leaves the effective strain. The phase derivative of the \(K_{\mathrm h}^\varepsilon\) term removes the harmonic oscillatory strain. Advection by \(B_0\) has zero work because \(z\) has zero trace and \(B_0\) is divergence-free. Each other term involving \(B_0\) is bounded using a fixed norm of \(B_0\) and a factor tending to zero.
+
+We detail the remainder bounds to track that dependence. Diffusion in a corrected slot is \(o(1)\|\nabla z\|_2^2\) by the last line of \eqref{eq:stokes-regularization}. Fast drift in a second-order slot is \(O(\varepsilon)\|z\|_2\|\nabla z\|_2\). Envelope derivatives give the same vanishing quadratic control. Write both cross-convective terms in divergence form before splitting \eqref{eq:drift-split}, so no derivative of a layer or its normal component enters the estimates. In a corrected slot, bounded \(L^4\) drift gives a bound
+
+\[
+C\varepsilon^s\|b\|_4
+   \|z\|_2^{5/4-s}\|\nabla z\|_2^{3/4+s}
+\]
+
+by \(\|z\|_4\le C\|z\|_2^{1/4}\|\nabla z\|_2^{3/4}\) and \eqref{eq:stokes-regularization}. A collar drift of Hardy size \(\beta\) instead gives
+\[ C\varepsilon^s\beta\|z/d\|_2\|z\|_2^{1-s}\|\nabla z\|_2^s . \] Both are vanishing quadratic errors at a fixed dictionary. The uncorrected bounded drift costs a fixed small fraction of dissipation plus \(C\|b_\varepsilon\|_4^8\|z\|_2^2\). The uncorrected collar drift costs \(C_\Omega\beta\|\nabla z\|_2^2\), absorbed by Lemma~\ref{lem:compensation}. In a corrected slot the nonlinear term is bounded by
+
+\[
+C\varepsilon^s\|z\|_2^{3/2-s}\|\nabla z\|_2^{3/2+s};
+\]
+
+Young's inequality absorbs a fixed fraction of dissipation and leaves \(o(1)\|z\|_2^q\), with \(q=2(3/2-s)/(1/2-s)>2\). The uncorrected cubic term vanishes. The \(H\)-part of the residual costs \(C\|r_1(t)\|_2\|z(t)\|_2\). The \(V'\)-part costs a small fixed fraction of dissipation plus \(C\|\widetilde r_2(t)\|_{V'}^2\), including the contributions in the corrected slots.
+
+After absorption and using \(\mathcal E_\varepsilon\) equivalent to \(\|z\|_2^2\), the resulting inequality is
+\begin{equation}
+\begin{split}
+\mathcal E_\varepsilon(t)+c\int_0^t\|\nabla z\|_2^2
+ &\le \mathcal E_\varepsilon(0)
+ +\int_0^t \bigl(a_\varepsilon\,\mathcal E_\varepsilon
+       + C\|r_1\|_2\,\mathcal E_\varepsilon^{1/2}
+       + C\|\widetilde r_2\|_{V'}^2
+       + \delta_\varepsilon\,\mathcal E_\varepsilon^{q/2}\bigr),\\
+a_\varepsilon(t)&=C_\Omega\bigl(\|\nabla W(t)\|_\infty+1+\|b_\varepsilon(t)\|_4^8\bigr),
+\qquad \delta_\varepsilon\longrightarrow 0 .
+\end{split}
+\label{eq:bootstrap}
+\end{equation}
+Here \(c>0\) and \(C\) may be chosen from domain-dependent bounds once the Hardy term is absorbed and \(\varepsilon\) is sufficiently small. The integral of \(a_\varepsilon\) has the stated leading bound by \eqref{eq:drift-split}.
+
+Let \(G_\varepsilon(t)\) be the right side of \eqref{eq:bootstrap}. It is continuous and bounds \(\mathcal E_\varepsilon(t)\) at every time. Until a first hit of \(R^2\) by \(G_\varepsilon\), the scalar Gronwall inequality applied to \(G_\varepsilon'\) gives
+\[
+ G_\varepsilon(t)\le C'\bigl(
+ \mathcal E_\varepsilon(0)+R\|r_1\|_{L^1H}
+ +\|\widetilde r_2\|_{L^2V'}^2
+ +\delta_\varepsilon\tau R^q\bigr).
+\]
+Choose \(R=K(\|z(0)\|_2+\|r_1\|_{L^1H}+\|\widetilde r_2\|_{L^2V'}+\varepsilon)\), with \(K\) fixed large enough in terms of \(C'\). The first three terms after multiplication by \(C'\) are bounded by \(R^2/2\). The last term is less than \(R^2/4\) for sufficiently small \(\varepsilon\), since \(R\) is bounded and \(q>2\). This excludes the first hit and controls both terms on the left of \eqref{eq:bootstrap}. Taking \(\|\widetilde r_2-r_2\|_{L^2V'}=o(1)\) gives \eqref{eq:stability} on the weakly continuous representative.
+
+
+\end{proof}
+
+\section{Parameter order, approximate stopping, and the exact finish}\label{parameter-order-approximate-stopping-and-the-exact-finish}
+
+\begin{proposition}[Approximate stopping from energy data]\label{lem:approx}
+For every \(a_0\in H\), every positive duration bound, and every \(\eta>0\), a physical interior \(L^2\) force produces a Leray--Hopf solution from \(a_0\) whose endpoint is reached within the duration bound and has \(H\) norm less than \(\eta\).
+\end{proposition}
+\begin{proof}
+
+
+Fix a requested approximate time bound \(s_0>0\), datum \(a_0\in H\), and tolerance \(\eta>0\). Choose the core with \(\|a_0\|_{L^2(\{d<\delta\})}<\eta/8\) and apply Proposition~\ref{lem:return} to that core before choosing any smooth approximation. The effective integrated strain for any physical compression of the resulting schedule is the fixed number
+
+\[
+S=\int_0^1\|\nabla\widehat W(s)\|_\infty\,ds.
+\]
+
+Use Proposition~\ref{lem:energy} with the bound \(\tau(1+\|Z\|_{L^\infty L^4}^{\,8})\le1\), to be enforced below. The leading stability constant \(C_*\) then depends only on \(S,\Omega\). Choose a smooth compactly supported solenoidal \(a\) with \(\|a-a_0\|_2<\min(\eta/8,\eta/(16(1+C_*)))\). Use \(a\) in the smooth comparison and the exact \(a_0\) in the actual equation. The terminal estimate of Proposition~\ref{lem:return} for \(a\) is \(<\eta/4\) by the triangle inequality. The initial mismatch enters \eqref{eq:stability} directly.
+
+Compress the inviscid path and force by \(s=t/\tau\), \(W(t)=\tau^{-1}\widehat W(t/\tau)\), \(f_s(t)=\tau^{-1}g(t/\tau)\). Each unit-time fast envelope is accordingly multiplied by \(\tau^{-1/2}\). Set \(Z^1(t)=Z^0(t/\tau)-D_\rho(t)\), where \(D_\rho\) is the balanced lift \eqref{eq:trace-lift} of the tangent trace of \(Z^0(t/\tau)\) on width \(\rho\). Since \(D_\rho(0)=0\), \(Z^1(0)=a\). For the lift,
+
+\[
+\|D_\rho\|_{L^\infty H}+\|\partial_tD_\rho\|_{L^1H}
+       \le C\sqrt{\rho},\qquad
+ \|\nabla D_\rho\|_{L^\infty L^2}\le C\rho^{-1/2},
+ \qquad
+ \|L_{W(t)}D_\rho\|_{L^1L^2(\Omega)^3}\le C\sqrt{\rho}.
+\]
+
+The tangent amplitude and fixed tangent derivatives are bounded, the normal amplitude is \(O(\rho)\), and the support has width \(2\rho\). The normal derivative of order \(O(\rho^{-1})\) in advection is multiplied by \(\widehat W\cdot n=O(\rho)\) there. The time integral cancels the compression factor. The bound in \(L^\infty L^4\) for \(Z^1\) is independent of small \(\rho,\tau\) once the schedule and \(a\) are fixed. First choose \(\rho\) small to pay the \(L^1H\) part of the slow residual and the endpoint trace lift. Then choose \(0<\tau<s_0\) sufficiently small to enforce \(\tau(1+(1+\|Z^1\|_{L^\infty L^4})^8)\le1\) and to pay the viscosity and nonlinear terms, bounded in \(L^2 V'\) by \(C\sqrt\tau(1+\rho^{-1/2})\). Here the inviscid residual after subtraction of \(f_s\) is exactly the projected lift error by Proposition~\ref{lem:return}.
+
+Next apply Lemma~\ref{lem:compensation} at this fixed \(\tau\). Choose the remaining mean trace so small that adding its balanced lift on a fixed collar width costs arbitrarily little in the slow \(L^1H+L^2V'\) residual and at most one in the \(L^\infty L^4\) bound. The smooth trace, its spatial derivatives, and its \(L^1_t\) time derivative are bounded by \(C/\tau\) times the prescribed pre-compression accuracy. Convection by \(W\) is bounded on the fixed interval and the lift vanishes at both endpoints. This gives \(Z\) with the trace required in Proposition~\ref{lem:consistency} and the stability bound chosen above. Then choose sufficiently many lacunary copies for the Hardy bound and finally choose \(\varepsilon\) small at that fixed family of modes. In \eqref{eq:stability} the initial mismatch, the slow residual and the fast error can thus be made small compared to \(\eta\), and \(\|Z(\tau)\|_2\le \eta/4+O(\sqrt{\rho})\). Selecting one finite \(\varepsilon\) gives a physical \(L^2\) force and an actual trajectory from \(a_0\) with \(\|u(\tau)\|_2<\eta\).
+
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+
+
+Fix \(h=\delta_t=T/3\). Theorem 1.2 of Fern\'andez-Cara, Guerrero, Imanuvilov and Puel \cite[Theorem 1.2 and \S3]{FGIP2004} with the zero reference trajectory gives a radius \(\rho_{\mathrm{loc}}>0\) on duration \(h\). Each datum in \(H\cap L^4(\Omega)^3\) below that \(L^4\) radius admits an \(L^2\) force supported in \(\omega\) and a solution ending at zero. Choose \(\eta>0\) with \(C_\Omega\eta\delta_t^{-3/8}<\rho_{\mathrm{loc}}\), using the Sobolev constant below, and take the approximate stop with \(\tau<T/3\) and terminal norm less than \(\eta\).
+
+Let \(v\) be an unforced Leray--Hopf solution from the exact \(u(\tau)\). Its energy inequality gives \(\|v(t)\|_2<\eta\) and \(\int_\tau^{2T/3}\|\nabla v\|_2^2\,dt\le\eta^2/2\). On a positive measure subset of \((T/3,2T/3)\) the gradient norm is at most \(\eta/\sqrt{\delta_t}\). Choose \(t_*\) in that set at which \(v(t_*)\in V\) and the energy inequality is available from \(t_*\). By the \(L^2,L^6\) interpolation and Sobolev inequality \cite[(4)]{BerselliSpirito2021},
+
+\[
+\|v(t_*)\|_4\le C_\Omega\eta\,\delta_t^{-3/8}.
+\]
+
+The local theorem applies to this exact restart and gives zero at \(t_*+h<T\). Its solution lies in the space \(E_3\) of \cite[\S3]{FGIP2004}. The state weight \(C\ell(t)e^{c/\ell(t)^4}\), with \(c>0\), is bounded below since it is positive away from the terminal endpoint and tends to infinity there. Thus the local state is in \(L^\infty H\cap L^2V\cap L^4_tL^{12}_x\) unweighted. On bounded \(\Omega\) it belongs to \(L^4_tL^4_x\). Therefore \(\|P\operatorname{div}(u\otimes u)\|_{V'}\le C\|u\|_4^2\) puts its projected derivative in \(L^2_tV'\) by the equation. Apply the finite-rank Stokes projections. Integrating the squared norm identity for the difference of any two projected states from one time with state in \(H\) bounds its squared norm uniformly by its initial squared difference plus twice the product of its \(L^2V\) and derivative \(L^2V'\) norms. The spectral tails in both norms tend to zero. The projections are uniformly Cauchy in \(H\), and passing in their energy identities gives strong \(H\) traces and the forced energy equality on this leg.
+
+Join the actual forced motion, the unforced leg, the local finish, and the zero solution after it. The \(H\) traces coincide at each interface, so the interface terms cancel in the weak equation and the energy inequalities add with their exact physical work. The exceptional starting times are contained in a finite union of null sets and the interfaces. The force consists of finitely many physical \(L^2\) forces on the original control set, with the remaining pieces zero. The resulting velocity has the required weak continuity, Dirichlet condition and exact terminal zero.
+
+To recover the pressure let \(F=u_t-\Delta u+\operatorname{div}(u\otimes u)-f\) as a vector distribution. It kills all tests with zero spatial divergence. For any smooth compactly supported scalar test \(\phi(t,x)\), subtract its spatial integral times a fixed smooth compactly supported spatial function of integral one. The resulting test has a compactly supported smooth spatial divergence primitive \(w_\phi\). Indeed, in a finite chain of overlapping interior boxes containing the support, use a partition of unity and transfer the integral of each piece toward a root box by unit-integral bumps in overlaps. The resulting pieces have zero integral and the coordinate primitives from Section~\ref{notation-and-pressure-fields} apply. For a fixed compact support the construction is linear and continuous in test-function seminorms and preserves time smoothness. Set \(\langle p,\phi\rangle=\langle F,w_\phi\rangle\). It is independent of the choice of primitive because their difference is divergence-free. Testing with \(\phi=\operatorname{div}\varphi\) for vector tests gives \(\nabla p=-F\), as required.
+
+\end{proof}
+
+
+
+\section*{AI-use disclosure}
+OpenAI Codex assisted in developing the argument, drafting the manuscript, and performing checks of intermediate formulas and the \LaTeX{} build. The review record accompanying the submission identifies the scope and type of the reviews.
+
+\begin{thebibliography}{99}
+\bibitem{AIM255}
+S. Brunton, M. J. Colbrook, M. V. de Hoop, G. Stepaniants, A. Townsend, and R. Ward, \emph{AIM --- Open Applied Problems} (2026), Problem 255, revision \nolinkurl{b2ec0fac559f532fc0ed04fce81deea0ce07c68b}.
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/255-localized-navier-stokes-global-null-control.md}{Frozen problem statement}.
+
+\bibitem{BerselliSpirito2021}
+L. C. Berselli and S. Spirito, On the existence of Leray--Hopf weak solutions to the Navier--Stokes equations, \emph{Fluids} \textbf{6} (2021), article 42.
+\href{https://doi.org/10.3390/fluids6010042}{doi:10.3390/fluids6010042}.
+
+\bibitem{ChengShkoller2017}
+C. H. A. Cheng and S. Shkoller, Solvability and regularity for an elliptic system prescribing the curl, divergence, and partial trace of a vector field on Sobolev-class domains, \emph{J. Math. Fluid Mech.} \textbf{19} (2017), 375--422.
+\href{https://doi.org/10.1007/s00021-016-0289-y}{doi:10.1007/s00021-016-0289-y}.
+
+\bibitem{CMS2020}
+J.-M. Coron, F. Marbach and F. Sueur, Small-time global exact controllability of the Navier--Stokes equation with Navier slip-with-friction boundary conditions, \emph{J. Eur. Math. Soc.} \textbf{22} (2020), 1625--1673.
+\href{https://doi.org/10.4171/JEMS/952}{doi:10.4171/JEMS/952}.
+
+\bibitem{CMSZ2019}
+J.-M. Coron, F. Marbach, F. Sueur and P. Zhang, Controllability of the Navier--Stokes equation in a rectangle with a little help of a distributed phantom force, arXiv:1801.01860v3 (2019).
+\href{https://arxiv.org/abs/1801.01860v3}{Author preprint}.
+
+\bibitem{FernandezCara2026}
+E. Fern\'andez-Cara, Los Lions (I), Blog del Instituto de Matem\'aticas de la Universidad de Sevilla, 17 April 2026.
+\href{https://institucional.us.es/blogimus/2026/04/los-lions-i/}{Author's text}.
+
+\bibitem{FGIP2004}
+E. Fern\'andez-Cara, S. Guerrero, O. Yu. Imanuvilov and J.-P. Puel, Remarks on exact controllability for Stokes and Navier--Stokes systems, \emph{C. R. Math. Acad. Sci. Paris} \textbf{338} (2004), 375--380.
+\href{https://doi.org/10.1016/j.crma.2003.12.016}{doi:10.1016/j.crma.2003.12.016}.
+
+\bibitem{Giga1981}
+Y. Giga, The Stokes operator in \(L_r\) spaces, \emph{Proc. Japan Acad. Ser. A Math. Sci.} \textbf{57} (1981), 85--89.
+\href{https://doi.org/10.3792/pjaa.57.85}{doi:10.3792/pjaa.57.85}.
+
+\bibitem{Giga1983}
+Y. Giga, Weak and strong solutions of the Navier--Stokes initial value problem, \emph{Publ. Res. Inst. Math. Sci.} \textbf{19} (1983), 887--910.
+\href{https://doi.org/10.2977/prims/1195182014}{doi:10.2977/prims/1195182014}.
+
+\bibitem{Grubb2009}
+G. Grubb, \emph{Distributions and Operators}, Graduate Texts in Mathematics, vol. 252, Springer, 2009.
+\href{https://doi.org/10.1007/978-0-387-84895-2}{doi:10.1007/978-0-387-84895-2}.
+
+\bibitem{HajdukRobinson2021}
+K. W. Hajduk and J. C. Robinson, Explicit characterisation of the fractional power spaces of the Dirichlet Laplacian and Stokes operators, arXiv:2108.03139v1 (2021).
+\href{https://arxiv.org/abs/2108.03139v1}{Author preprint}.
+
+\bibitem{NersesyanRissel2025}
+V. Nersesyan and M. Rissel, Localized and degenerate controls for the incompressible Navier--Stokes system, \emph{Comm. Pure Appl. Math.} \textbf{78} (2025), 1285--1319.
+\href{https://doi.org/10.1002/cpa.22246}{doi:10.1002/cpa.22246}.
+
+\bibitem{Schmidt2026}
+T. Schmidt, \emph{Partial Differential Equations I}, lecture notes, University of Hamburg, version of 15 January 2026.
+\href{https://www.math.uni-hamburg.de/en/forschung/bereiche/am/geom-part-differentialgleichungen/dokumente/pde.pdf}{Author's notes}.
+
+\end{thebibliography}
+\end{document}

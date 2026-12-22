@@ -1,0 +1,419 @@
+\subsection{Spectral and geometric restrictions for five sides}\label{sec:pentspec_budget}
+
+We work in the normalization of Section~\ref{sec:PENTAGON} and Section~\ref{sec:hexspec_budget}. Assume that a bounded simple pentagon competes with the regular pentagon for the first two Dirichlet eigenvalues, so that $\lambda_2/\lambda_1$ is at least the regular value. The turns are positive by Section~\ref{sec:PENTAGON}. This subsection uses that result and the earlier spectral and source estimates cited below as inputs. Section~\ref{sec:pentspec_pairs} collects the resulting bounds.
+
+Write $n=5$, $h=1/n$, $H_*=h^{5/2}$, $x=-\log r=ht$ and $\tau=2x$. At the maximal conformal center normalize the analytic derivative to $F=1+p$, $p=\sum_{k\ge2}p_k z^k$. Write $W=|F|^2$, $W_0$ for the regular analogue, $a_i/5$ for the exterior turns divided by $2\pi$ and $\theta_i$ for the prevertex angles. The centered turn moments are $m_k=\sum_i (a_i/5)e^{ik\theta_i}$, $m_1=0$. With this sign convention $p_k$ corresponds to the conjugated moments. All the modulus bounds are independent of this choice.
+
+Use the disk energy unit ground and dipole $U,v=e^{i\theta}V$, with normalized angular measure, and reciprocal eigenvalues $A,B$ as in Section~\ref{sec:MIXTURE}. Put $\rho=B/A$, $I_0=d^2=\int U^2|p|^2dA$, $I_1=\int V^2|p|^2dA$, and write $M,L$ for the first two reciprocal eigenvalues of the pentagon. Define
+\begin{equation*}
+\fitmath{d\mu=h^{-2}U(ht)^2 e^{-2ht}\,dt,\quad
+ K(s)=16\int_0^s(s-t)d\mu(t),\quad
+ E=\int_0^\infty K(s)\|R_s\|^2ds .}
+\end{equation*}
+The signed quantity $\mathfrak E$ uses $V^2-\rho U^2$ in place of $U^2$. The decomposition \eqref{eq:32} in Section~\ref{sec:FROBENIUS} gives four nonnegative components $E_2,E_3,E_D,E_O$. Set $u=E_2+E_3$, $w_d=E_D+E_O$. The following bounds use no prior spacing hypothesis.
+\begin{equation*}
+\fitmath{5w_d<3.719,\qquad E<.779,\qquad \mathfrak E<.339,\qquad
+ d/H_*<1.343,\qquad (M-A)/H_*^2<4.988,\qquad u<.739 .}
+\end{equation*}
+In addition
+\begin{equation*}
+\fitmath{|m_2|<.0423,\quad |m_3|<.420,\quad |m_4|<.800,\quad
+ .288<a_i<1.468,\qquad
+ \frac{5(\theta_{i+1}-\theta_i)}{2\pi}>.45 .}
+\end{equation*}
+After rotation and cyclic indexing the five angles differ from the regular angles by less than .457 radians. For both densities, at any angle,
+\begin{equation*}
+\fitmath{.451<W,W_0\le2.308\max(1,t^{-1.175}),\qquad
+ [1-(V/U)^2]\max(|W-1|,|W_0-1|)<.117 .}
+\end{equation*}
+
+Run \texttt{verify.py} at 164 and 224 bits and \texttt{pentspec\_\allowbreak{}chart.py} at 164 bits, under the one-thread protocol with assertions enabled. Use directed bounds before rounding to the displayed decimals.
+
+\subsubsection{Ground and dipole comparison}
+
+Use $q=1/2.52683872972$ throughout. This is an upper bound for the regular reciprocal ratio by the Reference section of Section~\ref{sec:affine5_spectrum}, so $L\le qM$. Thus
+\begin{equation*}
+\fitmath{0<g=(q-\rho)A/H_*^2<1.002,\qquad g/A<5.795,\qquad q<.396 .}
+\end{equation*}
+For the preliminary estimate use \eqref{eq:149}, with the original $g=1.01$ in that formula. Its two unconditional lower bounds on the mode sum give the maximum of $.232D^2$ and $.366D^2-.134(42.88)P_2^2$ for $D=d/H_*$. Cover $[2,5.5]\times[0,18]$ in $(D,Z)$ by $128^2$ equal closed rectangles. As in \texttt{pentagon\_\allowbreak{}check.py}, discard a box only if the lower endpoints violate $D^2+(.1006+H_*^2D^2)Z^2\le30.2$. Use the lower $D$ in both positive terms, the upper endpoints for costs and the smaller endpoint product for the signed coefficient of $Z^2$, which itself uses the lower gap and upper norm. The left side required to be nonpositive exceeds .261. This proves $d^2\le yH_*^2$ with $y=4$.
+
+For any current such bound with $y\le4$, start at $\widehat M=A+30.2H_*^2$ and apply the following update six times.
+\begin{equation*}
+\fitmath{G=A-q\widehat M,\qquad
+ J=1/\sqrt{52}+\sqrt{\widehat M-A+q\widehat M}+\sqrt y\,H_*,
+ \qquad
+ \widehat M_{\rm new}=A+yH_*^2(1+J^2/G).}
+\end{equation*}
+Indeed the ground test in Section~\ref{sec:hexspec_budget} gives $\|SU\|\le Jd$, where $S$ is the difference of weighted and ordinary disk operators. The two components on the orthogonal complement of $U$ cost $d/\sqrt{52}$ and $d\sqrt{M-A+L}$, and the mean component costs $d^2$. Apply the variance inequality there. In the last step retain $G,J$ from before that step and $\widehat M$ from after it. Each is a valid one-sided bound. In particular $G>.1025$, $J<.447$. By the real dipole test \eqref{eq:148} we can use
+\begin{equation*}
+\fitmath{|m_2|=|p_2|\le p_*=\frac{H_*^2}{.0227}\left[
+ 1.002\,\widehat M/A+\rho(\widehat M-A)/H_*^2+2H_*^2y^2/G\right].}
+\end{equation*}
+
+For the two-dimensional compression of $\mathcal T(\mathcal T-qM)$ from Section~\ref{sec:hexspec_budget} choose $\eta=1.32$. The positive pivot on $U$ is at least $AG$, the factor on the mixed ground entry is at most $A$ since $B\le qM$, and the compression has positive index at most one. Write $P=|\langle Sv,U\rangle|$. The contribution from the square of the mixed entry divided by the pivot is bounded above by
+\begin{equation*}
+\fitmath{\frac{\eta A^2 P^2+\eta J^2d^2\|Sv\|^2/(\eta-1)}{AG}.}
+\end{equation*}
+Centering eliminates the linear term in $P$, so $P^2\le I_0 I_1$ by Cauchy. Divide by $B+I_1$, use $I_1\le I_0$ and put
+\begin{equation*}
+\fitmath{a=\frac{1-\eta J^2yH_*^2/((\eta-1)AG)}{B+yH_*^2},
+ \quad k_0=q/G,\qquad \kappa_j=\frac{k_0 j}{j-k_0}\quad(j=60,120).}
+\end{equation*}
+Indeed the variance bound
+$M\le A+I_0+(\|SU\|^2-d^4)/G$ leaves the projected ground cost $k_0(\|SU\|^2-d^4)$. Use the mean and positive-order trace estimates of Section~\ref{sec:hexspec_budget}. With $u_l=\sqrt{\mu_0(l)}|p_l|$ and Young parameters 60 and 120 the total trace error is bounded by
+\begin{equation*}
+\fitmath{60(.090)\sum_{l\ge2}u_l^4+
+ 120(.045)\,2\sum_{j>l\ge2}u_l^2u_j^2=5.4d^4 .}
+\end{equation*}
+The positive-order trace calculation gives an upper bound .04414. The retained coefficients $a-1.30\kappa_{60}$ and $a-2\kappa_{120}$ are positive, and the corresponding two squared norms dominate $I_1^2,P^2$. After subtracting both contributions use $P^2\le I_0 I_1$ on its remaining positive coefficient. Consequently, with $i=I_1/H_*^2$, $b=3.34$,
+\begin{equation*}
+\fitmath{i-\rho I_0/H_*^2 + c n^5\sum_{k\ge2}\frac{|p_k|^2}{(k+b)^6}
+ \le g+H_*^2 C_y(i),}
+\end{equation*}
+
+\begin{equation*}
+\fitmath{C_y(i)=g_1 i^2+g_p y i+5.4y^2+5.795y,\quad
+ g_1=14.69-a+1.30\kappa_{60},\quad
+ g_p=14.69\eta A^2/(AG)-a+2\kappa_{120}.}
+\end{equation*}
+Here $1/B<14.69$, and the last summand uses $(q-\rho)I_0$. Use lower endpoints for $G,a$ and upper endpoints for $J,\kappa_j,g_1,g_p$.
+
+The positive $c$ is computed by the angular tail bound \eqref{eq:169}, as in the rate section of Section~\ref{sec:hexspec_budget}. More explicitly, for a radial lower density $w\le W$ take the minimum of
+\begin{equation*}
+\fitmath{(k+b)^6\left[\left(a-\kappa_{120}(1+\sigma_k)(1+1/(k^2+13))\right)T_k(w)
+ -\kappa_{120}(1+1/\sigma_k)D'_k\right]}
+\end{equation*}
+through $k=127$ and the lower bound there for $k\ge128$. Use the same $\sigma_k$, disk Green norms $D'_k$, profiles, tails and primitives for $T_k(w)$ as in that note. The coefficient before $T_k$ is positive increasing. For $2\le k<20$ integrate the profile squares over cells of width $1/256$ to $t=20$, then the rest, using the left endpoint of the nondecreasing lower density in each and subtracting $10^{-27}$ in total. For the other orders use its value at zero. The factor $(k+b)^6/(k+2)^5\ge130$ on the tail still applies.
+
+\subsubsection{Source integrals and the nonlinear update}
+
+Write $\mu_0(k),\mu_1(k)$ for the moments of $r^{2k}$ with weights $U^2,V^2$ respectively. Put
+\begin{equation*}
+\fitmath{\chi(c)=\min\left\{\min_{2\le k<128}
+ \left(\frac{\mu_1(k)+c/(k+b)^6}{\mu_0(k)}-\rho\right),
+ \frac{\mu_1(128)}{\mu_0(128)}-\rho\right\}.}
+\end{equation*}
+The tail uses monotonicity of $\mu_1(k)/\mu_0(k)$ by covariance with $(V/U)^2$. With $g_l$ now denoting the binomial coefficients at $5l$ of the regular derivative, use the lower endpoints
+\begin{equation*}
+\fitmath{L_4\le n^5\sum_{l=1}^{100}g_l^2[\mu_1(5l)-\rho\mu_0(5l)],\qquad
+ L_6\le n^5\sum_{l=1}^{50}g_l^2/(5l+b)^6 .}
+\end{equation*}
+All omitted terms are nonnegative by the same covariance. We get $L_4>.5723552$, $L_6>.00153439$. Write
+\begin{equation*}
+\fitmath{\mathfrak M=n^5\int(W-W_0)(V^2-\rho U^2)dA,\qquad
+ R=n^5\sum_{k\ge2}(|p_k|^2-|p_{R,k}|^2)/(k+b)^6 ,}
+\end{equation*}
+with $p_R$ the regular increment. We use both source bounds of Section~\ref{sec:hexspec_budget},
+\begin{equation*}
+\fitmath{\mathfrak M\ge\int N_4\|R_t\|^2dt,\qquad R\ge\int N_6\|R_t\|^2dt\ge0 .}
+\end{equation*}
+
+Here are the details needed to transfer these inequalities to five sides. The radial weights are $e^{-\tau}(Z_1^2-\rho Z_0^2)/(1-\rho)$ and $\tau^5 e^{-b\tau}/120$ with $Z_0=\sqrt2 U,Z_1=\sqrt2 V$ at $x=\tau/2$. Write $P_j$ for their primitives from zero, $a_t=(1-e^{-2t})^{4h}$ and $y_j$ for the factors from \eqref{eq:87} satisfying $y'_j=(P_j(2ht)+2h\int_0^t y_j\,da)/a_t$, $y_j(0)=0$. For a positive radial lower bound $w$, \eqref{eq:114} and \eqref{eq:170} give
+\begin{equation*}
+\fitmath{N_4=4n^3(1-\rho)\frac{1-\delta_4}{1+\delta_4}wa_ty_4,\qquad
+ N_6=16n^3\frac{1-\delta_6}{1+\delta_6}wa_ty_6 .}
+\end{equation*}
+Here the adjoints in the $\tau$ variable equal $2hy_j(t)$, and $d\tau=2h\,dt$. Hence the factor $4n^5$ in the rescaled residual becomes $16n^3$. The fourth weight carries an additional factor $(1-\rho)/4$ from $Z_i^2=2U_i^2$ and $dx=d\tau/2$. Use the multipliers $S_j(t)/t$ with $S_j$ continuous, linear between the knots below and constant after the last one.
+
+
+\begin{center}
+\small\fittable{\begin{tabular}{@{}ll@{}}
+\toprule
+ & Values \\\midrule
+$4t$ & 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80 \\
+$100S_4$ & 23, 21, 21, 23, 27, 31, 35, 40, 45, 48, 53, 59, 80, 118, 180, 260, 370, 410, 420, 430, 450 \\
+$100S_6$ & 20, 15, 13, 17, 21, 25, 27, 29, 30, 29, 27, 26, 25, 25, 27, 30, 37, 49, 67, 69, 75 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+In the variable Hardy test take
+\begin{equation*}
+\fitmath{1>\delta_j\ge
+ \frac{2h[S_j^2+(t/\sinh t)^2]}{S_j(2ht+ty_j'/y_j-1)+t S_j'} >0.}
+\end{equation*}
+On the mesh of width $1/1024$ through $T=20$ use the Volterra bounds in the two-source section of Section~\ref{sec:hexspec_budget}, including its first cell and its improvement through $t=1/2$. To check the latter at five sides, put $\tau=2ht\le.2$. In the Volterra integral of \eqref{eq:116}, for $0<u\le1$ the ratio $P_4(u\tau)/P_4(\tau)$ is bounded by $u^3 e^{\tau(1-u)}/(1-1.275\tau^2)$ by \eqref{eq:86} and decreasing reweighting. For $P_6$ use $u^6 e^{b\tau(1-u)}$. Applying $e^{1-u}\le 1/u$ gives the respective lower bounds
+\begin{equation*}
+\fitmath{(1-1.275\tau^2)(4-4h-2\tau),\qquad 7-4h-b\tau}
+\end{equation*}
+on $2ht+t y_j'/y_j$. The upper bounds for the displayed Hardy quotient on the mesh are .918 and .604, respectively. The derivative in the square completion falls on $S_j(t)/t$ with $dt/d\tau=1/(2h)$, so the cellwise choice of $\delta_j$ introduces no jump terms. On the tail $2ht\ge8$ and $2h(S_j+1/S_j)/3<1$. The adjoint endpoint bounds of \eqref{eq:87} apply, with the sixth kernel vanishing to the higher order at zero. This direct check for the sixth weight replaces the sufficient constant-multiplier test in Section~\ref{sec:SIXTH}. Use left lower bounds for the positive factors $w,a_t,y_j$ and the upper $\delta_j$ for each cell. The first cell and the tail may be omitted for lower integrals.
+
+The following update retains part of the regular sixth subtraction in the quadratic cost. Start at $i_0=y$. Twice put
+\begin{equation*}
+\fitmath{i_{j+1}=\min\{y,\rho y+g+H_*^2C_y(i_j)-cL_6\},\qquad j=0,1.}
+\end{equation*}
+Put $i_*=\rho y+g+H_*^2C_y(i_2)-cL_6$. The spectral bound and $R\ge0$ give $0\le i\le i_*-cR$. In particular
+\begin{equation*}
+\fitmath{C_y(i_*)-C_y(i)=(i_*-i)[g_1(i_*+i)+g_p y]\ge cR(g_1 i_*+g_p y).}
+\end{equation*}
+Use upward-rounded coefficients for a single polynomial $C_y$ throughout this step. Hence
+\begin{equation*}
+\fitmath{\mathfrak M+c' R\le m=g-L_4+H_*^2 C_y(i_*)-c L_6,\qquad
+ c'=c[1+H_*^2(g_1i_*+g_p y)].}
+\end{equation*}
+The direct update is $y_{\rm new}=\min(y,(g+H_*^2 C_y(i_*))/\chi(c))$, using the original $c$. Repeat this scalar step four times at each fixed $w$, recomputing all the parameters from the new $y$. The final $m,c',p_*,\widehat M$ use the bound before the fourth step and remain valid after it. In the output of the program the reported rate is $c'$.
+
+For the low and diagonal sources put $Q_k=\int K p_k^{\rm ph}$ for $k=2,3$ and $Q_D=\int KD$, with
+\begin{equation*}
+\fitmath{p_k^{\rm ph}(t)=\frac{\sinh(2(5-k)ht)-(5-k)\sinh(2ht)}{2\sinh^2t},\quad
+ D(t)=\frac{5\sinh(2ht)}{4\sinh^2 t},\qquad X(t)=\sinh^2(ht).}
+\end{equation*}
+Thus $E_k=Q_k|m_k|^2$ and $5E_D=Q_D\sum_i(a_i-1)^2$. Use 48 terms of the positive sums in \eqref{eq:196} and \eqref{eq:194} as in Section~\ref{sec:hexspec_budget}. The errors are at most $2(1+1/L)/(3(L-1)^3)$ and $5(1-1/(5L))^{-2}/(3L^3)$ with $L=48$. In particular
+\begin{equation*}
+\fitmath{36.19413<Q_2<36.195,\qquad Q_3>4.205900,\qquad Q_D>5.88336 .}
+\end{equation*}
+Write $r_j$ for upper bounds on the signed ratios $\mathfrak E_j/E_j$ when defined. Use the upper endpoints of the same sums with $\mu_1$ in place of $\mu_0$, divide by the corresponding lower endpoints for $\mu_0$, and subtract $\rho$. We get $r_2<.307878$, $r_3<.357670$, $r_D<.444879$. The off-diagonal ratio is at most $r_D$ because its source divided by $D$ increases, so the resulting density ratio after the kernel $(s-t)_+$ increases, and $(V/U)^2$ decreases in $t$. This is the signed comparison in the density section of Section~\ref{sec:hexspec_budget}.
+
+Compute lower bounds $\lambda_j$ on the quotient of the integral with $N_4+c'N_6$ by that with $K$ for each source $j=2,3,D,O$. This gives $\sum_j\lambda_j E_j\le m$. For the first three sources divide the lower integrals by the upper bounds on $Q_j$, using opposite endpoints in the increasing hyperbolic numerators and denominators. Each off-diagonal summand is a nonnegative multiple of $S_\zeta=DX/(X+\zeta)$. Use the two parameter ranges $[a,b']=[0,.105],[.105,1]$. On $[0,8]$ use all suffixes with $S_a$ and on $[8,\infty)$ use all prefixes with $S_{b'}$, taking the minimum of the lower quotients. Indeed $S_\zeta/S_a$ increases and $S_\zeta/S_{b'}$ decreases, so the signed-integral test follows by superposition of interval indicators. This applies directly to the combined kernel. For $K$ use upper right primitive sums. Within a mesh cell the lower bound on the difference of the integrals is affine in the partial width. The first and last denominator allowances use $\int_0^l KD\le(8/3)(1+(hl)^2)l^4/8$ for $l=1/1024$ and, beyond $T$, $K\le16n^3At$, $D\le(n/2)e^{-8ht}/(1-e^{-2T})^2$, $t\le Te^{(t-T)/T}$. No positive numerator from these end intervals is needed.
+
+\subsubsection{Density recovery and range of the low modes}
+
+As in \eqref{eq:167}, consider the Poisson kernel $\Pi_r$ on the unit circle and polynomials
+\begin{equation*}
+\fitmath{P_s(z)=1+\alpha z+\gamma z^2-s\alpha z^3-sz^4,\qquad s=\pm1.}
+\end{equation*}
+For the upper bound take $s=1$, $(\alpha,\gamma)=(.30,0)$. For the initial lower bound use $s=-1$, $(\alpha,\gamma)=(.30,.20)$. Then $P_s(r)>0$ for $0<r<1$ and $P_s(1/r)=-s r^{-4}P_s(r)$. The function
+\begin{equation*}
+\fitmath{G_s(r,z)=\Pi_r(z)\left(1+s\,r^4|P_s(z)|^2/P_s(r)^2\right)}
+\end{equation*}
+is a majorant for the plus sign and a minorant for the minus sign. With $c_j$ denoting the Fourier coefficients of $|P_s|^2$, its mean minus one is $s A_s$, its coefficients at $k=2,3$ are $B_{s,k}$ and all orders at least four vanish. Indeed the geometric series cancels by the reciprocal identity for $P_s$, giving
+\begin{equation*}
+\fitmath{A_s=\frac{r^4(c_0+2\sum_{j=1}^4c_j r^j)}{P_s(r)^2},
+ \qquad
+ B_{s,k}=\frac{\sum_{j>k}(-s c_j)(r^{4+k-j}-r^{4-k+j})}{P_s(r)^2}.}
+\end{equation*}
+Both are nonnegative for the polynomials used here. In $A_s$ the expression in parentheses is the Poisson average of $|P_s|^2$, and $-s c_j\ge0$ for $j=3,4$ in $B_{s,k}$. Let a star denote integration from zero to $r$ with measure $du/u$ and put $Z_k=4(B_{s,k}^*)^2/Q_k$. The weighted turn mean of $2(\Pi_r-1)$ integrates to $\log W$. When $\sum_j E_j/e_j\le1$, centering and Cauchy give the respective upper and lower envelopes
+\begin{equation*}
+\fitmath{W_s(r)=\exp(2sA_s^*+2s\sqrt{e_2 Z_2+e_3 Z_3}).}
+\end{equation*}
+Integrate each polynomial numerator exactly on the radius intervals of the $t$ mesh, including $[0,e^{-20h}]$. For the denominator take lower endpoints in the positive terms and upper endpoints in the negative terms of $P_s$. For the upper bound stop at $t=1$.
+
+For the initial step use $w=1/4$ by the centered arithmetic-geometric mean inequality and $y=4$. At each of six steps determine $m,\lambda_j$ as above, set $e_j=m/\lambda_j$, and use the new lower envelope, retaining its maximum with $1/4$, and the updated $y$ for the next step. This gives $u\le\max(e_2,e_3)<.821$, $y<1.876$, $p_*<.04347$.
+
+\subsubsection{A conditional spacing test}
+
+\label{sec:spacingkernel}
+The bounds in this test will be used after the variance estimate and the density bounds below. At this stage we derive implications for prescribed moment bounds.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+For spacing let
+\begin{equation*}
+\fitmath{I(\zeta)=\int_0^\infty K D\frac{X}{X+\zeta}\,dt,\qquad
+ F(g)=2\left(\frac{\sin(\pi g)}{5\sin(\pi g/5)}\right)^2 I(\sin^2(\pi g/5)).}
+\end{equation*}
+For a pair separated by $2\pi g/5$ the contribution to $5E_O$ is $a_i a_j F(g)$ by \eqref{eq:32}. The function $F$ decreases on $(0,1)$ by monotonicity of $x\cot x$ and of $I$. Use lower primitive sums for $K$, the same lower bounds for $D,X/(X+\zeta)$ as for the other integrals, and omit the first cell and tail. This gives $I(1)>1.497$, $F(.425)>4.842$, $F(.45)>4.366$.
+
+Let a shortest gap have adjacent turns $v\pm z'$, $z'\ge0$. The diagonal costs at least $A_d[10(1-v)^2/3+2(z')^2]$ with $A_d$ the lower bound on $Q_D$. If the gap is at most .425, add $F_0(v^2-(z')^2)$ using the lower value $F_0$ at .425. As $2A_d>F_0$, minimizing this quadratic costs more than 3.883. For gaps between .425 and .45 use the lower value $F_1$ at .45, and also add
+\begin{equation*}
+\fitmath{c(5-2v)(v-z'),\qquad c=\frac{2 I(1)}{25}(1-\cos(.425\pi)).}
+\end{equation*}
+Indeed for each of the other three vertices the two sine squares sum to at least $1-|\cos(\pi g)|$. Each denominator $\sin^2(\pi g'/5)$ in the pair bounds is at most one and $I(\zeta)\ge I(1)$. Minimize this new quadratic in $z'$ and then $v$. With $a=10A_d/3$ and $d'=c^2/(4(2A_d-F_1))$, the unrestricted minimum is
+\begin{equation*}
+\fitmath{a-25d'-\frac{(-2a+5c+20d')^2}{4(a+F_1-2c-4d')}>3.820.}
+\end{equation*}
+We will apply both exclusions once the budget is established.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection{A quantitative chart for the prevertices}
+
+There is a useful converse to the low-moment estimates. Define
+\begin{equation*}
+\fitmath{S=6|m_2|^2+4|m_3|^2+2|m_4|^2,\qquad b_a=\sum_i(a_i-1)^2,\qquad
+ D_5(\theta)=\left|\sum_{j=0}^4 e^{ij\theta}\right|^2 .}
+\end{equation*}
+Compute the squared Frobenius norm of the moment matrix $(m_{i-j})_{0\le i,j\le4}$ by its entries and by the weighted Vandermonde factorization, and subtract five. This gives
+\begin{equation*}
+\fitmath{S=b_a+\frac{2}{25}\sum_{i<j}a_i a_j D_5(\theta_i-\theta_j).}
+\end{equation*}
+The exact pair formula from \eqref{eq:32} therefore gives
+\begin{equation*}
+\fitmath{I(1)S+(Q_D-I(1))b_a\le5w_d\le Q_D S,\qquad
+ E=Q_2|m_2|^2+Q_3|m_3|^2+w_d .}
+\end{equation*}
+In particular small $E$ and small Euclidean norm of $(m_2,m_3,m_4)$ are equivalent with explicit two-sided constants. This argument needs only positive turns, centering and five distinct prevertices.
+
+For the individual angle estimates use monic orthogonal polynomials for the positive turn measure on the unit circle. Let $\Phi_0=1$ and $\Phi_j=z\Phi_{j-1}-\alpha_j\Phi_{j-1}^*$, where $\Phi^*(z)=z^{\deg\Phi}\overline{\Phi(1/\bar z)}$. Both terms are orthogonal to the orders $1,\ldots,j-1$. The mean of the reversed polynomial equals the squared norm of the monic polynomial by orthogonality. Subtract its multiple with $\alpha_j=\int z\Phi_{j-1}/\|\Phi_{j-1}\|^2$ to obtain orthogonality also to one. Thus the squared norm acquires the factor $1-|\alpha_j|^2$. The support consists of exactly five atoms, so $|\alpha_j|<1$ through order four, $|\alpha_5|=1$ and $\Phi_5$ vanishes on the support. In particular
+\begin{equation*}
+\fitmath{\alpha_1=0,\quad\alpha_2=m_2,\quad
+ \alpha_3=\frac{m_3}{1-|m_2|^2},\quad
+ \alpha_4=\frac{m_4-m_2^2+\alpha_3\overline{m_2}m_3}
+ {(1-|m_2|^2)(1-|\alpha_3|^2)} .}
+\end{equation*}
+The ratio $z\Phi_4/\Phi_4^*$ on the unit circle has increasing lifted argument of degree five. Indeed each step is composition of the preceding ratio with $(w-\alpha_j)/(1-\bar\alpha_j w)$ followed by multiplication by $z$. Relative to $w$, the composition changes the argument by at most $2\arcsin|\alpha_j|$, by the disk of radius $|\alpha_j|$ centered at one. Thus the five solutions of $z\Phi_4/\Phi_4^*=\alpha_5$ are, in cyclic order, within
+\begin{equation*}
+\fitmath{\frac{2}{5}\sum_{j=2}^4\arcsin|\alpha_j|}
+\end{equation*}
+of the corresponding arguments of the fifth roots of $\alpha_5$.
+\input{sections/pent_variance}\input{sections/pent_density}
+\subsubsection{Passage to the physical vertex chart}
+
+This section assumes only a centered positive five-atom Schwarz–Christoffel representation with distinct prevertices. It does not invoke competitiveness until the last application. Let $e=\sqrt E$, $e_0=.00345$, and suppose $0<e\le e_0$. Use $x_{\rm vert}=\sqrt{|a|^2+|b|^2+|c|^2}$ in the vertex chart of Section~\ref{sec:affine5_global}. We obtain
+\begin{equation*}
+\fitmath{.027e<x_{\rm vert}<.289e,\qquad x_{\rm vert}<.001.}
+\end{equation*}
+The separate final comparison to .001 is computed before rounding. The linear approximation and the bounds on its error are checked in \texttt{pentspec\_\allowbreak{}chart.py}. This is a sufficient comparison of neighborhoods with two-sided control on the specified energy range.
+
+Rotate the arguments so that the regular fifth roots obtained above are $\omega^i$ with $\omega=e^{2\pi i/5}$. Rotate the physical image consistently. Write $\theta_i=2\pi i/5+\epsilon_i$, $x_i=a_i-1$. The Frobenius estimate with $I_-=1.497<I(1)$ gives
+\begin{equation*}
+\fitmath{\|x\|_\infty\le t_s e,\qquad \|x\|_{\rm rms}\le t_r e,\quad
+ t_s=2/\sqrt{Q_D},\quad t_r=1/\sqrt{Q_D},\qquad
+ |m_2|+|m_3|\le M_{23}\sqrt u,\quad |m_4|\le M_{40}\sqrt{w_d},}
+\end{equation*}
+where $M_{23}=\sqrt{1/Q_2+1/Q_3}$, $M_{40}=\sqrt{5/(2I_-)}$ and rms uses the uniform mean over the five indices. Use lower $Q$ values in these estimates. For clarity, set $b_k=1/\sqrt{Q_k}$ for $k=2,3$, $p_3=b_3/(1-e_0^2 b_2^2)$ and $d=(1-e_0^2b_2^2)(1-e_0^2p_3^2)$. Then
+\begin{equation*}
+\fitmath{|\alpha_2|+|\alpha_3|\le M_{23}\sqrt u/(1-e_0^2 b_2^2),\qquad
+ |\alpha_4|\le M_{40}\sqrt{w_d}/d+e(e_0b_2^2+e_0^2p_3 b_2 b_3)/d .}
+\end{equation*}
+Apply Cauchy to $\sqrt u,\sqrt{w_d}$ in the sum and use $\arcsin s\le s/\sqrt{1-s^2}$ with the common upper bound for the three arguments given by $(M_{40}+e_0b_2^2+e_0^2p_3 b_2 b_3)e_0/d$. This gives $\|\epsilon\|_\infty\le .56e$. The product of the five roots of $\Phi_5$ is $\alpha_5$, so the sum of the five errors is a multiple of $2\pi$ and hence zero.
+
+Write $\widehat f_k=5^{-1}\sum_i f_i\omega^{-ki}$. If $\|\epsilon\|_{\rm rms}\le r_*e$, the Taylor remainder in each moment satisfies
+\begin{equation*}
+\fitmath{|\bar m_k-\widehat x_k+ik\widehat\epsilon_k|
+ \le E'_k e^2,\qquad
+ E'_k=k t_r r_*+\tfrac12 k^2 r_*^2(1+t_s e_0),\qquad 1\le k\le4 .}
+\end{equation*}
+This follows by averaging the term $ik x_i\epsilon_i$ and using $|\exp(is)-1-is|\le s^2/2$ for real $s$. By conjugation the two orders $k,5-k$ give
+\begin{equation*}
+\fitmath{\left|5\widehat x_k-[(5-k)\bar m_k+k m_{5-k}]\right|
+ \le[(5-k)E'_k+kE'_{5-k}]e^2,
+ \qquad
+ \left|5i\widehat\epsilon_k-(m_{5-k}-\bar m_k)\right|\le(E'_k+E'_{5-k})e^2.}
+\end{equation*}
+Use $b_a\ge10|\widehat x_1|^2$ by Parseval. The improved Frobenius bound gives
+\begin{equation*}
+\fitmath{5w_d\ge 2I_-|m_4|^2+C(|m_4|-(4E'_1+E'_4)e^2)_+^2,\quad
+ C=\tfrac25(Q_D-I_-).}
+\end{equation*}
+Thus by the triangle inequality, writing $D=2I_-+C$,
+\begin{equation*}
+\fitmath{|m_4|\le R_4\sqrt{w_d}+B_4 e^2,\qquad
+ R_4=\sqrt{5/D},\quad B_4=\sqrt{C/D}(4E'_1+E'_4).}
+\end{equation*}
+The zero mean of $\epsilon$ and Parseval now permit the update
+\begin{equation*}
+\fitmath{r_{*,{\rm new}}=\frac{\sqrt2}5\left[
+ \max(R_4,M_{23})+e_0\left(B_4+\sqrt{(E'_1+E'_4)^2+(E'_2+E'_3)^2}\right)\right].}
+\end{equation*}
+Three iterations from the initial angle bound give $r_*<.30$. For what follows take $r_*=.30$ and recompute $E'_k,B_4$.
+
+Let $R_0=\int_0^1(1-r^5)^{-2/5}dr$ and denote averaging against $(1-r^5)^{-2/5}dr/R_0$ by brackets. Choose the image of zero as origin. On the radius to the $i$-th prevertex, the physical vertex divided by $R_0\omega^i$ is $\langle\exp L_i\rangle$ with
+\begin{equation*}
+\fitmath{L_i=i_{\mathbb C}\epsilon_i-\frac25\sum_j
+ \left[(1+x_j)\log(1-r\omega^{i-j}e^{i_{\mathbb C}(\epsilon_i-\epsilon_j)})
+               -\log(1-r\omega^{i-j})\right].}
+\end{equation*}
+Here $i_{\mathbb C}=\sqrt{-1}$ distinguishes the imaginary unit from the vertex index. The logarithms are continued from $r=0$. Let $L_i^{[1]}$ be the linear part in $x_j,\epsilon_j$. Its Fourier coefficient at $k=1,2,3$, after averaging in $r$, is
+\begin{equation*}
+\fitmath{D_k\widehat x_k+i_{\mathbb C} T_k\widehat\epsilon_k,\qquad
+ D_k=2\sum_{l\ge0}\frac{\langle r^{k+5l}\rangle}{k+5l},\quad
+ T_k=\left\langle\frac{1+r^5-2r^k}{1-r^5}\right\rangle=(k-1)\langle r^k\rangle .}
+\end{equation*}
+Indeed expand the logarithm for $r<1$ and take the finite Fourier transform. The angular derivative contains $\epsilon_i-\epsilon_j$, so the potentially singular term with $j=i$ vanishes. Its multiplier is $1+2(r^5-r^k)/(1-r^5)$. The integral identity for $T_k$ follows by integrating the derivative of $r(1-r^k)(1-r^5)^{-2/5}$, which vanishes at both endpoints. The mean of the linear part is zero since both input sequences have mean zero. To compute $D_k$ use $w_l=\langle r^{k+5l}\rangle$, $w_0=B((k+1)/5,3/5)/(5R_0)$, $w_{l+1}/w_l=(k+1+5l)/(k+4+5l)$. Here $B$ denotes the beta integral. The tail from $l=L$ is between $2w_L/3$ and $(2/3)(1+4/(k+5L))w_L$ by telescoping positive differences. Take $L=4096$. This also proves integrability of the summed logarithm.
+
+With $A_k=((5-k)D_k-T_k)/5$ and $B_k=(kD_k+T_k)/5$ for $1\le k\le3$, the first three Fourier coefficients thus equal, up to the moment errors,
+\begin{equation*}
+\fitmath{\left(B_1 m_4,\quad A_2\bar m_2+B_2m_3,\quad A_3\bar m_3+B_3m_2\right).}
+\end{equation*}
+All six coefficients are positive. The error in their Euclidean norm is at most $C_m e^2$, where
+\begin{equation*}
+\fitmath{C_m=\sqrt{\sum_{k=1}^3(A_k E'_k+B_k E'_{5-k})^2}<.639.}
+\end{equation*}
+The norm of the displayed vector is at most $L_+ e+B_1 B_4 e^2$ by the bounds on $m_4$ and $u$, with
+\begin{equation*}
+\fitmath{L_+=\max\left(B_1R_4,\sqrt{(A_2^2+B_3^2)/Q_2+(B_2^2+A_3^2)/Q_3}\right)<.272.}
+\end{equation*}
+For a lower bound use $E\le\sum_{j=2}^4 U_j|m_j|^2$, where
+\begin{equation*}
+\fitmath{(U_2,U_3,U_4)=(Q_2+6Q_D/5,Q_3+4Q_D/5,2Q_D/5)}
+\end{equation*}
+uses the upper $Q$ values. Conjugate the third component and invert the resulting two-by-two real matrix on $(\bar m_2,m_3)$. By its weighted inverse Frobenius norm and the first component, the displayed vector has norm at least $e/L_-$ with
+\begin{equation*}
+\fitmath{L_-=\max\left(\frac{\sqrt{U_4}}{B_1},
+ \frac{\sqrt{U_2(A_3^2+B_2^2)+U_3(A_2^2+B_3^2)}}{B_2B_3-A_2A_3}\right)<22.754 .}
+\end{equation*}
+
+For completeness, bound the exponential and phase remainders as follows. Let $\gamma=.56$, $\ell=-\log(1-r)$, $v_j=2\pi j/5$ for $j=1,2$, and
+\begin{equation*}
+\fitmath{d_j=[2\sin(v_j/2-\gamma e_0)]^{-1},\quad d_*=\sqrt{2(d_1^2+d_2^2)},\quad
+ L_*=\sqrt{4(\log2)^2+[(\pi-v_1)^2+(\pi-v_2)^2]/2}.}
+\end{equation*}
+The first and second angular derivatives of the complex log along the segment to a distinct prevertex have moduli bounded by $d_j,d_j^2$, respectively, for circular index distance $j$. Indeed $r/|1-re^{iv}|$ and $r/|1-re^{iv}|^2$ increase on $0\le r\le1$. At the reference arguments the vector of the four logarithms has norm at most $L_*$. Each modulus inside the log is between $1/2$ and two, and the argument has absolute value at most $(\pi-v_j)/2$. Put
+\begin{equation*}
+\fitmath{\Delta=\sqrt{5(\gamma^2+r_*^2)},\qquad \Delta_r=\sqrt{10}r_*,\qquad M_x=\sqrt5 t_r .}
+\end{equation*}
+The row lengths $(\sum_j(\epsilon_i-\epsilon_j)^2)^{1/2}$ have maximum at most $\Delta e$ and rms at most $\Delta_r e$ by the zero mean. Consequently $|L_i|$ has maximum bounded by $(H+J\ell)e$ and rms bounded by $(H_r+J_r\ell)e$ with
+\begin{equation*}
+\fitmath{H=\gamma+\tfrac25[M_xL_*+(1+t_s e_0)d_*\Delta],\qquad J=\tfrac25 t_s,
+ \qquad
+ H_r=r_*+\tfrac25[M_xL_*+(1+t_s e_0)d_*\Delta_r],\qquad J_r=\tfrac25 t_r .}
+\end{equation*}
+The diagonal log contributes only the term with $\ell$. Taylor's theorem off the diagonal gives
+\begin{equation*}
+\fitmath{\|L-L^{[1]}\|_{\rm rms}\le C_q e^2,\qquad
+ C_q=\tfrac25[d_1 M_x\Delta_r+(1+t_s e_0)d_1^2\Delta\Delta_r/2].}
+\end{equation*}
+Use $|\exp L-1-L|\le |L|^2 e^{|L|}/2$, the maximum and rms bounds on the two copies of $|L|$, and $(1-r^5)^{-2/5}\le (1-r)^{-2/5}$. With $\sigma=.6-J e_0>0$, the norm of the averaged exponential remainder is at most $C_e e^2$ for
+\begin{equation*}
+\fitmath{C_e=\frac{\exp(H e_0)}{2R_0}\left[
+ HH_r/\sigma+(H J_r+H_rJ)/\sigma^2+2JJ_r/\sigma^3\right].}
+\end{equation*}
+These integrable bounds also justify the linearization under the radial integral. In particular $C_0=C_q+C_e<4.096$.
+
+The first three nonconstant Fourier coefficients of the vertices divided by $R_0\omega^i$ are the three chart numerators in Section~\ref{sec:affine5_global}. Their mean coefficient is the divisor, within $C_0e^2$ of one, and the fourth order removes translation. Parseval and the preceding comparisons now give
+\begin{equation*}
+\fitmath{\frac{1/L_--(C_0+C_m)e_0}{1+C_0 e_0^2}\le
+ \frac{x_{\rm vert}}{e}\le
+ \frac{L_++(B_1 B_4+C_0+C_m)e_0}{1-C_0 e_0^2}.}
+\end{equation*}
+The outer bounds are above .02761 and below .28857, respectively. Thus $x_{\rm vert}<.000996$, within the punctured ball excluded by Section~\ref{sec:affine5_spectrum}. When $E=0$ the Frobenius identity forces equal turns, the orthogonal recursion gives regular prevertices and the image is regular.

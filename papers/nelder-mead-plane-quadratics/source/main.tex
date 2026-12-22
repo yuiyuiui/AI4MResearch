@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyvrb}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={Kaiwen Jin},pdfdisplaydoctitle=true,
+ pdftitle={Convergence of the standard Nelder-Mead method on strictly convex quadratics in the plane}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ph}{\Phi}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1em}
+\title{Convergence of the standard Nelder--Mead method
+on strictly convex quadratics in the plane}
+\author{Kaiwen Jin\\[2pt]\small\texttt{yui.ui.siki@gmail.com}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The standard Nelder--Mead method, including expansion, converges to the
+minimizer of every strictly convex quadratic in two variables from every
+nondegenerate starting triangle in exact arithmetic. We prove this first
+for $x^2+y^2$. The sum of the squared edge lengths and the spread of
+the objective values, divided by twice the area, stays bounded along
+each orbit. Expansion decreases this quotient, although contraction can
+increase it. We control the increases by a finite computation with
+integer arithmetic, using the fact that a pair of suitably ordered
+reflections restores all three ordered edge lengths.
+\end{abstract}
+
+\section{Introduction}
+
+The Nelder--Mead method \cite{NM} moves a simplex by comparing objective
+values at a few trial points. In two variables the simplex is a triangle.
+Does it move to the right point, even for the squared distance to the
+origin? Lagarias, Reeds, Wright and Wright \cite[\S5]{LRWW} proved that
+for strictly convex objectives with bounded level sets the triangle
+shrinks to zero diameter and the three objective values have a common
+limit. The distinction between collapse and minimization matters.
+McKinnon \cite{McK} gave strictly convex examples in which all three
+vertices tend to a nonstationary point.
+
+Lagarias, Poonen and Wright \cite[Theorem 3.17]{LPW} proved convergence to
+the minimizer for a restricted method on twice continuously differentiable
+functions with positive definite Hessian and bounded level sets. Their
+method omits expansion, the only step that can increase area. They
+singled out the question for the standard method on $x^2+y^2$
+in \cite[\S4.3]{LPW}. Later results of Gal\'antai
+\cite[Theorem 9]{G22}, \cite[Theorem 5]{G24} give sufficient conditions
+on the frequencies of steps or blocks of steps for convergence to a
+common point. Here we identify the limit without a frequency hypothesis.
+
+\begin{theorem}\label{thm:main}
+Let $f(x,y)=x^2+y^2$. Apply the standard planar Nelder--Mead iteration
+of Section~\ref{sec:potential} in exact arithmetic to any nondegenerate
+initial triangle. All three vertices converge to $(0,0)$. The conclusion
+allows arbitrary ordering of vertices tied in value.
+\end{theorem}
+
+Every strictly convex quadratic on $\RR^2$ has the form
+$\norm{M(X-X_*)}^2+c$ with $M$ invertible. The change of variables
+$Y=M(X-X_*)$ preserves the comparisons and commutes with the affine
+combinations used for all trial points. Theorem~\ref{thm:main} therefore
+gives convergence to $X_*$ for that quadratic as well.
+
+The proof shares with \cite[\S3.8]{LPW} the idea of examining short
+sequences of moves on nearly collinear triangles. Our quantity of
+interest combines the shape of the triangle with the spread of its
+three values. Section~\ref{sec:potential} explains why a bound for this
+quantity suffices. Section~\ref{sec:returns} shows how the area gained
+at expansion controls the accompanying change in shape. It also reduces
+arbitrarily long runs of certain reflections to a bounded number of
+steps. In Section~\ref{sec:check} the quadratic objective makes the
+comparison tests and updates linear in five variables. This permits
+an exhaustive check over regions of initial data by exact arithmetic.
+\section{The triangle and the objective values}\label{sec:potential}
+
+Let $B,S,T$ be the vertices in order of nondecreasing objective value,
+with $B$ best and $T$ worst. Write $f(X)=\norm{X}^2$ and set
+\[
+ C=\tfrac12(B+S),\qquad m=T-C,\qquad X_\lambda=C+\lambda m .
+\]
+Each step replaces $T$ by one of the points $X_\lambda$. For the
+comparison rule put
+\[
+ a=f(S)-f(B),\quad b=f(T)-f(S),\quad w=a+b,
+ \qquad r=f(X_{-1})-f(B),\qquad e=f(X_{-2})-f(B).
+\]
+The standard iteration of \cite[\S2]{LRWW} and
+\cite[\S2, Remark 2.3]{LPW} uses the following choices.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Test & Accepted point & Operation\\
+\midrule
+$r<0$, $e<r$ & $X_{-2}$ & expansion\\
+$r<0$, $e\ge r$ & $X_{-1}$ & reflection\\
+$0\le r<a$ & $X_{-1}$ & reflection\\
+$a\le r<w$ & $X_{-1/2}$ & outside contraction\\
+$r\ge w$ & $X_{1/2}$ & inside contraction\\
+\bottomrule
+\end{tabular}
+\end{center}
+The expansion comparison is made only when $r<0$. The usual tests
+accept both contractions here. Indeed, $f(C)<f(S)$ by strict convexity,
+and the contraction point is halfway from $C$ to the better of $T$
+and $X_{-1}$, whose value is at least $f(S)$ in these two cases.
+Thus the shrink fallback never occurs. On an expansion comparison tie
+$e=r<0$ we can also allow $X_{-2}$. Each move strictly decreases
+the sum of the three objective values.
+
+Write $A=|\det(S-B,T-B)|$ for twice the area. The new value of $A$ is
+$|\lambda|A$, so every triangle remains nondegenerate. Denote the squared
+edge lengths by
+\[
+ U=\norm{S-B}^2,\quad V=\norm{T-B}^2,\quad W=\norm{T-S}^2,
+ \qquad \sg=U+V+W,\qquad D=\sqrt{\max(U,V,W)} .
+\]
+As the vertices draw together, the two differences of objective values
+measure the components of the gradient along two short edges. To recover
+the gradient one has to divide by the determinant of the edges. This
+suggests studying
+\begin{equation}\label{eq:phi}
+ P=\sg+w,\qquad \ph=P/A .
+\end{equation}
+The term $\sg$ accounts for the quadratic error in each difference.
+
+\begin{lemma}\label{lem:reduce}
+If $\ph$ stays bounded along the iteration, all three vertices tend
+to the origin.
+\end{lemma}
+\begin{proof}
+Set $u=S-B$ and $v=T-B$. The equations for the unknown $B$ are
+\[
+ 2B\cdot u=a-U,\qquad 2B\cdot v=w-V .
+\]
+Solving this two-by-two system gives
+\[
+ \norm{B}\le \frac{|a-U|\,\norm{v}+|w-V|\,\norm{u}}{2A}
+ \le \ph D .
+\]
+It suffices to find a subsequence on which $D\to0$, since the other
+two vertices are within $D$ of $B$ and the sum of the squared norms
+decreases.
+
+There are infinitely many contractions. Otherwise, boundedness of the
+vertices and the doubling of $A$ at expansion would leave only reflections
+from some point on. Starting with any fixed triangle, reflections alone
+keep every vertex in the translate of the lattice generated by its two
+edge vectors, since $X_{-1}=B+S-T$. Only finitely many such points lie
+in the bounded level set. This contradicts strict descent.
+
+At a contraction let $Y$ be the chosen endpoint, $T$ or $X_{-1}$.
+Using the quadratic midpoint identity twice gives
+\begin{align*}
+ f(T)-f\big((C+Y)/2\big)
+ &\ge \tfrac12\big(f(T)-f(C)\big)+\tfrac14\norm{m}^2\\
+ &\ge U/8+\norm{m}^2/4\ \ge\ \sg/12 ,
+\end{align*}
+since $f(C)=f(B)+a/2-U/4$ and $\sg=3U/2+2\norm{m}^2$.
+The decreases are summable, so $D^2\le\sg\to0$ along the triangles
+just before contractions.
+\end{proof}
+
+\section{Returns of the quotient}\label{sec:returns}
+
+We first examine one step. A prime denotes data for the new triangle.
+For $h_\lambda=f(X_\lambda)-f(B)$ the quadratic interpolation identity gives
+\begin{equation}\label{eq:interpolate}
+ h_\lambda=(1-\lambda)(a/2-U/4)+\lambda w+
+                 \lambda(\lambda-1)\norm{m}^2,\qquad
+ \norm{m}^2=(V+W)/2-U/4 .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:re}
+ q=V+W-U,\qquad r=q-b,\qquad
+ e=3(V+W)-9U/4-a/2-2b .
+\end{equation}
+The squared edge sum satisfies
+$\sg'=\sg+2(\lambda^2-1)\norm{m}^2$.
+
+\begin{lemma}\label{lem:one}
+Every step satisfies $\ph'\le 3\ph$. If $\ph'>\ph$, then $w\le 8D^2$.
+\end{lemma}
+\begin{proof}
+On expansion the inserted point is best, so $w'=a-e$. Combining the
+two preceding identities cancels the median term and yields
+\begin{equation}\label{eq:expansion}
+ 2P-P'=\sg-3U/4+a/2>0.
+\end{equation}
+Since $A'=2A$, expansion always decreases $\ph$.
+
+On reflection $\sg'=\sg$ and $A'=A$. If $r\ge0$, then $w'=a\le w$.
+If $r<0$, then $w'=a-r=w-q\le w+U$. In this case the rejection of
+expansion gives $e\ge r$, hence
+\[
+ a/2+b\le 2(V+W)-5U/4\le4D^2 .
+\]
+Thus $w\le8D^2$.
+
+For a contraction $r\ge a$ implies $w\le q\le 2D^2$.
+Here $Y$ is the better of $T$ and $X_{-1}$, so $f(Y)\ge f(S)$.
+The midpoint formula in Lemma~\ref{lem:reduce} gives
+$h_\lambda\ge -U/8-\norm{m}^2/4\ge-3D^2/8$.
+Consequently $w'\le w+3D^2/8$ and $\sg'\le\sg$.
+As $A'=A/2$ we obtain $\ph'\le(11/4)\ph$.
+\end{proof}
+
+Let $H=A/D$ be the altitude to a longest edge. If $H^2/D^2>10^{-7}$
+and $\ph$ increases in the next step, Lemma~\ref{lem:one} gives
+\begin{equation}\label{eq:thick}
+ \ph\le 11D^2/A < 11\sqrt{10^7}.
+\end{equation}
+It remains to control excursions above the starting value for thin triangles.
+A difficulty here is that a long sequence of reflections may leave the
+edge lengths unchanged. The order of the reflected points will allow us
+to shorten just the runs that enter the finite check.
+
+Call a reflection \emph{first} if the inserted point takes first place
+after sorting. For ties we order each retained pair consistently from
+one triangle to the next. This covers arbitrary choices of a worst
+vertex among tied vertices. Indeed, for any finite trajectory, choose
+a sorted order at its end and proceed backwards. At each step give the
+retained pair the order they have in the next triangle and append the
+discarded worst vertex. The trial points depend symmetrically on the
+retained pair. These finite orders suffice for every finite segment below.
+An infinite compatible ordering also follows by taking a subsequence
+of finite orderings constant on each successive prefix.
+
+A first reflection carries
+\begin{equation}\label{eq:RR}
+ (U,V,W,a,b)\longmapsto(W,V,U,b-q,a).
+\end{equation}
+Thus two successive first reflections restore the ordered squared edges
+and change $w$ to $w-2V$. In particular the quotient does not increase
+across such a pair.
+
+For any starting index, shorten each run of consecutive first reflections
+in the subsequent trajectory as follows. Leave lengths at most eleven
+unchanged. From a run of length at least twelve keep the first six
+reflections and the last six or seven, choosing the latter number to
+leave an even number omitted. Such runs are finite by the lattice
+argument above. At the omission, keep the ordered edge data fixed and
+allow the gaps to change to any
+\begin{equation}\label{eq:relax}
+ \tilde a,\tilde b\ge0,\qquad \tilde a+\tilde b\le a+b .
+\end{equation}
+The actual gaps satisfy this condition by~\eqref{eq:RR}. We count only
+retained steps and record the quotient at the end of each of them,
+before any omission there.
+
+\begin{lemma}[Finite return]\label{lem:finite}
+If $H^2/D^2\le 10^{-7}$ at the starting triangle, then at one of
+the first 51 retained steps the recorded quotient is at most its
+starting value.
+\end{lemma}
+
+Section~\ref{sec:check} proves this lemma by exact arithmetic. The numbers
+in the shortening rule, the thinness threshold and the depth are fixed
+parameters of that computation. In particular, 51 places no bound on the
+number of actual iterations in an excursion.
+
+\begin{proposition}\label{prop:bound}
+For every orbit, writing $\ph_0$ for the initial quotient, we have
+\[
+ \sup_{n\ge0}\ph_n\le 3^{52}\max\{\ph_0,11\sqrt{10^7}\}.
+\]
+\end{proposition}
+\begin{proof}
+Starting at index zero, define successive indices as follows.
+For $H^2/D^2>10^{-7}$ take the next step. By~\eqref{eq:thick} and
+Lemma~\ref{lem:one} its quotient is at most the larger of the current
+value and $33\sqrt{10^7}$. Otherwise take the return index given by
+Lemma~\ref{lem:finite}. At all selected indices the quotient is therefore
+bounded by $\max\{\ph_0,33\sqrt{10^7}\}$.
+
+Between two such indices, each retained step costs at most a factor of
+three. In an omitted string, each pair ends at or below the value it
+started with, and the intervening value is at most three times that
+starting value. Any omitted string before the selected return follows
+at most 50 retained steps. Thus the entire interval costs at most
+$3^{51}$, proving the bound.
+\end{proof}
+
+\section{The finite computation}\label{sec:check}
+
+This section proves Lemma~\ref{lem:finite}. We describe the rational
+polytopes in the computation, the operations on them, and the finite
+enumeration. Appendix~\ref{app:code} gives the complete program.
+The search retains a proposed sequence of moves only while the quotient
+can stay above its initial value. In particular it need not enumerate
+all possible histories of length 51.
+
+\subsection{Homogeneous coordinates and initial regions}
+
+The five numbers $x=(U,V,W,a,b)$ contain all the comparisons in the
+algorithm. After fixing the move and the insertion rank, the updated
+five numbers are linear in $x$. To see this, in addition to
+\eqref{eq:interpolate}, write
+\begin{align}
+ L_\lambda&=\norm{X_\lambda-B}^2
+ =U/4+\lambda^2\norm{m}^2+\lambda(V-W)/2,\label{eq:legs}\\
+ N_\lambda&=\norm{X_\lambda-S}^2
+ =U/4+\lambda^2\norm{m}^2-\lambda(V-W)/2.\notag
+\end{align}
+Here $2(S-B)\cdot m=V-W$. Put $h=h_\lambda$, $L=L_\lambda$ and
+$N=N_\lambda$. Inserting $X_\lambda$ at rank $i$ gives the following
+ordered vectors $F_i(x)$, with the dependence on $\lambda$ understood:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$i$ & Allowed values & $F_i(x)$ \\
+\midrule
+1 & $h\le0$ & $(L,N,U,-h,a)$\\
+2 & $0\le h\le a$ & $(L,U,N,h,a-h)$\\
+3 & $a\le h$ & $(U,L,N,a,h-a)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new ordered values relative to the old minimum come from
+inserting $h$ into the list $0,a$. Taking consecutive differences
+in the ordered triple gives the last two entries of each row.
+
+Let $\ph_*$ be the quotient at the start of the proposed excursion.
+At each time use the vector $x/(A\ph_*)$, with the current $A$.
+Its coordinate sum is $\ph/\ph_*$. Initially the vector is in the
+nonnegative simplex of sum one. In these coordinates the step is simply
+\begin{equation}\label{eq:step}
+             x\longmapsto F_i(x)/|\lambda| ,
+\end{equation}
+where from now on $x$ denotes the normalized vector. All comparisons
+are unchanged, since they are homogeneous. Relaxation~\eqref{eq:relax}
+is unchanged as well.
+
+We enclose the initial data in 72 polytopes. For one of the three cyclic
+orders $(u,v,w_0)$ of $(U,V,W)$ take $u$ to be the longest squared edge,
+so that $u\ge v,w_0$. In units of the length of this edge, place its ends
+at $(0,0),(1,0)$ and the third vertex at $(t,\eta)$, where
+\[
+ v/u=t^2+\eta^2,\quad w_0/u=(1-t)^2+\eta^2,\quad
+ 0\le t\le1,\quad \eta^2=H^2/D^2 .
+\]
+The inequalities on $t$ follow from the choice of the longest edge.
+For $j=0,\ldots,24$ define the linear form
+\[
+ G_j=24\big((24-j)v+jw_0\big)-j(24-j)u
+     =24^2u\big((t-j/24)^2+\eta^2\big).
+\]
+Choose $i\in\{0,\ldots,23\}$ with $i\le24t\le i+1$. Then
+\[
+ G_i+G_{i+1}-u
+ =2u\big((24t-i)(24t-i-1)+24^2\eta^2\big) .
+\]
+Thus every starting triangle in the lemma belongs to a region cut
+out of the nonnegative simplex by
+\begin{equation}\label{eq:regions}
+ u\ge v,\quad u\ge w_0,\quad G_i\ge0,\quad G_{i+1}\ge0,\quad
+ 10^7(G_i+G_{i+1}-u)\le 2\cdot24^2 u .
+\end{equation}
+This is an outer approximation. In particular the two objective gaps
+need only be nonnegative, and the test imposes no later thinness condition.
+
+\subsection{Branching and exact arithmetic}
+
+Using $r,e$ from~\eqref{eq:re}, impose the following closed inequalities
+as well as the insertion conditions in the preceding table.
+The letters in the first column are used in the code.
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+Move & Comparisons & $\lambda$ & Ranks\\
+\midrule
+\texttt{E} & $r\le0,\ e\le r$ & $-2$ & 1\\
+\texttt{R} & $r\le0,\ e\ge r$ & $-1$ & 1\\
+\texttt{T} & $r=0,\ e\le r$ & $-1$ & 1\\
+\texttt{r} & $0\le r\le a$ & $-1$ & 2\\
+\texttt{I} & $r\ge a,\ r\ge w$ & $1/2$ & 1, 2, 3\\
+\texttt{O} & $a\le r\le w$ & $-1/2$ & 1, 2, 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+A reflection tied with the best point can be inserted first. The two
+rows \texttt{R} and \texttt{T} together cover this possibility regardless
+of the value of $e$, even when the algorithm never evaluates $e$.
+Both count as first reflections. For contractions the comparison values in
+the code are
+\[
+ 16h_{1/2}=4a-U-2(V+W)+8w,\qquad
+ 16h_{-1/2}=4a-U-2(V+W)+8r .
+\]
+Closing the strict inequalities only enlarges the family tested.
+
+For a given history, regard the current $x$ as a linear function of
+the initial vector and every pair of fresh gaps introduced so far.
+The polytope is kept in this full space. Only the current image of each
+vertex and the list of tight inequalities there are needed in memory.
+In particular, vertices with identical current images retain their
+separate identities.
+
+\paragraph{Cutting by one inequality.}
+Keep all vertices on the allowed side, including those on the cutting
+plane. Add the intersection point on each edge whose ends have strictly
+opposite signs. To justify this rule, take the smallest old face containing
+a new vertex in its relative interior. If this face has positive dimension,
+the cut is tight there. A face of dimension at least two would leave a line
+segment in the cutting plane through the point, contrary to extremality.
+The remaining possibility is an edge cut in its interior.
+
+To test adjacency of two old vertices take the intersection of their
+lists of tight inequalities. The face specified by this common list
+is their smallest common face. Indeed their midpoint satisfies every
+other inequality strictly, so it is in the relative interior of that face.
+The vertices are adjacent exactly when only two vertices satisfy the
+whole common list with equality. This argument applies in the affine hull
+also when the polytope has lost dimension. At an edge intersection
+the common list is augmented by the new equality. An old vertex on
+the plane acquires this equality too. A redundant cut may be skipped.
+
+\paragraph{Introducing fresh gaps.}
+For each old vertex put $s=a+b$ there. Extend it by the pairs
+$(s,0),(0,s),(0,0)$, using just one copy when $s=0$.
+These are exactly the vertices of the enlarged polytope. Indeed, a
+vertex must be extreme in its triangular fiber. Each candidate fiber
+vertex depends linearly on the old point, so a nontrivial convex
+decomposition of that point would lift to one of the candidate.
+Conversely, over an old vertex each fiber vertex is extreme.
+The new tight inequalities are read from~\eqref{eq:relax}.
+The program stores tight sets as bit masks.
+
+\paragraph{Integer representation.}
+The tuple $(x_1,\ldots,x_5,z)$ encodes the vector
+$(x_1,\ldots,x_5)/z$, with $z>0$. For endpoint tuples $X$ and $Y$
+let $v_X>0>v_Y$ be the signed numerators of the same linear cut.
+The tuple at the new vertex is $v_X Y-v_Y X$, including the
+denominator coordinate.
+For~\eqref{eq:step} the program evaluates $16F_i$ on the five numerators
+and multiplies $z$ by $16|\lambda|$. In the notation of the program,
+$j=2\lambda$ and
+\[
+ 16L_\lambda=(4-j^2)U+2j^2(V+W)+4j(V-W).
+\]
+Changing the last sign gives $16N_\lambda$. The only divisions used
+to simplify tuples cancel common integer factors.
+
+\subsection{Enumeration and result}
+
+Start a search at each region~\eqref{eq:regions}. One level of the
+search consists of the following operations.
+\begin{enumerate}
+\item For each permitted move and rank, cut by its comparisons. Discard
+empty polytopes and apply~\eqref{eq:step} to the others.
+\item If the largest coordinate sum over the resulting vertices is at
+most one, discard this branch. Otherwise intersect with the closed
+halfspace of coordinate sum at least one.
+\item After the sixth consecutive first reflection, branch into two
+cases. Either allow zero to five more first reflections, or introduce
+fresh gaps by~\eqref{eq:relax} and require six or seven more. In either
+case the next move after the chosen run must be of another kind.
+A move of another kind resets the count.
+\end{enumerate}
+A retained step contributes one level, including the sixth step when
+its two continuations are counted separately. The maximum in step 2
+is exact since the sum is linear in the full variables. Applying this
+test before introducing the fresh gaps is consistent with recording
+the quotient before the omitted steps.
+
+\begin{proof}[Proof of Lemma~\ref{lem:finite}]
+If all 51 recorded quotients were strictly above $\ph_*$, the actual
+normalized state and its history would survive every test. In particular,
+the true ordered edges and gaps after any omitted pairs are among
+the possibilities of step 3. Thus the search would visit depth 51.
+
+Running \texttt{python3 -I -B check.py} with the code below gives the
+following numbers of visited polytopes, counting the roots at depth zero.
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+Depth&Count&Depth&Count&Depth&Count\\
+\midrule
+0--4 &804 &20--24&1153 &40--44&21\\
+5--9 &1277&25--29&505 &45--49&9\\
+10--14&1974&30--34&343 &50&1\\
+15--19&1919&35--39&153 &51&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 8,159 visits in total and none at depth 51. The computation
+uses integer arithmetic throughout. This excludes the proposed excursion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:bound} bounds $\ph$ for the given initial triangle.
+Lemma~\ref{lem:reduce} now gives convergence of all three vertices.
+\end{proof}
+
+\appendix
+\section{Reproduction of the finite check}\label{app:code}
+The file \texttt{check.py} below takes no input and uses only the standard
+library of Python 3.10 or later. The comparison tests are in
+\texttt{guards}, the update~\eqref{eq:step} in \texttt{update}, and the
+shortening rule in \texttt{visit}. In a tuple of bounds on the remaining
+reflections, zero as lower bound allows the run to end immediately.
+
+\VerbatimInput[fontsize=\footnotesize]{check.py}
+
+\begin{thebibliography}{9}
+
+\bibitem{G22}
+A. Gal\'antai, Convergence of the Nelder--Mead method,
+\emph{Numer. Algorithms} \textbf{90} (2022), 1043--1072.
+\doi{10.1007/s11075-021-01221-7}.
+
+\bibitem{G24}
+A. Gal\'antai, The Nelder--Mead simplex algorithm is sixty years old:
+new convergence results and open questions,
+\emph{Algorithms} \textbf{17} (2024), 523.
+\doi{10.3390/a17110523}.
+
+\bibitem{LPW}
+J. C. Lagarias, B. Poonen and M. H. Wright,
+Convergence of the restricted Nelder--Mead algorithm in two dimensions,
+\emph{SIAM J. Optim.} \textbf{22} (2012), 501--532.
+\doi{10.1137/110830150}. Section and theorem numbering follows
+\href{https://arxiv.org/abs/1104.0350v1}{arXiv:1104.0350v1}.
+
+\bibitem{LRWW}
+J. C. Lagarias, J. A. Reeds, M. H. Wright and P. E. Wright,
+Convergence properties of the Nelder--Mead simplex method in low dimensions,
+\emph{SIAM J. Optim.} \textbf{9} (1998), 112--147.
+\doi{10.1137/S1052623496303470}.
+
+\bibitem{McK}
+K. I. M. McKinnon,
+Convergence of the Nelder--Mead simplex method to a nonstationary point,
+\emph{SIAM J. Optim.} \textbf{9} (1998), 148--158.
+\doi{10.1137/S1052623496303482}.
+
+\bibitem{NM}
+J. A. Nelder and R. Mead, A simplex method for function minimization,
+\emph{Comput. J.} \textbf{7} (1965), 308--313.
+\doi{10.1093/comjnl/7.4.308}.
+
+\end{thebibliography}
+
+\section*{Disclosure of AI assistance}
+OpenAI Codex agents developed the mathematical argument, wrote and
+ran the exact computation, searched the literature, and drafted and
+revised this manuscript. Additional Codex agents reviewed the exposition,
+examined the proof and references, and checked the finite computation.
+The manuscript awaits independent human review.
+\end{document}

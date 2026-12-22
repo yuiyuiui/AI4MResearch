@@ -1,0 +1,483 @@
+\section{Introduction}\label{sec:introduction}
+
+Sampling a signal against translated and modulated copies of a Gaussian produces a Gabor frame when the sampling lattice is dense enough. The ratio of the optimal upper and lower frame bounds measures how unevenly the samples respond to different signal directions. A smaller ratio improves the conditioning of reconstruction. The Strohmer--Beaver conjecture arose from the optimization of pulse-shaped communication over time-frequency dispersive channels \citep{strohmer2003}. Its ratio formulation fixes the density and asks which lattice minimizes the condition number \citep[Conjecture III.1]{faulhuber2019}.
+
+The Gaussian frame property for planar lattices of density greater than one is classical \citep{lyubarskii1992, seip1992, seipwallsten1992}. It establishes that both frame bounds can be used in a condition number. Determining their ratio requires a separate comparison across lattice shapes. At even integer density the Weyl shifts indexed by the symplectic adjoint lattice multiply with unit phase, as explained in Section \ref{sec:operator}. The upper bound can then be treated as a scalar Gaussian lattice sum, for which minimal-theta results favor the hexagonal lattice \citep{montgomery1988, faulhuber2018}. Bétermin, Faulhuber and Steinerberger proved the complementary minimization property for the shifted Gaussian sum \citep[Theorem 1.1]{bfs2026}. The scalar spectral formulas in their Appendix A.1 identify their Theorem 1.1 with maximization of the lower frame bound at densities in twice the positive integers. Together the two bounds yield condition-number optimality at those densities. The exact hexagonal bounds at density two also admit identities in terms of special functions \citetext{\citealp[§5 and Proposition 5.1]{faulhuber2018}; \citealp[Theorem 1.3 and §4.7]{agm2025}}. The general condition-number question applies at every real density, where the adjoint shifts can fail to commute.
+
+Let \(g(t)=2^{1/4}e^{-\pi t^2}\) and write \(T_x f(t)=f(t-x)\), \(M_\omega f(t)=e^{2\pi i\omega t}f(t)\). For a full-rank lattice \(\Lambda\subset\mathbb R^2\) of covolume \(1/\delta\), the optimal lower and upper frame bounds \(A_\Lambda,B_\Lambda\) are the greatest lower constant and least upper constant in \[
+ A_\Lambda\|f\|_2^2\le
+ \sum_{(x,\omega)\in\Lambda}|\langle f,M_\omega T_xg\rangle|^2
+ \le B_\Lambda\|f\|_2^2,\qquad f\in L^2(\mathbb R).
+\] We use the inner product linear in its first entry.
+
+\begin{theorem}\label{thm:main}
+For every real \(\delta>1\), put
+\[
+ \Lambda_{\mathrm{hex}}=\delta^{-1/2}
+ \left(\frac{2}{\sqrt3}\right)^{1/2}
+ \begin{pmatrix}1&1/2\\ 0&\sqrt3/2\end{pmatrix}\mathbb Z^2.
+\]
+Every full-rank lattice of covolume \(1/\delta\) satisfies
+\[
+ \frac{B_\Lambda}{A_\Lambda}\ge
+ \frac{B_{\Lambda_{\mathrm{hex}}}}{A_{\Lambda_{\mathrm{hex}}}}.
+\]
+Equality holds exactly for the orthogonal images of \(\Lambda_{\mathrm{hex}}\).
+\end{theorem}
+
+There are two vanishing scales in the comparison. The lower reference bound tends to zero at density one, and the ratio difference tends to zero as the competitor tends to the hexagonal shape. We handle the first scale by subtracting an exact zero of the critical Gaussian symbol before dividing by the excess density. For the second scale we average congruent competitors and bound the comparison after dividing by the square of the deformation. Close to density one a unitary conjugation improves the test on the upper spectral edge. Far into the high-density regime, the six shortest vectors give an analytic comparison. On the intervening compact bands, outward interval bounds on finite sections give a comparison for every phase, density and remaining shape in each closed cell.
+
+\section{Weyl and coherent-state representations}\label{sec:operator}
+
+Let \(W(x,\omega)=e^{-\pi i x\omega}M_\omega T_x\). Then \[
+ W(z)W(z')=e^{-\pi i\det(z,z')}W(z+z'),\qquad W(z)^*=W(-z).
+\] For an oriented basis \(B\) of \(\Lambda\), \(\det(Bu,Bv)=\delta^{-1}\det(u,v)\). The symplectic adjoint lattice consists of \(z'\) such that \(\det(z,z')\in\mathbb Z\) for every \(z\in\Lambda\). It is therefore \(\delta\Lambda\) and has covolume \(\delta\). Let \(H\) be an oriented basis of that lattice, and set \(Q=H^\top H/\delta\). It is positive definite with determinant one. Let \(S_\Lambda\) be the frame operator whose quadratic form is the sample energy in the Introduction. The Gaussian Weyl correlation is \(e^{-\pi|z|^2/2}\). The lattice-sampled correlation is absolutely summable, so the Janssen formula applies and gives the norm-convergent sum \[
+ F_Q=S_{\Lambda}/\delta=\sum_{k\in\mathbb Z^2} e^{-\pi\delta Q[k]/2}W(Hk),\qquad Q[k]=k^\top Qk.
+\] See \citep[equations (5.14)--(5.15)]{luef2009}. Write \(A_Q,B_Q\) for the exact lower and upper spectral bounds of \(F_Q\). Both have the common scale factor \(1/\delta\) relative to the original frame bounds. Their ratio is the one in Theorem \ref{thm:main}.
+
+Reciprocal dilations, chirp multipliers and the Fourier transform implement the determinant-one Weyl changes of coordinates. They generate these changes, by Gaussian elimination using an interchange of coordinates if the first pivot vanishes. In particular the operator is unitarily equivalent to the sum using \(W(m,\delta n)\). Identify \(L^2(\mathbb R)\) with \(L^2([0,1);\ell^2(\mathbb Z))\) by \(f\mapsto(f(t+j))_{j\in\mathbb Z}\). The term at row \(j\), column \(j-m\) in the fiber at phase \(\phi\) is \[
+ \sum_n e^{-\pi\delta Q[(m,n)]/2}e^{2\pi i n(\phi+\delta(j-m/2))}.
+ \label{eq:fiber}
+\] The phase is \(\phi=\delta t\bmod1\), with full support on the phase circle since \(\delta>1\). The family is norm-continuous by absolute Gaussian summability. A single finitely supported vector sufficiently close to an extremum at one phase has nearby Rayleigh values on a phase interval of positive measure. This shows that minimum and maximum over the full phase circle give the exact endpoints of the direct integral.
+
+Choose a shortest adjoint vector, extend its primitive coordinates to an oriented integer basis, and subtract its multiples from the other vector. After reflection when needed the reduced normalized metric is \[
+ Q[(m,n)]=\frac{(m+xn)^2}{y}+yn^2,\quad
+ 0\le x\le\frac12,\quad x^2+y^2\ge1,\quad y\ge y_0=\frac{\sqrt3}{2}.
+ \label{eq:reduced}
+\] Complex conjugation sends \(W(x,\omega)\) to \(W(x,-\omega)\). Composing it with a rotation implements any orthogonal reflection and preserves both endpoints. Write \(Q_*\) for the metric at \(x=1/2,y=y_0\), and \(F_*,A_*,B_*\) for its operator and endpoints. Let \(e^{\pm d}\) be the eigenvalues of \(Q_*^{-1/2}Q Q_*^{-1/2}\), with \(d\ge0\). The half trace gives \[
+ \cosh d=\frac{y^2+y_0^2+(x-1/2)^2}{2yy_0}.
+ \label{eq:deformation}
+\] Thus \(d=0\) gives exactly the reference shape.
+
+To study densities near one, set \(\varepsilon=\delta-1>0\). The normalized spectral endpoints of the rectangular series equal those of \[
+ G_{\varepsilon,Q}
+ =\sum_{k=(m,n)\in\mathbb Z^2}(-1)^{mn}e^{-\pi(1+\varepsilon)Q[k]/2}W(m,\varepsilon n)
+ \quad\text{on }L^2(\mathbb R).
+ \tag{W1}
+\] To check endpoints, identify \(L^2(\mathbb R)\) with \(L^2([0,1);\ell^2(\mathbb Z))\) by \(u\mapsto (u(t+j))_{j\in\mathbb Z}\). In the physical representation the fiber is \[
+ (F_\phi v)_j=\sum_{m,n} e^{-\pi(1+\varepsilon)Q[(m,n)]/2}
+       (-1)^{mn}e^{-\pi i\varepsilon mn}e^{2\pi i n(\phi+\varepsilon j)}v_{j-m},
+ \qquad \phi=\delta t\bmod1.
+\] In (W1) the fibers are the same with \(\phi=\varepsilon t\bmod1\). The direct-integral argument applies to (W1) after allowing the phase shifts induced by translating the fiber indices. Conjugation by \((V_\ell v)_j=v_{j-\ell}\) relates \(F_\phi\) and \(F_{\phi+\varepsilon\ell}\), for all integer \(\ell\). Every phase is a translate of one in the closure of \([0,\varepsilon)\) by an integer multiple of \(\varepsilon\), modulo one. The endpoint range on \([0,\varepsilon)\) therefore gives the full extrema, with continuity taking care of endpoints. This applies for all real \(\varepsilon>0\).
+
+Let \(a=1/Q_{22}\), \(b=Q_{12}/Q_{22}\) and \(\psi(t)=(2a)^{1/4}e^{-\pi(a+ib)t^2}\). Direct integration gives \[
+ \langle\psi,W(x,\omega)\psi\rangle
+ =\exp[-\pi(a x^2+(\omega+b x)^2/a)/2].
+ \tag{W2}
+\] For any positive definite \(M\) define the signed symbol \[
+ f_M(\theta)=\sum_{k=(m,n)\in\mathbb Z^2}(-1)^{mn}e^{-\pi M[k]/2}e^{2\pi i k\cdot\theta}.
+\] The series is absolutely convergent. When \(Q\) has determinant one, the chirped Gaussian above has the covariance needed to identify this symbol with a Zak norm. Its Zak series \(Z\psi(t,\omega)=\sum_j\psi(t-j)e^{2\pi i j\omega}\) satisfies \(f_Q(-\omega,t)=|Z\psi(t,\omega)|^2\). Indeed the \((m,n)\) Fourier coefficient of the squared modulus for the character \(e^{2\pi i(-m\omega+nt)}\) is \[
+ \int_{\mathbb R}\psi(r)\overline{\psi(r-m)}e^{-2\pi i nr}\,dr
+ =(-1)^{mn}e^{-\pi Q[(m,n)]/2}.
+\] The exchanges follow from Gaussian decay. The Fourier coefficient identity determines the continuous functions on the torus.
+
+Set \(\tau=-b+ia\) and \(T(w)=\sum_j e^{\pi i\tau j^2+2\pi i j w}\). Up to a nonzero factor \(Z\psi(t,\omega)=T(\omega-\tau t)\). This entire function has one simple zero modulo \(1,\tau\). Indeed \(T(w+1)=T(w)\), \(T(w+\tau)=e^{-\pi i\tau-2\pi i w}T(w)\), and the coefficient of its constant Fourier mode is \(1\). On a translated fundamental parallelogram with boundary free of zeros, the opposite \(\tau\)-parallel integrals of \(T'/T\) cancel. The opposite \(1\)-parallel integrals differ by \(2\pi i\). The argument principle counts one zero with multiplicity. Pairing \(j\) with \(1-j\) shows \(T((1-\tau)/2)=0\). Since the real-linear map \((t,\omega)\mapsto\omega-\tau t\) is invertible, \(\theta_0=(1/2,1/2)\) is the only zero of \(f_Q\) on the torus and its Hessian is positive definite.
+
+Let \(D_Q=\nabla^2 f_Q(\theta_0)\). Along any smooth determinant-one metric curve, \(f_Q(\theta_0)=0\). Differentiation of the series in a tangent matrix \(\dot Q\) yields \(\operatorname{tr}(D_Q\dot Q)=0\). Every symmetric \(\dot Q\) with \(\operatorname{tr}(Q^{-1}\dot Q)=0\) occurs, by the curve \(Q^{1/2}\exp(tQ^{-1/2}\dot Q Q^{-1/2})Q^{1/2}\). It follows that \[
+ D_Q=\beta_Q Q^{-1},\qquad \beta_Q=\tfrac12\operatorname{tr}(Q D_Q)>0.
+ \tag{W3}
+\] All \(\theta\) derivatives of the Gaussian series converge uniformly when \(Q\) runs in a compact set of determinant-one positive matrices. The coefficients at \(\theta_0\) are real and even in \(k\). In the metric \(r^2=(\theta-\theta_0)^\top Q^{-1}(\theta-\theta_0)\) the expansion is \(f_Q(\theta)=\beta_Q r^2/2+O_Q(r^4)\), and the quartic bound is uniform on such compact sets.
+
+\subsection{A coherent-state integral for the critical representation}\label{sec:coherent}
+
+Let \(\psi_\varepsilon(t)=(2a_\varepsilon)^{1/4}e^{-\pi(a_\varepsilon+ib_\varepsilon)t^2}\), with \(a_\varepsilon=\varepsilon/Q_{22}\) and \(b_\varepsilon=\varepsilon Q_{12}/Q_{22}\). For \(z=(x,\omega)\) write \(\theta(z)=(-\omega,\varepsilon x)\) and \(h_z=W(z)\psi_\varepsilon\). The operator (W1) satisfies \[
+ \langle G_{\varepsilon,Q}u,u\rangle
+ =\int_{\mathbb R^2} f_Q(\theta(z))\,|\langle u,h_z\rangle|^2\,dz.
+ \tag{W4}
+\] Plancherel in \(\omega\) and integration in \(x\) give \(\int|\langle u,h_z\rangle|^2dz=\|u\|_2^2\) because the window has norm one. For a single character \(e^{2\pi i(-m\omega+\varepsilon n x)}\), Fourier inversion in \(\omega\) in the sesquilinear integral leaves the translate \(u(t-m)\) multiplied by \[
+ e^{2\pi i\varepsilon n(t-m/2)}
+ \int_{\mathbb R}\psi_\varepsilon(r)\overline{\psi_\varepsilon(r-m)}
+          e^{-2\pi i\varepsilon n(r-m/2)}\,dr.
+\] The scalar integral is \(e^{-\pi\varepsilon Q[(m,n)]/2}\) by (W2). These identities hold first for Schwartz test vectors and then for all \(L^2\) by the isometry bound and density. The absolutely convergent Fourier sum gives (W4).
+
+\subsection{A lower bound from localization at the symbol zero}\label{sec:localization}
+
+Fix a small \(\rho>0\). The disks \(r_j(\theta)\le\rho\) about the periodic zeros \(\theta_0+j\), \(j\in\mathbb Z^2\), are disjoint, where \(r_j^2=Q^{-1}[\theta-\theta_0-j]\). Choose \(C\ge0\) so that on each disk \[
+ f_Q(\theta)\ge p(r_j^2),\qquad p(s)=\tfrac12\beta_Q s-Cs^2.
+\] Take \(\rho\) small enough that \(p\) is nondecreasing on \([0,\rho^2]\). On the complement \(f_Q\ge m_Q>0\) by periodicity and uniqueness of the zero.
+
+Every disk obeys the same lower bound for the localization integral. To prove it, write \(z_j\) for its center in \(z\)-coordinates and translate the vector by \(W(-z_j)\). Weyl covariance of the coherent states leaves absolute values unchanged and centers the disk. Let \(Uv(t)=a_\varepsilon^{1/4}e^{-\pi i b_\varepsilon t^2}v(\sqrt{a_\varepsilon}\,t)\), so \(Ug=\psi_\varepsilon\). Direct substitution gives \[
+ U^{-1}W(x,\omega)U=W\left(\sqrt{a_\varepsilon}x,\frac{\omega+b_\varepsilon x}{\sqrt{a_\varepsilon}}\right).
+\] Applying \(U^{-1}\) sends the coherent window back to \(g\). The new phase coordinates are \(y=\sqrt{a_\varepsilon}\,x\) and \(\eta=(\omega+b_\varepsilon x)/\sqrt{a_\varepsilon}\) relative to the center. This map has determinant one and \(r_j^2=\varepsilon(y^2+\eta^2)\). For the standard Gaussian the coherent transform has squared modulus \(e^{-\pi |w|^2}|Bv(w)|^2\), with \(w=y-i\eta\) and \[
+ Bv(w)=2^{1/4}e^{-\pi w^2/2}\int_{\mathbb R} v(t)e^{-\pi t^2+2\pi tw}\,dt.
+\] This follows by substitution. The integral is entire by the Gaussian bound locally in \(w\) and Cauchy--Schwarz. If \(Bv(w)=\sum_{\ell\ge0}c_\ell w^\ell\), angular integration gives \(\sum_\ell |c_\ell|^2 |w|^{2\ell}\) for its angular mean, using uniform convergence on each circle.
+
+Consequently the disk-integrated mean of \(p(r_j^2)\), against the coherent density, is a weighted average of the means of \(p(s)\) with weights \(s^\ell e^{-\pi s/\varepsilon}ds\) on \([0,\rho^2]\). A disk of zero mass contributes zero to the desired lower bound. Each tilted mean is at least the untilted mean, since \(p(s)\) and \(s^\ell\) are increasing. Explicitly, the difference after multiplication by the two masses is one half the integral of \((p(s)-p(t))(s^\ell-t^\ell)\) against the product of the untilted measures, and so is nonnegative. This argument needs only nonnegative radial integrands on a fixed disk and is independent of the disk center or the vector.
+
+The untilted mean of \(s\) is \(\varepsilon/\pi-\rho^2/(e^{\pi\rho^2/\varepsilon}-1)\), and its second moment is at most \(2(\varepsilon/\pi)^2\), by truncation of the exponential distribution. Thus the lower bound on each disk integral is its coherent mass times \[
+ L_{\varepsilon,Q}=\frac{\beta_Q}{2\pi}\varepsilon
+ -\frac{\beta_Q\rho^2}{2(e^{\pi\rho^2/\varepsilon}-1)}
+ -\frac{2C}{\pi^2}\varepsilon^2.
+ \tag{W5}
+\] For small \(\varepsilon\), \(m_Q\ge L_{\varepsilon,Q}\), so the same lower bound per unit mass holds on the complement. Sum (W4) over the disjoint disks and the complement. The total mass is \(\|u\|_2^2\). It follows that \(G_{\varepsilon,Q}\ge L_{\varepsilon,Q}I\) as a quadratic form. By the endpoint equivalence this is a lower bound for the normalized endpoint \(A_Q\) over all physical phases.
+
+\section{Comparison of shapes at fixed density}\label{sec:shapes}
+
+To prove strict comparison it suffices to prove \(A_* B_Q-B_* A_Q>0\). Congruent copies \(F_j\) of a competitor, transferred to the fixed reference Weyl coordinates, each satisfy \(A_Q I\le F_j\le B_Q I\). Averages preserve those bounds. The same observation applies if the copies are first conjugated by any unitaries. If tests on approximate lower and upper eigenvectors of the reference give \[
+ A_Q\le A_*-d^2 G_a,\qquad B_Q\ge B_*+d^2G_b ,
+\] then the strict ratio inequality follows whenever \(G_a/A_*+G_b/B_*>0\) and \(d>0\). We use sequences of unit vectors whose Rayleigh values converge to the spectral endpoints. The argument needs neither an eigenvector at an endpoint nor an isolated part of the spectrum. For a nonnegative gain bound, divide it by an upper bound on its actual denominator \(A_*\) or \(B_*\). For a negative gain bound, use a positive lower bound on that denominator.
+
+A second test reduces the unbounded range of \(y\). Let \(u,v\) be the reduced adjoint basis, so \(\det(u,v)=\delta\). Average conjugations of the competitor by \(W(tu)\) for \(0\le t\le1/\delta\) against the uniform probability measure. The coefficient of \(W(mu+nv)\) is multiplied by the integral of \(e^{-2\pi i tn\delta}\), which vanishes for \(n\ne0\). The remaining operator depends on \(W(u)\), whose spectrum is the unit circle by transfer to pure modulation. The phases \(1\) and \(-1\) give \(B_Q\ge\vartheta_3(0,z)\), \(A_Q\le\vartheta_4(0,z)\), with \(z=e^{-\pi\delta/(2y)}\). The Jacobi products \citep[§20.5]{dlmf} give \[
+ \frac{\vartheta_3(0,z)}{\vartheta_4(0,z)}
+ =\prod_{j=1}^\infty \left(\frac{1+z^{2j-1}}{1-z^{2j-1}}\right)^2.
+\] The quotient increases in \(z\in(0,1)\), and hence in \(y\) at a fixed density. A lower bound obtained at the upper density endpoint and the cutoff height thus applies throughout the excluded region.
+
+\subsection{High densities}\label{sec:large}
+
+\subsubsection{A compact region for a potentially optimal lattice}\label{a-compact-region-for-a-potentially-optimal-lattice}
+
+Set \(a=\pi\delta/(2y_0)=\pi\delta/\sqrt3\), where \(y_0=\sqrt3/2\), and assume \(a\ge29/8\) here. Put \(w=e^{-a}\). The hexagonal normalized operator on the adjoint lattice is \(F_*=I+wT+R_*\), where \(T\) sums the six unitary shifts of the first shell and \(R_*\) has all later shells. The squared-length form in the hexagonal basis is \(L(m,n)=m^2+mn+n^2\), with Gaussian weight \(w^{L(m,n)}\). There are six points at each of \(L=1,3,4\), and none at \(L=2,5,6\). Indeed \(L\equiv(m-n)^2\bmod3\). With \(m=n+3s\), \(L=3L(n+s,s)\), and even \(L\) requires both coordinates even. These facts reduce \(L=3,4\) to \(L=1\) and exclude \(L=6\). For the shell counts \(n_j\) at \(L=j\), \(L\ge(m^2+n^2)/2\) gives \(n_j\le(2\sqrt{2j}+1)^2\le16j\). Summing the tail gives \[
+ w<1/37,\qquad \|R_*\|/w<1/200. \tag{H1}
+\] The two comparisons at \(a_0=29/8\), and the exponential constants below, have explicit rational bounds in the \texttt{SHELL\_ENDPOINT\_CERTIFICATE.py}. Each term of the normalized tail bound decreases with \(a\).
+
+Take oriented shortest vectors \(u,v\) with \(u,v,v-u\) in the first shell and \(\det(u,v)=\delta\). With \(U=W(u)\), \(V=W(v)\), the remaining positive direction is \(e^{-\pi i\delta}U^*V\), by Weyl multiplication. For a unit vector \(f\), \(\langle Tf,f\rangle\) is the quadratic form of a three-by-three Hermitian matrix on \((f,Uf,Vf)\), whose squared norm is \(3\). The scalar matrix has zero diagonal, unit-modulus off-diagonal entries, and cycle product \(e^{\pi i\delta}\) or its conjugate. If \(\phi\in[0,\pi]\) is the absolute value of the principal argument of that product, its eigenvalues are \(2\cos((\phi+2\pi j)/3)\) for \(j=0,1,2\). This follows from the characteristic polynomial \(\lambda^3-3\lambda-2\cos\phi\), or by gauging all edge phases to equal third roots. Therefore valid upper and lower bounds for \(T\) are \[
+ b_g=6\cos(\phi/3),\qquad a_g=6\cos((\phi+2\pi)/3).
+\] They satisfy \(b_g-a_g\le 6\sqrt3\), \(b_g+a_g\ge-3\). For positive bounds \(B\ge A>0\), put \(r(B,A)=(B-A)/(B+A)\), increasing in the ratio \(B/A\). With (H1) the hexagonal value satisfies \[
+ r(B_*,A_*)\le \frac{6\sqrt3 w+2\|R_*\|}{2-3w}<\frac{109}{20}w.
+ \tag{H2}
+\] The ratio \(r\) is unchanged by multiplying the spectral bounds by \(\delta\).
+
+Write a competing adjoint lattice in reduced form \(\sqrt{\delta/y}\begin{pmatrix}1&x\\0&y\end{pmatrix}\mathbb Z^2\) with \(0\le x\le1/2\), \(x^2+y^2\ge1\), \(y\ge y_0\). Choose a shortest vector, extend its primitive coordinates by Bézout, reduce the other vector along it, and reflect if needed. Reflection preserves the ratio by complex conjugation in Weyl coordinates. The first shortest-vector coefficient is \(z=e^{-a y_0/y}\). Averaging the normalized operator by the Weyl shifts along this vector retains the terms indexed by multiples of the shortest vector. The average obeys the original spectral inequalities. The unitary corresponding to the vector has full unit-circle spectrum by covariance to a pure modulation. Testing phases \(1,-1\) gives \(B_Q\ge1+2z\) and \(A_Q\le1-2z+2z^4\), the latter by the alternating theta series. Thus \(r(B_Q,A_Q)\ge(2z-z^4)/(1+z^4)\).
+
+If the competitor has ratio at most the hexagonal one, this forces \(z<1/10\). The lower bound in \(z\) is increasing on \([1/10,1/2]\), exceeds \(19/100\) at \(1/10\), and is at least \(1/2\) on \([1/2,1]\) by concavity of \(2z-1/2-3z^4/2\). Meanwhile (H2) is below \(15/100\). For \(z<1/10\) the same bound is at least \(199z/100\), so \(z<(11/4)w\). Since \(\log(11/4)<81/80\), this gives \(y\le Y=(290/209)y_0\).
+
+Transfer the competing coefficients to the fixed hexagonal Weyl lattice by the determinant-one map between the two bases. The squared physical deformation has eigenvalues \(e^d,e^{-d}\). Its half trace is \((y^2+y_0^2+(x-1/2)^2)/(2yy_0)\), hence \[
+ \cosh d\le \max_{y_0\le y\le Y}\frac{y^2+1}{2yy_0}
+ =\frac{145}{209}+\frac{209}{435}<\cosh(7/12).
+\] The maximum follows by convexity of \(y+1/y\), and the left endpoint gives \(7/6\), smaller than the stated right endpoint. This places all potentially competitive shapes in \(0\le d\le d_0=7/12\).
+
+\subsubsection{Deformation estimates reduce to one rational endpoint check}\label{deformation-estimates-reduce-to-one-rational-endpoint-check}
+
+Average the deformed operator by all six rotations of the fixed hexagonal lattice. Every term in the average has the same exact endpoints as the competitor. The average can therefore only increase the lower endpoint and decrease the upper endpoint. In a shell \(L=j\), any orbit has length factors \(\cosh d+\sinh d\cos(\vartheta+2\pi k/3)\), \(k=0,1,2\), with each used twice. If three reals have sum zero and squared sum \(3/2\), the sum of their exponentials with slope \(-t\), \(t>0\), has minimum at the triple \((1,-1/2,-1/2)\) and maximum at \((-1,1/2,1/2)\), up to permutation. On the constraint circle, Lagrange multipliers require the three values of \(e^{-t c}\) to lie on an affine function of \(c\). Strict convexity allows only two distinct \(c\)'s, and the two possible triples compare by \(4\sinh(t/2)(\cosh(t/2)-1)>0\).
+
+Consequently the normalized first-shell coefficient increase is at least \(wP(a,d)\), where \[
+ P(a,d)=\tfrac13(e^{-a(e^d-1)}+2e^{-a(q_s(d)-1)}-3),\qquad
+ q_s(d)=\cosh d-\tfrac12\sinh d.
+ \tag{H3}
+\] For fixed \(d\), \(P(a,d)\) is convex in \(a\) and \(P(0,d)=0\), so \(P(a,d)\ge P(a_0,d)\) for \(a\ge a_0\) whenever \(P(a_0,d)\ge0\).
+
+In fact \(P(a_0,d)/d^2\) is decreasing for \(0<d\le d_0\). For either \(q=e^d\) or \(q=q_s(d)\) one has \(q''=q\), and \[
+ \frac{d^3}{dd^3} e^{-a_0(q-1)}
+ =-a_0 q'\big((a_0q')^2-3a_0q+1\big)e^{-a_0(q-1)}. \tag{H4}
+\] The contribution for \(q=e^d\) is negative throughout. The bracket for \(q=q_s\) is negative since \(q_s\ge y_0\), \(|q_s'|\le1/2\), \(a_0=29/8\). When \(q_s'\le0\) its contribution is nonpositive. For \(q_s'>0\), one has \(e^d>\sqrt3\), \(q_s'\le1/30\), \(q_s\le1\), and \(e^{a_0(1-q_s)}<5/3\). The last two bounds use \(e^{d_0}<9/5\), \(a_0(1-y_0)<1/2\), and \(e^{1/2}<5/3\). The doubled positive term of (H4) is then at most \(2\cdot3\cdot14\cdot(1/30)\cdot(5/3)=14/3\). The negative contribution for \(q=e^d\) has magnitude at least \(6\cdot19\,e^{-3}>114/21>14/3\), since \(a_0 e^d>6\) and \(a_0(e^d-1)<3\) in this case. Thus \(P'''(a_0,d)<0\). Since \(P(a_0,0)=P_d(a_0,0)=0\), dividing the integrated second derivative by \(d^2\) proves the monotonicity. The rational endpoint bound \(P(a_0,d_0)>1/10\) now gives \[
+ P(a,d)>(d/d_0)^2/10\qquad(a\ge a_0,\ 0<d\le d_0). \tag{H5}
+\] The same positivity at scale \(aj\ge a_0\) shows that every post-average shell coefficient increases or stays equal.
+
+Write \(q_-=e^{-d}\), \(q_+=\cosh d+\sinh d/2\), and let \(E_j(a,d)\) be the upper bound, relative to \(w\), on the increase of a coefficient in shell \(j\): \[
+ E_j(a,d)=\tfrac13\left(e^{-a(jq_--1)}+2e^{-a(jq_+-1)}
+                    -3e^{-a(j-1)}\right).
+\] For \(j\ge3\) this is nonincreasing in \(a\ge a_0\). To verify it, first differentiate twice in \(d\). For \(q=q_\pm\), the derivative term is \(e^{-ap}((ajq')^2-ajq)\) with \(p=jq-1\). This term is nonincreasing in \(a\) if \(X=ap>2\) and \((ajq'^2/q)(X-2)\ge X-1\), by direct differentiation in \(a\). For the minus sign, \(q_-\ge5/9\) gives \(X\ge29/12\), \((X-1)/(X-2)\le17/5\), and \(ajq'^2/q=ajq\ge145/24\). For the plus sign \(q_+\ge1\), \(q_+'{}^2/q_+\ge1/4\), \(X\ge29/4\), and \(ajq_+'{}^2/q_+\ge87/32>(X-1)/(X-2)\). The zero value and zero first \(d\) derivative of \(E_j\) at \(d=0\) then give the claim by integration.
+
+At \(a=a_0\), the quotient \(E_j(a_0,d)/d^2\) is nondecreasing in \(d\le d_0\). Put \(b=a_0j\), \(r=e^{-d}\), \(v=q_+'=(3e^d-e^{-d})/4\). The third derivative of the first exponential is at least \(b^3r^3e^{-bq_-+a_0}/2\), by (H4) with \(a_0\) replaced by \(b\) and \(b r\ge6\). The magnitude of the negative part of the doubled second term is at most \(2b^3v^3e^{-bq_++a_0}\). Their comparison follows from \[
+ (v/r)^3e^{-b(q_+-r)}\le1/8.
+\] At \(d=0\) this equals \(1/8\). The derivative of \(3\log(v/r)\) is at most \(9\), while the derivative of \(b(q_+-r)=(3b/2)\sinh d\) is at least \(3b/2>9\). Hence the third derivative of \(E_j(a_0,d)\) is nonnegative. Integrating its second derivative from zero as above gives the quotient monotonicity.
+
+The rational endpoint check bounds \(\sum_{j\ge3}n_j E_j(a_0,d_0)<197/1000\). It uses the two exact counts \(n_3=n_4=6\) and the majorant \(16j e^{a_0}(e^{-a_0 e^{-d_0}})^j\) for \(j\ge7\), summed as a geometric derivative. The exponential enclosures use a positive Taylor sum and a geometric tail, with reciprocation on negative inputs. Thus the bound for the deformation remainder \(E\) outside the first shell is \[
+ \|E\|/w\le\sum_{j\ge3}n_j E_j(a,d)
+ <(197/1000)(d/d_0)^2 < (197/100)P(a,d). \tag{H6}
+\] The certificate evaluates only these fixed rational-argument bounds. Equations (H3)--(H6) cover the continuous density and deformation parameters.
+
+\subsubsection{Exact spectral directions}\label{exact-spectral-directions}
+
+The averaged operator has the form \(F_*+\Delta T+E\), where \(\Delta\ge wP(a,d)>0\) if \(d>0\). The upper endpoint of \(T\) is at least \(2\) and the lower at most \(-2\), by extracting a single direction with a positive gauge average and testing the phases \(1,-1\). From \(F_*=I+wT+R_*\), Rayleigh sequences for the upper and lower endpoints of \(F_*\) see \(T\) with limiting lower and upper bounds \(2-2\|R_*\|/w\) and its negative, respectively. To see the first, \(b(F_*)\ge1+w b(T)-\|R_*\|\) and \(\langle F_* f,f\rangle\le1+w\langle T f,f\rangle+\|R_*\|\). The other follows with all directions reversed. The magnitude \(2-2\|R_*\|/w\) exceeds \(199/100\) by (H1). Together with (H6) these bounds show that the average has strictly greater upper endpoint and strictly smaller lower endpoint than \(F_*\). Since the original competitor has endpoints at least as far apart, positivity of the exact lower bounds implies a strictly larger condition number. This contradicts the competitor assumption unless \(d=0\). That case represents a hexagonal lattice up to an orthogonal transformation.
+
+\subsubsection{Three-site spectral tests for the middle bands}\label{sec:mid-shell}
+
+Write \(a=\pi\delta/\sqrt3\), \(w=e^{-a}\), and write the normalized reference as \(F_*=I+wT+R_*\). Here \(T\) is the sum of the six Weyl unitaries of the first shell. In the phase representation of Section \ref{sec:compute}, the diagonal of \(T\) is \(2\cos 2\pi(\phi+\delta j)\), and the nearest-neighbor off-diagonal entry is \(1+e^{-2\pi i(\phi+\delta(j-1/2))}\). Set \(c=\cos\pi\delta\). On \([3/2,7/4]\) we have \(0\le c\le\sqrt2/2<3/4\). At \(\phi=1/2\), compress to the span of the central coordinate and its normalized component coupled through the two neighboring sites. The two diagonal entries are \(-2\) and \(2-4c^2\), and the squared off-diagonal magnitude is \(4(1-c)\). At \(\phi=0\), they are \(2\) and \(4c^2-2\), and the corresponding squared magnitude is \(4(1+c)\). There is no direct coupling between the two neighbors for \(T\). The first matrix has lower edge \[
+ -2c^2-2\sqrt{(1-c^2)^2+1-c},
+\] and the second has upper edge \(2c^2+2\sqrt{(1-c^2)^2+1+c}\). Both magnitudes exceed \(12/5\) because \[
+ (1-c^2)^2+1-c-(6/5-c^2)^2=14/25-c+(2/5)c^2>0\quad(0\le c\le3/4).
+\] In particular the exact infinite spectral families of \(T\) admit these one-sided bounds. The analytic check gives \(\|R_*\|/w<1/20\), so reference edge sequences see \(T\) with the needed sign and magnitude greater than \(23/10\) in the limit, by the comparison with \(I+wT\) at both endpoints.
+
+Use the rotation mean, the deformation radius \(d\), and the scalar quantities \(P(a,d),E_j(a,d)\) from Section \ref{sec:large}. The same estimates with \(a_0=19/6,d_0=2/5\) give the local disk for \(7/4\le\delta\le2\). The other constants used together are
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Density band & Lower bound on \(a\) & Local radius \(d_0\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\([3/2,8/5]\) & \(68/25\) & \(1/4\) \\
+\([8/5,5/3]\) & \(29/10\) & \(7/20\) \\
+\([5/3,7/4]\) & \(3\) & \(2/5\) \\
+\end{longtable}
+
+For each pair \((a_0,d_0)\), the same third derivative as in (H4) gives \(P(a_0,d)/d^2\) decreasing on \((0,d_0]\). In fact \(q_s'\le0\) and \((a_0q_s')^2-3a_0q_s+1<0\), while the \(e^d\) term has strictly negative third derivative since \(a_0e^d>(3+\sqrt5)/2\). Convexity in \(a\) gives \(P(a,d)\ge P(a_0,d)\) as soon as the endpoint \(P(a_0,d_0)\) is proved positive. The tail quotient \(E_j(a_0,d)/d^2\) increases on the same interval by the previous third-derivative comparison, since \(a_0j e^{-d_0}\ge6\) and \(a_0j>6\) for \(j\ge3\). Its decrease in \(a\) follows there from \(X=a(jq-1)>2\) and \(aj(q'^2/q)\ge(X-1)/(X-2)\). For the minus sign the program checks this using \(X\ge3a_0e^{-d_0}-a_0\), \(aj(q'^2/q)\ge6\). For the plus sign use \(X\ge2a_0\), \(aj(q'^2/q)\ge3a_0/4\). All these bounds apply also to larger \(a\).
+
+The same analytic check bounds \(\sum_{j\ge3}n_j E_j(a_0,d_0)<(23/10)P(a_0,d_0)\) and verifies \(P(a_0,d_0)>0\). It uses \(n_3=n_4=6\), \(n_7=12\), \(n_8=0\), \(n_j\le16j\) for \(j\ge9\), and the exact rational exponential bounds. For shell 7 the fundamental sector representative is \((2,1)\), of orbit size twelve. Shell 8 is ruled out by the congruence mod 3. The monotonicity therefore makes the higher-shell error strictly smaller than the first-shell gain along both reference edge sequences for every \(0<d\le d_0\). The rotation mean bounds the competitor in the required two variational directions and proves strict comparison. At \(d=0\) the shapes agree.
+
+For the band above \(7/4\), the checked tail-to-gain factor is \(19/10\) and \(\|R_*\|/w<1/50\). The shortest-vector test gives limiting edge magnitudes larger than \(2-2/50\), so the local inequality is strict there as well.
+
+\subsubsection{One-sided shell estimates and rotational variance}\label{sec:variance}
+
+Use \(a=\pi\delta/\sqrt3\), \(w=e^{-a}\), and \(F_*=I+wT+R_*\). For \(u=(m,n)\), the integer map \(v=(-n,m+n)\) rotates \(H_*u\) by sixty degrees. In particular \(\det(u,v)=m^2+mn+n^2=j\). Here \(W(k)\) means \(W(H_*k)\), with product phase \(e^{-\pi i\delta\det(k,l)}\) at indices \(k,l\). The orbit operator is \(\mathcal T_j=W(u)+W(v)+W(v-u)+\text{adjoints}\), with the real-flux convention of Section \ref{sec:compute}. Shells 3 and 4 each have one such orbit. Shell 7 has two. Put \(c_j=\cos(\pi j\delta)\). Averaging the positive squares \(H^*H\) and \(HH^*\) for \(H=I+W(u)+W(v)\) gives \[
+ 3I+X_u+X_v+c_j X_{v-u}\ge0,\qquad X_k=W(k)+W(-k).
+\] The analogous square with \(H=I-W(u)-W(v)\) reverses the signs of the two linear terms. Average each inequality over rotations of the three directions. This proves \[
+ -\min(6,9/(2+c_j))I\ \le\ \mathcal T_j\ \le\ \min(6,9/(2-c_j))I. \tag{A}
+\] Here the trivial norm bound is six. The positivity argument works for every real flux and every phase.
+
+Now write \(C=-\cos(\pi\delta)\ge0\) for \(5/4\le\delta\le3/2\). The two three-site trials from Section \ref{sec:mid-shell} give signed edge magnitudes at least \[
+ t_a(C)=2C^2+2\sqrt{(1-C^2)^2+1+C},
+ \qquad t_b(C)=2C^2+2\sqrt{(1-C^2)^2+1-C}.
+\] For trial lower bounds \(s_a,s_b>2\), squaring at nonnegative right-hand sides reduces the checks to \[
+2-s_a^2/4+C+(s_a-2)C^2>0,\quad
+2-s_b^2/4-C+(s_b-2)C^2>0.
+\] The first expression increases in \(C\), and the second decreases where \(2(s_b-2)C<1\). The code checks these signs at the appropriate endpoint of each density band. The bound \(\|R_*\|/w\le t\) from the weighted orbit count then yields effective magnitudes \(\ell_a=s_a-2t\) and \(\ell_b=s_b-2t\) in the limit along exact reference edge sequences. The factor two comes from comparing the same Rayleigh vector and the exact edge with those of \(I+wT\). Equation (A) for \(j=1\) and the three-site trials also enclose the unperturbed frame bounds \(a_*,b_*\) from both sides.
+
+Use the previous first-shell lower gain \(wP(a,d)\) and higher-shell upper changes \(wE_j(a,d)\), for deformation radius \(d\) and the definitions in Section \ref{sec:large}. If \(P(a_0,d_0)>0\), convexity in \(a\) and the decreasing quotient \(P(a_0,d)/d^2\) give \(P(a,d)\ge P(a_0,d_0)d^2/d_0^2\) throughout the local range. The decreasing quotient follows from \(P'''(a_0,d)<0\) also when \(9/4\le a_0<11/4\) and \(d\le3/10\). The slow-term contribution of (H4) in the large-density proof is negative since \(q_s'\le0\), \(q_s\ge\sqrt3/2\), and its bracket is negative. The other term can be positive only if \(a_0e^d<(3+\sqrt5)/2<21/8\), which forces \(d<1/6\). There its magnitude is at most \((21/8)(11/16)\), whereas the magnitude of the two slow terms together exceeds \[
+ 2(9/4)(8/25)\bigl(3(9/4)(433/500)-(11/8)^2-1\bigr)
+\] because \(\sinh(1/6)<17/100\), \(q_s\le1\) and \(|q_s'|\le1/2\). This is the larger magnitude. The higher-shell quotient bound follows from the third-derivative and monotonicity in the density exponent checks of the same proof. Specifically the program checks \(3a_0e^{-d_0}\ge6\), the two inequalities for \(X=a(jq-1)\), and the rational endpoint tail majorant. Every orbit coefficient of the rotation mean increases by a nonnegative amount, by applying \(P(aj,d)>0\) on its shell. Equation (A) therefore allows two different signed remainder bounds for this remainder. The \texttt{SUBHALF\_CERTIFICATE.py} chooses a radius on which both gains are strictly positive directly.
+
+\subsubsection{Additional variance in the ratio test}\label{additional-variance-in-the-ratio-test}
+
+Let \(F_j\) be the three rotations of the competing normalized operator at a common density, \(\bar F\) their mean, and \(\Sigma_u=\frac13\sum_j\|(F_j-r_u)u\|^2\) for \(r_u=\langle\bar Fu,u\rangle\) and \(\|u\|=1\). The test uses the exact normalized reference edges \(a_*=A_*\) and \(b_*=B_*\). Under a hypothetical competitor of ratio at most \(b_*/a_*\), it rules that competitor out if \[
+ r_b/b_*-r_a/a_*+(\Sigma_a/r_a+\Sigma_b/r_b)/(b_*-a_*)>0. \tag{B}
+\] To obtain (B), write \(k=b_*/a_*\) and assume \(A_Q=\alpha>0\), \(B_Q\le k\alpha\). The positive product \((F_j-\alpha I)(k\alpha I-F_j)\) implies \(\Sigma_u\le(r_u-\alpha)(k\alpha-r_u)\). Since \(r_u/k\le\alpha\le r_u\), the factors are bounded by \((k-1)r_u/k\) and \((k-1)r_u\), respectively. Therefore \(\alpha\le r_a-\Sigma_a/((k-1)r_a)\) and \(k\alpha\ge r_b+k\Sigma_b/((k-1)r_b)\). Dividing the two inequalities by \(a_*\) and \(b_*\) and subtracting gives the criterion. It applies on near-edge sequences of the exact reference. Terms indexed by \(a,b\) here refer to the vectors on the lower and upper sequences.
+
+Let \(b_i\) be the three first-shell weights of the unrotated shape and \(\bar b\) their mean. Here \(X_i=W(k_i)+W(-k_i)\) pairs both shifts in first-shell direction \(k_i\). The first-shell covariance acting on any unit vector is \[
+ \frac12\sum_i(b_i-\bar b)^2\langle V_Tu,u\rangle,
+ \qquad V_T=6I+T_4-T^2/3.
+\] This follows by averaging the cyclic rotations of the coefficient vector in the real trace-zero plane. The covariance matrix is \(\frac12\sum_i(b_i-\bar b)^2\) times the orthogonal projection onto that plane, and \(\sum X_i^2=6I+T_4\). Weyl multiplication also gives \(T^2=6I+2\cos(\pi\delta)(T+T_3)+T_4\). There are six unordered nonopposite pairs of first-shell vectors whose sum lies in the first shell, and six whose sum lies in shell 3. Their symplectic determinants are \(\pm1\), which accounts for the cosine. Consequently \(V_T=2T^2/3+2C(T+T_3)\).
+
+Let \(C_1\) bound \(C\) from above on the whole band and let \(-M_3\) bound \(T_3\) below by (A). On the reference lower sequence a limiting lower bound for \(\langle V_Tu,u\rangle\) is \[
+ Q_a=\max(0,2\ell_a^2/3-2C_1(\ell_a+M_3)).
+\] Use \(\langle T^2\rangle\ge\langle T\rangle^2\) and the decrease of the resulting quadratic for \(\langle T\rangle\le-\ell_a\). On the upper sequence its increase for \(\langle T\rangle\ge\ell_b\) gives \[
+ Q_b=\max(0,2\ell_b^2/3+2C_1\min(0,\ell_b-M_3)).
+\] The lower bound zero follows also from the covariance representation, equivalently from \(\sum X_i^2-T^2/3\ge0\).
+
+Write the length factors of the shortest coefficients as \(q_i=\cosh d+\sinh d\,u_i\), with \(u_i=\cos(\vartheta+2\pi i/3)\). In \(\sum_i(b_i-\bar b)^2=\frac13\sum_{i<j}(b_i-b_j)^2\), factor each difference using its hyperbolic sine and \(u_i+u_j=-u_k\). Since \(|\sinh x|\ge|x|\), this bounds the sum of squares below by \[
+ \frac{w^2(a\sinh d)^2e^{-2a(\cosh d-1)}}3
+ \sum_{i<j}(u_i-u_j)^2 e^{a\sinh d\,u_k}.
+\] The weights \((u_i-u_j)^2\) sum to \(9/2\), and their weighted mean of \(u_k\) is \(-2\sum_k u_k^3/3\ge-1/2\), using \(\sum_k u_k^3=3\cos(3\vartheta)/4\). Jensen's inequality thus gives a first-shell standard deviation on either sequence at least \[
+ \frac{\sqrt3}{2}aw\sinh d\, e^{-a(\cosh d-1+\sinh d/4)}\sqrt{Q_{a,b}}.
+\] The higher-shell standard deviation is at most \[
+ \frac{a\sinh d}{\sqrt2}\sum_{j\ge3} n_j j e^{-aj e^{-d}}.
+\] Indeed within a shell orbit the coefficient function has Lipschitz constant \(aj e^{-aj e^{-d}}\) in the length factor. The square sum of the three centered lengths is \(3(\sinh d)^2/2\). Bound the absolute sum over the six coefficients by Cauchy--Schwarz and add over orbits. In the direct sum of three Hilbert spaces, reverse triangle inequality for \(((F_j-\bar F)u)_j\) bounds its norm below by the positive part of the first-shell bound minus this remainder. This norm squared with the normalization \(1/3\) is at most \(\Sigma_u\), because the additional mean-vector term is orthogonal to the centered rotations.
+
+To verify (B) for every \(0<d\le d_0\), divide all gain and variance bounds by \(d^2\). Freeze the least \(a,w\) in the leading factors of the covariance and the greatest \(a,d\) in its decreasing exponential factor. Use \(\sinh d/d\ge1\) for the leading bound and \(\sinh d/d\le\sinh d_0/d_0\) for the remainder. The normalized mean contrast bounds follow from the two signed remainder bounds, as in the direct check, with the sign determining which endpoints of the frame-bound and weight enclosures are used in each quotient. Bound the denominator of the variance using \(b_*-a_*\le b_{\mathrm{hi}}-a_{\mathrm{lo}}\) and \(r_a,r_b\le1+\sum_j n_j e^{-a_0j e^{-d_0}}\). The code computes a strict positive rational lower bound for this expression and then uses the analytical radius in the shape tree. All comparisons are uniform before taking a limit along the reference edge sequences.
+
+\subsection{Hessian and cubic comparisons}\label{sec:cubic}
+
+\subsubsection{The dihedral Taylor expansion}\label{the-dihedral-taylor-expansion}
+
+Use the acute hexagonal adjoint basis. Put \(J(m,n)=m^2+mn+n^2\), \(a=\pi\delta/\sqrt3\), \(s=aJ(m,n)\), and let \(\theta_k=\arg(m+n e^{i\pi/3})\). The exact normalized operator has Weyl weights \(e^{-s}\). A determinant-one deformation has squared metric eigenvalues \(e^d,e^{-d}\) relative to the hexagonal metric, with \(d\ge0\). Its length factor in direction \(k\) is \(\cosh d+c\sinh d\), where \(c=\cos(\alpha+2\theta_k)\) for a shape angle \(\alpha\). The rotation and reflection operators represent congruent competitors. Rotations use Weyl covariance and reflections use complex conjugation after composing with a rotation. The Gaussian frame ratio is invariant under these operations.
+
+Average the operators of all twelve dihedral images, denoting the mean by \(\bar F_Q\). At fixed \(k\), the three distinct cosine arguments under rotations differ by \(2\pi/3\). Their first three moments are \(0,1/2,\cos(3\alpha+6\theta_k)/4\). Reflection replaces the last expression by \(\cos(3\alpha)\cos(6\theta_k)/4\) after averaging the two sets. Expanding the weights thus gives \[
+ \bar F_Q=F_*+d^2 H+d^3\cos(3\alpha)C+E(d,\alpha),
+\] where \(H\) has Weyl coefficients \(e^{-s}(s^2-2s)/4\) and \(C\) has coefficients \(-e^{-s}s^3\cos(6\theta_k)/24\). For \(k=(m,n)\ne0\), put \(x=2m+n\). The rational cosine is \[
+ \cos(6\theta_k)=\frac{x^6-45x^4n^2+135x^2n^4-27n^6}{64J(m,n)^3}.
+\] This is the real part of \((m+n e^{i\pi/3})^6/J(m,n)^3\). At \(k=0\) both shape coefficients vanish.
+
+The \texttt{CUBIC\_HESSIAN\_BRIDGE.py} bounds \(\|E(d,\alpha)\|\le e_0 d^2\) for every \(0\le d\le d_0\) in the specified density cell. To compute the Taylor polynomial on each shell, expand \(\exp[-s(\cosh d-1+c\sinh d)]\) in \(d\), with coefficients that are polynomials in \(c\). The differential equation for this exponential gives the interval recurrence in the program. For each degree \(k\ge4\), convert powers of \(c=\cos t\) by the binomial expansion of \((e^{it}+e^{-it})/2\). Rotation keeps only Fourier indices divisible by three. The sum of the absolute interval Fourier coefficients bounds the angular polynomial over the entire circle, and reflection cannot increase this bound. Multiplying by \(e^{-s}\) gives the true weight remainder. Summing the bound against \(d_0^{k-2}\) allows all radii below \(d_0\).
+
+For the remaining Taylor degrees use the circle \(|d|=3/5\), where \(\Re(\cosh d+c\sinh d)\ge2-e^{3/5}>0\) for every real \(|c|\le1\). The full exponential has modulus at most one, and the Cauchy coefficient estimate gives a geometric remainder after division by \(d^2\). For shells \(J\ge25\) the program instead uses the direct second-derivative bound for the averaged exponential, with its linear coefficient zero, and adds the bounds for \(H,dC\). Under the verified action and radius bounds their sum per coefficient is at most \(12J^3 \exp(-a e^{-d_0}J)\). The count \(n_J\le16J\) and the ratio of consecutive powers of \(J^4\) give the tail estimate. These bounds do not introduce an absolute error independent of \(d^2\) in the averaged shape difference.
+
+\subsubsection{The Hessian test}\label{the-hessian-test}
+
+On a closed density cell write \(a^-\le A_*\le a^+\), \(b^-\le B_*\le b^+\) for its spectral enclosures. The local comparison uses \(M=F_*-H\), where \(H\) is the rotation-mean Hessian defined by the preceding Gaussian Taylor expansion. The same finite-window estimates apply to its signed polynomial Gaussian coefficients. If \(m^-\le\inf M\) and \(m^+\ge\sup M\), the verified lower bounds on the two inward and outward gains are \(m^- - a^+-e_0\) and \(b^- -m^+-e_0\). In this Hessian-only test, \(\bar F_Q=F_*+d^2(F_*-M)+E_H\), with \(E_H=d^3\cos(3\alpha)C+E\). The checked error \(e_0d^2\) includes the cubic term throughout \(0\le d\le d_0\). Divide the first gain by \(a^+\) when nonnegative and \(a^-\) otherwise. Divide the second by \(b^+\) when nonnegative and \(b^-\) otherwise. A positive sum proves strict ratio comparison on the punctured local disk, by taking lowest and highest reference Rayleigh sequences. The hexagonal shape gives equality at \(d=0\).
+
+\subsubsection{Spectral comparison with the cubic term}\label{spectral-comparison-with-the-cubic-term}
+
+Define \(M_\sigma=F_*-H-\sigma C\). For \(\sigma=d\cos(3\alpha)\) the remainder above gives \(\bar F_Q=F_*+d^2(F_*-M_\sigma)+E\). Fix a common radius cap \(r\) in the density band. The code encloses the exact lower and upper endpoints of \(M_0,M_{-r},M_r\) using the signed banded reference test. The lower endpoint is concave and the upper endpoint convex in \(\sigma\). For \(d_0\le r\), at the two endpoints \(\sigma=\pm d_0\) interpolate from 0 to the corresponding signed radius cap. Any internal \(\sigma\) then inherits affine lower and upper bounds by interpolating between these two endpoint enclosures.
+
+At each of \(\pm d_0\) let \(m^-\) and \(m^+\) be those interpolated bounds. In the two exact reference-edge directions the gains are bounded below by \(m^- -a^+-e_0\) and \(b^- -m^+-e_0\), with the sign-dependent denominators of the Hessian comparison above. The normalized lower bound for their sum is concave in the two gains because it is the sum of minima of linear functions. Hence positivity at both endpoint enclosures suffices for every \(|\sigma|\le d_0\). Passing to the endpoint Rayleigh sequences proves strict ratio comparison on the punctured shape disk. The same reference-section estimates apply to \(M_\sigma\): the density derivative bounds include the Gaussian times cubic term and use \(|\cos(6\theta_k)|\le1\), with its first two derivative polynomials in the exponent \(s\).
+
+\subsection{Unitary conjugation at the upper edge}\label{sec:transport}
+
+Write \(\delta=1+\epsilon\). In this subsection measure the deformation angle by \(\cos(\alpha-2\theta_k)\). The cubic factor \(\cos(3\alpha)\) is unchanged when the angle sign is reversed. Use the Weyl product \(W_\delta(k)W_\delta(l)=e^{-\pi i\delta\det(k,l)}W_\delta(k+l)\). If the deformation angle is \(\alpha\) and \(\theta_k=\arg(m+n e^{i\pi/3})\), its length factor at radius \(d\) is \(\cosh d+\cos(\alpha-2\theta_k)\sinh d\). For each dihedral copy choose the self-adjoint generator with Fourier coefficients \[
+ h_\alpha(k)=\tfrac{2}{25}\sin(2\theta_k-\alpha)
+\] on the six first-shell directions and zero elsewhere. Use the unitary \(U_\alpha(d)=\exp(id h_\alpha/\epsilon)\), where the generator is summed as a Weyl operator. The operator \(U_\alpha(d)F_{Q_\alpha}(d)U_\alpha(d)^*\) has the same upper endpoint as the original competitor. This is true separately for every dihedral copy, including reflected copies, because reflection preserves the physical Gaussian frame ratio and each bound individually.
+
+The coefficient of its exact commutator with \(i h_\alpha/\epsilon\) at \(k+l\) receives the multiplier \(2\sin(\pi\delta\det(k,l))/\epsilon\) times the two coefficients. At \(\epsilon=0\) use the continuous coefficient extension. In finite interval arithmetic this is evaluated by the even Taylor series of the sinc function and the factor \((-1)^{\det(k,l)}\). This treats the small denominator without weakening the coefficient bound near \(\delta=1\).
+
+Let \(T_j(\alpha)\) be the degree \(j\) coefficient of the dihedral mean after conjugation, first using Weyl indices in the square \(\max(|m|,|n|)\le5\) for the source Gaussian. The coefficient is computed by combining the Gaussian Taylor polynomial with the finite commutator polynomial. The constant term is exactly the truncated reference and the linear term cancels. The angular Fourier harmonics of degree \(j\) have parity \(j\). Rotational averaging keeps the multiples of three, and reflection cancels the sine terms. Therefore \(T_2,T_4\) are constant in \(\alpha\), \(T_3,T_5\) are each proportional to \(\cos(3\alpha)\), and \(T_6\) is affine in \(\cos(6\alpha)\). The code obtains the constant and cubic coefficient from the three rotations at \(\alpha=0\). To bound the norm at order six it also uses the three rotations at \(\alpha=\pi/6\), giving the other endpoint of the affine range. The harmonic identities reconstruct the angular dependence from these evaluations.
+
+\subsubsection{Uniform higher-order error}\label{uniform-higher-order-error}
+
+The total absolute weight of the six generator coefficients is at most \(4(2/25)\). For each of the three distinct sines their sum is zero, so the sum of their absolute values is twice their largest magnitude and is at most two. The factor two counts the opposite lattice directions. For the Fourier monomial at \(l=(m,n)\), put \(r_l=\max(|m|,|n|,|m+n|)\). A first-shell shift increases this by at most one, and its determinant with \(l\) has magnitude at most \(r_l\). The absolute coefficient sum of the \(j\)-fold commutator is thus bounded by \(K^j(r_l)_j\), where \(K=8\pi(2/25)\) and \((r_l)_j\) is the rising factorial. The factor \(2\pi\) per commutator uses \(|\sin(\pi\epsilon\det)|/\epsilon\le \pi|\det|\). Consequently the positive-coefficient series \((1-Kd)^{-r_l}\) majorizes the conjugation expansion of this monomial.
+
+For Gaussian exponent \(x\) the absolute shape-series coefficients are majorized by \(e^{-x}\exp[x(e^d-1)]\). Multiply these two series to majorize the combined expansion. In a closed density cell one can bound \(e^{-x}\) using the lower action endpoint and the positive coefficients using the upper endpoint. The program subtracts the exactly computed initial degrees of this majorant from its certified value at the radius cap, divides by the square of that radius, and adds the checked norms at orders four through six. The normalized tail increases with the radius because the omitted terms have positive coefficients of degree greater than two.
+
+For source Fourier indices outside the square, \(J\ge27\) and \(r_l\le J/2\). The constant term of their mean is the exact unperturbed tail and their linear term cancels. Bounding the residual positive series by its value at the radius cap gives a geometric Gaussian tail with decay base \[
+ z= e^{-a_{\min} e^{-d_0}}(1-Kd_0)^{-1/2}
+\] and shell count at most \(16J\). The untruncated comparison therefore has the form \[
+ \operatorname{mean}_\alpha U_\alpha(d)F_{Q_\alpha}(d)U_\alpha(d)^*
+   = F_*+d^2(T_2+\sigma T_3)+E_+,\qquad \sigma=d\cos(3\alpha),\quad \|E_+\|\le e_+ d^2.
+\] Here \(T_3\) denotes the fixed cubic coefficient at angle zero. The use of the exact unperturbed \(F_*\) on the right preserves the lower-scale comparison at arbitrarily small \(d\).
+
+\subsubsection{Verified spectral upper comparison}\label{verified-spectral-upper-comparison}
+
+For \(M_\sigma^+=4F_*-T_2-\sigma T_3\), enclose the upper endpoint at \(\sigma=0,\pm r\) where \(r\) is the prescribed radius cap. These three checks use the same dyadic residual proof as Section \ref{sec:compute} with the exact constant diagonal shift. They use a source bandwidth of eight and carry the full reference Gaussian tail. Let \(L\) be the section half-length and \(c_k\) the signed Weyl coefficients of the compressed modified operator. The extra density term bounds both coefficient changes from the midpoint and change of the phase factors. The drift magnitude is at most \(\pi L(\delta_{\rm hi}-\delta_{\rm lo})\sum_k |n c_k|\), since the compressed hopping matrix uses \(|j-m/2|\le L\). Convexity then gives an upper bound \(m^+(\sigma)\) on the entire range \([-d_0,d_0]\), with \(d_0\le r\).
+
+Evaluate the conjugated mean on exact upper reference edge sequences. It follows that \(B_Q\ge B_*+d^2(4B_*-m^+(\sigma)-e_+)\). The quantity in parentheses is bounded below by \(4b^--m^+(\sigma)-e_+\). Combine this outward gain with the inward gain from the cubic comparison using their individual sign-dependent normalizers. The resulting lower bound for the sum is concave under interpolation of the two gains. Checking both endpoints \(\sigma=\pm d_0\) proves the local comparison for every orientation and every smaller positive deformation radius. The exact zero radius is equality.
+
+\subsection{Densities close to one}\label{sec:critical}
+
+\subsubsection{Exact maximizers of the critical hexagonal symbol}\label{sec:critical-max}
+
+In this subsection only, let \(y=1/Q_{22}\), \(x=-Q_{12}/Q_{22}\) and \(\tau=x+iy\). If \(u,v\) are the oriented adjoint basis at unit covolume, the complex ratio of \(-u\) to \(v\) is \(\tau\). Hence the shape torus is \(\mathbb C/(\mathbb Z+\tau\mathbb Z)\), up to similarity. Let \[
+ \vartheta_1(z\mid\tau)=-i\sum_{j\in\mathbb Z}(-1)^j
+       e^{\pi i\tau(j+1/2)^2+2\pi i(j+1/2)z},\qquad
+ \Phi_\tau(z)=\frac{1}{y} e^{-2\pi(\Im z)^2/y}
+         \left|\frac{\vartheta_1(z\mid\tau)}{\partial_z\vartheta_1(0\mid\tau)}\right|^2.
+\] The argument \(z\) has real period one in the norm \(\Phi_\tau\). In the Zak formula put \(z=\omega-\tau t-(1-\tau)/2\). Shifting the series index in \(T(z+(1-\tau)/2)\) gives \(-i e^{-\pi i\tau/4+\pi i z}\vartheta_1(z\mid\tau)\). Since \(t=1/2-\Im z/y\), the Zak modulus is \[
+ f_Q(-\omega,t)=\sqrt{2y}\,e^{-2\pi(\Im z)^2/y}|\vartheta_1(z\mid\tau)|^2.
+\] Also \(Q^{-1}[\theta-\theta_0]=|z|^2/y\) with \(\theta=(-\omega,t)\) centered at the zero. Comparing the quadratic terms gives \(\beta_Q=2y\sqrt{2y}\,|\partial_z\vartheta_1(0\mid\tau)|^2\). In particular, \[
+ f_Q(-\omega,t)=\frac{\beta_Q}{2}\Phi_\tau(z).
+\] The critical maximum can therefore be located with \(\Phi_\tau\).
+
+The quasiperiodic theta factors give an even normalized squared theta modulus on the torus. Its only zero is \(0\), with \(\Phi_\tau(z)=|z|^2/y+O(|z|^4)\) there. The ordinary Laplacian of \(\log\Phi_\tau\) is \(-4\pi/y\) away from \(0\). Thus \(-\log\Phi_\tau/(4\pi)\), after subtracting its mean, is the flat-torus Green function with pole at \(0\) for the operator \(-\Delta\). The local logarithmic singularity has mass one by the normal derivative integral on a shrinking circle. The difference of two such Green functions is harmonic on the torus and constant.
+
+In particular \(\Phi_\tau\) is preserved under similarity of lattices, including orthogonal rotation and reflection. Under an oriented similarity \(z'\!=\alpha z\) with \(y'=|\alpha|^2 y\), the Laplacian and distributional pole transform identically. The local normalization \(|z'|^2/y'\!=|z|^2/y\) fixes the additive constant in the logarithm. This also proves the modular transformation law for \(\Phi\) directly from its Green function interpretation.
+
+Put \(y_0=\sqrt3/2\), \(\tau_0=1/2+i y_0\) and \(z_0=(1+\tau_0)/3\). Multiplication by \(\tau_0\) is an isometry of the hexagonal torus and sends \(z_0\) to \(-z_0\) modulo the period lattice. Its square fixes \(z_0\) and has no nonzero fixed tangent vector. Hence the Green function has a critical point there, and \(z_0\) is neither the pole nor a half-period. We use the numbering in Lin and Wang's \href{https://www.math.ntu.edu.tw/~dragon/Research\%20papers/MFE-minimal-LW-2015.pdf}{author manuscript, pp.~2 and 7}. Their Theorem A gives at most one nontrivial critical pair. Their Theorem 0.1 identifies this pair as global minima, and Corollary 1.2 excludes the half-periods by showing they are saddles. These results apply to this mean-zero Green function on the torus of area \(y_0\). The two global maximizers of \(\Phi_{\tau_0}\) are precisely \(\pm z_0\). For the acute reference basis, the Zak parameter is \(\tau_0-1\) and the coordinate map is \(z=-\theta_1-(\tau_0-1)\theta_2-(2-\tau_0)/2\). Thus \(\theta_+=(-1/6,1/6)\) represents \(z_0\) modulo periods. \citep{linwang}.
+
+\subsubsection{Exclusion by the coherent trial at large height}\label{exclusion-by-the-coherent-trial-at-large-height}
+
+For the lowest densities the shortest-vector bound alone can require a large height cutoff. Return to the reduced coordinates \(x,y\) of Section \ref{sec:operator}, with \(Q[(m,n)]=(m+xn)^2/y+yn^2\). By (W2), the coherent expectation at the common zero multiplies the Weyl weights by the Gaussian \(e^{-\pi\epsilon Q[k]/2}\). The metric in the resulting symbol is \(\delta Q+\epsilon Q=(2\delta-1)Q\). Thus \(A_Q\le f_{uQ}(\theta_0)\) for \(u=2\delta-1\). In the reduced basis, Poisson summation in the shortest direction gives \[
+ f_{uQ}(\theta_0)=\sqrt{2y/u}\!
+ \sum_{n+l\ \mathrm{odd}}(-1)^n
+ e^{-\pi y(u n^2/2+l^2/(2u))} e^{\pi i lnx}.
+\] The principal terms \((0,\pm1)\), \((\pm1,0)\) give \(2\sqrt{2y/u}(e^{-\pi y/(2u)}-e^{-\pi uy/2})\). At \(u=1\) their sum is zero and the full symbol also vanishes, so the residual sum vanishes. For \(1\le u\le U=2\delta_{\rm hi}-1\) the absolute derivative of a residual summand is bounded by \[
+ \sqrt{2y}e^{-\pi y(n^2/2+l^2/(2U))}
+ \bigl(1/2+\pi y(n^2+l^2)/2\bigr).
+\] The program sums these bounds at the cusp height \(Y\) and adds a product-Gaussian tail for \(\max(|n|,|l|)\ge6\). Each displayed upper bound is decreasing in \(y\ge Y\ge1\) after the four principal terms are removed.
+
+At every fixed \(u\), the principal difference multiplied by \(\sqrt y\) is proportional to \(\sqrt y\,e^{-cy}(1-e^{-by})\), where \(c=\pi/(2u)\), \(b=\pi(u-1/u)/2\). Its logarithmic derivative, when \(b>0\), is at most \(3/(2y)-c\). Thus its upper bound holds uniformly for all \(y\ge Y\) whenever \(\pi Y>3U\). At the fixed height \(Y\) increase the bracketed difference to its value at \(U\), and use \(\sqrt{2Y/u}\le\sqrt{2Y}\). Integrate the residual derivative bound over \([1,u]\), bounding the length by \(U-1\). This gives an explicit upper bound on \(A_Q\) for the whole cusp and the whole cell. The lower bound \(B_Q\ge1+2e^{-\pi\delta_{\rm hi}/(2Y)}\) comes from the same conditional expectation onto the shortest direction given at the start of Section \ref{sec:shapes}. The quotient of these two bounds is a second cusp test. It retains the leading cancellation at \(u=1\).
+
+\subsubsection{The local and exterior comparisons}\label{the-local-and-exterior-comparisons}
+
+Use the acute hexagonal adjoint metric \(Q_*\) and \(f=f_{Q_*}\). Let \(Q_j\) denote the dihedral images of a determinant-one metric under the common Weyl transfer, and let \(d\) be its deformation radius. The dihedral mean before conjugation has anti-Wick symbol \(f+p\) in the hexagonal coherent metric, where \[
+ p=\operatorname{mean}_j f_{\delta Q_j-\epsilon Q_*}-f.
+\] This is exact because passing from the Weyl coefficients to the anti-Wick symbol multiplies the \(k\)-th coefficient by \(\exp(\pi\epsilon Q_*[k]/2)\).
+
+For \(M=\delta Q_j-\epsilon Q_*\), its eigenvalues relative to \(Q_*\) are \(\delta e^{\pm d}-\epsilon\) and its determinant is \(1-2\delta\epsilon(\cosh d-1)\). On the prescribed strip and local radius it is positive. Write \(M=t R\), \(t=\sqrt{\det M}\le1\), \(\det R=1\). The point \(\theta_0=(1/2,1/2)\) is a zero of \(f_R\). Also \[
+ 1-t=\frac{2\delta\epsilon(\cosh d-1)}{1+t}\ge\epsilon d^2/2.
+\] The interval program gives a positive uniform lower bound \(D_0\) on \(\partial_s f_{sR}(\theta_0)\) for \(t\le s\le1\). It keeps the positive contributions of the shells \(J=1,3\) and bounds the absolute contributions from all later shells. To see the signs and bounds, the centered critical Fourier signs are \(g_k=(-1)^{m+n+mn}\) for \(k=(m,n)\). The first and third shells have sign \(-1\), so their derivative terms are positive. Their Gaussian exponent is at least \(x_{\mathrm{lo}}J\) with \(x_{\mathrm{lo}}>1\), and at most \(x_{\mathrm{hi}}J\), from the two metric eigenvalue bounds and the lower bound on \(t\). For \(s\le1\), a positive derivative term at action \(x\) is \(x e^{-x}/s\), so its lower bound is \(x_{\mathrm{hi}}J e^{-x_{\mathrm{hi}}J}\). In the tail use the monotonicity of \(x e^{-x}\) beyond one with the lower action endpoint and the lower bound on \(s\). Integration gives \(p(\theta_0)\le-D_0\epsilon d^2/2\).
+
+The second phase inequality checked is \[
+ p(\theta)-p(\theta_0)\le S d^2 f(\theta)
+ \qquad\text{for every phase}.
+\] Write \(w_k=e^{-\pi Q_*[k]/2}\), let \(\bar w_k\) be the averaged perturbed symbol weight and put \(g_k=(-1)^{m+n+mn}\). Since \(f(\theta_0)=0\), the difference \(d^{-2}(p(\theta)-p(\theta_0))-S f(\theta)\) is \[
+ \sum_{\{k,-k\},\, k\ne0}
+ 2g_k\left(Sw_k-\frac{\bar w_k-w_k}{d^2}\right)
+ \bigl(1-\cos(2\pi k\cdot(\theta-\theta_0))\bigr).
+\] There is one term per opposite pair. The finite phase test upper-bounds the signed coefficients. For each complete shell the coefficient bounds are the quadratic and cubic terms of the dihedral expansion, its explicit higher-order angular Fourier envelope, and a geometric tail. The anti-Wick expansion has the same angular coefficients as the cubic argument with action \(\delta\pi Q_*[k]/2\), and uses the critical weight \(\exp(-\pi Q_*[k]/2)\). The cubic scalar \(d\cos(3\alpha)\) only needs its two signed radius endpoints. The nonnegative factor \(1-\cos\) permits an upper coefficient envelope in both signs.
+
+At the zero, the invariant leading quadratic form is a scalar multiple of \(Q_*^{-1}\) because the complete shell coefficient envelope has all hexagonal symmetries. This scalar is bounded above using \(\pi^2\sum_k c_k Q_*[k]\) for the sum of coefficients \(c_k(1-\cos)\). The checked quartic remainder and the corresponding quadratic bound on the Fourier tail make the sum nonpositive on a fixed small disk. On the complement use outward cosine intervals and midpoint gradient bounds in the two phase variables. The interval rectangles cover the entire phase torus. Using the upper phase coefficient envelope retains the correct inequality directions even if the local coefficient is negative.
+
+Let \(A_*,B_*\) be the actual normalized endpoints. The reference coherent upper trial at \(\theta_0\) gives \(A_*/\epsilon\le U_A\), where one can use \(U_A=2\sum_k (\pi Q_*[k]/2)e^{-\pi Q_*[k]/2}\) by dropping negative terms from the derivative of the coherent trial. Together the pointwise estimates give \(A_Q\le(1+Sd^2)\langle F_*v,v\rangle-D_0\epsilon d^2/2\) for unit lower reference trials \(v\). Pass to the limit and use \(\epsilon\ge A_*/U_A\) to obtain \[
+ A_Q\le A_*\left(1-d^2\left[D_0/(2U_A)-S\right]\right).
+\] The quantity in brackets can have either sign. This argument uses the exact reference endpoint as the consumer of the pointwise inequality.
+
+\subsubsection{Upper comparison all the way to the critical endpoint}\label{upper-comparison-all-the-way-to-the-critical-endpoint}
+
+Use the exact conjugated mean from Section \ref{sec:transport}, with the Taylor remainder checked through degree eight. The seventh-order coefficient has only harmonic three after dihedral averaging. The eighth-order coefficient has only harmonics zero and six. The angles zero and \(\pi/6\) therefore bound these two coefficients exactly as in the lower Taylor degrees. The higher-degree positive majorant and the source Fourier tail then give the uniform remainder \(e_+d^2\).
+
+For \(M_\sigma^+=4F_*-T_2-\sigma T_3\), map the finite Weyl polynomials to the exact hexagonal anti-Wick symbols. The nonconstant coefficient is multiplied by the sign \(g_k\) and by \(\exp(\pi\epsilon Q_*[k]/2)\). The reference contributes exactly \(4f\) in the corresponding sign-centered coordinates. The constant of the transport correction vanishes: the nonconstant Gaussian shape derivatives have zero constant coefficient, and every commutator term at index zero has determinant zero. A pointwise upper certificate for the symbol gives \(\sup M_\sigma^+\le m_+\). The two endpoint symbols at \(\sigma=\pm d_0\) suffice because the family is affine. In this computation the Taylor coefficients extend continuously to \(\epsilon=0\) through the sinc formula. Only positive \(\epsilon\) uses unitary conjugation or the actual frame endpoints.
+
+Write \(B_0=\max f\). The coherent trial at the hexagonal maximum bounds \(B_*\) below. Its value is \(f_{(1+2\epsilon)Q_*}(\theta_+)\). The scaling derivative of a symbol coefficient gives a factor \(-\pi Q_*[k]/2\). Hence \[
+ \left.\partial_s f_{sQ_*}\right|_{s=1}
+ =\frac{1}{8\pi}\operatorname{tr}(Q_*D_\theta^2 f).
+\] In the period-one coordinate \(z\), the Jacobian \(J\) of the map from \(\theta\) satisfies \(JQ_*J^\top=y_0 I\). At the maximum \(\nabla_z\log f=0\), so the Green equation gives \(y_0\Delta_z f=-4\pi B_0\). The scaling derivative at the maximum is therefore \(-B_0/2\). The Gaussian second scaling derivative is bounded by \(M_2=\sum_k (\pi Q_*[k]/2)^2 e^{-\pi Q_*[k]/2}\). Thus on \(0<\epsilon\le E\) a lower reference bound is \(b_0=\underline{B_0}(1-E)-2E^2 M_2\). The upper bound is \(B_*\le\overline{B_0}\). The conjugated mean on an upper reference Rayleigh sequence gives an outward lower bound \(4b_0-m_+-e_+\) after division by \(d^2\). Combine it with the signed lower gain, using the upper or lower denominator according to sign. The exact test at \(E=1/200,d_0=9/50\) gives total normalized gain at least \(1/1000\), after division by \(d^2\). The critical phase signs and combined margin are checked by \texttt{CRITICAL\_TRANSPORT\_LOCAL.py}.
+
+\subsubsection{Coherent witnesses outside the local disk}\label{coherent-witnesses-outside-the-local-disk}
+
+Returning to the reduced coordinates of Section \ref{sec:operator}, at any shape \(Q\), the coherent trial at the Zak zero gives \(A_Q\le f_{(1+2\epsilon)Q}(\theta_0)\). The upper trial uses the phase \((-1/6,x/3)\) in the acute reduced basis, and gives \(B_Q\ge f_{(1+2\epsilon)Q}(-1/6,x/3)\). For the lower trial, subtract the exact zero at \(\epsilon=0\) before dividing by \(\epsilon\). With \(t=\pi Q[k]/2\), this represents each normalized weight as \(-2t e^{-t}\int_0^1 e^{-2\epsilon t v}\,dv\). The integral is enclosed by its monotonicity and a small-argument alternating Taylor polynomial. All normalized witness bounds are therefore uniform through the critical endpoint. A full box sign uses the ratio inequalities directly, with interval phase derivatives in the two shape coordinates when needed.
+
+For a quantitative reference lower bound expand \(f\) about its zero on \(r^2=Q_*^{-1}[\theta-\theta_0]\le1/10\). With certified constants its lower radial polynomial is \(a_1 r^2+a_2 r^4-M_6 r^6\). Hexagonal symmetry gives the exact quadratic and quartic radial coefficients. The sixth Taylor error uses the maximum of the angular mean \(\cos^6\), equal to \(11/32\) on the six rotations. The polynomial is increasing in \(r^2\) on the disk, and the disks about periodic copies of the zero are disjoint. The radial Bargmann comparison in Section \ref{sec:operator} bounds its expectation below by the un-tilted exponential mean truncated at \(r^2=1/10\). Denote this squared-radius cutoff by \(R\). The first moment is \(\epsilon/\pi-R/(e^{\pi R/\epsilon}-1)\), while the second and third moments are at most \(2(\epsilon/\pi)^2\) and \(6(\epsilon/\pi)^3\). The negative higher-degree coefficients therefore give a lower bound on the normalized endpoint \(A_*/\epsilon\) uniform on the stated interval. The tail term divided by \(\epsilon\) increases with \(\epsilon\).
+
+Off the disks, the odd theta product supplies a uniform positive lower bound for \(f\). In period-one coordinates choose a period representative with \(|\Im z|\le y_0/2\). Then \(|\sin(\pi z)|^2\ge 4\operatorname{dist}(z,\mathbb Z)^2\ge4y_0R\). The exponential and the remaining product factors have explicit geometric lower bounds. This lower bound exceeds the disk lower expectation on the stated interval, so the disk bound applies to the whole coherent integral. \citep{dlmf}.
+
+The normalized cusp exclusion uses the derivative estimate in the preceding large-height comparison. Divide the principal term by \(\epsilon\) after subtracting its zero at one. On the cusp both the principal bound and the residual derivative bound decrease in height. The factor \((2\delta-1-1)/\epsilon=2\) removes the vanishing scale. Together with the shortest-vector upper-endpoint lower bound this provides an explicit lower bound on \(\epsilon B_Q/A_Q\) for all heights above the selected cutoff. The verified shape subdivisions and this cusp bound give the entire exterior of the local disk. The exterior boxes on the critical strip are checked by \texttt{CRITICAL\_COHERENT\_OUTER.py}.
+
+\subsubsection{Adjacent positive-density cells}\label{adjacent-positive-density-cells}
+
+On positive-density cells starting at \(\epsilon=1/200\), retain the common anti-Wick lower comparison above. Use the exact finite-section upper transport envelope on each cell and a common degree-eight norm remainder on the stated strip. The same analytic lower bound on \(A_*/\epsilon\) is available, and the ordinary finite-section calculation sharpens the upper bound on \(B_*\). The coherent witness and cusp tests are unchanged. The positive-density hybrid cells are checked by \texttt{CRITICAL\_HYBRID\_BRIDGE.py}. The bounds here concern the exact physical frame ratio at every positive density in a completed cell.
+
+\section{Interval certification and proof assembly}\label{sec:compute}
+
+\subsection{Spectral enclosures on closed real-density cells}\label{spectral-enclosures-on-closed-real-density-cells}
+
+At any real density \(\delta>1\), use the orbit decomposition into \(\ell^2(\mathbb Z)\) and its full phase family. The entry on row \(j\), column \(j-m\), is \[
+ \sum_n e^{-\pi\delta Q[(m,n)]/2} e^{2\pi i n(\phi+\delta(j-m/2))}.
+\] All \(\phi\) modulo one occur because the physical parameter runs over an interval of length \(\delta>1\). For example, on \(7/4\le\delta\le2\) and \(y_0\le y\le23/20\) in the reduced rectangle, truncation at \(|m|,|n|\le N=5\) has operator-norm error below \(\tau=10^{-9}\). To verify this, the trace of \(Q\) is at most \(y+(5/4)/y<5/2\) on the rectangle. Since \(\det Q=1\), its eigenvalues lie strictly between \(1/2\) and \(2\). Thus the coefficient envelope \(e^{-0.9(m^2+n^2)}\) applies. Its one-dimensional full sum is below \(3\) and its positive half tail from index \(6\) is at most \(e^{-32.4}/(1-e^{-11.7})\). Summing the two coordinate tails gives less than \(\tau\). A row and column absolute sum bound gives the claimed norm estimate.
+
+For example on the upper middle band the reference uses \([-L,L]\) with \(L=16\). The outer localization error is \(\eta_L=(\pi^2/(8L^2))\sum_{|m|,|n|\le N}m^2e^{-\pi\delta Q_*[(m,n)]/2}<1/(4L^2)\). Indeed the cosine cutoffs \(\chi_r(j)=\cos(\pi(j-rL)/(2L))\) for \(|j-rL|\le L\), zero elsewhere, have sum of squares one. As a vector indexed by \(r\), their derivative has norm at most \(\pi/(2L)\). The coefficient of the error in replacing \(F\) by \(\sum_r \chi_r F\chi_r\) has magnitude at most \(\tfrac12 a_{mn}\sum_r(\chi_r(j)-\chi_r(j-m))^2\), summed over \(n\). The derivative bound and absolute row and column sums give \(\eta_L\). Each supported vector translates to the reference window with a change in \(\phi\) already allowed by the full phase family. This proves that the minimum and maximum spectra of the finite sections over all phases bound the infinite operator outward after allowing \(\eta_L+\tau\).
+
+On that band the reference phase grid has \(G=24\) locations. Reversing the section indices by \((Rv)_j=v_{-j}\) gives \(RF_\phi R^{-1}=F_{-\phi}\). In the fiber formula this follows by replacing \((m,n)\) with \((-m,-n)\). The same identity holds for the signed reference families because their coefficients satisfy \(c_{-m,-n}=c_{mn}\). Checking half the phase grid therefore suffices for those computations. The norm of the second \(\phi\)-derivative is less than \(8\). In fact \(\sum n^2w^{L(m,n)}=\tfrac23\sum_j j n_j w^j<1/5\), using the sixfold average of the squared coordinate on each orbit and the exact count estimates. At either finite-section spectral extremum over all phases, a fixed unit extremizing vector realizes a scalar stationary phase value. Its nearest grid point has value within \(8/(8G^2)=1/G^2\), by Taylor's theorem. This argument bounds both exact extremal values without differentiating eigenvalues.
+
+That band uses density cells of width \(1/240\). For an entry of a section, \(|j-m/2|\le L\), since \(j\) and \(j-m\) belong to the section. The second \(\delta\)-derivative norm at the reference is bounded by \(8L^2+10\), from \[
+ \sum_k e^{-\pi\delta Q_*[k]/2}
+ \left( (2\pi nL)^2+(\pi Q_*[k]/2)^2\right).
+\] Here the hexagonal moments bound \(\sum n^2 a_k<1/5\) and \(\sum(\pi Q_*[k]/2)^2 a_k<10\). For any candidate box in the whole shape rectangle the inner window uses \(L=8\), and the analogous bound is \(36L^2+30\). For the latter bound use eigenvalues \(1/2,2\) as lower and upper metric bounds, \(\pi\delta/4>27/20\), \(\sum n^2 e^{-(27/20)|k|^2}<9/10\), and \(\sum |k|^4e^{-(27/20)|k|^2}<3\), checked by sums of one-dimensional moments with geometric tails. These inequalities are bounds on interpolation errors, not sampled derivative estimates.
+
+For a matrix family \(M(\delta)\) of this type the difference from its affine interpolation between endpoints is at most \(M_2(\delta_{\rm hi}-\delta_{\rm lo})^2/8\) in norm when \(M_2\) bounds its second derivative. This follows by applying the scalar interpolation inequality to each unit-vector quadratic form. For the reference one can thus use the worse endpoint bounds, plus that interpolation allowance, uniformly over the cell. For an inner candidate witness, use a single vector and phase on the box and evaluate its quadratic form at both density endpoints with interval Gaussian coefficients valid over the entire box. The same interpolation inequality now gives the correct variational directions for the exact \(A\) and \(B\) throughout the cell. The chosen approximate vector need not be an exact eigenvector. It enters the interval calculations as a fixed vector with exact dyadic component values and is normalized by its certified squared norm.
+
+\subsection{Outward arithmetic and the shape cover}\label{outward-arithmetic-and-the-shape-cover}
+
+The reference banded interval LDL step verifies strict positivity of \(M-\ell I\) and \(uI-M\) at every grid phase, using rational choices \(\ell,u\) bracketed by exact interval certifiers. It succeeds only if all pivots have strictly positive lower interval endpoint. The unpivoted Schur updates are valid because their pivot intervals exclude zero. Bandedness is preserved by these updates. Floating eigenvalues only propose the shifts.
+
+The interval code stores integer endpoints on the grid \(10^{-24}\mathbb Z\), and uses floor and ceiling after multiplication or reciprocal. The value of \(\pi\) follows from Machin's identity with the alternating arctangent series. The \(\sqrt3\) bounds are verified by squaring rational endpoints. Exponential range reduction to an argument of size at most one uses halving and interval squaring, with the remainder \(3/31!<10^{-24}\) before squaring. Sine and cosine use the reduced real argument in \([-\pi,\pi]\) and Taylor degree at least \(48\), with remainder bounded by \(1/10^{24}\). The input \(\pi\) uncertainty is carried throughout. Floating arithmetic affects neither the positivity checks nor the signed Rayleigh margin.
+
+Let \(a_{\rm ref}^{\rm lo}\le A_*\) and \(b_{\rm ref}^{\rm hi}\ge B_*\) be the outer reference bounds. Write \(a_{\rm test}^{\rm hi}\) and \(b_{\rm test}^{\rm lo}\) for an upper and a lower enclosure, respectively, of the lower and upper Rayleigh trials. A terminal box is outside the reduced domain, above the validated cusp height, inside the analytical local radius, or passes \(a_{\rm ref}^{\rm lo}b_{\rm test}^{\rm lo}-b_{\rm ref}^{\rm hi}a_{\rm test}^{\rm hi}>0\). The subdivision replaces a closed box by its two closed halves. The final tree counts need to satisfy the leaf/internal-node identity and all cells must return without an unresolved box. Only a complete successful record with contiguous density endpoints extends the stated density coverage. The outward elementary functions and the interval LDL verifier are in \texttt{MID\_FIBER\_INTERVAL.py} and \texttt{REAL\_MIDDLE\_CERTIFICATE.py}, respectively.
+
+The \texttt{BRIDGE\_BANDED\_INTERVAL.py} first forms dyadic trigonometric tables. From an exact rational turn it extracts the nearest quadrant and an angle of absolute value at most \(\pi/4\). With \(S=2^{30}\), the stored angle differs by less than \(2/S\), including the enclosed value of \(\pi/2\). The even cosine polynomial through degree 16 and the sine polynomial through degree 17 are evaluated in the squared angle. Both polynomials in the squared variable have derivative magnitude bounded by one on \([0,2/3]\), by summing the absolute differentiated Taylor coefficients. Each Horner step has at most \(2/S\) error from coefficient and product rounding. The propagation ratio is strictly less than \(2/3\), giving cumulative error at most \(6/S\). Squaring the angle, the final sine multiplication, the argument error, and the Taylor remainder together keep each coordinate error below \(16/S\). Thus the complex phase error is below \(24/S\). In the witness contractions, conversion to the existing \(2^{20}\) phase scale has coordinate error less than \(2/2^{20}\), which enters the outward error of the integer-normalized witness contractions.
+
+The signed Weyl coefficients from the interval exponential are rounded with scale \(2^{26}\). Each of the finitely many compressed Weyl shifts has norm at most one, so the sum of the quantization and complex phase errors, doubled for conjugate pairs, bounds the norm error of the dyadic matrix \(K\). Its banded entries are exact signed integers on scale \(2^{56}\). Each band entry in the ordinary reference is bounded by 11 summands of magnitude at most \(2^{26}(2^{30}+16)\), plus a diagonal constant of \(2^{56}\). The angle reduction, polynomial evaluation and the band products all fit in signed 64-bit arithmetic under their explicit bounds.
+
+For each proposed shift \(t\) and sign \(\sigma=\pm1\), propose a banded Cholesky factor for \(\sigma(K-tI)-\rho I\) with \(\rho=2^{-17}\). Round its entries with scale \(2^{28}\) to a lower triangular banded matrix \(L_q\). Reconstruct \(L_q L_q^*\) by integer band products on the same scale as \(K\). The checked residual norm is bounded by the bandwidth count times the largest entrywise sum of absolute real and imaginary parts. A per-run bound on products and their partial sums excludes integer overflow. If that residual plus the phase and coefficient quantization error is below \(\rho\), then \(\sigma(F_{\rm sec}-tI)>0\) for the exact truncated reference section. This follows from \(L_q L_q^*\ge0\) and the strictly positive shift margin. Eigenvalue and factor routines only propose dyadic witnesses. Exact residuals, after accounting for initial matrix approximation, decide every reference sign.
+
+The verifier also checks the exact integer minimum and maximum after the diagonal shift, before forming the shifted NumPy band. This excludes signed overflow in that subtraction.
+
+The verifier in \texttt{HESSIAN\_BRIDGE\_CERTIFICATE.py} uses fixed-point exponential enclosures for box weights. An exact nonnegative exponent is split into its integer part, a multiple of \(1/1024\), and a remainder \(r\in[0,1/1024]\). The first two factors have certified interval exponentials. The last one uses \(1-r+r^2/2-r^3/6\le e^{-r}\le1-r+r^2/2\). The enclosure for exponents at least 64 uses monotonicity. All use of exponent intervals respects the decreasing dependence on the exponent. These bounds are combined over the complete shape tree and every real density in each cell.
+
+For the small-deformation proof, the lower and upper reference enclosure and the modified-operator bounds use the same norm and phase errors. On the exterior, a single lower and upper trial is held fixed on each shape rectangle and on the density cell. Normalize the rounded trial components by their exact squared norm. If the resulting values are \(r_a,r_b\) and \(a^-,b^+\) are a positive lower bound for \(A_*\) and an upper bound for \(B_*\), the sign test is \(a^-r_b-b^+r_a>0\). The tail and interpolation allowances enter this test before its sign is taken.
+
+The exterior transport calculation can also bound its combined margin at the midpoint of a shape rectangle and subtract the half-widths times the interval bounds on its two partial derivatives. For a Gaussian coefficient of the reduced metric, use \[
+ \partial_x Q[(m,n)]=2n(m+xn)/y,\qquad
+ \partial_y Q[(m,n)]=n^2-(m+xn)^2/y^2.
+\] This gives a lower bound for the same exact joint margin. It is useful when the signs of the two contributions lead to strong cancellation on direct interval evaluation. A depth or subdivision limit causes a run to fail if a terminal inequality has not been established.
+
+On the lower middle, one-sided and variance bands the reference moment \(\sum n^2a_k\) is bounded by \(3/10,2/5,9/20\), respectively, and the second density derivative of a competitor section is bounded by \(48L^2+50,60L^2+75,68L^2+75\). The common second weight moment is below \(10\). The programs bound these moments by a finite sum and geometric tails, using the eigenvalue lower bound \(1/2\) on the retained reduced rectangles. For the cubic bands the same construction uses the polynomial derivatives of \(e^{-s}(1+s/2-s^2/4 \pm \sigma s^3\cos(6\theta_k)/24)\), with the absolute radius cap from the cell inputs. The transport method has a separate upper bound using the whole cell's coefficient intervals and the first-order phase drift \(\pi L(\delta_{\mathrm{hi}}-\delta_{\mathrm{lo}})\sum|n c_{mn}|\).
+
+For compactness the published code lists every interval and its parameters in rational form. On a closed interval it evaluates the reference ends, adds the phase, localization, truncation and density allowances, and obtains an inner witness for any needed reference direction. The local comparison then supplies a shape radius, and the outside computation starts with the entire retained reduced rectangle. A split preserves both cut faces. The calculation accumulates only branches where every leaf has a checked terminal criterion. Thus the use of subdivision and finite sections proves a comparison over the continuous density and shape ranges of a completed run.
+
+\subsection{\texorpdfstring{Density intervals and proof of Theorem \ref{thm:main}}{Density intervals and proof of Theorem }}\label{sec:coverage}
+
+On each closed cell the code checks the cusp inequality, a strict local comparison on a punctured disk, and a closed partition of the remaining reduced rectangle. Each terminal box lies outside the reduced domain, inside the certified local disk, beyond a certified cusp height, or passes a strict exterior test. The range of each continuous estimate is a closed cell. The list of exact rational cell endpoints and the corresponding section sizes and phase grids is part of the certificate input file.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Density range
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Local and exterior comparisons
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((1,201/200]\) & The uniform coherent-state and phase-polynomial comparison in Section \ref{sec:critical} \\
+\([201/200,51/50]\) & The critical lower comparison with finite-section bounds on the upper direction \\
+\([51/50,27/25]\) & Unitary transport near the hexagonal metric and interval witnesses on the exterior \\
+\([27/25,533/450]\) & The cubic correction on a local disk and interval witnesses on the exterior \\
+\([533/450,127/100]\) & Hessian comparison and interval witnesses \\
+\([127/100,3/2]\) & Rotational variance and one-sided shell bounds, with interval witnesses off the local disks \\
+\([3/2,7/4]\) & Three-site signed edge estimates and Gaussian shell gains, with interval witnesses \\
+\([7/4,2]\) & First-shell local comparison and the upper-middle finite-section check \\
+\([29\sqrt3/(8\pi),\infty)\) & The analytic first-shell comparison of Section \ref{sec:large} \\
+\end{longtable}
+
+The intervals \([201/200,127/100]\) and \([127/100,2]\) use 1,451 and 759 closed cells, respectively. The explicit critical strip and the cell interval share \(201/200\). The inequality \(2\pi/\sqrt3>29/8\) makes \(2\) an overlap point with the analytic high-density regime. The table therefore covers every real \(\delta>1\). For any fixed density and any \(d>0\), the corresponding comparison gives a strictly positive difference \(A_*B_Q-B_*A_Q\). If \(d=0\), the two normalized operators are equivalent by orthogonal covariance. Multiplication by the common frame-operator scale \(\delta\) leaves both condition numbers unchanged. The determinant of the displayed lattice in Theorem \ref{thm:main} is \(1/\delta\), so the comparison is at the specified covolume.
+
+\subsection{Reproducibility}\label{reproducibility}
+
+The accompanying Python certificate code contains the closed rational density cells, the reference and trial window sizes, and the phase grids. It recomputes the outward enclosures and the terminal inequalities from these inputs. It also computes the exact exponential comparisons at the high-density threshold. Trial vectors and spectral shifts can be proposed in floating point, and every accepted proposal is checked by the interval or integer steps given above. The reproduction driver checks the total number of cells, the exact joins, and both critical-strip components. The exact run inputs are in \texttt{code/inputs.json}. From the package root, \texttt{python -B code/reproduce.py} runs the short replay and \texttt{python -B code/reproduce.py --all} recomputes the full cover. The README specifies the dependency versions. The run summary is supplied in \texttt{FULL\_REPLAY.json}.
+
+\subsection{AI assistance}\label{ai-assistance}
+
+OpenAI Codex contributed substantially to developing the argument, implementing and replaying the certificates, editing the manuscript, and providing manuscript feedback. The mathematical proof and the executable certificates are supplied for review.
