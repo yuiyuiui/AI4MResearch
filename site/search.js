@@ -5,14 +5,41 @@
   const area = byId("area");
   const model = byId("model");
   const proof = byId("proof");
+  const fullHint = query.placeholder;
+  const compact = window.matchMedia("(max-width: 410px)");
+  function updateHint() {
+    query.placeholder = compact.matches ? "Keyword or problem number" : fullHint;
+  }
+  compact.addEventListener("change", updateHint);
+  updateHint();
+
   const norm = s => s.toLowerCase().normalize("NFKD")
-    .replace(/\p{M}/gu, "").replace(/\baim\s*#?\s*(\d+)/g, "aim $1")
+    .replace(/\p{M}/gu, "")
     .replace(/(\d)\.(\d)/g, "$1point$2").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const numberKey = s => /^\d+$/.test(s) ? s.replace(/^0+(?=\d)/, "") : s;
+  const platforms = new Set();
   const rows = [...document.querySelectorAll(".list li")].map(el => {
-    const ref = el.querySelector(".category").textContent.match(/^AIM (\d+)/);
-    const index = norm([el.textContent, el.dataset.search, ref ? "AIM " + Number(ref[1]) : ""].join(" "));
-    return { el, ref, index, merged: index.replaceAll(" ", "") };
+    const refs = JSON.parse(el.dataset.refs || "[]").map(([name, id]) => {
+      const platform = norm(name);
+      platforms.add(platform);
+      return [platform, numberKey(norm(id))];
+    });
+    const index = norm([el.textContent, el.dataset.search, ...refs.map(ref => ref.join(" "))].join(" "));
+    return { el, refs, index, merged: index.replaceAll(" ", "") };
   });
+
+  // Keep each catalogue paired with its own number, including on multipart pages.
+  function referenceFilter(q) {
+    if (!q) return null;
+    if (platforms.has(q)) return ([name]) => name === q;
+    const match = q.match(/^(.*\D)?(\d+)$/);
+    if (!match) return null;
+    const platform = (match[1] || "").trim();
+    if (platform && !platforms.has(platform)) return null;
+    const number = numberKey(match[2]);
+    return ([name, id]) => (!platform || platform === name) && id === number;
+  }
+
   const fields = {q: query, area, model, proof};
   function restore() {
     const params = new URLSearchParams(location.search);
@@ -21,13 +48,12 @@
   }
   function update(save = true) {
     const q = norm(query.value);
-    const number = q.match(/^(?:aim )?(\d{1,3})$/);
+    const matchesRef = referenceFilter(q);
     const tokens = q.split(" ").filter(Boolean);
     let found = 0;
-    for (const {el, ref, index, merged} of rows) {
+    for (const {el, refs, index, merged} of rows) {
       const d = el.dataset;
-      const numberMatch = ref && number && Number(ref[1]) === Number(number[1]);
-      const hit = number ? numberMatch :
+      const hit = matchesRef ? refs.some(matchesRef) :
         tokens.every(t => index.includes(t) || (t.length >= 5 && merged.includes(t)));
       el.hidden = !hit || (area.value && d.area !== area.value) ||
         (model.value && !d.model.split(" / ").includes(model.value)) ||

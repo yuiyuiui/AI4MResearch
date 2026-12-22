@@ -90,6 +90,18 @@ def status(p):
     return ('Preprint', '')
 
 
+def problem_refs(p):
+    if p.get('aim'):
+        yield 'AIM', p['aim']['id']
+    for item in p.get('listings', []):
+        yield item['name'], str(item.get('id', ''))
+
+
+def listing_label(item):
+    number = f' {item["id"]}' if 'id' in item else ''
+    return item['name'] + number + ' · ' + item['status']
+
+
 def check(w, directory):
     require(SLUG.fullmatch(directory.name), 'Use a permanent lowercase slug')
     require(w['area'].strip() and w['papers'], 'Missing subject or manuscript')
@@ -127,6 +139,12 @@ def check(w, directory):
                 if aim.get(key):
                     verify_url(aim[key])
         for item in p.get('listings', []):
+            for key in ('name', 'status'):
+                require(isinstance(item.get(key), str) and item[key].strip(), 'Missing listing ' + key)
+            if 'id' in item:
+                number = item['id']
+                require((isinstance(number, str) and number.strip()) or (type(number) is int and number >= 0),
+                        'Use a nonempty problem identifier or omit id')
             verify_url(item['url'])
         if 'reference' in p:
             verify_url(p['reference'])
@@ -187,7 +205,8 @@ def page(path, heading, description, body, paper=None):
         schema = json.dumps(data, ensure_ascii=False).replace('<', r'\u003c')
         script = f'<script type="application/ld+json">{schema}</script>'
     elif not path:
-        script = '<script defer src="site/search.js"></script>'
+        version = checksum(ROOT / 'site/search.js')[:12]
+        script = f'<script defer src="site/search.js?v={version}"></script>'
     meta = '\n'.join(f'<meta name="{k}" content="{esc(v)}">' for k, v in tags.items())
     nav = ''
     return f'''<!doctype html>
@@ -255,7 +274,7 @@ def aim_info(p):
             links += [link(a['listing'], 'AIM record · ' + a['status'])]
         if a.get('archive'):
             links += [link(a['archive'], 'Submission files')]
-    links += [link(x['url'], x['name'] + ' · ' + x['status']) for x in p.get('listings', [])]
+    links += [link(x['url'], listing_label(x)) for x in p.get('listings', [])]
     return '<div class="links">' + ''.join(links) + '</div>' if links else ''
 
 
@@ -319,7 +338,7 @@ def paper_readme(w, p, path):
             row += f' · [Submission files]({a["archive"]})'
         body.append(row)
     for item in p.get('listings', []):
-        body.append(f'[{item["name"]} · {item["status"]}]({item["url"]})')
+        body.append(f'[{md(listing_label(item))}]({item["url"]})')
     lines = []
     for h in p['history']:
         entry = '- ' + h['date'] + ' · ' + h['change']
@@ -369,7 +388,7 @@ def catalog(works):
                     proofs.append(f'[✓]({here}lean/)')
                 badge, target = status(p)
                 records.append(f'[{badge}]({target})' if target else badge)
-                records.extend(f'[{x["name"]} · {x["status"]}]({x["url"]})' for x in p.get('listings', []))
+                records.extend(f'[{md(listing_label(x))}]({x["url"]})' for x in p.get('listings', []))
                 if p.get('qualification'):
                     records.append(md(p['qualification']))
             row = [f'[{md(title(w))}]({path})', '<br>'.join(dates), '<br>'.join(research),
@@ -407,8 +426,9 @@ def home(works, counts, areas, models):
         day = min(first(p) for p in papers)
         model = ' / '.join(unique(p['model'] for p in papers))
         lean = any(p.get('lean') for p in papers)
-        ids = unique('AIM ' + p['aim']['id'] for p in papers if p.get('aim'))
-        caption = ' · '.join(ids + [w['area']])
+        refs = unique(ref for p in papers for ref in problem_refs(p))
+        encoded = esc(json.dumps(refs, ensure_ascii=False, separators=(',', ':')))
+        caption = ' · '.join([' '.join(ref).rstrip() for ref in refs] + [w['area']])
         tags = unique(p.get('aim', {}).get('status', 'Preprint') for p in papers)
         labels = ' / '.join(tags)
         if any(p.get('qualification') for p in papers):
@@ -420,7 +440,7 @@ def home(works, counts, areas, models):
                                   p.get('note', ''), 'PR ' + str(p.get('aim', {}).get('pr', ''))]) for p in papers)
         badge = '<span class="lean">✓ Lean 4</span>' if lean else ''
         plural = f'<span class="group">{len(papers)} papers</span>' if len(papers) > 1 else ''
-        rows.append(f'''<li data-area="{esc(w["area"])}" data-model="{esc(model)}" data-search="{esc(hint)}" data-lean="{int(lean)}" data-status="{esc(labels)}">
+        rows.append(f'''<li data-area="{esc(w["area"])}" data-model="{esc(model)}" data-refs="{encoded}" data-search="{esc(hint)}" data-lean="{int(lean)}" data-status="{esc(labels)}">
 <a href="{path}"><div><h2>{esc(title(w))}{plural}</h2>
 <div class="category">{esc(caption)}{badge}</div></div>
 <div class="meta"><time>{day}</time><span>{esc(model)}</span></div>
@@ -431,14 +451,14 @@ def home(works, counts, areas, models):
 <div class="count">{counts}</div></div>
 <img class="surface" alt="" src="site/surface.svg" width="420" height="235"></section>
 <form id="filters" hidden role="search">
-<label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Search by topic, question or AIM number" aria-label="Search papers" autocomplete="off"></label>
+<label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Search by topic, keyword or problem number" aria-label="Search by topic, keyword or problem number" autocomplete="off"></label>
 {select('area','All subjects',areas)}{select('model','All models',models)}{select('proof','All papers',['Lean 4 only'])}
 </form>
 <div class="list-head"><h2 id="total" aria-live="polite">{len(works)} problems</h2>
 <button type="reset" form="filters" hidden id="clear">Clear filters</button><span>First public</span><span>Record</span></div>
 <ol class="list">{"".join(rows)}</ol>
 <p id="empty" hidden>No papers match these filters. Try a shorter phrase or the original problem number.</p>
-<p class="fine">Dates refer to the earliest public versions documented here, in UTC+8. AIM status describes the linked catalogue record or submission. Open submissions await review.</p>
+<p class="fine">Dates refer to the earliest public versions documented here, in UTC+8. Search a problem number across all catalogues or add the catalogue name to narrow the results. Open submissions await review.</p>
 </main>'''
     return page('', 'Mathematics research by ' + AUTHOR, INTRO, body)
 
