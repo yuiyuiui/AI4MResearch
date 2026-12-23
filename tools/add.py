@@ -11,7 +11,7 @@ import build
 
 def add(meta, pdf, tex=None):
     data = json.loads(Path(meta).read_text(encoding='utf-8'))
-    allowed = {'slug','title','area','question','keywords','abstract','model','note','qualification','reference','listings'}
+    allowed = {'slug','title','area','question','keywords','abstract','model','note','qualification','reference','listings','journal'}
     build.require(set(data) <= allowed, 'Use only the public metadata fields from the guide')
     slug, area = data.pop('slug'), data.pop('area')
     build.require(build.SLUG.fullmatch(slug), 'Use a lowercase permanent slug')

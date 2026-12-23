@@ -22,6 +22,7 @@ INTRO = ('I developed Azusa, a research agent for applied and computational math
          'This collection brings together my AI-assisted research.')
 TZ = timezone(timedelta(hours=8))
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
+JOURNAL_STATES = ('Submitted', 'Under Review', 'Accepted', 'Published')
 esc = html.escape
 
 
@@ -84,30 +85,45 @@ def verify_url(s):
             and not re.search(r'[\s<>"\x00-\x1f]', s), f'Invalid public URL {s}')
 
 
-def status(p):
-    a = p.get('aim')
-    if a:
-        return 'AIM ' + a['id'] + ' · ' + a['status'], a.get('listing', AIM + str(a['pr']))
-    return ('Preprint', '')
+def problem_states(platform):
+    return (platform + '-Submitted', platform + '-Solved', platform + '-Partial')
 
 
-def problem_refs(p):
+def ranked_records(p):
+    """Yield the paper's stored statuses and evidence in display order."""
+    journal = p.get('journal')
+    if journal:
+        yield journal['status'], journal.get('url', ''), journal.get('name', '')
+    listings = p.get('listings', [])
+    for item in listings:
+        if item['status'] == 'Preprint':
+            yield item['status'], item['url'], reference(item)
+    aim = p.get('aim')
+    if aim:
+        yield aim['status'], aim.get('listing', AIM + str(aim['pr'])), ''
+    for item in listings:
+        if item['status'] != 'Preprint':
+            yield item['status'], item['url'], ''
+    if not (journal or aim or listings):
+        yield 'Posted', '', ''
+
+
+def reference(item):
+    return item['name'] + (f' {item["id"]}' if 'id' in item else '')
+
+
+def problem_refs(p, include_preprints=True):
     if p.get('aim'):
         yield 'AIM', p['aim']['id']
     for item in p.get('listings', []):
-        yield item['name'], str(item.get('id', ''))
+        if include_preprints or item['status'] != 'Preprint':
+            yield item['name'], str(item.get('id', ''))
 
 
 def listing_label(item):
-    number = f' {item["id"]}' if 'id' in item else ''
-    return item['name'] + number + ' · ' + item['status']
-
-
-def summary_status(p):
-    state = p.get('aim', {}).get('status', 'Preprint')
-    if state == 'Submitted' and any(x['status'] == 'Preprint' for x in p.get('listings', [])):
-        return 'Preprint'
-    return state
+    if item['status'] == 'Preprint':
+        return reference(item) + ' · Preprint'
+    return item['status'] + (f' · #{item["id"]}' if 'id' in item else '')
 
 
 def public_events(p):
@@ -121,12 +137,60 @@ def public_events(p):
     return sorted(events, key=lambda event: (event['date'], event.get('utc', '')))
 
 
+def check_platforms(papers):
+    platforms = set()
+    for p in papers:
+        require('status' not in p, 'Set the status on the platform record only')
+        if 'journal' in p:
+            journal = p['journal']
+            require(isinstance(journal, dict) and journal.get('status') in JOURNAL_STATES, 'Check journal status')
+            if 'name' in journal:
+                require(journal['name'].strip().casefold() not in ('', 'aim', 'hexagon', 'arxiv'), 'Check journal name')
+            if 'url' in journal:
+                verify_url(journal['url'])
+        if 'aim' in p:
+            aim = p['aim']
+            platforms.add('AIM')
+            require(aim['status'] in problem_states('AIM') and aim['pr'] > 0 and aim['id'].isdigit()
+                    and aim.get('opened'), 'Check AIM record')
+            if aim['status'] != 'AIM-Submitted':
+                require(aim.get('listing') and aim.get('merged'), 'Add the AIM listing and merge date')
+            verify_url(aim['statement'])
+            for key in ('archive', 'listing'):
+                if aim.get(key):
+                    verify_url(aim[key])
+        has_problem = 'aim' in p
+        for item in p.get('listings', []):
+            for key in ('name', 'status'):
+                require(isinstance(item.get(key), str) and item[key].strip(), 'Missing listing ' + key)
+            name = item['name']
+            require(name == name.strip() and name.casefold() != 'aim', 'Use the aim field for AIM and trim platform names')
+            if item['status'] != 'Preprint':
+                require(name.casefold() not in ('hexagon', 'arxiv') and item['status'] in problem_states(name),
+                        'Use Preprint or the exact platform name with -Submitted, -Solved or -Partial')
+                require(not has_problem, 'Keep only the first problem platform for each paper')
+                platforms.add(name)
+                has_problem = True
+            if 'posted' in item:
+                require(item['posted'].endswith('Z'), 'Use a UTC posting timestamp ending in Z')
+                stamp = datetime.fromisoformat(item['posted'][:-1] + '+00:00')
+                require(stamp <= datetime.now(timezone.utc), 'Check the public posting time')
+            if 'id' in item:
+                number = item['id']
+                require((isinstance(number, str) and number.strip()) or (type(number) is int and number >= 0),
+                        'Use a nonempty problem identifier or omit id')
+            verify_url(item['url'])
+    require(len(platforms) <= 1, 'Use only the first problem platform across all parts')
+
+
 def check(w, directory):
     require(SLUG.fullmatch(directory.name), 'Use a permanent lowercase slug')
+    require('status' not in w, 'Set the status on each paper’s platform record')
     require(w['area'].strip() and w['papers'], 'Missing subject or manuscript')
     multi = len(w['papers']) > 1
     require(not multi or w.get('title'), 'A collection needs a title')
     folders = set()
+    check_platforms(w['papers'])
     for p in w['papers']:
         part = p.get('part', '')
         require((multi and SLUG.fullmatch(part)) or (not multi and not part), 'Invalid part')
@@ -148,27 +212,6 @@ def check(w, directory):
             for key in ('url', 'activity'):
                 if h.get(key):
                     verify_url(h[key])
-        aim = p.get('aim')
-        if aim:
-            require(aim['status'] in ('Solved', 'Submitted', 'Partial') and aim['pr'] > 0 and aim['id'].isdigit(), 'Check AIM record')
-            if aim['status'] != 'Submitted':
-                require(aim.get('listing') and aim.get('merged'), 'Add the AIM listing and merge date')
-            verify_url(aim['statement'])
-            for key in ('archive', 'listing'):
-                if aim.get(key):
-                    verify_url(aim[key])
-        for item in p.get('listings', []):
-            for key in ('name', 'status'):
-                require(isinstance(item.get(key), str) and item[key].strip(), 'Missing listing ' + key)
-            if 'posted' in item:
-                require(item['posted'].endswith('Z'), 'Use a UTC posting timestamp ending in Z')
-                stamp = datetime.fromisoformat(item['posted'][:-1] + '+00:00')
-                require(stamp <= datetime.now(timezone.utc), 'Check the public posting time')
-            if 'id' in item:
-                number = item['id']
-                require((isinstance(number, str) and number.strip()) or (type(number) is int and number >= 0),
-                        'Use a nonempty problem identifier or omit id')
-            verify_url(item['url'])
         if 'reference' in p:
             verify_url(p['reference'])
         pdf = path / 'paper.pdf'
@@ -290,14 +333,17 @@ def history(p):
     return ''.join(out)
 
 
-def aim_info(p):
+def record_links(p, primary):
     links = []
     a = p.get('aim')
     if a:
+        pr = 'PR #' + str(a['pr']) + ' · opened ' + a['opened'][:10] + ' UTC'
+        if not a.get('listing') and a['status'] != primary:
+            pr = a['status'] + ' · ' + pr
         links += [link(a['statement'], 'AIM ' + a['id'] + ' · original question'),
-                  link(AIM + str(a['pr']), 'PR #' + str(a['pr']) + ' · opened ' + a['opened'][:10] + ' UTC')]
-        if a.get('listing'):
-            links += [link(a['listing'], 'AIM record · ' + a['status'])]
+                  link(AIM + str(a['pr']), pr)]
+        if a.get('listing') and a['status'] != primary:
+            links += [link(a['listing'], a['status'])]
         if a.get('archive'):
             links += [link(a['archive'], 'Submission files')]
     links += [link(x['url'], listing_label(x)) for x in p.get('listings', []) if 'posted' not in x]
@@ -307,8 +353,10 @@ def aim_info(p):
 def manuscript(w, p, path):
     github = REPO + '/tree/main/' + path
     pdfhash = checksum(ROOT / path / 'paper.pdf')
-    badge, target = status(p)
-    label = link(target, badge) if target else badge
+    badge, target, source = next(ranked_records(p))
+    label = link(target, badge) if target else esc(badge)
+    if source:
+        label += ' · ' + esc(source)
     qual = esc(p.get('qualification', ''))
     actions = [link('paper.pdf', 'Read PDF ↗', 'primary')]
     if p.get('source'):
@@ -317,9 +365,9 @@ def manuscript(w, p, path):
         actions.append(link(github + 'lean/', '✓ Lean 4'))
     actions.append(link('citation.bib', 'BibTeX'))
     notice = ''
-    if p.get('note'):
+    if qual or p.get('note'):
         ref = link(p['reference'], 'Cited release ↗') if p.get('reference') else ''
-        notice = f'<aside><h2>{qual or "Scope"}</h2>{esc(p["note"])} {ref}</aside>'
+        notice = f'<aside><h2>{qual or "Scope"}</h2>{esc(p.get("note", ""))} {ref}</aside>'
     back = link('../', '← ' + title(w)) if sub(p) else link('../../', '← All papers')
     keywords = ' · '.join(esc(k) for k in p['keywords'])
     body = f'''<main class="reading">
@@ -332,7 +380,7 @@ def manuscript(w, p, path):
 <section><h2>Question</h2><p class="question">{esc(p["question"])}</p>
 <h2>Abstract</h2><div class="abstract">{abstract(p["abstract"])}</div>
 <p class="terms">{keywords}</p></section>
-<section id="public-record"><h2>Public record</h2><p>{label} · {link(github, "Repository files ↗")}</p>{aim_info(p)}
+<section id="public-record"><h2>Public record</h2><p>{label} · {link(github, "Repository files ↗")}</p>{record_links(p, badge)}
 <ol class="history">{history(p)}</ol>
 <p class="fine">Dates use UTC+8. The first date is the earliest documented public version here. Follow the version links to check the source and date of each release.</p></section>
 <section><h2>Citation</h2><p>{AUTHOR}. <i>{esc(p["title"])}</i>. AI4MResearch, {first(p)[:4]}. {link("citation.bib", "Download BibTeX")}</p>
@@ -342,24 +390,30 @@ def manuscript(w, p, path):
 
 
 def paper_readme(w, p, path):
-    badge, target = status(p)
+    badge, target, source = next(ranked_records(p))
+    label = f'[{md(badge)}]({target})' if target else md(badge)
+    if source:
+        label += ' · ' + md(source)
     items = ['[Paper](paper.pdf)', '[BibTeX](citation.bib)']
     if p.get('source'):
         items.insert(1, '[Source](source/)')
     if p.get('lean'):
         items.append('[✓ Lean 4](lean/)')
-    body = [f'# {p["title"]}', f'{AUTHOR} · {p["model"]} · {badge}',
+    body = [f'# {p["title"]}', f'{AUTHOR} · {p["model"]} · {label}',
             f'[Full abstract and public record]({SITE + path}) · ' + ' · '.join(items),
             p['question']]
-    if p.get('note'):
-        body.append('**' + p.get('qualification', 'Scope') + '**\n\n' + p['note'] +
+    if p.get('qualification') or p.get('note'):
+        body.append('**' + p.get('qualification', 'Scope') + '**\n\n' + p.get('note', '') +
                     (f' [Cited release]({p["reference"]})' if 'reference' in p else ''))
     body.append('## Public record')
     a = p.get('aim')
     if a:
-        row = f'[AIM {a["id"]}]({a["statement"]}) · [PR #{a["pr"]}]({AIM}{a["pr"]})'
+        pr = f'PR #{a["pr"]}'
+        if not a.get('listing'):
+            pr = a['status'] + ' · ' + pr
+        row = f'[AIM {a["id"]}]({a["statement"]}) · [{pr}]({AIM}{a["pr"]})'
         if a.get('listing'):
-            row += f' · [AIM record · {a["status"]}]({a["listing"]})'
+            row += f' · [{a["status"]}]({a["listing"]})'
         if a.get('archive'):
             row += f' · [Submission files]({a["archive"]})'
         body.append(row)
@@ -392,6 +446,16 @@ def unique(items):
     return list(dict.fromkeys(items))
 
 
+def markdown_record(p):
+    labels = []
+    for state, target, source in ranked_records(p):
+        label = md(state + (' · ' + source if source else ''))
+        labels.append(f'[{label}]({target})' if target else label)
+    if p.get('qualification'):
+        labels.append(md(p['qualification']))
+    return ' · '.join(labels)
+
+
 def catalog(works):
     papers = [p for w in works for p in w['papers']]
     areas = sorted({w['area'] for w in works})
@@ -401,7 +465,8 @@ def catalog(works):
     readme = ['# AI4MResearch', INTRO, f'**{AUTHOR}** · [Search the collection]({SITE}) · [Add a paper](CONTRIBUTING.md)',
               counts, 'Titles open the files in this repository. First public dates link to version records and use UTC+8. '
               'The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. '
-              'Each status refers to its linked platform. A preprint is a public manuscript and does not imply peer review.']
+              'The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. '
+              'A preprint does not imply peer review.']
     for area in areas:
         rows = ['| Problem or paper | First public | Research model | Lean 4 | Record |',
                 '|:--|:--|:--|:--:|:--|']
@@ -416,13 +481,10 @@ def catalog(works):
                 research.append(md(p['model']))
                 if p.get('lean'):
                     proofs.append(f'[✓]({here}lean/)')
-                badge, target = status(p)
-                if target or not p.get('listings'):
-                    records.append(f'[{badge}]({target})' if target else badge)
-                records.extend(f'[{md(listing_label(x))}]({x["url"]})' for x in p.get('listings', []))
-                if p.get('qualification'):
-                    records.append(md(p['qualification']))
-            row = [f'[{md(title(w))}]({path})', '<br>'.join(dates), '<br>'.join(research),
+                records.append(markdown_record(p))
+            refs = unique(' '.join(ref).strip() for p in w['papers'] for ref in problem_refs(p, False))
+            heading = f'[{md(title(w))}]({path})' + ''.join(' · ' + md(ref) for ref in refs)
+            row = [heading, '<br>'.join(dates), '<br>'.join(research),
                    '<br>'.join(proofs) or '—', '<br>'.join(records)]
             rows.append('| ' + ' | '.join(row) + ' |')
         readme.extend(['## ' + area, '\n'.join(rows)])
@@ -436,14 +498,28 @@ def collection(w):
     mdparts = ['# ' + title(w), '## Public record']
     for p in w['papers']:
         linkto = sub(p)
-        badge, target = status(p)
+        badge = next(ranked_records(p))[0]
+        if p.get('qualification'):
+            badge += ' · ' + p['qualification']
         items.append(f'''<section><div class="eyebrow">{esc(badge)}</div><h2>{link(linkto, p["title"])}</h2>
 <p>{esc(p["question"])}</p><p class="terms">{first(p)} · {esc(p["model"])}</p>
 <div class="links">{link(linkto, "Abstract and history")}{link(linkto + "paper.pdf", "Paper ↗")}</div></section>''')
-        mdparts.append(f'[{md(p["title"])}]({linkto})\n\n{first(p)} · {p["model"]} · {badge}')
+        mdparts.append(f'[{md(p["title"])}]({linkto})\n\n{first(p)} · {p["model"]} · {md(badge)}')
     body = f'''<main class="reading"><div class="crumb">{link("../../", "← All papers")}</div>
 <div class="eyebrow">{esc(w["area"])}</div><h1>{esc(title(w))}</h1>{"".join(items)}</main>'''
     return page(path, title(w), ' '.join(p['question'] for p in w['papers']), body), '\n\n'.join(mdparts) + '\n'
+
+
+def paper_row(p, state):
+    qualifier = ''
+    if p.get('qualification'):
+        full = p['qualification']
+        short = 'Conditional' if full.startswith('Conditional ') else full
+        qualifier = f'<span class="qualification" title="{esc(full)}">{esc(short)}</span>'
+    color = ' green' if state.endswith('-Solved') else ''
+    return f'''<div class="paper-row">
+<div class="meta"><time>{first(p)}</time><span>{esc(p["model"])}</span></div>
+<div><span class="state{color}">{esc(state)}</span>{qualifier}</div></div>'''
 
 
 def home(works, counts, areas, models):
@@ -454,29 +530,23 @@ def home(works, counts, areas, models):
     for w in works:
         papers = w['papers']
         path = paths(w)
-        day = min(first(p) for p in papers)
         model = ' / '.join(unique(p['model'] for p in papers))
         lean = any(p.get('lean') for p in papers)
         refs = unique(ref for p in papers for ref in problem_refs(p))
         encoded = esc(json.dumps(refs, ensure_ascii=False, separators=(',', ':')))
         caption = ' · '.join([' '.join(ref).rstrip() for ref in refs] + [w['area']])
-        tags = unique(summary_status(p) for p in papers)
+        tags = [next(ranked_records(p))[0] for p in papers]
         labels = ' / '.join(tags)
-        if any(p.get('qualification') for p in papers):
-            labels = 'Conditional'
-        more = ' · '.join(unique(x['status'] for p in papers for x in p.get('listings', [])
-                                 if x['status'] != 'Preprint' and x['status'] not in tags))
-        if more:
-            labels += ' · ' + more
+        details = ''.join(paper_row(p, state) for p, state in zip(papers, tags))
         hint = ' '.join(' '.join([p['title'], p['question'], *p['keywords'], plain(p['abstract']),
+                                  p.get('qualification', ''), *(state for state, _, _ in ranked_records(p)),
                                   p.get('note', ''), 'PR ' + str(p.get('aim', {}).get('pr', ''))]) for p in papers)
         badge = '<span class="lean">✓ Lean 4</span>' if lean else ''
         plural = f'<span class="group">{len(papers)} papers</span>' if len(papers) > 1 else ''
         rows.append(f'''<li data-area="{esc(w["area"])}" data-model="{esc(model)}" data-refs="{encoded}" data-search="{esc(hint)}" data-lean="{int(lean)}" data-status="{esc(labels)}">
 <a href="{path}"><div><h2>{esc(title(w))}{plural}</h2>
 <div class="category">{esc(caption)}{badge}</div></div>
-<div class="meta"><time>{day}</time><span>{esc(model)}</span></div>
-<span class="state{" green" if labels == "Solved" else ""}">{esc(labels)}</span><span class="arrow" aria-hidden="true">↗</span></a></li>''')
+<div class="paper-rows">{details}</div><span class="arrow" aria-hidden="true">↗</span></a></li>''')
     body = f'''<main class="wrap">
 <section class="hero"><div><div class="contact"><span class="eyebrow">{AUTHOR}</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <h1>Mathematics research</h1><p>{INTRO}</p>

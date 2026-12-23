@@ -1,6 +1,6 @@
 # Approximation by Navier–Stokes flows with one initially vanishing component
 
-Kaiwen Jin · 6.3 Astra · AIM 351 · Submitted
+Kaiwen Jin · 6.3 Astra · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/260)
 
 [Full abstract and public record](https://yuiyuiui.github.io/AI4MResearch/papers/navier-stokes-vanishing-initial-component/) · [Paper](paper.pdf) · [Source](source/) · [BibTeX](citation.bib)
 
@@ -12,7 +12,7 @@ Theorem 1 proves the approximation result without a blowup hypothesis. Theorem 2
 
 ## Public record
 
-[AIM 351](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/351-can-one-small-initial-velocity-component-prevent-navierstokes-blow-up.md) · [PR #260](https://github.com/MColbrook/AIM/pull/260) · [Submission files](https://github.com/yuiyuiui/AIM/tree/3209b1d9ccfab04babbfef8cfcb76e7fd2e43157/research/solutions/351-vanishing-initial-component/paper)
+[AIM 351](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/351-can-one-small-initial-velocity-component-prevent-navierstokes-blow-up.md) · [AIM-Submitted · PR #260](https://github.com/MColbrook/AIM/pull/260) · [Submission files](https://github.com/yuiyuiui/AIM/tree/3209b1d9ccfab04babbfef8cfcb76e7fd2e43157/research/solutions/351-vanishing-initial-component/paper)
 
 - 2026-12-21 · First manuscript · [Original](https://github.com/yuiyuiui/AIM/blob/3209b1d9ccfab04babbfef8cfcb76e7fd2e43157/research/solutions/351-vanishing-initial-component/paper/main.pdf) · [GitHub event 55642787609](https://api.github.com/repos/yuiyuiui/AIM/activity?ref=refs%2Fheads%2Fcodex%2Faim-351-vanishing-initial-component) · 2026-12-20T16:50:03Z
 - 2026-12-23 · Clarified the external hypothesis in Theorem 2 in this edition

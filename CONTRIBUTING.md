@@ -27,6 +27,39 @@ The command copies only the named files and generates the index, pages, README f
 
 The default first date is today in UTC+8, for a same-day release. Check it against the actual first public event. A delay across midnight or an earlier public version calls for an adjustment. For a previously released paper, replace the first history entry with its date, description and public evidence. Preserve earlier versions with fixed URLs and distinguish extensions by date. A SHA-256 identifies the bytes. The public event supplies the time. Git author dates alone do not establish first disclosure.
 
+## Status rules
+
+Edit only the relevant paper in `papers/<slug>/record.json`. Each platform has one status value. The website and README use its exact spelling. The homepage shows the first applicable row in this table for **each paper**.
+
+| Priority | Source | Status | Where to edit |
+| --- | --- | --- | --- |
+| 1 | Journal | `Submitted`, `Under Review`, `Accepted`, `Published` | `journal.status` |
+| 2 | Public preprint server | `Preprint` | A dated or undated entry in `listings` |
+| 3 | First open problem platform | `<platform>-Submitted`, `<platform>-Solved`, `<platform>-Partial` | `aim.status` for AIM, otherwise one entry in `listings` |
+| 4 | This site alone | `Posted` | Automatic when none of the above apply |
+
+Keep the other records and their evidence when a higher priority applies. The catalogue README and paper pages retain those details. Do not maintain a separate summary status. For [AIM 140](papers/global-cubic-heat-null-control/record.json), Hexagon makes the main status `Preprint` while the open PR remains `AIM-Submitted`.
+
+Keep mathematical qualifications independent of publication. [AIM 351](papers/navier-stokes-vanishing-initial-component/record.json) keeps its `Conditional` label and scope note even after publication. For a multipart problem such as [AIM 541](papers/low-degree-relaxed-minimal-deformation/record.json), update only the affected paper. Each part keeps its own date, model and status.
+
+## Record an open problem submission
+
+Use only the **first platform to which you submitted the problem**. Keep that platform for every part. Other catalogues may copy the entry or synchronize decisions. Ignore those copies, including their identifiers and status changes. Update the original entry only when the original platform changes its decision. This rule applies to problem catalogues only. Record preprints and journals separately.
+
+For AIM, add an `aim` object to the paper. Include its zero-padded `id`, fixed `statement` URL, numeric `pr`, ISO 8601 `opened` timestamp and `status` of `AIM-Submitted`. When AIM records a decision, add the fixed `listing` URL and `merged` timestamp and change the same field to `AIM-Solved` or `AIM-Partial`. See [an example with a decision](papers/sharp-local-elliptic-widths/record.json).
+
+For a different first platform, add one entry to `listings`. Use the exact `name` as the status prefix. Quote the problem number to preserve leading zeros. Omit `id` when the platform has no problem number.
+
+```json
+{
+  "listings": [
+    {"name": "Example Archive", "id": "0140", "status": "Example Archive-Submitted", "url": "https://example.org/problems/0140"}
+  ]
+}
+```
+
+Searching for `140` finds every problem numbered `140` or `0140` across platforms. `Example Archive 140` narrows the search to that platform. Each problem appears once, even when several papers match. Keep dates and PR numbers out of the problem number field.
+
 ## Record a public preprint
 
 Once a preprint server makes the manuscript public, verify the title, author and version on its landing page. Add a `Preprint` entry to the existing paper's `listings` in `record.json`. A pending or unsuccessful upload does not establish a public listing. Posting a preprint does not establish acceptance, peer review or a solution decision.
@@ -43,25 +76,21 @@ Use the server's versioned identifier and permanent landing page. Include `poste
 }
 ```
 
-Keep each platform's status independent. Leave an open AIM PR as `Submitted`. The homepage shows `Preprint` in place of a pending submission while retaining any `Conditional`, `Solved` or `Partial` designation. The catalogue README and the paper page show the individual records. A standalone manuscript on this site can also be a preprint without an external listing.
-
 For the same manuscript, keep the original first public date, PDF, citation and manuscript history. A dated listing automatically appears in the public timeline in UTC+8. Do not duplicate it in `history` or create a second paper. Preserve earlier version links when adding a new release. [Rebuild and check the site](#rebuild-and-check-the-site).
 
-## Update a paper or add a listing
+## Record a journal update
 
-Edit the existing record and run the two commands below. No external listing is required. To link an AIM submission, add an optional `aim` object to the relevant item in `papers`. Use its zero-padded `id`, fixed `statement` URL, numeric `pr`, ISO 8601 `opened` timestamp and `status` of `Submitted`. Once AIM records a decision, add the fixed `listing` URL and `merged` timestamp and change the status to `Solved` or `Partial` as appropriate.
-
-For another problem catalogue, add an entry to the paper's `listings` array. Use the platform name alone in `name` and its problem number in `id`. Quote the number to preserve leading zeros. Omit `id` if the platform has no problem number. You can also supply `listings` in the metadata for a new paper.
+Use one `journal` object for the current submission. Update `status` only when confirmed. Include `name` and `url` only if public. Never include private submission links, editorial messages or reviewer details.
 
 ```json
 {
-  "listings": [
-    {"name": "Example Archive", "id": "0140", "status": "Listed", "url": "https://example.org/problems/0140"}
-  ]
+  "journal": {"status": "Under Review"}
 }
 ```
 
-Searching for `140` finds every problem numbered `140` or `0140` across platforms. `Example Archive 140` narrows the search to that platform. Each problem appears once, even when several papers or listings match. Keep submissions, dates and PR numbers out of the problem number field.
+If a submission ends without acceptance, remove the inactive `journal` object. The next applicable status appears automatically. Keep the original first public date and the evidence for previous public versions.
+
+## Update a manuscript
 
 For a new edition, preserve the old version's permalink, replace the released files and append a `history` entry with `date`, `change`, and the public `url` when available. A complete formalization uses a `lean/` package and the final theorem name in `lean`. For a multipart problem, keep the shared record and set a unique `part` folder name for each paper.
 
@@ -71,5 +100,7 @@ For a new edition, preserve the old version's permalink, replace the released fi
 python3 -B tools/build.py
 python3 -B tools/build.py --check
 ```
+
+When changing the status rules, run `python3 -B tools/test_status.py` as well.
 
 Review the changed paths and open the paper page before committing. Publish the record, its released files and generated changes together. GitHub Pages serves the root of `main`. No downstream submission or messaging is performed by these commands.
