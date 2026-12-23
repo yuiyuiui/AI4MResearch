@@ -15,6 +15,7 @@ SITE = 'https://yuiyuiui.github.io/AI4MResearch/'
 REPO = 'https://github.com/yuiyuiui/AI4MResearch'
 AIM = 'https://github.com/MColbrook/AIM/pull/'
 AUTHOR = 'Kaiwen Jin'
+EMAIL = 'yui.ui.siki@gmail.com'
 INTRO = ('I developed Azusa, a research agent for applied and computational mathematics, '
          'and Tsumugi, a long-term learning system. I use them together to investigate open '
          'problems in mathematics, especially in applied and computational mathematics. '
@@ -102,6 +103,24 @@ def listing_label(item):
     return item['name'] + number + ' · ' + item['status']
 
 
+def summary_status(p):
+    state = p.get('aim', {}).get('status', 'Preprint')
+    if state == 'Submitted' and any(x['status'] == 'Preprint' for x in p.get('listings', [])):
+        return 'Preprint'
+    return state
+
+
+def public_events(p):
+    # A repository posting is a public event, not a change to the local PDF.
+    events = list(p['history'])
+    for item in p.get('listings', []):
+        if 'posted' in item:
+            stamp = datetime.fromisoformat(item['posted'].replace('Z', '+00:00'))
+            events.append({'date': stamp.astimezone(TZ).date().isoformat(), 'utc': item['posted'],
+                           'change': listing_label(item), 'listing': item['url']})
+    return sorted(events, key=lambda event: (event['date'], event.get('utc', '')))
+
+
 def check(w, directory):
     require(SLUG.fullmatch(directory.name), 'Use a permanent lowercase slug')
     require(w['area'].strip() and w['papers'], 'Missing subject or manuscript')
@@ -141,6 +160,10 @@ def check(w, directory):
         for item in p.get('listings', []):
             for key in ('name', 'status'):
                 require(isinstance(item.get(key), str) and item[key].strip(), 'Missing listing ' + key)
+            if 'posted' in item:
+                require(item['posted'].endswith('Z'), 'Use a UTC posting timestamp ending in Z')
+                stamp = datetime.fromisoformat(item['posted'][:-1] + '+00:00')
+                require(stamp <= datetime.now(timezone.utc), 'Check the public posting time')
             if 'id' in item:
                 number = item['id']
                 require((isinstance(number, str) and number.strip()) or (type(number) is int and number >= 0),
@@ -250,7 +273,10 @@ def bibtex(p, path):
 
 def history(p):
     out = []
-    for h in p['history']:
+    for h in public_events(p):
+        if 'listing' in h:
+            out.append(f'<li><time>{h["date"]}</time><div><b>{link(h["listing"], h["change"])}</b><small>{esc(h["utc"])}</small></div></li>')
+            continue
         links = []
         if h.get('url'):
             links.append(link(h['url'], 'File history' if '/commits/' in h['url'] else 'Original file' if 'sha256' in h else 'Materials'))
@@ -274,7 +300,7 @@ def aim_info(p):
             links += [link(a['listing'], 'AIM record · ' + a['status'])]
         if a.get('archive'):
             links += [link(a['archive'], 'Submission files')]
-    links += [link(x['url'], listing_label(x)) for x in p.get('listings', [])]
+    links += [link(x['url'], listing_label(x)) for x in p.get('listings', []) if 'posted' not in x]
     return '<div class="links">' + ''.join(links) + '</div>' if links else ''
 
 
@@ -338,9 +364,13 @@ def paper_readme(w, p, path):
             row += f' · [Submission files]({a["archive"]})'
         body.append(row)
     for item in p.get('listings', []):
-        body.append(f'[{md(listing_label(item))}]({item["url"]})')
+        if 'posted' not in item:
+            body.append(f'[{md(listing_label(item))}]({item["url"]})')
     lines = []
-    for h in p['history']:
+    for h in public_events(p):
+        if 'listing' in h:
+            lines.append(f'- {h["date"]} · [{md(h["change"])}]({h["listing"]}) · {h["utc"]}')
+            continue
         entry = '- ' + h['date'] + ' · ' + h['change']
         if h.get('url'):
             entry += f' · [Original]({h["url"]})'
@@ -371,7 +401,7 @@ def catalog(works):
     readme = ['# AI4MResearch', INTRO, f'**{AUTHOR}** · [Search the collection]({SITE}) · [Add a paper](CONTRIBUTING.md)',
               counts, 'Titles open the files in this repository. First public dates link to version records and use UTC+8. '
               'The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. '
-              'AIM labels describe the linked catalogue entry or open submission. They do not imply peer review.']
+              'Each status refers to its linked platform. A preprint is a public manuscript and does not imply peer review.']
     for area in areas:
         rows = ['| Problem or paper | First public | Research model | Lean 4 | Record |',
                 '|:--|:--|:--|:--:|:--|']
@@ -387,7 +417,8 @@ def catalog(works):
                 if p.get('lean'):
                     proofs.append(f'[✓]({here}lean/)')
                 badge, target = status(p)
-                records.append(f'[{badge}]({target})' if target else badge)
+                if target or not p.get('listings'):
+                    records.append(f'[{badge}]({target})' if target else badge)
                 records.extend(f'[{md(listing_label(x))}]({x["url"]})' for x in p.get('listings', []))
                 if p.get('qualification'):
                     records.append(md(p['qualification']))
@@ -429,11 +460,12 @@ def home(works, counts, areas, models):
         refs = unique(ref for p in papers for ref in problem_refs(p))
         encoded = esc(json.dumps(refs, ensure_ascii=False, separators=(',', ':')))
         caption = ' · '.join([' '.join(ref).rstrip() for ref in refs] + [w['area']])
-        tags = unique(p.get('aim', {}).get('status', 'Preprint') for p in papers)
+        tags = unique(summary_status(p) for p in papers)
         labels = ' / '.join(tags)
         if any(p.get('qualification') for p in papers):
             labels = 'Conditional'
-        more = ' · '.join([x['status'] for p in papers for x in p.get('listings', [])])
+        more = ' · '.join(unique(x['status'] for p in papers for x in p.get('listings', [])
+                                 if x['status'] != 'Preprint' and x['status'] not in tags))
         if more:
             labels += ' · ' + more
         hint = ' '.join(' '.join([p['title'], p['question'], *p['keywords'], plain(p['abstract']),
@@ -446,7 +478,7 @@ def home(works, counts, areas, models):
 <div class="meta"><time>{day}</time><span>{esc(model)}</span></div>
 <span class="state{" green" if labels == "Solved" else ""}">{esc(labels)}</span><span class="arrow" aria-hidden="true">↗</span></a></li>''')
     body = f'''<main class="wrap">
-<section class="hero"><div><div class="eyebrow">{AUTHOR}</div>
+<section class="hero"><div><div class="contact"><span class="eyebrow">{AUTHOR}</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <h1>Mathematics research</h1><p>{INTRO}</p>
 <div class="count">{counts}</div></div>
 <img class="surface" alt="" src="site/surface.svg" width="420" height="235"></section>

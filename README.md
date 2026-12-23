@@ -6,7 +6,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 170 problems · 171 papers · 2 Lean 4 proofs
 
-Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. AIM labels describe the linked catalogue entry or open submission. They do not imply peer review.
+Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. Each status refers to its linked platform. A preprint is a public manuscript and does not imply peer review.
 
 ## Analysis and dynamical systems
 
@@ -35,7 +35,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Global approximate and null controllability of the focusing cubic heat equation](papers/global-cubic-heat-null-control/) | [2026-12-21](papers/global-cubic-heat-null-control/#public-record) | 6.3 Astra | — | [AIM 140 · Submitted](https://github.com/MColbrook/AIM/pull/262) |
+| [Global approximate and null controllability of the focusing cubic heat equation](papers/global-cubic-heat-null-control/) | [2026-12-21](papers/global-cubic-heat-null-control/#public-record) | 6.3 Astra | — | [AIM 140 · Submitted](https://github.com/MColbrook/AIM/pull/262)<br>[Hexagon 2612.06109v1 · Preprint](https://hexagonmath.org/2612.06109v1) |
 | [Small-time null controllability of the no-slip Navier–Stokes equations by an interior force](papers/localized-navier-stokes-global-null-control/) | [2026-12-03](papers/localized-navier-stokes-global-null-control/#public-record) | 6.2 Sol | [✓](papers/localized-navier-stokes-global-null-control/lean/) | [AIM 255 · Submitted](https://github.com/MColbrook/AIM/pull/210) |
 | [Continuity of states for bounded admissible inputs](papers/bounded-input-state-continuity/) | [2026-10-15](papers/bounded-input-state-continuity/#public-record) | 6.1 Sol | — | [AIM 411 · Solved](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/411-bounded-input-state-continuity.md) |
 | [Failure of finite-jet determination for small-time local controllability](papers/finite-jet-small-time-control/) | [2026-10-15](papers/finite-jet-small-time-control/#public-record) | 6.1 Sol | — | [AIM 141 · Solved](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/141-finite-jet-small-time-control.md) |

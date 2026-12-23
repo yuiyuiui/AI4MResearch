@@ -32,12 +32,15 @@
   function referenceFilter(q) {
     if (!q) return null;
     if (platforms.has(q)) return ([name]) => name === q;
-    const match = q.match(/^(.*\D)?(\d+)$/);
+    // Match a full preprint identifier before interpreting trailing digits as a problem number.
+    const preprint = q.match(/^(.*\D)?(\d{4}point\d{4,}(?:v\d+)?)$/);
+    const match = preprint || q.match(/^(.*\D)?(\d+)$/);
     if (!match) return null;
     const platform = (match[1] || "").trim();
     if (platform && !platforms.has(platform)) return null;
     const number = numberKey(match[2]);
-    return ([name, id]) => (!platform || platform === name) && id === number;
+    return ([name, id]) => (!platform || platform === name) &&
+      (id === number || (preprint && id.replace(/v\d+$/, "") === number));
   }
 
   const fields = {q: query, area, model, proof};
