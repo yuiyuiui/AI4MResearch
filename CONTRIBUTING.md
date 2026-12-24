@@ -46,7 +46,9 @@ Keep mathematical qualifications independent of publication. [AIM 351](papers/na
 
 Use only the **first platform to which you submitted the problem**. Keep that platform for every part. Other catalogues may copy the entry or synchronize decisions. Ignore those copies, including their identifiers and status changes. Update the original entry only when the original platform changes its decision. This rule applies to problem catalogues only. Record preprints and journals separately.
 
-For AIM, add an `aim` object to the paper. Include its zero-padded `id`, fixed `statement` URL, numeric `pr`, ISO 8601 `opened` timestamp and `status` of `AIM-Submitted`. When AIM records a decision, add the fixed `listing` URL and `merged` timestamp and change the same field to `AIM-Solved` or `AIM-Partial`. See [an example with a decision](papers/sharp-local-elliptic-widths/record.json).
+For a new AIM report, publish the paper here first. Check that the public paper page and its downloads serve the intended version. Follow the [AIM reporting guide](https://github.com/MColbrook/AIM/blob/main/CONTRIBUTING.md#reporting-a-resolution) and use the permanent paper page as the proof link in one Issue. After verifying the report, update the same record. Keep the original release date and files.
+
+The `aim` object contains the zero-padded `id`, fixed `statement` URL, ISO 8601 `opened` timestamp and `status` of `AIM-Submitted`. Use exactly one numeric report identifier, `issue` for an Issue or `pr` for an existing pull request. Preserve previous submissions when adding older papers. Rebuild and check the live report link. When AIM records a decision, add the fixed `listing` URL and `merged` timestamp and change the same field to `AIM-Solved` or `AIM-Partial`. See [an example with a decision](papers/sharp-local-elliptic-widths/record.json).
 
 For a different first platform, add one entry to `listings`. Use the exact `name` as the status prefix. Quote the problem number to preserve leading zeros. Omit `id` when the platform has no problem number.
 

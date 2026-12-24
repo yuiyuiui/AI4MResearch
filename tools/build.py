@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://yuiyuiui.github.io/AI4MResearch/'
 REPO = 'https://github.com/yuiyuiui/AI4MResearch'
 AIM = 'https://github.com/MColbrook/AIM/pull/'
+ISSUES = 'https://github.com/MColbrook/AIM/issues/'
 AUTHOR = 'Kaiwen Jin'
 EMAIL = 'yui.ui.siki@gmail.com'
 INTRO = ('I developed Azusa, a research agent for applied and computational mathematics, '
@@ -89,6 +90,15 @@ def problem_states(platform):
     return (platform + '-Submitted', platform + '-Solved', platform + '-Partial')
 
 
+def aim_report(aim):
+    """AIM numbers share a namespace. Preserve the actual report type and URL."""
+    require(('issue' in aim) != ('pr' in aim), 'Choose exactly one AIM Issue or PR')
+    kind, base = ('Issue', ISSUES) if 'issue' in aim else ('PR', AIM)
+    number = aim.get('issue', aim.get('pr'))
+    require(type(number) is int and number > 0, 'Check the AIM report number')
+    return f'{kind} #{number}', base + str(number)
+
+
 def ranked_records(p):
     """Yield the paper's stored statuses and evidence in display order."""
     journal = p.get('journal')
@@ -100,7 +110,7 @@ def ranked_records(p):
             yield item['status'], item['url'], reference(item)
     aim = p.get('aim')
     if aim:
-        yield aim['status'], aim.get('listing', AIM + str(aim['pr'])), ''
+        yield aim['status'], aim.get('listing', aim_report(aim)[1]), ''
     for item in listings:
         if item['status'] != 'Preprint':
             yield item['status'], item['url'], ''
@@ -151,7 +161,8 @@ def check_platforms(papers):
         if 'aim' in p:
             aim = p['aim']
             platforms.add('AIM')
-            require(aim['status'] in problem_states('AIM') and aim['pr'] > 0 and aim['id'].isdigit()
+            aim_report(aim)
+            require(aim['status'] in problem_states('AIM') and aim['id'].isdigit()
                     and aim.get('opened'), 'Check AIM record')
             if aim['status'] != 'AIM-Submitted':
                 require(aim.get('listing') and aim.get('merged'), 'Add the AIM listing and merge date')
@@ -259,8 +270,8 @@ def read():
             check(w, folder)
             for p in w['papers']:
                 if 'aim' in p:
-                    n = p['aim']['pr']
-                    require(n not in seen, f'Duplicate AIM PR {n}')
+                    n = p['aim'].get('issue', p['aim'].get('pr'))
+                    require(n not in seen, f'Duplicate AIM report {n}')
                     seen.add(n)
             w['slug'] = folder.name
             works.append(w)
@@ -371,11 +382,12 @@ def record_links(p, primary):
     links = []
     a = p.get('aim')
     if a:
-        pr = 'PR #' + str(a['pr']) + ' · opened ' + a['opened'][:10] + ' UTC'
+        label, url = aim_report(a)
+        label += ' · opened ' + a['opened'][:10] + ' UTC'
         if not a.get('listing') and a['status'] != primary:
-            pr = a['status'] + ' · ' + pr
+            label = a['status'] + ' · ' + label
         links += [link(a['statement'], 'AIM ' + a['id'] + ' · original question'),
-                  link(AIM + str(a['pr']), pr)]
+                  link(url, label)]
         if a.get('listing') and a['status'] != primary:
             links += [link(a['listing'], a['status'])]
         if a.get('archive'):
@@ -442,10 +454,10 @@ def paper_readme(w, p, path):
     body.append('## Public record')
     a = p.get('aim')
     if a:
-        pr = f'PR #{a["pr"]}'
+        label, url = aim_report(a)
         if not a.get('listing'):
-            pr = a['status'] + ' · ' + pr
-        row = f'[AIM {a["id"]}]({a["statement"]}) · [{pr}]({AIM}{a["pr"]})'
+            label = a['status'] + ' · ' + label
+        row = f'[AIM {a["id"]}]({a["statement"]}) · [{label}]({url})'
         if a.get('listing'):
             row += f' · [{a["status"]}]({a["listing"]})'
         if a.get('archive'):
@@ -576,7 +588,7 @@ def home(works, counts, areas, models):
         details = ''.join(paper_row(p, state) for p, state in zip(papers, tags))
         hint = ' '.join(' '.join([p['title'], p['question'], *p['keywords'], plain(p['abstract']),
                                   p.get('qualification', ''), *(state for state, _, _ in ranked_records(p)),
-                                  p.get('note', ''), 'PR ' + str(p.get('aim', {}).get('pr', ''))]) for p in papers)
+                                  p.get('note', ''), aim_report(p['aim'])[0].replace('#', '') if p.get('aim') else 'PR ']) for p in papers)
         badge = '<span class="lean">✓ Lean 4</span>' if lean else ''
         plural = f'<span class="group">{len(papers)} papers</span>' if len(papers) > 1 else ''
         rows.append(f'''<li data-area="{esc(w["area"])}" data-model="{esc(model)}" data-refs="{encoded}" data-search="{esc(hint)}" data-lean="{int(lean)}" data-status="{esc(labels)}">

@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-170 problems · 171 papers · 2 Lean 4 proofs
+174 problems · 175 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -35,6 +35,8 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [A spectral criterion for boundary null controllability of coupled heat equations](papers/boundary-null-control-coupled-heat/) · AIM 257 | [2026-12-25](papers/boundary-null-control-coupled-heat/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/270) |
+| [Null control of the Grushin heat equation with an interior inverse-square potential](papers/singular-grushin-heat-null-control/) · AIM 300 | [2026-12-25](papers/singular-grushin-heat-null-control/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/272) |
 | [Global approximate and null controllability of the focusing cubic heat equation](papers/global-cubic-heat-null-control/) · AIM 140 | [2026-12-21](papers/global-cubic-heat-null-control/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.06109v1](https://hexagonmath.org/2612.06109v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/262) |
 | [Small-time null controllability of the no-slip Navier–Stokes equations by an interior force](papers/localized-navier-stokes-global-null-control/) · AIM 255 | [2026-12-03](papers/localized-navier-stokes-global-null-control/#public-record) | 6.2 Sol | [✓](papers/localized-navier-stokes-global-null-control/lean/) | [Preprint · Hexagon 2612.06683v1](https://hexagonmath.org/2612.06683v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/210) |
 | [Continuity of states for bounded admissible inputs](papers/bounded-input-state-continuity/) · AIM 411 | [2026-10-15](papers/bounded-input-state-continuity/#public-record) | 6.1 Sol | — | [AIM-Solved](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/411-bounded-input-state-continuity.md) |
@@ -76,6 +78,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [A bounded critical Besov norm criterion for stochastic Navier–Stokes equations with transport noise](papers/stochastic-navier-stokes-critical-besov/) · AIM 477 | [2026-12-25](papers/stochastic-navier-stokes-critical-besov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/273) |
 | [Uniqueness of weak dual solutions for fractional porous-medium flow on noncompact manifolds](papers/manifold-fractional-pme-weak-dual-uniqueness/) · AIM 472 | [2026-12-04](papers/manifold-fractional-pme-weak-dual-uniqueness/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/220) |
 | [Global attraction in complex-balanced reaction–diffusion systems](papers/complex-balanced-pde-global-attractor/) · AIM 484 | [2026-12-03](papers/complex-balanced-pde-global-attractor/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/208) |
 | [Finite-time blow-up in a quadratic stochastic reaction–diffusion system with mass conservation](papers/quadratic-mass-controlled-rd-transport-noise/) · AIM 456 | [2026-12-03](papers/quadratic-mass-controlled-rd-transport-noise/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/216) |
@@ -103,6 +106,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [No nontrivial return to the identity for Euler flow on closed hyperbolic surfaces](papers/euler-return-hyperbolic-surfaces/) · AIM 146 | [2026-12-25](papers/euler-return-hyperbolic-surfaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/271) |
 | [Approximation by Navier–Stokes flows with one initially vanishing component](papers/navier-stokes-vanishing-initial-component/) · AIM 351 | [2026-12-21](papers/navier-stokes-vanishing-initial-component/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/260) · Conditional blowup result |
 | [Global smooth solutions with increasing energy for the hard-sphere Boltzmann equation](papers/inhomogeneous-boltzmann-regularity/) · AIM 074 | [2026-12-20](papers/inhomogeneous-boltzmann-regularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/255) |
 | [The sharp logarithmic correction to wall-to-wall heat transport in two dimensions](papers/two-dimensional-wall-transport/) · AIM 160 | [2026-12-20](papers/two-dimensional-wall-transport/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/243) |

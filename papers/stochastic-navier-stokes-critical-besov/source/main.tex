@@ -1,0 +1,645 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Kaiwen Jin},pdftitle={A bounded critical Besov norm criterion for stochastic Navier-Stokes equations with transport noise}}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A bounded critical Besov norm criterion for stochastic Navier--Stokes equations with transport noise}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the three-dimensional stochastic Navier--Stokes equations on \(\mathbb R^3\), we prove that the critical Besov norm \(B^{-1/4}_{4,4}\) is almost surely unbounded before any finite maximal lifetime. No limit in this space is assumed.
+The initial velocity and the finitely many divergence-free transport fields are smooth and compactly supported, and the Itô equation is strictly parabolic.
+This proves a special case of the Refined endpoint Serrin-type criterion in Problem~11 of Agresti and Veraar.
+We take \(p=q=4\), \(\delta=-1/2\), \(\kappa=1/2\), leaving the periodic case and the general parameter and coefficient ranges open here.
+A volume-preserving flow reduces the projected transport to an error of order zero. Uniform local energy and pressure estimates then give deterministic limits at a putative singular time. Their diffusion can be anisotropic, but backward uniqueness for the vorticity still forces them to vanish.
+\end{abstract}
+
+\section{Introduction}
+
+For an incompressible fluid driven by random transport, can the velocity stay bounded in a critical space up to a finite time of breakdown? The distinction between boundedness and convergence matters at this scale. A bound on the sum of the dyadic contributions at each time allows the frequency carrying most of the norm to increase as the time approaches the lifetime.
+
+For deterministic Navier--Stokes equations on \(\mathbb R^3\), Escauriaza, Seregin and \v{S}ver\'ak \cite{ess} used backward uniqueness to establish regularity under an \(L^\infty_tL^3_x\) bound. For homogeneous critical Besov spaces with both indices strictly between three and infinity, Gallagher, Koch and Planchon \cite[Theorem~1]{gkp} proved unboundedness at finite blow-up. Albritton \cite[Theorem~1.1]{albritton} proved divergence of the norm to infinity.
+
+With transport noise, the critical-space local theory of Agresti and Veraar \cite[Theorem 8.26]{av} gives a maximal solution. Their endpoint criterion \cite[Theorem 8.27(2)]{av} excludes a finite lifetime when the velocity has a limit in the critical Besov space. In \cite[Problem 11]{av} they ask whether a bound suffices on the torus or on the whole space. We give an affirmative answer on \(\mathbb R^3\) for the inhomogeneous space \(B=B^{-1/4}_{4,4}\) and the transport fields specified below.
+
+Let \(P\) be the Helmholtz projection, and let \(W^1,\ldots,W^K\) be independent standard real Brownian motions in the solution filtration, \(1\le K<\infty\). We consider the Itô equation
+\[
+ du=\big[\nu\Delta u-P\operatorname{div}(u\otimes u)\big]\,dt
+       +\sum_{k=1}^K P((b_k\cdot\nabla)u)\,dW_t^k,\qquad
+ \operatorname{div}u=0,\quad u(0)=u_0 .
+\]
+We use the norm
+\[
+ \|f\|_B=\left(\sum_{j\ge-1}2^{-j}\|\Delta_j f\|_4^4\right)^{1/4}
+\]
+for a smooth dyadic frequency partition with low block \(\Delta_{-1}\).
+The Bessel potential space \(H^{s,p}\) uses the multiplier \((1+|\xi|^2)^{s/2}\) measured in \(L^p\), and \(H^s=H^{s,2}\).
+
+\begin{theorem}
+Let \(\nu>0\), and let \(u_0,b_1,\ldots,b_K\) be real divergence-free fields in \(C_c^\infty(\mathbb R^3;\mathbb R^3)\), with the \(b_k\) not all zero. Suppose there is an \(\eta>0\) such that
+\[
+ \tfrac12\sum_{k=1}^K |b_k(x)\cdot\xi|^2\le(\nu-\eta)|\xi|^2
+ \qquad(x,\xi\in\mathbb R^3).
+\]
+For the maximal local strong solution \((u,\tau)\) in
+\[
+ C([0,\tau);B)\cap L^4_{\mathrm{loc}}([0,\tau),t^{1/2}dt;H^{1/2,4})
+\]
+one has
+\[
+ \mathbb P\left\{\tau<\infty,\quad
+       \sup_{0\le t<\tau}\|u(t)\|_{B^{-1/4}_{4,4}(\mathbb R^3)}<\infty\right\}=0.
+\]
+\end{theorem}
+
+Here the solution is adapted and satisfies the integrated projected equation on intervals stopped along an increasing localizing sequence. We use maximality as in \cite[Definitions 4.5--4.6 and Section 8.4]{av}, including domination of every local solution in that class. The supremum is taken on the continuous representative. The null event is for each fixed choice of data and coefficients. The theorem requires neither smallness nor any rate of approach to the lifetime. Whether the lifetime is infinite remains a separate question.
+
+\paragraph{Idea of the proof.}
+The projection in the noise prevents us from simply following the stochastic trajectories. Yet for a solenoidal velocity the difference between projected and scalar transport involves only the spatial derivative of the prescribed field and an order-zero projection of a product. After composition with the flow, its stochastic integral has continuous \(H^1\) paths through the lifetime. Subtracting this integral leaves a pathwise equation whose errors decay on every smaller cylinder.
+
+The critical norm controls local fourth powers of the velocity by the local energy. In moving coordinates the pressure still admits an estimate of the same strength after subtracting a spatial constant. In particular the scaled energy at radius \(r/2\) is bounded by a constant times the three-quarter power of one plus the energy at radius \(2r\). This gives compactness even when the spatial centers escape to infinity.
+
+The terminal trace is obtained first in \(L^2\). Its rescalings vanish distributionally, and the vorticity of any limiting flow obeys a backward uniqueness inequality after a constant change of spatial variables. This rules out concentration at the terminal time. To pass back to earlier times we prove a decay estimate with the flow errors still present. The resulting gain at high frequencies closes the logarithmic enstrophy estimate.
+
+\paragraph{Conventions.}
+The Fourier transform is \(\widehat f(\xi)=(2\pi)^{-3}\int e^{-ix\cdot\xi} f(x)\,dx\), with no factor in the inverse. We use complex conjugation in complex pairings. Write \(\Delta=\sum_i\partial_i^2\), \(Q=\nabla\Delta^{-1}\operatorname{div}\) with symbol \(\xi\xi^t/|\xi|^2\) a.e., and \(P=I-Q\).
+For \((v\otimes h)_{ij}=v_i h_j\) divergence acts on the second index. Repeated spatial indices are summed from 1 to 3. We use Euclidean norms and Lebesgue measure. A single norm \(\|\cdot\|_p\) is spatial unless a space-time domain is specified. Space-time bounds use a.e.\ representatives unless continuity is indicated. The symbol \(\lesssim\) allows a fixed multiplicative constant with the dependencies specified in the text.
+
+\section{Analytic estimates}
+Two consequences of the critical bound will be needed. It controls localized fourth powers in terms of the energy, and a fixed terminal trace in the same space vanishes under rescaling.
+
+\subsection{Local tests and harmonic estimates}\label{local}
+
+For the basic integration, approximation, and Fourier results we use \cite[Chs.~4, 5, 7]{measure} and \cite[Chs.~1--3, 5, 6]{pde}. Scalar estimates apply to finitely many components by summation. All measures here are \(\sigma\)-finite. We use iterated Hölder for products and monotone truncation for interchanges involving nonnegative majorants.
+
+On bounded Euclidean cylinders, bounded sequences in \(L^p\), \(1<p<\infty\), have weakly convergent subsequences by diagonal extraction on a countable dense set of tests and duality \cite[Theorem 7.14]{measure}. Smooth tests are dense by extension by zero and mollification, with rational step functions giving countable approximations.
+
+Multiplying a distributional time equation by a fixed compact spatial cutoff permits the Hilbert triple energy identity \cite[Theorem 6.41]{pde} on the whole-space \(H^1,L^2,H^{-1}\) triple whenever field and flux are respectively in local \(L^2_tH^1_x,L^2_{t,x}\). Indeed the derivative of the cutoff field is a divergence of an \(L^2\) tensor plus an \(L^2\) function. The dual pairing is the distributional one, bounded by Cauchy--Schwarz. The fundamental theorem for weak time derivatives \cite[Theorem 6.35]{pde} gives the integrated identities. Applying the energy identity to a cutoff times the field gives the energy test by the squared cutoff, including smooth time cutoffs by the product rule. The same operation works on every compact cylinder up to its top.
+
+Density extends the Sobolev inequality \(\|f\|_6\lesssim\|\nabla f\|_2\) from test functions to \(H^1(\mathbb R^3)\). For a distributionally harmonic \(L^1_{\rm loc}\) function, first mollify inside the domain. By the mean value property \cite[Theorem 2.1]{pde} the result equals its convolution with any smooth radial unit mass supported in a sufficiently small ball. Passing to the limit locally gives the same identity and a smooth representative. Consequently on a concentric half ball of radius comparable to \(R\),
+\[
+ \sup|\nabla^j h|\le C_j R^{-j-3/p}\|h\|_{L^p(B_R)},\qquad 1\le p<\infty.
+\]
+Here and below powers on gradients denote all derivatives of that order.
+
+\subsection{Rescaled tests for the critical norm}\label{dyadic}
+
+Take a real even smooth radial cutoff equal to one on the unit ball and zero off the ball of radius two. Its dilates at frequencies \(N=2^j\) give low passes \(S_N\), and, for \(j\ge0\), differences \(S_{2N}-S_N=\Delta_j\), and \(\Delta_{-1}=S_1\). A smooth compact multiplier dilated to frequency \(N\) has kernel \(N^3 k(Nx)\), with \(k\) Schwartz by Fourier inversion \cite[Theorems 5.66, 5.67, 5.71]{pde}. The kernel includes the convolution factor \((2\pi)^{-3}\). Thus convolution improves \(L^p\) to \(L^q\) at cost \(C N^{3/p-3/q}\) for \(1\le p\le q\le\infty\), by Young's convolution inequality.
+
+On annuli derivatives or Bessel powers of order \(s\) cost in addition \(C_sN^s\) for \(N\ge1\), since the rescaled cutoffs have bounded derivatives of every fixed order, giving uniform kernel decay by integration by parts. The same holds for derivatives of the enlarged low block at unit scale.
+
+Insert an enlarged cutoff equal to one on each support. Any two usual smooth dyadic partitions give equivalent norms by these bounds, finite overlap and the triangle inequality in the weighted sequence norm. Reconstruction for \(L^2\) follows from Plancherel and bounded overlap, and in distributions on Schwartz tests by convergence of the cutoffs.
+
+Write \(B=B^{-1/4}_{4,4}\). For any \(f\in B\), \(0<r\le1\), any \(x_0\), and \(\psi\) smooth and compactly supported, put \(f_r(y)=r f(x_0+ry)\). For all \(N\ge1\),
+\begin{equation}
+ |\langle f_r,\psi\rangle|\le C\|f\|_B
+ \big(N^{1/4}\|\psi\|_{4/3}+N^{-3/4}\|\nabla\psi\|_{4/3}\big).\label{eq1}
+\end{equation}
+Indeed each block at frequency \(2^j\) contributes in rescaled \(L^4\) at most \(C\|f\|_B(r2^j)^{1/4}\). Sum this up to \(r2^j\le N\). Above that frequency, move a rescaled enlarged cutoff to the test and factor its symbol as a sum of first derivatives times multipliers of norm \(C/(r2^j)\) by inserting \(\xi_i/|\xi|^2\) on its annulus. Both sums are geometric. This also gives \eqref{eq1} on \(W^{1,4/3}\) by density.
+
+For fixed \(f\), its left side tends to zero as \(r\downarrow0\) uniformly in \(x_0\) and on bounded sets of these tests. Indeed the finitely many blocks below any fixed index cost \(O_f(r^{1/4})\), while all remaining block coefficients \(2^{-j/4}\|\Delta_j f\|_4\) have arbitrarily small supremum by fourth-power summability.
+
+\subsection{The local fourth power}\label{fourth}
+
+Suppose \(g\in H^1\) satisfies the right side of \eqref{eq1} with coefficient \(M\ge1\) replacing \(C\|f\|_B\). Then
+\begin{equation}
+ \|g\|_4^2\le C M(M+\|\nabla g\|_2).\label{eq2}
+\end{equation}
+Indeed \(\|S_N g\|_4\le C M N^{1/4}\) by applying \eqref{eq1} to the low-pass test with gradient cost \(C N\), using duality. For dyadic \(N\ge1\) the high blocks sum in \(L^4\) to at most \(C\sum_{2^j\ge N}2^{-j/4}\|\nabla g\|_2\), by the \(2\)-to-\(4\) bound and Plancherel. Choose \(N\) within a factor two of \(\max(1,\|\nabla g\|_2^2/M^2)\).
+
+The test bound \eqref{eq1} persists after multiplication by a fixed cutoff and after composition of \(f_r\) with any volume-preserving \(C^1\) diffeomorphism whose inverse has bounded derivative, with \(M\) enlarged by a uniform factor depending only on these bounds. Indeed test by the product composed with the inverse and use change of variables and the chain rule \cite[Theorem 1.44 and Proposition 3.21]{pde}, noting \(N^{-3/4}\le N^{1/4}\). Whenever the resulting field belongs to \(H^1\), we can therefore apply \eqref{eq2}. For the uncut original field take \(r=1,x_0=0\).
+
+\subsection{The pressure kernel}\label{pressure}
+
+With \(R_{ij}=\partial_i\partial_j(-\Delta)^{-1}\) defined by the \(L^2\) symbol \(-\xi_i\xi_j/|\xi|^2\), define \(p=R_{ij}(u_i u_j)\). Then \(-\Delta p=\partial_i\partial_j(u_i u_j)\) and \(P\operatorname{div}(u\otimes u)=\operatorname{div}(u\otimes u)+\nabla p\). For smooth compact data the second derivatives of the Newton potential in \cite[Theorem 2.25]{pde} are smooth and decay as \(O(|x|^{-3})\), hence are in \(L^2\) and agree with the symbol by applying the Laplacian and Plancherel. Off the support the kernel \(K_{ij}=\partial_i\partial_j(1/(4\pi|x|))\) satisfies \(|K_{ij}|\le C|x|^{-3}, |\nabla K_{ij}|\le C|x|^{-4}\). Approximation in \(L^2\) on slightly enlarged compact sets gives the integral formula off the support.
+
+Lebesgue balls double with factor eight. For separation \(d=|y-z|>0\), the off-diagonal difference in the singular integral criterion of \cite[Definition 5.3 and Theorem 5.4]{koch} integrates to at most \(C d\int_{2d}^\infty s^{-2}ds\), and is zero when \(d=0\). The criterion with initial exponent two thus gives the \(L^{3/2}\) bound, and also \(L^{4/3}\), hence \(L^4\) by symmetry and duality.
+
+In particular a local solution of this pressure Poisson equation minus the Riesz expression for the tensor cut off to a ball is harmonic inside that ball, for a.e. time. To pass from space-time distributions to these time slices, use a countable dense family of spatial tests on an exhaustion and local integrability. The kernel representation away from a ball extends to unbounded \(L^2\) data supported away from it by truncation, since the distant kernel is square integrable there.
+
+\section{Comparison of lifetimes and enstrophy}
+We first work up to the lifetime \(\sigma\) of a solution with a square-integrable Hessian on stopped intervals. The comparison below gives \(\sigma\le\tau\). This direction allows us to use enstrophy even though the solution in the theorem is specified by a negative-order trace norm.
+
+\subsection{Stochastic integrals and energy identities}\label{stoch}
+
+With the stated filtration use \(U=\mathbb R^K\). The independent Brownian coordinates realize the cylindrical noise by integrating deterministic step functions and completing by their Gaussian covariance, with independent future increments. If a formulation indexes all coordinates by \(\ell^2\), only the first \(K\) act and all other coefficients are zero. The finite coordinate form is the same stochastic integral. In a real Hilbert space the Gaussian operator norm in \cite[Proposition 2.4]{av} is the Hilbert--Schmidt norm by expansion of the square and covariance. Type 2 and unconditionality of martingale differences at exponent two follow from orthogonality, so that proposition applies. In particular pathwise square-integrability of a progressive integrand gives a continuous integral and convergence in probability uniformly on compact times under convergence in probability in the integrand norm. Equivalently localize at bounded integrated square and apply the moment estimate. Bounded linear maps commute with the integral, first on step processes then by this convergence.
+
+When an identity has drift in \(L^2_t L^2_x\), field continuous in \(H^1\) and in \(L^2_tH^2_x\), and diffusion in \(L^2_t H^1_x\), the ordinary Itô identity for the squared \(L^2\) norm and the squared gradient norm is valid with drift pairing against the field and its negative Laplacian respectively. To see this, smooth by \(S_N\) and apply Itô's formula \cite[Theorems 2.22 and 2.28]{eberle} to finitely many orthonormal coefficients of the smoothed field or gradient. Pass to all coefficients by Hilbert norm convergence (uniform on the compact range of a continuous path by a finite net), integrated square convergence of diffusion and drift, and \cite[Proposition 2.4]{av} for the martingale terms. Then let \(N\) increase. Integrate derivatives off the smoothed drift, use \(L^2_t H^2_x\) convergence, uniform \(H^1\) convergence and \(L^2_tH^1_x\) convergence of smoothed diffusion. This proves the identities on stopped compact intervals, first in probability, hence as continuous-process equalities.
+
+Step integrands and \cite[Proposition 2.4]{av} also justify stopping integrals by restriction, using deterministic mesh approximations of the stopping times from above.
+
+For Brownian integration progressive square-integrable integrands may equivalently be replaced, in the product measure, by predictable versions. Truncate, approximate by left time averages of their zero extensions (continuous adapted processes), and take an a.e. convergent subsequence. The averages converge locally in integrated square by translation continuity, which follows by approximation by step functions. The same reasoning works after stopping. In particular the Brownian covariations in this formula agree for these versions.
+
+\subsection{The maximal \texorpdfstring{\(H^1\)}{H1} solution}\label{var}
+
+On solenoidal real fields take \(V=H^2,\ H=H^1,\ V^*=L^2\) with pairing \(\langle z,f\rangle=((1-\Delta)z,f)_2\). The multiplier \(1-\Delta\) is an isometry from \(V\) onto solenoidal \(L^2\) by Plancherel. The dual is represented by integration against \((1-\Delta)z\) by \(L^2\) duality and orthogonal projection. Thus this is the pivot dual and the embeddings are continuous and dense by frequency truncation. Take \(A=-\nu\Delta,\ B_k=P D_k,\ D_k=b_k\cdot\nabla,\ F(u)=-P((u\cdot\nabla)u),\ G=0\), with \(P\) acting on the entire convection term. In this section \(B_k\) denotes a noise operator, distinct from the space \(B\). The two linear maps are bounded from \(V\) to \(V^*\) and to the Hilbert--Schmidt operators from \(U\) to \(H\), respectively, as required in \cite[Assumption 6.1 and Theorem 6.2]{av}. Commutation of \(P\) with derivatives and its orthogonal contraction, followed by the pointwise covariance bound applied componentwise to first derivatives, give
+\begin{equation}
+ \sum_k\|\nabla B_k z\|_2^2
+ \le (2\nu-\eta)\|\nabla^2 z\|_2^2+C\|\nabla z\|_2^2.\label{eq3}
+\end{equation}
+Indeed the derivatives hitting \(b_k\) are bounded by \(C\|\nabla z\|_2\) and the mixed term costs at most \(\eta\|\nabla^2 z\|_2^2+C_\eta\|\nabla z\|_2^2\). The undifferentiated sum is at most \(2(\nu-\eta)\|\nabla z\|_2^2\). Since \(\|\nabla^2 z\|_2=\|\Delta z\|_2\), we obtain the required coercivity \(\langle z,Az\rangle-\tfrac12\sum_k\|B_kz\|_H^2\ge\theta\|z\|_V^2-C\|z\|_H^2\) with some \(\theta>0\) after a multiple of \(\|z\|_{H^1}^2\) is added.
+
+Use \(\beta=3/4,\rho=1\). The real interpolation norm is the integral of \(t^{-\beta}K(t,z)\,dt/t\), where \(K(t,z)=\inf_{z=a+c}(\|a\|_2+t\|c\|_{H^2})\) in solenoidal spaces. For \(j\ge0\), \(\|\Delta_j z\|_2\le C K(2^{-2j},z)\) by Plancherel's identity. The low block costs \(C K(1,z)\). Integrate over \([2^{-2j},4\cdot 2^{-2j}]\) using monotonicity. By the dyadic estimates of Section~\ref{dyadic} this norm controls \(\sum_{j\ge-1}2^{3j/2}\|\Delta_j z\|_2\), thus \(\|z\|_\infty+\|\nabla z\|_2\). Expanding the quadratic difference and using \(L^\infty L^2\) products in space gives the difference bound of \cite[Assumption 6.1]{av},
+\[
+ \|F(z)-F(z')\|_2
+ \le C(1+\|z\|_{\beta,1}+\|z'\|_{\beta,1})\|z-z'\|_{\beta,1},
+\]
+where \(\|\cdot\|_{\beta,1}\) is the indicated interpolation norm, with \((2\beta-1)(1+\rho)=1\). The datum belongs to \(H\), so \cite[Theorem 6.2]{av} gives a maximal solution, denoted for now by \(u\), with positive lifetime \(\sigma\) and stopped regularity \(C_t H^1\cap L^2_tH^2\). Its first explosion criterion is
+\begin{equation}
+ \mathbb P\{\sigma<\infty,\ \sup_{t<\sigma}\|u(t)\|_{H^1}
+                   +\|u\|_{L^2(0,\sigma;H^2)}<\infty\}=0.\label{eq4}
+\end{equation}
+
+\subsection{Comparison with the critical solution}\label{compare}
+
+Here \(H^1\hookrightarrow B\) by Section~\ref{dyadic} since the high block coefficients are at most \(C2^{-j/2}\|z\|_{H^1}\). Also \(H^{3/2}\hookrightarrow H^{1/2,4}\), summing \(C2^{5j/4}\|\Delta_j z\|_2\) in high frequencies by Cauchy--Schwarz. Interpolating the squared Fourier weights yields \(\|z\|_{H^{3/2}}^4\le\|z\|_{H^1}^2\|z\|_{H^2}^2\). Thus each bounded stopped interval has the required weighted integrability, since \(t^{1/2}\) is bounded there.
+
+Drift is locally in \(L^2_t L^2_x\) by the \(H^2\)-to-\(L^\infty\) dyadic sum and the bounded \(H^1\) norm. Diffusion is locally in \(L^2_tH^1\). The integrated identity carries into \(H^{-3/2,4}\) by the continuous embedding of \(L^2\) (sum the factors \(2^{-3j/4}\)), with the same stochastic integrals by step approximation.
+
+For the critical formulation itself \(B_k u\) is also in weighted \(L^4_tH^{-1/2,4}\). Write \(D_k u=\operatorname{div}(u\otimes b_k)\), or directly sum \(C2^{j/4}\|\Delta_j B_k u\|_2\) controlled by \(H^{1/2}\) of \(B_k u\). Indeed the latter squared is at most its \(L^2\) norm times its \(H^1\) norm by Plancherel's identity. The convection lies in weighted \(L^4_tH^{-3/2,4}\) since \(\|u\|_6\|\nabla u\|_3\lesssim \|u\|_{H^1}^{3/2}\|u\|_{H^2}^{1/2}\), and the Laplacian contribution is controlled by the same dyadic summation as the \(H^{1/2,4}\) embedding.
+
+For \cite[Assumption 8.24 and Theorem 8.26]{av} take \(d=3,p=q=4,\delta=-1/2\). Then \(2<4<6,\ 2/p+d/q=5/4\le3/2,\ \kappa=1/2\). The smooth finite family has Hölder regularity above \(1/2\), zero limit at infinity and the required variance bound with \(\nu_0=\nu-\eta/2\in(0,\nu)\). The zero pointwise noise meets all growth conditions.
+
+The projected equation is \cite[(8.35)]{av}. Formula (8.36) there prints the opposite sign for \(F\), which leads to the same local assertion by negating both the unknown and its initial datum since the transport is linear and convection quadratic. By maximality in this class, the solution in Theorem~1 with lifetime \(\tau\) coincides with this \(H^1\) solution before \(\sigma\), and \(\sigma\le\tau\) a.s. It suffices to rule out finite \(\sigma\) with bounded \(B\) norm.
+
+For finite \(K\), the cylindrical formulation uses the Euclidean noise space and the same finite sums, as allowed by the general setting of \cite[(4.1)]{av}. The reduction from \(\ell^2\) to its first \(K\) coordinates is the one in Section~\ref{stoch}. In the stopped definition the continuity space is exactly the Besov trace specified in \cite[Section 8.4]{av}, with order \(-1+\delta+2(1-(1+\kappa)/p)=-1/4\).
+
+\subsection{Energy and logarithmic enstrophy}\label{log}
+
+The local solution has the regularity required in Section~\ref{stoch} by the drift estimate \(\|F(u)\|_2\le C\|u\|_{H^2}\|u\|_{H^1}\). In the energy identity \((u,B_k u)=0\) and the convection pairing vanishes by divergence freedom. These integrations by parts follow by cutting off at infinity (the cubic flux is integrable by spatial \(L^2\) and \(L^6\)) and mollifying at fixed time. Thus
+\begin{equation}
+ \|u(t)\|_2^2+2\eta\int_0^t\|\nabla u\|_2^2\,ds\le\|u_0\|_2^2.\label{eq5}
+\end{equation}
+Write \(Y=1+\|\nabla u\|_2^2\). Differentiating the convection in its pairing, the term with \(u\cdot\nabla\partial_i u\) cancels in the same way. With \(I(u)=\int \partial_i u_j\,\partial_j u_\ell\,\partial_i u_\ell\,dx\) (summed also in \(\ell\)), \eqref{eq3} gives
+\begin{equation}
+ dY+\eta\|\nabla^2 u\|_2^2dt\le(CY+2|I(u)|)dt+
+          Y\sum_k m_k\,dW^k,\qquad
+ m_k=2(\nabla u,\nabla B_k u)_2/Y.\label{eq6}
+\end{equation}
+The highest derivative in \(m_k\) cancels since \(D_k\) is skew and \(\partial_i u\) solenoidal. Thus \(|m_k|\le C\) using only derivatives of the \(b_k\). Extended by zero off the lifetime (use the increasing stopping times), these give a continuous martingale \(L=\sum_k\int m_k\,dW^k\) on every finite interval by \cite[Proposition 2.4]{av}. Applying Itô's formula to \(\log Y\) and dropping the nonpositive quadratic variation correction gives, simultaneously on all subintervals of the lifetime,
+\begin{equation}
+ d\log Y+\eta\|\nabla^2 u\|_2^2\,dt/Y\le (C+2|I(u)|/Y)dt+dL.\label{eq7}
+\end{equation}
+
+\section{Removal of the transport term}
+The flow acts on each component of the velocity by composition. The Leray projection prevents exact cancellation of the noise. We shall keep the remaining stochastic integral separate from the field whose divergence is constrained.
+
+\subsection{A volume-preserving stochastic flow}\label{flow}
+
+Define the flow from time zero, with \(c=\frac12\sum_k Db_k\,b_k\), by
+\[
+ d\Phi_t(y)=c(\Phi_t(y))\,dt-\sum_k b_k(\Phi_t(y))\,dW^k_t,\qquad \Phi_0(y)=y.
+\]
+Here \(Db_k\) is the spatial Jacobian with rows indexed by components. Construct the process and then a matrix process \(J\), initially just a candidate derivative, on the given stochastic basis, with
+\(dJ=Dc(\Phi)J\,dt-\sum_k Db_k(\Phi)J\,dW^k,\ J_0=I\),
+by successive approximation.
+
+Fix any finite horizon \(h\). For the first equation the coefficients are \(c\) and \(-b_k\), and for the second the multipliers are \(Dc(\Phi)\) and \(-Db_k(\Phi)\). In the norm \(\|X\|_{p,t}=(\mathbb E\sup_{s\le t}|X_s|^p)^{1/p}\), \(2\le p<\infty\), the \(p\)-th power of the norm of the difference of two integral-map outputs with the same initial value over an interval of length \(d\le1\) is bounded by \(C_p(d^p+d^{p/2})\) times the \(p\)-th power of the corresponding input difference norm. Indeed the drift and columns are Lipschitz with deterministic bounds, so this follows by Hölder for the drift and \cite[Proposition 2.4]{av} for the noise.
+
+For \(J\) the coefficients are linear in \(J\) with bounded progressive multipliers once \(\Phi\) is constructed. In either case iterate from the initial constant-in-time process on a deterministic interval so short that this factor is below one. Sup norms of successive differences are summable in \(L^p\), hence a.s. by summation of their expectations. The uniform limit has continuous adapted paths, with a progressive version given by pointwise limits where they exist and zero otherwise. Convergence also holds in the indicated norm by the geometric bound and Fatou, so the integrals pass to the limit. Uniqueness in this norm and concatenation on finitely many subintervals give the two solutions, consistently for all required moment orders by uniqueness at \(p=2\).
+
+We have the following estimates for \(t\le h\), with constants allowed to depend on \(p\) and \(h\).
+\[
+ \|\Phi(y)-\Phi(z)\|_{p,h}\le C|y-z|,\quad
+ \|J(y)\|_{p,h}\le C,\quad \|J(y)-J(z)\|_{p,h}\le C|y-z|,\qquad p\ge2 .
+\]
+Indeed for a drift plus diffusion the \(p\)-th power of this norm is bounded by a constant times the initial \(p\)-moment plus \(C_{p,h}\int_0^t\mathbb E(|\mathrm{drift}|^p+|\mathrm{diffusion}|^p)ds\), by \cite[Proposition 2.4]{av} and Hölder. For the first two equations the integrand is controlled by the preceding sup moment. For the last one add \(C\mathbb E(|\Phi(y)-\Phi(z)|^p|J(z)|^p)\le C|y-z|^p\) by the first two at \(2p\).
+
+One may first stop at bounded norms, integrate the scalar inequality \(f\le a+C\int_0^t f\) by multiplying the right side by \(e^{-Ct}\) to obtain \(f\le a e^{Ct}\), then use Fatou.
+
+The same estimates show that \(J\) is the moment derivative. Subtract \(J(y)\delta\) from \(\Phi(y+\delta)-\Phi(y)\). The difference starts at zero, and for each coefficient \(f\) its integrand equals \(Df(\Phi(y))\) times that difference plus a remainder bounded by \(C|\Phi(y+\delta)-\Phi(y)|^2\) by the bounded second derivatives. Its sup \(p\)-moment is therefore at most \(C|\delta|^{2p}\) by the preceding \(2p\) estimate and the same integral inequality. This proves differentiability in the path moment norm.
+
+The continuity criterion \cite[Theorem 4.12]{eberle} with \(p>3\) applied to the two spatial increment bounds gives continuous versions of \(\Phi\) and \(J\) with values in the space of continuous time paths. Differentiability and continuity in the moment norm give the integrated line segment formula for differences of \(\Phi\) with derivative \(J\) (Riemann sums converge by uniform continuity in that norm). First take countably many rational endpoints, then continuity proves the identity for all endpoints on one full-measure set. Hence \(\Phi\) is \(C^1\) in space with jointly continuous derivative. The versions on bounded boxes and integer horizons agree by agreement on rational points and times and continuity. All exceptional sets here are countable unions after taking this exhaustion.
+
+The pair \((\Phi,J)\) has diffusion vector fields \((-b_k,-Db_k J)\) and drift half the sum of their derivatives along themselves, by differentiating \(c\). The directional derivative of \(\det J\) along each is \(-(\operatorname{div} b_k)\det J=0\) by multilinearity, even for singular \(J\). Applying Itô's formula (drift half the iterated directional derivatives) gives \(\det J=1\) for rational initial points and hence everywhere.
+
+Outside a fixed ball the solution stays at its initial point by the zero coefficients there and uniqueness (also from the first moment estimate for differences with the same initial value). Compactness bounds \(J\) and its inverse and gives uniform continuity on each finite horizon, including spatial infinity.
+
+For completeness, if \(\Phi_s\) is a diffeomorphism, \(\Phi_t\circ\Phi_s^{-1}=I+g\) has \(\|Dg\|_\infty<1/2\) for \(|t-s|\) uniformly small, since the inverse matrix bounds and continuity are uniform. The equation \(x=y-g(x)\) has a unique solution by iterating (differences decrease geometrically), depending Lipschitz continuously on \(y\). First-order expansion then gives derivative \((I+Dg)^{-1}\) for that inverse, continuous. Finite steps from zero prove global invertibility. Write \(M=J^{-1}\). Both Lipschitz constants are bounded by some \(L_0\ge1\) on each finite horizon. The change-of-variables formula gives volume preservation.
+
+\subsection{The projection error}\label{residual}
+
+For solenoidal \(u\),
+\[
+ B_k u=D_k u+R_k u,\qquad R_k u=-Q(Db_k\,u).
+\]
+Indeed \(\operatorname{div}D_k u=\partial_i b_{k,j}\partial_j u_i=\operatorname{div}(Db_k\,u)\). The identity holds by weak differentiation and Plancherel's identity. Thus \(R_k\) is bounded on \(L^2,H^1\). Write \(C_t f=f\circ\Phi_t\), \(v=C_t u,\ q=C_t p\), and set
+\[
+ Z(t)=\sum_k\int_0^t {\bf1}_{s<\sigma} C_s R_k u(s)\,dW_s^k,\qquad w=v-Z.
+\]
+On every finite time interval the integral has continuous \(H^1\) paths by \eqref{eq5}, the change of variables in Section~\ref{flow} and the integral estimate in Section~\ref{stoch}. Composition is strongly continuous on fixed \(L^2,H^1\) inputs by smooth approximation and uniform operator bounds, with jointly continuous paths on smooth compact tests.
+
+Progressive measurability follows by such approximation, also for progressive inputs by approximation by simple functions in the separable spaces. The indicator can be implemented by stopping and extending by zero. With
+\[
+ A(x)=\nu I-\tfrac12\sum_k b_k(x)\otimes b_k(x),\quad
+ a=M(A\circ\Phi)M^t,\qquad
+ G_{ij}=\sum_k(C_t R_k u)_i(M C_t b_k)_j ,
+\]
+we have \(\eta L_0^{-2} I\le a\le \nu L_0^2 I\), and \(G\) is bounded in \(L^\infty_t L^2_x\) up to the lifetime on finite horizons by \eqref{eq5}.
+
+The weak change-of-variables formula for any vector flux \(h\) is
+\(C_t\operatorname{div}h=\operatorname{div}(M C_t h)\)
+by testing in physical coordinates against the inverse-composed scalar test, using volume preservation. In particular \(\operatorname{div}(M e_i)=0,\ \operatorname{div}(M v)=0\), with \(e_i\) a coordinate unit vector.
+
+\subsection{The equation in moving coordinates}\label{pull}
+
+On every compact stopped interval inside the lifetime one has
+\begin{equation}
+ \partial_t w_i=\partial_j
+ \left[a_{j\ell}\partial_\ell v_i-v_i(Mv)_j-q M_{ji}-G_{ij}\right] .\label{eq8}
+\end{equation}
+To verify the stochastic formula, apply \(S_N\) to the original equation and first replace the smoothed field by a finite sum of smooth functions times semimartingales. More precisely use \(S_N\Pi_m\), where \(\Pi_m\) projects on the first \(m\) terms of a fixed real \(L^2\) orthonormal basis, on all terms. If the resulting drift and diffusions are \(f,g_k\), the field \(h\) evaluated at \(\Phi\) has by the Itô formula drift and diffusions
+\[
+ C_t\left(f+\tfrac12\sum_k D_k^2 h-\sum_k D_k g_k\right),\qquad
+ C_t(g_k-D_k h).
+\]
+This follows by the product formula, with cross variation \(-C_t D_k g_k\) and the first-order part of \(D_k^2/2\) contributed by \(c\).
+
+This pointwise computation gives the spatial \(L^2\) identity. For instance on compact spatial sets the finite sum terms and their displayed integrands are a.s. continuous in the initial point into continuous time paths for the field and into \(L^1_t,L^2_t\) for the drift and diffusions, respectively. Use stopped intervals and piecewise constant spatial sampling at deterministic grid points, then convergence of the integrals in probability by \cite[Proposition 2.4]{av}. Take an increasing exhaustion. If formulas are stopped, evaluate both \(h\) and the flow at the stopped time.
+
+Let \(m\) tend to infinity at fixed \(N\). Smoothing maps \(L^2\) to \(H^2\) boundedly at fixed \(N\). Thus the needed first two derivatives of \(h\), the first derivatives of the diffusions and the drift converge in integrated \(L^2_t L^2_x\) and \(h\) converges in \(C_t L^2_x\).
+
+Next let \(N\) increase, using the original \(C_tH^1\cap L^2_tH^2\) paths, \(L^2_tH^1\) diffusions and \(L^2_tL^2\) drift. Change of variables and the stochastic integral estimate in Section~\ref{stoch} justify both passages.
+
+In the drift,
+\(\tfrac12D_k^2u-D_k B_k u=-\tfrac12D_k^2u-D_k R_k u\).
+Since \(D_k^2=\operatorname{div}(b_k\otimes b_k\,\nabla)\) componentwise, applying the divergence formula of Section~\ref{residual} to the fluxes and \((\nabla u_i)\circ\Phi=M^t\nabla v_i\) gives \eqref{eq8}.
+
+All identities can be taken simultaneously outside one null set by the stopped continuous-process equalities, countable horizons and localizing sequence. No stochastic integral will have a future-selected change of time or center.
+
+\subsection{The trace at a finite lifetime}\label{trace}
+
+Fix any path in this full-measure set with \(T=\sigma<\infty\) and \(\sup_{t<T}\|u(t)\|_B<\infty\). Constants from now on may depend on this bound, \eqref{eq5}, the coefficients, the finite flow bounds through \(T\), \(\|Z\|_{C H^1}\) and \(T\). By \eqref{eq2},\eqref{eq5}, \(u\in L^4((0,T)\times\mathbb R^3)\) and \(p\in L^2\) by Section~\ref{pressure}. Hence all fluxes in \eqref{eq8} are in \(L^2\) and \(w\in L^2_t H^1\). The Hilbert triple identity yields continuity through \(T\) in \(L^2\). The same holds for \(v\) and then for \(u\) by continuity of inverse composition, which follows on smooth compact functions by uniform inverse continuity (use the inverse Lipschitz bound) and then by density.
+
+Each fixed dyadic block converges in \(L^4\) by Section~\ref{dyadic}, so finite sums and monotone passage give \(u(T)\in B\). No \(B\) continuity at \(T\) is used. The Hilbert triple identity also permits the local energy tests of \eqref{eq8} through \(T\). The extension of the equation to tests approaching the upper time is by the two time identities of Section~\ref{local}, and does not assert any equation after \(T\).
+
+\section{Uniform local energy and pressure bounds}
+Fix a path as in Section~\ref{trace}. The difficulty in a local estimate is the pressure from distant points. Subtracting a spatial constant gains one power of distance, enough to sum the fourth-power estimates over fixed cubes.
+
+\subsection{Parabolic rescaling}\label{scale}
+
+Write \(Q_r(z,t)=B_r(z)\times(t-r^2,t)\). For any \(T/2\le t\le T,\ z\in\mathbb R^3\), use \(y=z+r x,\ t'=t+r^2s\), with \(0<r\le r_0=\min(1/4,\sqrt T/8)\). Put
+\[
+ (v_r,w_r,Z_r)=r(v,w,Z)(y,t'),\quad (q_r,G_r)=r^2(q,G)(y,t'),\quad
+ (a_r,M_r)=(a,M)(y,t').
+\]
+The rescaled equation and divergence identities are \eqref{eq8} and those of Section~\ref{residual} with these subscripts. On any fixed bounded rescaled time interval in the domain,
+\begin{equation}
+ \|Z_r\|_{L^\infty_s L^6_x}+\|\nabla Z_r\|_{L^\infty_s L^2_x}
+        +\|G_r\|_{L^\infty_s L^2_x}\le C r^{1/2}.\label{eq9}
+\end{equation}
+The exponents are \(1-3/6\) and \(2-3/2\). At each \(s\) put
+\[
+ \Psi_s(x)=\frac{\Phi_{t'}(z+rx)-\Phi_{t'}(z)}r .
+\]
+It fixes zero and preserves volume, with both Lipschitz constants at most \(L_0\). Its derivative is \(M_r^{-1}\). In these coordinates \(v_r=f_r\circ\Psi_s\), with \(f=u(t')\) and center \(\Phi_{t'}(z)\) in \eqref{eq1}, and \(q_r\) is the corresponding composition of \(R_{ij}(f_{r,i}f_{r,j})\) by translation invariance and degree zero of the multiplier. Subtracting any spatially constant function of time from \(q_r\) preserves \eqref{eq8}.
+
+\subsection{The fourth power and the distant pressure}\label{far}
+
+For \(0<r\le 2r_0\) let
+\[
+ E(r)=\sup_{z,t}\left(\sup_{t-r^2\le s\le t}r^{-1}\int_{B_r(z)}|v(s)|^2+
+                    r^{-1}\int_{Q_r(z,t)}|\nabla v|^2\right),
+\]
+with centers and tops as above. The physical top \(t\) ranges over \([T/2,T]\), so even the doubled intervals are contained in the lifetime up to its endpoint. The energy \(E(r)\) is finite and \(\le C/r\) by \eqref{eq5} and the flow bounds. Below, unmarked cylinders have center and top zero, and the average \([q]_{B}\) is spatial at the current time.
+
+In the variables at radius \(0<r\le r_0\), every fixed-radius ball on \((-1,0)\) has local energy at most \(C_R E(2r)\) by a finite covering, since \(r^{-1}=2(2r)^{-1}\). Applying \eqref{eq2} with a translated smooth cutoff and using \eqref{eq1} after composition yields
+\begin{equation}
+ \sup_{x_0}\|v_r\|_{L^4(B_R(x_0)\times(-1,0))}
+               \le C_R(1+E(2r))^{1/4}.\label{eq10}
+\end{equation}
+Indeed after squaring \eqref{eq2} the only variable cost is the integral of \(|\nabla v_r|^2+|v_r|^2\) on the enlarged ball. The same estimate holds for the uncomposed fields on fixed balls about zero, since their preimages lie inside fixed larger balls about zero. For distant centers we use the following fixed-coordinate shell estimate, avoiding time-dependent preimages.
+
+Specifically,
+\begin{equation}
+ \|q_r-[q_r]_{B_1}\|_{L^2(Q_1)}\le C(1+E(2r))^{1/2}.\label{eq11}
+\end{equation}
+The physical pressure of the tensor restricted to \(B_{2L_0}\) has this bound by Section~\ref{pressure} and \eqref{eq10} on \(B_{2L_0^2}\).
+
+For the remainder take its difference from its value at zero before composition. Its sup norm on \(B_{L_0}\) is at most
+\[
+ C\int_{|y|>2L_0}|y|^{-4}|f_r(y)|^2dy
+ \le C\int_{|x|>2}|x|^{-4}|v_r(x)|^2dx
+\]
+by Section~\ref{pressure} and the two Lipschitz bounds. The \(L^2_s\) norm of the last integral is bounded by summing \eqref{eq10} squared over unit lattice cubes with weights \(C(1+|m|)^{-4}\), \(m\in\mathbb Z^3\), a summable sequence by shell counting. Subtracting the ball average costs at most a factor two. The same proof works for any fixed larger ball with constants depending on its radius.
+
+\subsection{A sublinear energy estimate}\label{recursion}
+
+Temporarily omit subscripts in the unit cylinder and normalize \(q\) by its ball average. For \(0<\lambda<1\) define
+\[
+ \mathcal E(\lambda)=\sup_{-\lambda^2\le s\le0}\int_{B_\lambda}|v(s)|^2+
+                             \int_{Q_\lambda}|\nabla v|^2 .
+\]
+Test \eqref{eq8} with \(\chi^2 w\), where \(\chi\) is a smooth cutoff supported spatially inside \(B_1\), vanishes near the bottom and equals one on \(Q_\lambda\) through the top. Ellipticity controls \(\int \chi^2|\nabla w|^2\) after absorbing the cross terms. Specifically the nonprincipal diffusion and \(G\) terms tested against \(\chi^2\nabla w\) cost an arbitrarily small fraction of that integral plus \(C\int(|\nabla Z|^2+|G|^2)\). Derivatives of the cutoff in these terms and the principal term cost in addition \(C_\lambda\int|w|^2\) by the same inequality. The time cutoff has that bound as well.
+
+In the remaining flux
+\(v_i(Mv)_j+qM_{ji}\)
+paired with \(\chi^2\partial_j v_i\), the pressure term vanishes and the velocity term is \(\chi^2(Mv)\cdot\nabla(|v|^2/2)\). Indeed \(\operatorname{div}(M e_i)=0\) allows the product rule against each \(H^1\) scalar by approximation, so \(M_{ji}\partial_j v_i=0\). The transport integrates onto the cutoff by \(\operatorname{div}(Mv)=0\), using \(H^1\) approximation and \(v\in L^4\) (at a.e. time \(v\in H^1\) locally, so the products converge also in spatial \(L^1\)). Thus this term is controlled by \(C_\lambda\int |v|^3\). The test difference from \(v\) and the differentiated cutoff cost at most \(C_\lambda\int(|v|^2+|q|)(|\nabla Z|+|Z|+|v|)\).
+
+All estimates can first be made before the terminal time. For the deterministic version used below the same integration by parts uses spatial \(H^1\) approximation at a.e. time, followed by space-time Hölder with \(L^4\) velocity and \(L^2\) gradient. Taking the time supremum and adding the \(Z\) cost to recover \(v\) gives
+\begin{equation}
+ \mathcal E(\lambda)\le C_\lambda\left[
+ \|v\|_3^2+\|v\|_3^3+\|q\|_{3/2}\|v\|_3+
+ r+r^{1/2}\big(\|v\|_4^2+\|q\|_2\big)\right]\label{eq12}
+\end{equation}
+in unit-cylinder norms, by \eqref{eq9}. Cutoffs are fixed independently of the center, scale and upper integration limit.
+
+Restoring subscripts, \eqref{eq10}--\eqref{eq12} at \(\lambda=1/2\) give
+\(E(r/2)\le C(1+E(2r))^{3/4}\).
+Choose \(H\) dominating \(1+E(s)\) for \(r_0/2\le s\le 2r_0\) and satisfying \(1+C H^{3/4}\le H\). Induct on intervals smaller by factors four. This proves uniform bounds for \(E\) and for \eqref{eq10},\eqref{eq11} on all small scales. In particular in \eqref{eq12} the last two terms together cost \(C r^{1/2}\) when \(r\le r_0\).
+
+\subsection{Pressure oscillation}\label{osc}
+
+For a space-time pair \(v,q\) write
+\[
+ U(r)=r^{-2/3}\|v\|_{L^3(Q_r)},\qquad
+ D(r)=r^{-4/3}\|q-[q]_{B_r}\|_{L^{3/2}(Q_r)},\qquad Y_c(r)=U(r)+D(r).
+\]
+Centers and tops will be indicated when needed. These are the unit-cylinder norms under the rescaling of Section~\ref{scale}. For \(0<\theta<c(L_0)\) we claim
+\begin{equation}
+ D(\theta r)\le C\theta^{5/3}D(r)+C\theta^{-4/3}U(r)^2.\label{eq13}
+\end{equation}
+Scale to one. The physical image of \(B_1\) contains \(B_{1/L_0}\) and the image of \(B_\theta\) lies in \(B_{L_0\theta}\).
+
+For a.e. time take the Riesz pressure of the physical tensor restricted to \(B_{1/L_0}\). Its \(L^{3/2}\) norm in space-time is at most \(C U(1)^2\), writing the unit-scale quantities as \(U(1),D(1)\). The rest of the mean-subtracted pressure is harmonic in that ball, hence has gradient bounded on the half ball in \(L^{3/2}_s L^\infty_x\) by \(C(D(1)+U(1)^2)\) by Section~\ref{local}. Its oscillation on the image of \(B_\theta\) in \(L^{3/2}(Q_\theta)\) costs \(C\theta^3(D(1)+U(1)^2)\) using the spatial volume and the full time norm. Subtracting the inner mean costs at most a factor two. This proves \eqref{eq13} on division by \(\theta^{4/3}\). The proof also holds with identity coordinates whenever \(-\Delta q=\partial_i\partial_j(v_i v_j)\) locally. It uses no condition on the absolute pressure at infinity.
+
+\subsection{Compactness through the top of a cylinder}\label{compact}
+
+Here is the compactness argument used below. Suppose on a cylinder that fields \(h\) are uniformly bounded locally up to its top in \(L^\infty_tL^2_x\cap L^2_t H^1_x\) and their time derivatives are divergences of locally bounded \(L^{3/2}_{t,x}\) tensors, with all bounds uniform in the sequence. Then after taking a subsequence they converge on smaller cylinders in \(L^3\), weakly in \(L^2_t H^1_x\), and in pairings with compactly supported smooth spatial tests uniformly over time there. Indeed such pairings are equicontinuous with time exponent \(1/3\) by the fundamental theorem for weak derivatives and Hölder and bounded by the energy norm. Use Arzelà--Ascoli \cite[Theorem 1.14]{pde} and a countable dense set of tests, then approximate in \(L^2_x\).
+
+For fixed mollifier radius the spatial mollifications converge uniformly on smaller closed cylinders (use a finite \(L^2\) net of translates). Their \(L^2_{t,x}\) error is at most \(C\) times the radius times the larger gradient norm by integration along segments and density. This gives strong \(L^2\) convergence.
+
+The local \(L^{10/3}\) bound follows by integrating \(\|h\|_{10/3}^{10/3}\le\|h\|_2^{4/3}\|h\|_6^2\) after cutoff. Interpolation gives strong \(L^3\). Weak convergence of spatial derivatives follows by \(L^p\) duality and distributional identification. The uniform \(L^2_x\) bound on each time slice passes to the continuous weak representative by duality. For a perturbation tending to zero in the local energy norms the same strong and weak space-time convergence holds. For uniform convergence of the pairings through the top, the perturbations used here are continuous in time in local \(L^2\) and converge uniformly there by \eqref{eq9} and the normalization below. All uses of this argument may be diagonalized over expanding cylinders.
+
+\section{Decay on small cylinders}
+We need decay twice. For the pathwise equation it suffices to gain a small positive power of the radius. For a limit with constant diffusion and no errors we shall obtain a larger gain and then a bound for the velocity.
+
+\subsection{The linear limit}\label{linear}
+
+We record a localized heat calculation. For a constant real symmetric positive matrix \(A\) in a fixed ellipticity range, the kernel of \(\partial_t-A:D^2\), supported at positive elapsed times, is
+\[
+ \Gamma_A(x,s)= (4\pi s)^{-3/2}(\det A)^{-1/2}
+       \exp(-x^t A^{-1}x/(4s)),\qquad s>0 .
+\]
+It has integral one by diagonalization and the Gaussian integral (square the one-dimensional integral and integrate in polar coordinates), solves the heat equation by differentiation and converges to unit mass by dilation.
+
+For compact spatial cutoffs vanishing near the bottom of a finite cylinder, the field extended by zero in space is the convolution of this kernel with its heat operator below the top, moving a spatial divergence onto the kernel. Indeed mollify the equation in space and apply the spatial Fourier transform. On compact frequency sets solve the scalar integrating-factor equation using the fundamental theorem for weak derivatives, then invert, or equivalently use convolution since the ordinary Fourier integral of the kernel solves the same ODE with initial one. The fields and source tensors used here are integrable on the finite cylinder, including a neighborhood of zero initial values. The transform calculation is distributional in time, with absolute integration against compact frequency tests. On each finite time range \(\|\nabla^j\Gamma_A(\cdot,s)\|_1\le C_j s^{-j/2}\) for \(j=0,1\), so Young's convolution inequality permits removal of the mollifier.
+
+In cutoff commutators, derivatives of the field can be moved to a divergence by
+\[
+ (\partial_t-A:D^2)(\chi h)=\chi(\partial_t-A:D^2)h+
+  h(\partial_t+A:D^2)\chi-2\operatorname{div}(h A\nabla\chi)
+\]
+componentwise. Such cutoff errors are uniformly bounded after convolution on a smaller cylinder separated from the cutoff derivatives, by the Gaussian estimates and their \(L^1\) data norms.
+
+Suppose the velocity solves the constant incompressible linear equation
+\(\partial_s V=A:D^2 V-\nabla p,\ \operatorname{div} V=0\)
+in the unit cylinder, with \(\|V\|_3+\|p\|_{3/2}\le C_0\). Divergence implies \(\Delta p=0\) on time slices. Hence the gradient is bounded on smaller balls in \(L^{3/2}_s L^\infty_x\) by Section~\ref{local}. After cutoff inside those balls, convolution of the gradient term is bounded by its \(L^1_s L^\infty_x\) norm. Thus the velocity is bounded on a fixed smaller cylinder.
+
+The argument holds in cylinders after a constant spatial linear change of variables of determinant one and bounded distortion by using inscribed balls. In particular for constant \(M_*\), \(a_*=M_* A M_*^t\), the equation
+\(\partial_s v=a_*:D^2v-M_*^t\nabla q,\ \operatorname{div}(M_*v)=0\)
+has that bound. Set \(x=M_* X\), take \(V(X)=v(M_*X),p(X)=q(M_*X)\) with time unchanged. The derivative in \(X\) is \(M_*^t\nabla_x\) on scalars. This change also carries \(\operatorname{div}_x(v_i M_*v)\) to \(\operatorname{div}_X(V_i V)\). Here the constant matrices have bounded norms and inverses and the eigenvalues of \(A\) lie in \([\eta,\nu]\). Uniform bounds on a concentric inner cylinder depend only on these bounds and \(C_0\).
+
+\subsection{Two decay estimates}\label{decay}
+
+Fix \(\beta=1/8\). In our pathwise family there exist \(\theta\in(0,1/4),\epsilon>0\) such that, writing \(X(r)=Y_c(r)+r^\beta\),
+\begin{equation}
+ X(r)\le\epsilon\quad\Longrightarrow\quad
+ X(\theta r)\le\theta^{\beta/2}X(r) \qquad (0<r\le r_0).\label{eq14}
+\end{equation}
+There is a second version for the deterministic equation in ordinary coordinates (\(M=I,Z=G=0\)),
+\[
+ \partial_s V=A:D^2 V-\operatorname{div}(V\otimes V)-\nabla p,\qquad
+ \operatorname{div} V=0.
+\]
+Here \(A\) is constant, symmetric and positive in the fixed ellipticity range. Assume local energy regularity and local \(L^4\) velocity, \(L^2\) pressure up to the top. This version needs only an interior unit cylinder after dilation. There \(X=Y_c\) and the decay exponent can be taken \(3/4\), with possibly different constants.
+
+Here are the details. If the implication fails for a fixed small \(\theta\) and arbitrarily small thresholds, normalize on the unit cylinder by \(e=X(r)\to0\), subtracting the pressure average and dividing all velocity, pressure, \(Z\) and \(G\) variables by \(e\). In the deterministic version a zero denominator already gives zero on smaller cylinders. In the first version \(r\to0\) and \(r^{1/2}/e^2\le r^{1/2-2\beta}\to0\). Thus \eqref{eq12} and Section~\ref{recursion} bound the normalized local energy on every smaller cylinder. The normalized \(Z\) and \(G\) tend to zero in \eqref{eq9}, also for \(Z\) in local \(L^\infty_s L^2_x\).
+
+For the second version, \eqref{eq12} follows by the identical test without \(r\) terms, directly from local \(L^4,L^2\) integrability and the Hilbert triple identity.
+
+The normalized equation for \(w\) has flux bounded locally in \(L^{3/2}\) by these estimates, Hölder, the normalized unit \(L^3\) velocity and \(L^{3/2}\) pressure bounds, and the factor \(e\) in front of convection. Section~\ref{compact} yields strong local \(L^3\) convergence of normalized velocities and weak convergence of normalized pressures in \(L^{3/2}\), with limit norms bounded by one on the unit cylinder.
+
+In the perturbed case \(a_r,M_r\) converge along a subsequence uniformly there to constants by uniform continuity of the flow derivative, the \(b_k\) and the flow on the finite horizon, even with escaping centers. The limits have the form in Section~\ref{linear}. In the other case extract a convergent matrix subsequence. Passing against smooth tests, using weak \(L^2\) convergence of gradients, the nonlinear term vanishes and the limiting equation is linear as in Section~\ref{linear}. The local uniform matrix convergence uses that \(J\) and \(\Phi-\mathrm{id}\) are jointly continuous and supported, after subtracting the identity from \(J\), in one fixed compact spatial set, while the \(b_k\) are uniformly continuous.
+Consequently \(\limsup U(\theta r)/e\le C\theta\) by Section~\ref{linear}, boundedness of the limit near the center and the volume of \(Q_\theta\). By \eqref{eq13}, \(\limsup D(\theta r)/e\le C\theta^{5/3}\), since \(U(r)^2/e\le e\). Thus the limsup of the ratio of sizes is at most
+\(C(\theta+\theta^{5/3})+\theta^\beta\) in the first case and \(C(\theta+\theta^{5/3})\) in the second. All constants here are independent of the small fixed \(\theta\) inside the interior bound. Choose it first so that this is strictly less than the claimed factor. This contradicts failure and proves both assertions.
+
+\subsection{Boundedness for the constant-coefficient equation}\label{bounded}
+
+In the deterministic version, for some smaller threshold of \(Y_c(1)\) we have a uniform \(L^\infty\) bound on \(Q_{1/4}\). For every top and center there, including the final time, the radius \(1/2\) size is bounded by an absolute multiple of \(Y_c(1)\) by inclusion and subtracting the new average, so the decay can be iterated. On intervening radii use the same inclusion (bounded ratio), getting \(U(r)+D(r)\le C r^{3/4}\).
+
+Improve pressure by \eqref{eq13} with a fixed \(\lambda>0\) so small that \(C\lambda^{5/3}\le\lambda^{3/2}/2\). The normalized quantity \(D(r)/r^{3/2}\) on steps of factor \(\lambda\) is then bounded by half its previous value plus a fixed constant, since \(U(r)^2\le C r^{3/2}\). Thus \(D(r)\le C r^{3/2}\) including intermediate radii.
+
+Use the heat representation of Section~\ref{linear} with a fixed cutoff supported in \(Q_1\), equal to one on \(Q_{3/4}\) through its top. Terms with cutoff derivatives and terms a fixed parabolic distance away are bounded by the unit \(L^3,L^{3/2}\) norms, after subtracting the unit pressure average.
+
+Around the evaluation point use concentric dyadic backward shells \(Q_r\setminus Q_{r/2}\), starting at \(r=1/4\). The heat gradient is bounded there by \(C r^{-4}\), and is odd in space even for anisotropic \(A\). Thus each shell allows subtraction of its own spatial \(B_r\) pressure average since every time slice is a centered ball or annulus. The absolute size of each resulting integral is bounded by
+\[
+ C r^{-4}\int_{Q_r}(|V|^2+|p-[p]_{B_r}|)\le C r^{-1}(U(r)^2+D(r))\le C r^{1/2}.
+\]
+The original convolution exists absolutely a.e. by the integrable truncated kernel and Fubini. Summing proves the essential bound, with no pressure continuity assumption.
+
+\subsection{Regularity of vorticity}\label{vort}
+
+Suppose \(V\) is bounded and solves the constant equation, with local energy bounds as above. Put \(\omega=\operatorname{curl} V\). Taking curl yields
+\begin{equation}
+ (\partial_s-A:D^2)\omega=\operatorname{div}(V\otimes\omega-\omega\otimes V).
+\label{eq15}
+\end{equation}
+Indeed the curl of the convection is \((V\cdot\nabla)\omega-(\omega\cdot\nabla)V\) by expansion for smooth solenoidal fields. Spatial mollification of \(V\) preserves divergence, and local \(L^2\) convergence of \(V\) and first derivatives suffices to pass the products distributionally. This gives \eqref{eq15} without differentiating the pressure or changing coordinates on velocity components.
+
+On nested strictly smaller cylinders with the same top, \(\omega\) starts in \(L^2\). If it is in \(L^p\), then the cutoff equation has divergence and zeroth-order sources in \(L^p\) by \eqref{eq15}, bounded \(V\) and the cutoff commutator of Section~\ref{linear}. Truncated \(\Gamma_A,\nabla\Gamma_A\) are in space-time \(L^{6/5}\). For the gradient the integrated spatial power at time \(s\) costs \(C s^{-12/5+3/2}\), integrable at zero. Young's inequality in four dimensions successively gives \(p=2\to3\to6\to\infty\).
+
+Also a localized equation with \(L^2\) divergence and ordinary sources and zero bottom data gives a local \(L^\infty_t L^2_x\cap L^2_t H^1_x\) bound. To justify this without prior energy regularity, spatially mollify the cut-off equation and test by the mollification itself, using the Hilbert triple identity. Absorb the gradient term by ellipticity and bound the ordinary forcing by its \(L^2\) norm times the already finite \(L^2\) norm of the mollified field. Pass by weak compactness and the Hilbert triple identity. Thus \(\omega\) has this bound.
+
+The first spatial derivative of the tensor in \eqref{eq15} is now locally \(L^2\) since \(V\) and \(\omega\) are bounded and both gradients are in \(L^2\). Apply the same localized divergence estimate to each derivative of \(\omega\) to get \(\omega\in L^\infty_tH^1_x\cap L^2_t H^2_x\) inside. On each slice
+\[
+ \|\nabla h\|_2^2=\|\operatorname{curl}h\|_2^2+\|\operatorname{div}h\|_2^2
+\]
+by Plancherel's identity, also giving the derivative bound distributionally for an \(L^2\) field with right side finite. Apply this to spatial cutoffs of \(V\) and then to cutoffs of its derivatives, inductively. Derivatives hitting cutoffs involve only already controlled lower derivatives. This gives \(V\in L^\infty_t H^2_x\) locally.
+
+The second derivatives of the tensor are locally \(L^2\). The terms with both derivatives on one factor use boundedness of the other, and the mixed terms use \(\nabla V\in L^\infty_t L^6_x,\ \nabla\omega\in L^2_t L^3_x\) by the Sobolev inequality with cutoffs and Hölder. Weak Leibniz rules here follow by spatial mollification, using bounded approximants and a.e. convergence for undifferentiated factors and the indicated Sobolev norms for differentiated products (at a.e. time one can first argue in the spatial spaces). Applying the energy estimate to second derivatives and the slice identity once more gives
+\[
+ \omega\in L^\infty_t H^2_x,\qquad V\in L^\infty_t H^3_x
+\]
+locally, with uniform bounds on fixed smaller cylinders. In particular \(\nabla V\) is bounded by dyadic summation as in Section~\ref{dyadic}.
+
+By \eqref{eq15}, \(\partial_s\omega\in L^\infty_t L^2_x\) locally. The fundamental theorem for weak derivatives gives \(L^2\) continuity through the top and the uniform \(H^2\) bound holds there by weak compactness. Interpolation of Fourier weights on a cutoff gives continuity in \(H^{7/4}\), hence into continuous spatial functions by uniform dyadic summation since \(7/4>3/2\). This proves the required continuous curl representative, and the parabolic \(L^2\) derivatives, locally including the top. For \(H^2\) spatial continuity estimates at boundary times use a fixed spatial cutoff of curl. A sequence of interior times carrying the bound approaches each boundary time, and its weak \(H^2\) limit is the continuous \(L^2\) value.
+
+\section{Vanishing of terminal limits}
+We now take cylinders with top \(T\) and arbitrary spatial centers. Each limit has a constant diffusion matrix, which need not be a scalar matrix. We use backward uniqueness on its curl.
+
+\subsection{The limiting equation and its trace}\label{ancient}
+
+For any \(r_n\downarrow0\), centers \(z_n\), top \(T\), use Section~\ref{scale} and extract matrices by the uniform continuity and boundedness in Section~\ref{flow} and Section~\ref{residual} on compact cylinders. Denote their constants by \(M_*,a_*\), and \(A_*=M_*^{-1} a_* M_*^{-t}\), so \(\eta I\le A_*\le\nu I\). On every fixed cylinder with nonpositive top, Section~\ref{recursion} gives uniform scaled energy, \(L^4\) velocity and \(L^2\) pressure oscillation bounds for all sufficiently large \(n\). In fact such a cylinder of radius \(R\) corresponds to original radius \(Rr_n\), center \(z_n+r_n x\) and top \(T+r_n^2 s\).
+
+For compactness normalize \(q_{r_n}\) by its average on \(B_1(0)\) at each time. This gives bounded \(L^2\) on each \(Q_R(0,0)\) for integer \(R\ge1\), since after first subtracting the \(B_R\) average the difference of averages is bounded by the \(B_1\) norm times a constant. Thus diagonal extraction using Section~\ref{compact} on \(w_{r_n}\) (flux even in \(L^2\)), \eqref{eq9} and \(L^p\) duality gives a pair \(v_*,q_*\). Velocity convergence is strong local \(L^3\) and uniform on compact time intervals against each compact smooth spatial test, including at time zero. Pressure convergence is weak local \(L^2\).
+
+Passing in \eqref{eq8} uses the strong \(L^{3/2}\) convergence of velocity products, weak gradient convergence and uniform matrix convergence. The constraint passes by testing.
+
+At time zero we apply the vanishing statement following \eqref{eq1} to the fixed field \(u(T)\in B\). It is uniform in the center and for bounded sets of \(W^{1,4/3}\) tests. Composing a fixed test with the inverse of the map \(\Psi_s\) of Section~\ref{scale} at \(s=0\) gives precisely such a bounded set, by the uniform inverse derivative bound, volume preservation and the chain rule. Thus \(v_*(0)=0\) in distributions.
+
+Put \(V(X,s)=v_*(M_*X,s)\), \(p_*(X,s)=q_*(M_*X,s)\). Then
+\begin{equation}
+ \partial_s V=A_*:D^2 V-\operatorname{div}(V\otimes V)-\nabla p_*,
+ \qquad\operatorname{div}V=0,\qquad V(0)=0\label{eq16}
+\end{equation}
+on \(\mathbb R^3\times(-\infty,0]\), where the equation is on the open interval and the trace is weakly continuous locally in \(L^2\), by Section~\ref{compact} and Section~\ref{linear}. Divergence gives the pressure Poisson equation. By weak lower semicontinuity (use local \(L^4\) weak extraction as well), for all \(Q_R\) with nonpositive top,
+\begin{equation}
+ R^{-1}\left(\sup_s\int_{B_R}|V|^2+\int_{Q_R}|\nabla V|^2+
+           \int_{Q_R}|V|^4+\int_{Q_R}|p_*-[p_*]_{B_R}|^2\right)\le C.\label{eq17}
+\end{equation}
+Indeed these are unit quantities at radius \(R\) in scaled variables, and the image under \(M_*\) fits inside a concentric-in-time cylinder at most \(L_0\) times larger about the transformed center. Use the larger pressure mean before subtracting the smaller one. The estimate holds on arbitrary fixed cylinders by restriction from the diagonal convergence, with constants independent of each choice. The same applies to individual time slices by weak continuity.
+
+In particular \(D(R)\) is uniformly bounded by Hölder, and \eqref{eq1} gives
+\begin{equation}
+ |\langle V(s),\psi\rangle|\le C(\|\psi\|_{4/3}+\|\nabla\psi\|_{4/3})\label{eq18}
+\end{equation}
+for every compact smooth test and every \(s\le0\), using \(N=1\), the inverse distortion bounds and the constant linear transformation. The estimate is global with no dependence on support.
+
+\subsection{Decay at spatial infinity}\label{escape}
+
+For fixed time \(s\), \(V(s,\cdot+x_j)\to0\) distributionally when \(|x_j|\to\infty\). Otherwise translate one real compact test along a subsequence so the pairings have absolute value at least \(c>0\) and supports are disjoint. Choose signs and sum \(m\) tests. The pairing is at least \(cm\) but \eqref{eq18} bounds it by \(C_\psi m^{3/4}\), a contradiction.
+
+Hence on any fixed bounded ball and finite negative time slab reaching at most zero, spatial mollifications of these translates tend to zero in space-time \(L^2\) by dominated convergence. Their pointwise bound follows from \eqref{eq17} on larger balls. The \(L^2\) error is uniformly \(O(\delta)\) for mollifier radius \(\delta\le1\) as in Section~\ref{compact}. Interpolation with \eqref{eq17} gives strong translated \(L^3\) convergence to zero on that set. In particular \(U(1)\to0\) as the center escapes, uniformly for tops in any fixed \([-S,0]\) by inclusion in one common slab.
+
+For pressure apply \eqref{eq13} with outer radius \(R\) large and \(\theta=1/R\) at those tops. Its first term is bounded by \(C R^{-5/3}\) by \eqref{eq17} and the second tends to zero at infinity for each fixed \(R\) by the same \(L^3\) statement on a larger fixed slab. Let \(R\) tend to infinity. Thus \(D(1)\to0\) uniformly as well.
+
+\subsection{Exterior backward uniqueness}\label{exterior}
+
+Fix \(S>0\). By Section~\ref{escape}, Section~\ref{bounded} and Section~\ref{vort}, outside a sufficiently large ball on \([-S,0]\) we have uniform bounds on \(V\), its gradient and its continuous curl, and the local parabolic square integrability of the curl derivatives. Indeed use unit cylinders with tops in \([-S-1,0]\) and their fixed smaller subcylinders, enlarging the excluded ball and covering by countably many such interiors up to the top. Distributional continuity and \eqref{eq16} give zero continuous curl at time zero there. In the original coordinates \eqref{eq15} implies
+\[
+ |(\partial_s-A_*:D^2)\omega|\le C(|\omega|+|\nabla\omega|).
+\]
+Take a symmetric positive square root \(H\) of \(A_*\) by orthogonal diagonalization (successively maximize the quadratic form on unit spheres, whose maximizers are eigenvectors by differentiation, and restrict to their orthogonal complements). For \(F(y,h)=\omega(Hy,-h)\), \(\Delta_y F=(A_*:D^2\omega)(Hy,-h)\), so
+\[
+ |(\partial_h+\Delta_y)F|\le C'(|F|+|\nabla_y F|).
+\]
+The new exterior contains the complement of a large closed ball since \(|Hy|\ge\sqrt{\eta}|y|\). There \(F\) vanishes at \(h=0\), is bounded (hence has the required Gaussian growth), and its indicated derivatives are square integrable on bounded subsets through both endpoints by Section~\ref{vort}, taking the excluded ball slightly larger. The exterior backward uniqueness theorem of Escauriaza, Seregin and \v{S}ver\'ak \cite[Theorem 1 and (2.1)]{exterior}, applied to three components, gives \(F=0\) there for \(0\le h\le S\). Consequently \(\omega=0\) outside some ball throughout the slab.
+
+\subsection{Interior continuation}\label{interior}
+
+For a.e. \(s\in(-S,0)\) there is a globally regular time window around \(s\) in the following precise sense. Both \(V\) and its gradient are bounded there, with the local curl conclusions of Section~\ref{vort}. Indeed for each positive integer \(m\) take a Lebesgue point of the time function
+\[
+ G_m(s)=\int_{B_m}(|V|^4+|p_*|^2)(X,s)\,dX,
+\]
+simultaneously for all \(m\) by the differentiation theorem \cite[Theorem 1.21]{pde} and countability. Here \eqref{eq17} gives the velocity integrability. For the full pressure \(p_*\), use the weak local \(L^2\) limit with the fixed normalization in Section~\ref{ancient}. The constant linear change of variables there preserves local \(L^2\). For centers in \(B_{m-1}\) and \(r<1\), the integral on \(Q_r\) of the same integrand is \(O_s(r^2)\), uniformly in the center, by the one-sided average estimate. Hölder on volume \(C r^5\) gives \(U(r)\lesssim_s r^{1/4}\), \(D(r)\lesssim_s r^{1/2}\) (subtracting the mean costs a factor two). Choose \(m\) to include the exceptional ball of Section~\ref{exterior} and a margin, and \(r\) small enough for Section~\ref{bounded} with slack. For this fixed \(r\) the tops may be increased by a common small positive amount below zero, since the added integrals of \(|V|^4+|p_*|^2\) over \(B_m\) tend to zero. Choose this amount less than half the time depth of the final smaller cylinder of Section~\ref{vort}. Scaling back and taking a finite covering of the exceptional compact ball gives the claimed window, combined with Section~\ref{exterior}'s exterior regularity. All constants on a chosen finite covering may depend on \(s\). Only the exterior bounds of Section~\ref{exterior} have to hold throughout the slab.
+
+For each such \(s\) choose a point \(y_0\) well outside the exceptional ball in the transformed \(y\) coordinates. On the window and for \(0<h<h_0\) small, put \(f(y,h)=\omega(H(y+y_0),s-h)\). On every ball about zero it has the square integrability of the function, its first two spatial derivatives and its time derivative required in \cite[Theorem 4.1]{ess} and satisfies the displayed backward inequality of Section~\ref{exterior}. It is bounded and vanishes on an entire fixed neighborhood of \(y=0\) for this time interval. Thus \(|f(y,h)|\le C_k(|y|+\sqrt h)^k\) for every \(k\) by bounding away from that neighborhood. That theorem gives \(f(\cdot,0)=0\) on each such ball.
+
+The continuous representatives used here agree with the weak time trace of curl because they agree for a.e. time and both are distributionally continuous. Hence curl vanishes globally for a.e. \(s\).
+
+The divergence is zero and consequently the velocity slices are harmonic, by \(\Delta V=\nabla\operatorname{div} V-\operatorname{curl}\operatorname{curl}V\). The mean estimate of Section~\ref{local} with \eqref{eq17} bounds each value by \(C R^{-3/2}R^{1/2}\) for arbitrary \(R\). Thus \(V=0\), first for a.e. \(s\) then for all \(s\) by distributional continuity. \(S\) was arbitrary.
+
+\section{Continuation}
+It remains to turn the vanishing of the limits into a bound for enstrophy on the original time interval.
+
+\subsection{From terminal smallness to a local mass estimate}\label{small}
+
+Return to the pathwise pair \(v,q\). Recall that \(Y_c=U+D\) sums the scaled \(L^3\) velocity norm and the scaled \(L^{3/2}\) pressure oscillation of Section~\ref{osc}. We now show that
+\[
+ \sup_z Y_c(z,T,r)\longrightarrow 0\quad (r\downarrow0).
+\]
+Indeed if the velocity part fails, some centers and a sequence of radii yield a positive lower bound for the rescaled unit \(L^3\) norm. The results of Sections~\ref{ancient}--\ref{interior} give strong convergence there to zero along a subsequence (take a larger cylinder for compactness), a contradiction.
+
+For pressure use \eqref{eq13} from \(r/\theta\) to \(r\) with fixed small \(\theta\). The larger pressure size is uniformly bounded by Section~\ref{recursion} and Hölder. Take the limsup as \(r\) goes to zero and then let \(\theta\) go to zero.
+
+In the pathwise version of \eqref{eq14} the size is \(X(r)=Y_c(r)+r^\beta\), where \(\beta=1/8\). Choose a fixed small \(R\le r_0/2\). For every top \(t\in[T-R^2,T]\) the cylinder \(Q_R(z,t)\) lies in \(Q_{2R}(z,T)\), hence \(X(z,t,R)\le C Y_c(z,T,2R)+R^\beta\). Take \(R\) sufficiently small so this is below the threshold in \eqref{eq14}, uniformly. Iterate and fill intermediate radii by inclusion and subtraction of the new pressure average. Thus for \(\gamma=\beta/2\), that is, \(\gamma=1/16\),
+\[
+ Y_c(z,t,r)\le C_R r^\gamma\qquad (r\le R,\ T-R^2\le t\le T).
+\]
+By \eqref{eq12} at scale \(2r\), for \(2r\le R\), \(\mathcal E(1/2)\le C_R(r^{2\gamma}+r^{1/2})\), including the top by Section~\ref{trace}. Volume preservation and the uniform inverse Lipschitz constant then give, for all small \(\rho\), every physical center \(x\) and every such time,
+\begin{equation}
+ \int_{B_\rho(x)}|u(t)|^2\le C_R \rho^{1+2\gamma}.\label{eq19}
+\end{equation}
+Use the ball of radius \(L_0\rho\) about \(\Phi_t^{-1}(x)\) and \(r=L_0\rho\). There is no uniformity requested across sample paths.
+
+\subsection{High frequencies}\label{high}
+
+For \(j\ge0\) large and \(\rho=2^{-j}\), the kernel of \(\Delta_j\) is bounded by \(C_N \rho^{-3}(1+|x|/\rho)^{-N}\) for arbitrary \(N\). Tile space about the evaluation point by cubes of side \(\rho\). On each \eqref{eq19} and Cauchy--Schwarz give an \(L^1\) cost \(C\rho^{2+\gamma}\). Sum the kernel bound with \(N>3\). Thus
+\begin{equation}
+ \sup_{T-R^2\le t<T} 2^{-j}\|\Delta_j u(t)\|_\infty\le C_R 2^{-j\gamma}.\label{eq20}
+\end{equation}
+
+\subsection{Enstrophy production}\label{tri}
+
+The cubic term in \eqref{eq6}--\eqref{eq7} is
+\[
+ I(u)=\int \partial_i u_j\,\partial_j u_\ell\,\partial_i u_\ell\,dx .
+\]
+For every \(d>0\), \eqref{eq20} yields a finite path-dependent \(C_d\) such that a.e. on this last interval
+\begin{equation}
+ |I(u)|\le C d\|\nabla^2u\|_2^2+C_d\|\nabla u\|_2^2,\label{eq21}
+\end{equation}
+where \(C\) is absolute for the fixed decomposition. Indeed first truncate all three sums of differentiated blocks at a finite upper index. Order the three indices \(j\le k\le l\) allowing all component permutations. A nonzero integral requires \(l-k\le C_0\) for a fixed integer, since the two smaller supports must reach the largest annulus when added. This support fact follows also for band-limited \(L^2\) blocks by Fourier convolution, approximating on slightly enlarged supports.
+
+Choose \(J\) so that \(2^{-j}\|\Delta_j u\|_\infty\le d\) for \(j\ge J\). Summing the lowest index in \(L^\infty\) costs
+\[
+ \sum_{j=-1}^k\|\nabla\Delta_j u\|_\infty
+ \le C_J\|u_0\|_2+C d\,2^{2k}
+\]
+by Section~\ref{dyadic}, \eqref{eq5} and a geometric series. The other two factors cost their gradient \(L^2\) norms. The inequality \(2ab\le a^2+b^2\), the bounded index gap and Plancherel's identity give \eqref{eq21}, since \(\sum_{k\ge0}2^{2k}\|\nabla\Delta_k u\|_2^2\le C\|\nabla^2 u\|_2^2\). Any low-block term is included in the second term of \eqref{eq21}.
+
+The truncated gradients converge in \(L^3\) by \(H^1\) convergence and the Sobolev inequality at each \(H^2\) time, proving the estimate.
+
+\subsection{Proof of Theorem~1}\label{close}
+
+Recall \(Y=1+\|\nabla u\|_2^2\) from Section~\ref{log}. The martingale \(L\) in \eqref{eq7} is continuous through \(T\) because its bounded integrands were extended by zero beyond the lifetime.
+Choose \(d\) so \(2Cd\le\eta/2\). Integrate \eqref{eq7} from \(t_0=T-R^2\) to any \(t<T\), \(t\ge t_0\). This is pathwise evaluation of an identity valid simultaneously at all endpoints. It gives
+\[
+ \log Y(t)+\frac\eta2\int_{t_0}^t\|\nabla^2 u\|_2^2/Y\,ds
+ \le\log Y(t_0)+(C+2C_d)R^2+ L(t)-L(t_0).
+\]
+The right side is bounded as \(t\uparrow T\) by continuity. Since \(Y\ge1\), first \(Y\) is uniformly bounded, then the unweighted Hessian square integral is finite. Equation \eqref{eq5} and local regularity before \(t_0\) give both finite norms in \eqref{eq4} on the full lifetime, namely \(\sup_{t<\sigma}\|u(t)\|_{H^1}\) and \(\|u\|_{L^2(0,\sigma;H^2)}\). Thus the paths under consideration form a null event by \eqref{eq4}.
+
+If the prescribed critical solution had finite lifetime and bounded \(B\) norm, its restriction before \(\sigma\le\tau\) would have the same bound and finite \(H^1\) lifetime. This was just excluded almost surely. The supremum is measurable by continuous paths using rational times strictly before the stopping time. This proves Theorem~1, including the zero datum, without assuming a terminal limit in \(B\).\hfill\(\square\)
+
+\begin{thebibliography}{9}
+\bibitem{av} A.~Agresti and M.~Veraar.
+\emph{Nonlinear SPDEs and maximal regularity: an extended survey}.
+NoDEA Nonlinear Differential Equations Appl. \textbf{32} (2025), article 123.
+Numbering as in \href{https://arxiv.org/abs/2501.18561v5}{arXiv:2501.18561v5}.
+
+\bibitem{albritton} D.~Albritton.
+\emph{Blow-up criteria for the Navier--Stokes equations in non-endpoint critical Besov spaces}.
+\href{https://arxiv.org/abs/1612.04439v3}{arXiv:1612.04439v3}, 2018.
+
+\bibitem{eberle} A.~Eberle.
+\href{https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/StoAn1112/StochasticAnalysisFinal.pdf}{\emph{Stochastic Analysis}}.
+University of Bonn, March 13, 2012.
+
+\bibitem{exterior} L.~Escauriaza, G.~Seregin and V.~\v{S}ver\'ak.
+\href{https://doi.org/10.1007/s00205-003-0263-8}{\emph{Backward uniqueness for parabolic equations}}.
+Arch. Rational Mech. Anal. \textbf{169} (2003), 147--157.
+
+\bibitem{ess} L.~Escauriaza, G.~Seregin and V.~\v{S}ver\'ak.
+\href{https://doi.org/10.1070/RM2003v058n02ABEH000609}{\emph{\(L_{3,\infty}\)-solutions of the Navier--Stokes equations and backward uniqueness}}.
+Russian Math. Surveys \textbf{58} (2003), 211--250.
+
+\bibitem{gkp} I.~Gallagher, G.~S.~Koch and F.~Planchon.
+\emph{Blow-up of critical Besov norms at a potential Navier--Stokes singularity}.
+\href{https://arxiv.org/abs/1407.4156v3}{arXiv:1407.4156v3}, 2016.
+
+\bibitem{measure} J.~K.~Hunter.
+\href{https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf}{\emph{Measure Theory}}.
+University of California, Davis.
+
+\bibitem{pde} J.~K.~Hunter.
+\href{https://www.math.ucdavis.edu/~hunter/pdes/pde_notes.pdf}{\emph{Notes on Partial Differential Equations}}.
+University of California, Davis, June 18, 2014.
+
+\bibitem{koch} H.~Koch.
+\href{https://www.math.uni-bonn.de/ag/ana/WiSe1415/V4B5_notes.pdf}{\emph{Notes for Harmonic and Real Analysis}}.
+University of Bonn, winter semester 2014--2015.
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the argument, drafted the manuscript and checked the reasoning using a structured natural-language review.
+\end{document}

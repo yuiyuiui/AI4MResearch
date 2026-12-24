@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.16in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A spectral criterion for boundary null controllability of coupled heat equations},
+ pdfauthor={Kaiwen Jin}}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A spectral criterion for boundary null controllability of coupled heat equations}
+\author{Kaiwen Jin\thanks{\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}}
+\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For coupled heat equations with constant real matrices on a smooth
+bounded domain in dimension at least two, we give a necessary and
+sufficient condition for null controllability at a prescribed time
+by bounded Dirichlet controls on any nonempty relatively open boundary
+patch. We construct a sequence of numbers from minors of finite matrices
+using the Dirichlet eigenvalues and integrals of normal traces and
+their squares on the patch. Its limit is the reciprocal of the worst control cost for initial
+states in the unit ball of $L^2$. In particular, null controllability
+is equivalent to positivity of the limit. The finite matrices approximate
+the sets of initial coefficients that controls of unit amplitude can
+cancel. An explicit error bound at each spectral cutoff allows for
+repeated frequencies and arbitrarily small separations.
+\end{abstract}
+
+\section{Introduction}
+
+Can a few boundary inputs drive every component of a coupled diffusion
+to zero at a prescribed time? Let $\Omega\subset\R^d$, $d\ge2$, be a
+bounded connected domain with $C^\infty$ boundary and let $\Gamma$ be a
+nonempty relatively open subset of $\partial\Omega$. Fix $T>0$ and
+constant real matrices $A\in\R^{n\times n}$ and $B\in\R^{n\times m}$
+with $1\le m<n$. Consider
+\begin{equation}\label{eq:pde}
+ \begin{cases}
+ y_t-\Delta y-Ay=0 & \text{in }\Omega\times(0,T),\\
+ y=Bf\,\mathbf{1}_\Gamma & \text{on }\partial\Omega\times(0,T),\\
+ y(0)=y_0 & \text{in }\Omega .
+ \end{cases}
+\end{equation}
+We ask whether every $y_0\in L^2(\Omega)^n$ admits an
+$f\in L^\infty(\Gamma\times(0,T))^m$ for which $y(T)=0$.
+We use real spaces and solutions by transposition, as in
+\eqref{eq:trans} below. The control is extended by zero off $\Gamma$.
+Write $\|f\|_\infty$ for the largest of the componentwise essential
+suprema of $|f_r|$ with respect to surface measure $d\sigma$ times $dt$.
+With the Euclidean norm on state vectors, the worst cost is
+\[
+ C_T=\sup_{\|y_0\|_{L^2}\le1}\ \inf\{\|f\|_\infty:y(T)=0\},
+ \qquad \inf\varnothing=\infty .
+\]
+
+At a single controlled endpoint of an interval, each scalar mode couples
+to the input through a number. Ammar-Khodja, Benabdallah,
+Gonz\'alez-Burgos and de Teresa \cite[Theorem 1.1]{ABGT} obtained a
+sequence of rank conditions for this geometry. In higher dimensions the
+normal derivatives of the modes are functions on the controlled patch.
+Benabdallah, Boyer, Gonz\'alez-Burgos and Olive \cite[Theorem 1.2]{BBGO}
+treated a cylindrical domain with control on part of one end. Boyer and
+Olive \cite[Theorem 3.1]{BO} studied a two-component system on a rectangle
+with control on two perpendicular sides. These three results use $H^{-1}$
+data and $L^2$ controls. For approximate controllability with one input,
+Olive \cite[Theorem 2.13]{Olive} identified the role of linear dependence
+among normal derivatives when shifted eigenvalues coincide.
+
+Fern\'andez-Cara \cite[Section 2, equation (4) and Problem 1]{FC} asks
+for conditions for approximate and null controllability in higher
+dimensions. We address null controllability with the active boundary
+traces included in the spectral data. Our criterion is the positivity
+of a limit of explicit expressions in minors. The limit recovers
+$1/C_T$. Each expression requires only finite real algebra once the
+relevant spatial integrals are given. Positivity of the limit remains
+an infinite test.
+
+The key choice is to measure the size of the set of \emph{initial}
+coefficients that bounded inputs can cancel. Inverting the free
+evolution on finitely many modes puts the datum to be cancelled in
+a Euclidean ball of the same radius at every cutoff. This inversion
+amplifies errors at high frequencies. We choose the boundary and time
+partitions at each cutoff to absorb that amplification before computing
+the radius from minors. Section~\ref{sec:test} gives the criterion,
+Sections~\ref{sec:moments} and~\ref{sec:proof} prove it, and
+Section~\ref{sec:rank} illustrates the distinction between rank and
+control cost.
+\section{The spectral criterion}\label{sec:test}
+
+Choose a real orthonormal basis of $L^2(\Omega,dx)$ of Dirichlet modes,
+\[
+ -\Delta\phi_j=\lambda_j\phi_j,\qquad
+ \phi_j|_{\partial\Omega}=0,\qquad
+ \lambda_1\le\lambda_2\le\cdots,\qquad
+ g_j=\partial_\nu\phi_j|_\Gamma .
+\]
+Here $\nu$ is the outward unit normal and eigenvalues are repeated according
+to multiplicity. We use the Dirichlet spectral theorem and boundary
+regularity in \cite[Theorems 2.1.20 and 2.2.1]{LMP}. On our bounded smooth
+domain the eigenvalues tend to infinity and the weak eigenfunctions are
+smooth up to the boundary with zero boundary values. Interior tests give the pointwise equation. Orthonormalizing
+real and imaginary parts within each eigenspace gives a real basis.
+
+Keep the first $N\ge1$ scalar modes. There are $p=nN$ coefficients to
+cancel. The free evolution on mode $j$ is $e^{-tL_j}$, where we set
+\[
+ L_j=\lambda_j I_n-A,\qquad L=\diag(L_1,\ldots,L_N),\qquad
+ g=(g_1,\ldots,g_N)^\top .
+\]
+Thus $g(x)\otimes B$ is the $p$-by-$m$ matrix with successive blocks
+$g_j(x)B$. A control of size at most one can cancel a set of initial
+coefficient vectors in $\R^p$. We will approximate the radius of the
+largest ball about zero in this set to within $1/N$.
+
+\paragraph{Boundary data.}
+Fix a half-open cube containing $\overline\Omega$ in its interior.
+Divide each edge into $M=2^k$ equal parts, $k\ge0$. Intersect the
+half-open subcubes with $\Gamma$ and keep all cells $Q$ of positive
+surface measure. Write
+\[
+ S=\sigma(\Gamma),\qquad a_Q=\sigma(Q),\qquad
+ d_Q=\int_Q g\,d\sigma,\qquad D=\int_\Gamma |g|^2\,d\sigma .
+\]
+Here $0<S<\infty$ since the boundary is compact and smooth and
+$\Gamma$ contains a nonempty open surface patch. The squared error in
+replacing $g$ by its cell averages is
+\begin{equation}\label{eq:space}
+ E_M=D-\sum_Q\frac{|d_Q|^2}{a_Q}.
+\end{equation}
+The sets $Q$ need no regularity at their edges.
+
+\paragraph{Choice of level.}
+Let $\|\cdot\|_F$ be the Frobenius norm, $b=T\|L\|_F$ and
+$H_b=3^{\lceil b\rceil}$. Use the first dyadic $M\ge p$ such that
+\begin{equation}\label{eq:level}
+ \delta_{N,M}:=T\sqrt{mS}\,\|B\|_F H_b
+ \left(\sqrt{E_M}+\frac{b+b^2/2}{M}\sqrt{D}\right)\le \frac1N .
+\end{equation}
+The second term allows for $M$ equal time steps. The factor $H_b$ is
+a convenient integer bound on $e^b$. It allows for growth when we solve
+the terminal equations for the \emph{initial} coefficients.
+
+\paragraph{Matrix and minors.}
+Set $h=T/M$. For each time interval, boundary cell and component of the
+control, form one column of a matrix $W$,
+\begin{equation}\label{eq:column}
+ w_{iQr}=h(I_p+hL)^i(d_Q\otimes B e_r),\qquad
+ 0\le i<M,\quad 1\le r\le m ,
+\end{equation}
+where $e_r$ is the $r$th coordinate vector of $\R^m$.
+If $\rank W<p$, set $R_N=0$. Otherwise put
+\begin{equation}\label{eq:minor}
+ R_N=\min_J
+ \frac{\displaystyle\sum_{w\ {\rm column\ of}\ W}|\det[W_J,w]|}
+      {\sqrt{\det(W_J^\top W_J)}} .
+\end{equation}
+The minimum runs over all sets $J$ of $p-1$ indices for which the
+corresponding columns $W_J$ are independent. The sum counts columns with
+multiplicity. We take the empty determinant to be one.
+
+\begin{theorem}\label{thm:main}
+For system \eqref{eq:pde} on every domain and patch specified above and
+at each prescribed $T>0$, the search \eqref{eq:level} terminates for
+every $N$. The numbers in \eqref{eq:minor}, with the stated rank
+convention, satisfy
+\begin{equation}\label{eq:limit}
+ \lim_{N\to\infty}R_N=\frac{1}{C_T},\qquad \frac1\infty=0 .
+\end{equation}
+In particular, null controllability from all $L^2$ initial states by
+bounded space-time controls holds if and only if this limit is positive.
+Any choice of the indicated eigenbasis and cube, and any dyadic levels
+$M\ge p$ satisfying \eqref{eq:level}, give the same limit.
+\end{theorem}
+
+Each $R_N$ uses only the matrices, the time, the first $N$ eigenvalues
+and the spatial data $S,a_Q,d_Q,D$. Given these data at the queried
+levels, the operations are finite arithmetic, square roots and comparisons
+on exact reals. Only the finite index sets $J$ need to be searched
+in \eqref{eq:minor}. No adjoint solution or continuous direction remains
+to be tested. The arrays can be very large and the minors poorly conditioned. The bound $1/N$ concerns the approximation at a fixed
+spectral cutoff. It gives no rate for \eqref{eq:limit}.
+
+\section{Initial data cancelled by bounded controls}\label{sec:moments}
+
+Use the real inner product $(\cdot,\cdot)$ on $H=L^2(\Omega)^n$.
+By a solution by transposition we mean $y\in C([0,T];H)$ with
+$y(0)=y_0$ such that, for $0<s\le T$,
+\begin{equation}\label{eq:trans}
+ \begin{aligned}
+ (y(s),v(s))={}&(y_0,v(0))+\int_0^s(y,v_t+\Delta v+A^\top v)\,dt\\
+ &-\int_0^s\!\int_\Gamma Bf\cdot\partial_\nu v\,d\sigma\,dt
+ \end{aligned}
+\end{equation}
+for every smooth $v$ on $\overline\Omega\times[0,s]$ vanishing on the
+lateral boundary. The minus sign comes from Green's formula with
+$v=0$ on $\partial\Omega$. For completed products we take product-measurable
+representatives, replacing rational sublevel sets off one null set.
+For integration, Fubini's theorem and $L^2$ completeness see \cite[3.8, 3.20--3.22, 5.32 and 7.24]{Axler}.
+
+Write $\pi_N y_0=(y_{0j})_{j\le N}$, with $y_{0j}=\int_\Omega\phi_j y_0\,dx$.
+Recall that $L$ has blocks $\lambda_j I_n-A$ and that
+$g=(\partial_\nu\phi_j|_\Gamma)_{j\le N}$ is the column of normal traces.
+The following formula explains the sign of $L$ in \eqref{eq:column}.
+
+\begin{lemma}\label{lem:moments}
+For every $y_0\in H$ and every bounded control there is exactly one
+solution of \eqref{eq:trans}. It satisfies $y(T)=0$ if and only if
+\begin{equation}\label{eq:moment}
+ \pi_N y_0=\mathcal M_N f
+ :=\int_0^T\!\int_\Gamma e^{tL}(g(x)\otimes B) f(x,t)\,d\sigma\,dt
+ \quad\text{for all }N .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Testing at time $s$ with $v(x,t)=\phi_j(x)e^{-(s-t)L_j^\top}z$
+for arbitrary $z\in\R^n$ cancels the interior integral. With
+$F_j(t)=\int_\Gamma g_j Bf\,d\sigma$, the coefficients
+$y_j(s)=\int_\Omega \phi_j y(s)\,dx$ must satisfy
+\begin{equation}\label{eq:duhamel}
+ y_j(s)=e^{-sL_j}y_{0j}-\int_0^s e^{-(s-t)L_j}F_j(t)\,dt .
+\end{equation}
+For fixed $j$, $F_j$ is measurable and essentially bounded since $g_j$
+extends continuously to the compact boundary. Each $y_j$ is continuous
+by uniform continuity of the exponential on the finite time interval.
+
+We check the summability at the terminal time as well as in the interior.
+For smooth $w$ vanishing on $\partial\Omega$ we use
+\begin{equation}\label{eq:normal}
+ \|\partial_\nu w\|_{L^2(\partial\Omega)}^2
+ \le c_\Omega\big(\|\nabla w\|_2\|\Delta w\|_2+\|\nabla w\|_2^2\big),
+ \qquad
+ \|\nabla w\|_2^2=-(w,\Delta w).
+\end{equation}
+Indeed, choose a smooth field $X$ with $X\cdot\nu\ge1$ on the boundary.
+Take balls on which the normal has dot product greater than $1/2$ with
+a fixed unit vector for each ball. Finitely many half-sized balls cover
+the boundary. Sum the corresponding vectors times nonnegative smooth
+bumps supported in the original balls and positive on the smaller ones,
+then rescale by the minimum normal component. For scalar $w$, the field
+$2(X\cdot\nabla w)\nabla w-X|\nabla w|^2$ has normal component
+$(X\cdot\nu)|\partial_\nu w|^2$, since the tangential derivatives vanish.
+Its divergence equals
+\[
+ 2(X\cdot\nabla w)\Delta w
+ +2\sum_{i,j}(\partial_i X_j)(\partial_j w)(\partial_i w)
+ -(\operatorname{div}X)|\nabla w|^2 .
+\]
+Integration by parts \cite[Lemma 2.1.12]{LMP} and Cauchy--Schwarz give
+\eqref{eq:normal}, also for vectors by summing over components.
+
+Take any group of modes in $\Lambda\le\lambda_j<2\Lambda$,
+$\Lambda=2^\ell$, $\ell\ge0$. For $w=\sum_j\phi_j z_j$ in this group
+and $|z|^2=\sum_j|z_j|^2$, orthogonality and \eqref{eq:normal} give
+\[
+ \|\nabla w\|_2\le(2\Lambda)^{1/2}|z|,\qquad
+ \|\Delta w\|_2\le2\Lambda|z|,\qquad
+ \|\partial_\nu w\|_{L^2(\partial\Omega)}
+       \le c_\Omega\Lambda^{3/4}|z|.
+\]
+Pair the integral terms in \eqref{eq:duhamel} with a joint unit vector
+$z$. In the boundary pairing the coefficients of $w$ become
+$e^{-uL_j^\top}z_j$, where $u=s-t$. Their joint norm is at most
+$e^{T\|A\|_F}e^{-u\Lambda}$, by factoring out $e^{-u\lambda_j}$ in
+each block. Thus the norm of the group of integral terms is at most
+\[
+ c_\Omega e^{T\|A\|_F}\|B\|_F\sqrt{mS}\,\|f\|_\infty
+ \Lambda^{3/4}\int_0^s e^{-u\Lambda}\,du
+ \le c_\Omega e^{T\|A\|_F}\|B\|_F\sqrt{mS}\,\|f\|_\infty\Lambda^{-1/4}.
+\]
+The last powers sum over the dyadic groups and only finitely many
+eigenvalues lie below one. The free part of any tail is bounded in $H$
+by $e^{T\|A\|_F}$ times the corresponding initial tail. The series
+therefore converges uniformly in $s$ in $H$ to a continuous path with
+initial value $y_0$.
+
+To verify the equation, integrate the derivative of
+$e^{-(t-r)L_j^\top}a(t)$ from $r$ to $s$ for a smooth vector path $a$.
+Use first $r=0$ with $y_{0j}$ and then integrate against $-F_j(r)$.
+Changing order on the finite triangle, where all factors are bounded,
+gives
+\[
+ y_j(s)\cdot a(s)=y_{0j}\cdot a(0)+
+ \int_0^s\big[y_j(t)\cdot(a'-L_j^\top a)(t)-F_j(t)\cdot a(t)\big]\,dt .
+\]
+This is \eqref{eq:trans} for finite modal tests after summation.
+For a general test let $P_N$ be the spatial orthogonal projection onto
+the first $N$ modes in each component. Smoothness allows differentiation
+of the coefficients in time, and Green's formula with two zero boundary
+values gives $\Delta P_Nv=P_N\Delta v$. The projections of $v,v_t,\Delta v$
+converge in $H$ uniformly in time. Indeed the tails are contractions and
+each of the three continuous paths has compact image. Applying
+\eqref{eq:normal} to $v-P_Nv$ first gives convergence of its gradient
+to zero and then of its normal trace in boundary $L^2$, uniformly in time.
+All terms now pass to the limit since $y$ is continuous in $H$ and
+$\|Bf(\cdot,t)\|_{L^2(\Gamma)}\le\|B\|_F\sqrt{mS}\|f\|_\infty$ a.e.
+
+Finally, multiply \eqref{eq:duhamel} at $s=T$ by $e^{TL_j}$. The product
+with $e^{-(T-t)L_j}$ is $e^{tL_j}$. Thus vanishing of every terminal
+coefficient is exactly \eqref{eq:moment}. Only finite matrices were
+inverted in this argument. Uniqueness follows from \eqref{eq:duhamel}
+and completeness of the eigenbasis.
+\end{proof}
+
+If $B=0$, the moments and the columns of $W$ vanish, so a nonzero
+initial mode cannot be controlled. If $m=0$ is allowed, the same
+conclusion holds with no inputs and we set $R_N=0$ for every $N$.
+
+\subsection*{A single control for all modes}
+
+For $a\ge0$ put
+\[
+ U=L^2(\Gamma\times(0,T))^m,\qquad
+ D_a=\{f\in U:\|f\|_\infty\le a\},\qquad K_N=\mathcal M_N D_1 .
+\]
+The box $D_a$ is convex and bounded in $U$ by $a\sqrt{mST}$. It is
+closed there because, for a limit $f$ of $f^{(i)}\in D_a$, the excess
+$(|f_r|-a)_+$ is bounded a.e.\ by $|f_r-f^{(i)}_r|$ for each component.
+Each fixed $\mathcal M_N$ is continuous on $U$ by its bounded kernel.
+We use this continuity only for finitely many moments at a time.
+
+Recall that a decreasing sequence of nonempty closed convex sets in
+a fixed ball of a Hilbert space has nonempty intersection. In fact, let
+$d_i$ be the infimum of the squared norm on the $i$th set and take $x_i$
+in it with $\|x_i\|^2\le d_i+1/i$. For $j\ge i$ their midpoint lies
+in the $i$th set, whence
+\[
+ \|x_j-x_i\|^2\le 2(d_j+1/j)+2(d_i+1/i)-4d_i .
+\]
+The numbers $d_i$ increase to a finite limit. The sequence is Cauchy
+and its limit lies in every set.
+
+In particular $K_N$ is compact. For $z$ in its closure, impose
+$|\mathcal M_N f-z|\le1/i$ inside $D_1$ and intersect these sets to
+obtain a preimage. This proves closedness, and boundedness follows
+from continuity. Also $K_N$ is convex and symmetric about zero.
+Denote its centered inradius by $\rho_N$, the largest radius of a
+closed ball about zero contained in $K_N$. Projection onto the first
+$nN$ coordinates maps $K_{N+1}$ onto $K_N$, so $\rho_N$ decreases
+to a limit $\rho\ge0$.
+
+For any $a>0$ we have
+\begin{equation}\label{eq:common}
+ \exists f\in D_a\ \text{with } y(T)=0
+ \quad\Longleftrightarrow\quad
+ \pi_N y_0\in aK_N\quad\text{for every } N .
+\end{equation}
+Indeed, the conditions on the right make the sets of solutions to
+the first $N$ moment equations in $D_a$ nonempty. They are closed,
+convex and nested. Their intersection gives one control, and the
+converse follows from \eqref{eq:moment}.
+
+If every datum admits a control, the closed convex symmetric sets
+$\bigcap_N\pi_N^{-1}(k K_N)$, $k=1,2,\ldots$, cover $H$. One must
+contain an open ball. Otherwise choose nested positive-radius closed
+balls avoiding the successive sets, each in the interior of the
+preceding ball and with radius at most $2^{-k}$ at step $k$. Completeness
+would give a point outside the union. Taking midpoints with the negative
+of the open ball gives a ball about zero, so scaling yields a common
+finite bound on the unit ball. Conversely $C_T<\infty$ gives a control
+for each datum by scaling.
+
+The projection of the unit ball of $H$ is the full Euclidean unit ball
+in $\R^{nN}$, as is seen by taking finite sums of modes. Hence by
+\eqref{eq:common} a bound $a>0$ works throughout the unit ball precisely
+when $a\rho_N\ge1$ for every $N$, or $a\rho\ge1$. The infimum of such
+bounds is $C_T$, since every finite $a>C_T$ works and every feasible
+bound dominates $C_T$. Consequently
+\begin{equation}\label{eq:exact}
+ \rho=1/C_T,\qquad
+ \text{null controllability at }T\quad\Longleftrightarrow\quad \rho>0 .
+\end{equation}
+When $\rho>0$ the common bound $1/\rho$ itself works.
+
+\section{From the projected sets to minors}\label{sec:proof}
+
+For a compact convex set $K\subset\R^p$ symmetric about zero and
+containing zero, write $h_K(z)=\max_{x\in K}z\cdot x$. Its centered
+inradius is $\min_{|z|=1}h_K(z)$. Indeed $h_K$ is Lipschitz with
+constant $\max_{x\in K}|x|$, and inclusion of a ball bounds each
+unit support value from below by the radius. Conversely, if $x\notin K$
+and $y$ is a nearest point in $K$, comparison with $y+t(w-y)$ for
+$w\in K$ and small $t>0$ gives $(x-y)\cdot(w-y)\le0$. For the unit
+direction $z$ of $x-y$ we get $h_K(z)=z\cdot y<z\cdot x\le|x|$.
+This proves the formula even for a set of smaller dimension.
+
+It follows that if every point of either of two such sets is within
+$\delta$ of a point of the other, then their radii differ by at most
+$\delta$. Indeed the same bound holds for the two support values in
+each unit direction. We will use this fact before taking any determinant
+ratios.
+
+\begin{lemma}\label{lem:box}
+Let $q$ be the number of columns of $W$ at the level in
+\eqref{eq:level}. The centered inradius of $W[-1,1]^q$ differs from
+$\rho_N$ by at most $1/N$.
+\end{lemma}
+
+\begin{proof}
+On a cell $Q$ let $g_M=d_Q/a_Q$, assigning zero on the discarded null
+sets. Integrating the square on each cell gives
+\[
+ \int_\Gamma |g-g_M|^2\,d\sigma=E_M,\qquad
+ \int_\Gamma |g_M|^2\,d\sigma=D-E_M .
+\]
+For fixed $N$, the maximum oscillation of $g$ on these cells tends
+to zero by uniform continuity on the full boundary. It bounds each
+deviation from a cell mean. Hence $E_M\to0$. At this fixed cutoff
+$b=T\|L\|_F$ and $H_b=3^{\lceil b\rceil}$ are fixed as well.
+The two error terms in \eqref{eq:level} tend to zero with $\sqrt{E_M}$
+and $1/M$, so the search terminates.
+
+With $h=T/M$ and $0\le i<M$, on $ih\le t<(i+1)h$ replace $e^{tL}$ by $U_M(t)=(I_p+hL)^i$.
+Write $c=\|L\|_F$ and use the Euclidean operator norm. The exponential
+series gives
+\[
+ \|e^{uL}\|\le e^{uc},\quad
+ \|I_p+uL\|\le e^{uc},\quad
+ \|e^{uL}-I_p-uL\|\le \tfrac12 u^2 c^2 e^{uc}
+ \qquad(u\ge0).
+\]
+The last estimate uses $(j+2)!\ge2j!$. Replacing $t$ by $ih$ in
+$e^{tL}$ costs at most $hc e^b$ by integration of the derivative.
+For the remaining difference telescope the $i$ factors, replacing
+one $e^{hL}$ at a time by $I_p+hL$. This costs at most
+$i h^2 c^2 e^{ihc}/2$, also valid for $i=0$. Since $b=Tc$ and
+$e\le3$, we have
+\begin{equation}\label{eq:time}
+ \|e^{tL}-U_M(t)\|\le H_b\frac{b+b^2/2}{M}.
+\end{equation}
+
+Let $Z$ be the map in \eqref{eq:moment} with kernel
+$U_M(t)(g_M(x)\otimes B)$. Subtract the intermediate kernel
+$e^{tL}(g_M\otimes B)$. For $f\in D_1$, the bounds $|f|\le\sqrt m$
+and $\|u\otimes B\|_F=|u|\|B\|_F$ give
+\begin{align*}
+ |\mathcal M_N f-Zf|
+ &\le T\sqrt m\,\|B\|_F H_b
+ \left(\int_\Gamma |g-g_M|\,d\sigma
+   +\frac{b+b^2/2}{M}\int_\Gamma |g_M|\,d\sigma\right)\\
+ &\le \delta_{N,M}
+\end{align*}
+by Cauchy--Schwarz on $\Gamma$.
+
+Only the component averages of $f$ on the space-time cells enter $Zf$.
+Any choice of these numbers in $[-1,1]$ is realized by a control constant
+on each cell. The volume $h a_Q$ cancels the denominator in $d_Q/a_Q$
+and leaves exactly the columns \eqref{eq:column}. Thus $Z D_1$ is the
+claimed cube image. Using the same $f$ in both maps matches the points
+of $Z D_1$ and $K_N$ in both directions with error at most $1/N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to compute the centered inradius of the cube image, a
+zonotope. The formula is the familiar halfspace description of
+zonotopes \cite[Theorem 7]{ASB}, \cite[Theorem 2]{Althoff}.
+We give the argument to allow arbitrary dependencies among columns.
+
+If $W$ has deficient row rank, its image lies in a proper subspace
+and the radius is zero. Otherwise the support function of the image is
+\[
+ H_W(z)=\sum_{w\ {\rm column\ of}\ W}|z\cdot w|
+\]
+by choosing signs independently, and is positive for $|z|=1$.
+Let $z$ minimize this function on the unit sphere. The columns
+orthogonal to $z$ must span $z^\perp$. If they span less, choose
+a unit $v$ orthogonal to their span and to $z$. For sufficiently small
+$t>0$, the zero products stay zero at $z\pm tv$ and all other products
+retain their signs, since there are only finitely many. Hence
+\[
+ \frac12\left(
+ H_W\left(\frac{z+tv}{\sqrt{1+t^2}}\right)
+ +H_W\left(\frac{z-tv}{\sqrt{1+t^2}}\right)\right)
+ =\frac{H_W(z)}{\sqrt{1+t^2}}<H_W(z),
+\]
+a contradiction.
+
+For each independent list $W_J$ of $p-1$ columns let $u$ be a unit
+normal to its span. Taking the Gram matrix of $[W_J,u]$ gives
+$|\det[W_J,u]|=\sqrt{\det(W_J^\top W_J)}>0$. Decomposing any column
+$w$ along $u$ and its orthogonal complement gives
+\[
+ |\det[W_J,w]|=\sqrt{\det(W_J^\top W_J)}\,|u\cdot w|.
+\]
+Each ratio in \eqref{eq:minor} is therefore a support value, and
+some list attains the minimum by the preceding argument. This proves
+that the radius is $R_N$, including when columns are repeated or zero.
+
+Lemma~\ref{lem:box} gives $|R_N-\rho_N|\le1/N$. Since
+$\rho_N\downarrow 1/C_T$ by \eqref{eq:exact}, the theorem follows.
+The limit depends only on the original control problem.
+\end{proof}
+\section{Rank and a collision on the ball}\label{sec:rank}
+
+There is a simpler rank test for the exact set $K_N$ at any one cutoff.
+With the trace vector and block matrix from Section~\ref{sec:test}, form
+\begin{equation}\label{eq:rank}
+ G=\left(\int_\Gamma gg^\top\,d\sigma\right)\otimes(BB^\top),
+ \qquad Q_N=\sum_{i=0}^{p-1}L^iG(L^i)^\top .
+\end{equation}
+The $(j,k)$ block of $G$ is $BB^\top$ times the integral of $g_jg_k$.
+We claim that
+\[
+                   \rho_N>0\quad\Longleftrightarrow\quad\rank Q_N=p .
+\]
+Indeed, for $z\in\R^p$,
+\[
+ z^\top Q_N z=\sum_{i=0}^{p-1}\int_\Gamma
+       |(g\otimes B)^\top(L^i)^\top z|^2\,d\sigma .
+\]
+This vanishes precisely when all $p$ rows $z^\top L^i(g\otimes B)$
+vanish almost everywhere, which also implies $Q_Nz=0$ by the
+factorization. For $z\ne0$ the first linear dependence among
+$z,L^\top z,(L^\top)^2z,\ldots$ expresses the last vector in its
+predecessors, making their span invariant. Thus the first $p$ vectors
+span all the rest. Outside one null set of $x$, the exponential series therefore gives
+$z^\top e^{tL}(g(x)\otimes B)=0$ for every $t$.
+Thus $z$ annihilates $K_N$.
+
+Conversely, if $z$ annihilates $K_N$, use the signs of the components
+of this last row as a control in \eqref{eq:moment}. The sum of the
+absolute values of the entries then has integral zero. For almost
+every $x$ the row vanishes for almost every $t$, hence on $[0,T]$ by
+continuity. Taking successive derivatives at zero gives the $p$ rows
+above. By symmetry and attainment of the support minimum, $\rho_N=0$
+is equivalent to a nonzero annihilator. This proves the claim.
+The test retains all powers needed for nondiagonalizable matrices.
+Null controllability requires full rank at every cutoff, and
+Theorem~\ref{thm:main} measures how much radius survives in the limit.
+
+\paragraph{An example.}
+On the unit ball in $\R^3$ consider any permitted $\Gamma$ and two
+radial Dirichlet modes, indexed locally by $k=1,2$,
+\[
+ \phi_k(x)=c_k\frac{\sin(k\pi |x|)}{|x|},\qquad
+ \lambda_k=k^2\pi^2,\qquad
+ \partial_\nu\phi_k=q_k=c_k k\pi(-1)^k\quad\text{on the sphere},
+\]
+where $c_k>0$ gives volume $L^2$ norm one. The sine series after
+division is a power series in $|x|^2$, smooth at zero. For $r=|x|>0$
+the radial Laplacian of $w(r)$ is $(rw)''/r$. This gives the eigenvalues,
+and differentiation at $r=1$ gives the traces. The two modes are
+orthogonal by Green's identity and can be included in the chosen basis.
+
+Take $A=\diag(0,3\pi^2+\eta)$ and $B=(1,1)^\top$. At $\eta=0$ the
+ordinary matrix $[B,AB]$ is invertible. Yet the first component of
+mode one and the second of mode two in \eqref{eq:moment} have kernels
+$q_1 e^{\pi^2 t}$ and $q_2 e^{\pi^2 t}$. Their proportionality precludes
+null controllability at every $T>0$.
+
+For $0<|\eta|<3\pi^2$ the four rates for these two modes are distinct,
+\[
+              \pi^2,\quad -2\pi^2-\eta,\quad 4\pi^2,\quad \pi^2-\eta .
+\]
+The projection onto these four coordinates has positive radius.
+Indeed, apply the same annihilator argument to the four selected
+coordinates. Write $L_*$ for the diagonal matrix of the displayed
+rates and $v=(q_1,q_1,q_2,q_2)^\top$. Since the traces are constant,
+the matrices in \eqref{eq:rank} for this projection are
+\[
+ G_*=Svv^\top,\qquad Q_*=SVV^\top,\qquad
+ V=[v,L_*v,L_*^2v,L_*^3v].
+\]
+All entries of $v$ are nonzero. A linear dependence of the columns
+of $V$ would give a nonzero polynomial of degree at most three
+vanishing at the four distinct rates.
+
+To bound this radius from above, use the unit direction proportional
+to $(q_2,-q_1)$ on the two formerly resonant coordinates and zero
+elsewhere. In this direction the two exponentials enter with opposite
+signs. For $f\in D_1$ use $|1-e^{-\eta t}|\le|\eta|t e^{|\eta|t}$
+and integrate over the patch and time interval. This bounds the
+projected radius, and hence also the limiting radius, from above by
+\[
+       \frac{S|q_1 q_2|}{\sqrt{q_1^2+q_2^2}}\,
+       e^{(\pi^2+|\eta|)T}|\eta|\,\frac{T^2}{2}.
+\]
+Thus even this four-dimensional projection can have arbitrarily small
+positive radius. Whether the full system is controllable for a given
+nonzero $\eta$ is a separate question.
+
+\paragraph{Disclosure.}
+OpenAI Codex developed the argument, drafted the manuscript and checked
+the mathematics in natural language.
+
+\begin{thebibliography}{9}
+
+\bibitem{Althoff}
+M.~Althoff,
+On computing the Minkowski difference of zonotopes,
+\href{https://arxiv.org/abs/1512.02794v3}{arXiv:1512.02794v3} (2022).
+
+\bibitem{ASB}
+M.~Althoff, O.~Stursberg and M.~Buss,
+Computing reachable sets of hybrid systems using a combination of zonotopes
+and polytopes,
+\href{https://doi.org/10.1016/j.nahs.2009.03.009}{\emph{Nonlinear Anal.
+Hybrid Syst.} \textbf{4} (2010), 233--249}.
+Theorem numbering follows the
+\href{https://mediatum.ub.tum.de/doc/1287515/document.pdf}{author manuscript of March 23, 2009}.
+
+\bibitem{ABGT}
+F.~Ammar-Khodja, A.~Benabdallah, M.~Gonz\'alez-Burgos and L.~de Teresa,
+The Kalman condition for the boundary controllability of coupled parabolic
+systems. Bounds on biorthogonal families to complex matrix exponentials,
+\href{https://doi.org/10.1016/j.matpur.2011.06.005}{\emph{J. Math. Pures
+Appl.} \textbf{96} (2011), 555--590}.
+Theorem numbering follows the
+\href{https://idus.us.es/server/api/core/bitstreams/a51b18b8-306e-4e8d-b72f-20ec33fe6cc7/content}{author manuscript of November 12, 2011}.
+
+\bibitem{Axler}
+S.~Axler,
+\emph{Measure, Integration \& Real Analysis},
+Graduate Texts in Mathematics 282, Springer, 2020.
+\href{https://measure.axler.net/MIRA.pdf}{Author's version of December 14, 2026}.
+
+\bibitem{BBGO}
+A.~Benabdallah, F.~Boyer, M.~Gonz\'alez-Burgos and G.~Olive,
+Sharp estimates of the one-dimensional boundary control cost for parabolic
+systems and application to the $N$-dimensional boundary null controllability
+in cylindrical domains,
+\href{https://doi.org/10.1137/130929680}{\emph{SIAM J. Control Optim.}
+\textbf{52} (2014), 2970--3001}.
+
+\bibitem{BO}
+F.~Boyer and G.~Olive,
+Boundary null controllability of some multi-dimensional linear parabolic
+systems by the moment method,
+\href{https://doi.org/10.5802/aif.3639}{\emph{Ann. Inst. Fourier}
+\textbf{74} (2024), 1943--2012}.
+
+\bibitem{FC}
+E.~Fern\'andez-Cara,
+Remarks on control and inverse problems for PDEs,
+\href{https://doi.org/10.1007/s40324-024-00363-7}{\emph{SeMA J.}
+\textbf{82} (2025), 267--288}.
+
+\bibitem{LMP}
+M.~Levitin, D.~Mangoubi and I.~Polterovich,
+\emph{Topics in Spectral Geometry},
+\href{https://michaellevitin.net/Book/TSG230529.pdf}{preliminary version
+of May 29, 2023}.
+
+\bibitem{Olive}
+G.~Olive,
+Boundary approximate controllability of some linear parabolic systems,
+\href{https://doi.org/10.3934/eect.2014.3.167}{\emph{Evol. Equ. Control
+Theory} \textbf{3} (2014), 167--189}.
+
+\end{thebibliography}
+\end{document}

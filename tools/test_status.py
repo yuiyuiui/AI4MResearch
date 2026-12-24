@@ -33,6 +33,20 @@ class StatusTests(unittest.TestCase):
                 self.assertEqual(self.states(paper), [journal, 'Preprint', state])
             del paper['journal']
 
+    def test_issue_and_pr_backlinks(self):
+        report = {k: v for k, v in self.aim.items() if k != 'pr'}
+        issue = dict(report, issue=274)
+        self.assertEqual(build.aim_report(self.aim), ('PR #1', build.AIM + '1'))
+        self.assertEqual(build.aim_report(issue), ('Issue #274', build.ISSUES + '274'))
+        self.assertEqual(self.states({'aim': issue}), ['AIM-Submitted'])
+        self.assertEqual(next(build.ranked_records({'aim': issue}))[1], build.ISSUES + '274')
+        body = build.record_links({'aim': issue}, 'AIM-Submitted')
+        self.assertIn('Issue #274', body)
+        self.assertNotIn('/pull/', body)
+        for bad in (report, dict(issue, pr=1), dict(issue, issue=0), dict(issue, issue=True)):
+            with self.assertRaises(ValueError):
+                self.states({'aim': bad})
+
     def test_other_first_platform(self):
         for status in ('Example Archive-Submitted', 'Example Archive-Solved', 'Example Archive-Partial'):
             self.other['status'] = status
