@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-174 problems · 175 papers · 2 Lean 4 proofs
+179 problems · 180 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -78,6 +78,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Uniqueness of Glimm–Lax solutions for bounded measurable data](papers/glimm-lax-uniqueness-bounded-measurable-data/) | [2026-12-25](papers/glimm-lax-uniqueness-bounded-measurable-data/#public-record) | 6.3 Astra | — | Posted |
 | [A bounded critical Besov norm criterion for stochastic Navier–Stokes equations with transport noise](papers/stochastic-navier-stokes-critical-besov/) · AIM 477 | [2026-12-25](papers/stochastic-navier-stokes-critical-besov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/273) |
 | [Uniqueness of weak dual solutions for fractional porous-medium flow on noncompact manifolds](papers/manifold-fractional-pme-weak-dual-uniqueness/) · AIM 472 | [2026-12-04](papers/manifold-fractional-pme-weak-dual-uniqueness/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/220) |
 | [Global attraction in complex-balanced reaction–diffusion systems](papers/complex-balanced-pde-global-attractor/) · AIM 484 | [2026-12-03](papers/complex-balanced-pde-global-attractor/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/208) |
@@ -106,7 +107,11 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Bedrossian–Latocca Conjecture 1.10 for σ > 0 — Quasi-invariance under the two-dimensional Euler flow](papers/bedrossian-latocca-quasi-invariance-euler/) | [2026-12-25](papers/bedrossian-latocca-quasi-invariance-euler/#public-record) | 6.3 Astra | — | Posted |
 | [No nontrivial return to the identity for Euler flow on closed hyperbolic surfaces](papers/euler-return-hyperbolic-surfaces/) · AIM 146 | [2026-12-25](papers/euler-return-hyperbolic-surfaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/271) |
+| [Finite-energy uniqueness for Stokes flow coupled to a full von Kármán plate without rotational inertia](papers/finite-energy-uniqueness-stokes-von-karman-plate/) | [2026-12-25](papers/finite-energy-uniqueness-stokes-von-karman-plate/#public-record) | 6.3 Astra | — | Posted |
+| [Hard-sphere Boltzmann shock profiles at arbitrary Mach number](papers/hard-sphere-boltzmann-shock-profiles/) | [2026-12-25](papers/hard-sphere-boltzmann-shock-profiles/#public-record) | 6.3 Astra | — | Posted |
+| [An L∞ₜ L³ₓ regularity criterion for a rigid body in a bounded viscous fluid](papers/rigid-body-endpoint-regularity/) | [2026-12-25](papers/rigid-body-endpoint-regularity/#public-record) | 6.3 Astra | — | Posted |
 | [Approximation by Navier–Stokes flows with one initially vanishing component](papers/navier-stokes-vanishing-initial-component/) · AIM 351 | [2026-12-21](papers/navier-stokes-vanishing-initial-component/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/260) · Conditional blowup result |
 | [Global smooth solutions with increasing energy for the hard-sphere Boltzmann equation](papers/inhomogeneous-boltzmann-regularity/) · AIM 074 | [2026-12-20](papers/inhomogeneous-boltzmann-regularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/255) |
 | [The sharp logarithmic correction to wall-to-wall heat transport in two dimensions](papers/two-dimensional-wall-transport/) · AIM 160 | [2026-12-20](papers/two-dimensional-wall-transport/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/243) |

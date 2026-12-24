@@ -1,0 +1,662 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hard-sphere Boltzmann shock profiles at arbitrary Mach number},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\title{Hard-sphere Boltzmann shock profiles at arbitrary Mach number}
+\author{Kaiwen Jin\thanks{Email \texttt{yui.ui.siki@gmail.com}}}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite Mach number greater than one we construct a nonnegative planar shock profile for the hard-sphere Boltzmann equation. The profile solves the stationary equation in distributions and connects the two prescribed Maxwellians continuously in velocity $L^1$ with weight $1+|v|^2$. Its absolute entropy is uniformly bounded in space. No smallness of the shock is required. We vary the energy flux until the two equilibria disappear. Angular estimates and entropy production bound the whole-line solutions and allow us to carry out this continuation in finite-dimensional approximations. A trajectory connecting the two equilibria survives in the limit after translation to a point of intermediate density.
+\end{abstract}
+
+\section{Introduction}
+In a frame moving with a plane shock, the gas on either side is described far from the shock by a Maxwellian velocity distribution. Conservation of mass, momentum and energy relates the two distributions. The shock structure problem asks whether collisions can sustain a stationary transition between them. For hard spheres this amounts to finding a nonnegative solution of the Boltzmann equation on the whole line, with the direction of transport determined by the sign of the normal velocity.
+
+For weak shocks the two equilibrium states are close. Caflisch and Nicolaenko \cite[Theorem 2.1]{CN} construct profiles under a smallness condition on the difference of sound speeds. The center manifold analysis of Pogan and Zumbrun \cite[Corollary 1.6 and \S\S 1.2.1, 1.3]{PZ} gives a local description and distinguishes the question of existence at large amplitude. When the upstream Mach number is far from one, the prescribed states need no longer lie in a common small neighborhood of an equilibrium.
+
+We prove existence for every finite upstream Mach number greater than one. We use the normalization of Problem 378 in \cite{AIM}, with upstream density and temperature both one. The weight in velocity keeps track of the mass and energy at each end. Let $z\in\mathbb R$ denote distance along the shock normal $e_1$, the first coordinate vector, and $v\in\mathbb R^3$ velocity.
+Write $x=v_1$, $v=(x,v_\perp)$ and $q=|v|^2$. We use area measure on the unit sphere and write $d\sigma$ for its normalization to a probability. Let
+\[
+ M_{\rho,u,T}(v)=\rho(2\pi T)^{-3/2}\exp(-|v-u e_1|^2/(2T)).
+\]
+\begin{theorem}\label{main}
+For each $1<m<\infty$ let
+\[
+ j=\sqrt{5/3}\,m,\qquad r=\frac{4m^2}{m^2+3},\qquad
+ T_+=\frac{(5m^2-1)(m^2+3)}{16m^2}.
+\]
+There exists a nonnegative measurable $F\in C(\mathbb R_z; L^1(\mathbb R^3_v,(1+q)\,dv))$ such that
+\[
+ x\partial_z F=Q(F,F),\qquad
+ F(-\infty)=M_{1,j,1},\quad F(+\infty)=M_{r,j/r,T_+}.
+\]
+The equation holds in distributions, the limits in the indicated norm, and
+$\sup_z\int |F\log F|\,dv<\infty$ with $0\log 0=0$. Here
+\[
+ \begin{aligned}
+ Q(F,F)(v)&=\int_{\mathbb R^3}\int_{\mathbb S^2}|(v-w)\cdot\omega|
+ [F(v')F(w')-F(v)F(w)]\,d\omega\,dw,\\
+ v'&=v-((v-w)\cdot\omega)\omega,\quad w'=v+w-v'.
+ \end{aligned}
+\]
+\end{theorem}
+
+Both factors in each product are taken at the same $z$. Thus, for every $\psi\in C_c^\infty(\mathbb R\times\mathbb R^3)$,
+\[
+ -\int xF\,\partial_z\psi\,dz\,dv=\int Q(F,F)\psi\,dz\,dv.
+\]
+This is the distributional solution with the two prescribed limits asked for in \cite{AIM}. The bound on absolute entropy implies local finiteness of entropy. We make no uniformity assertion as $m$ approaches one or infinity.
+
+\paragraph{Idea of the proof.}
+We vary the energy flux while fixing the mass and axial momentum fluxes. As this flux increases, the two Maxwellians coalesce and then disappear. To use this observation we need a bounded region in which one can follow the set of all trajectories that remain there for the whole line. The difficulty is to keep such trajectories away from the boundary without assuming in advance that they connect the prescribed states.
+
+The axial momentum flux controls fast particles except for those moving nearly parallel to the shock plane. The rate at which collisions produce such velocities is small compared with the larger incoming speed. Transport in the cone also has a short attenuation length in the normal direction. These two facts give moment bounds. A large population of slow particles poses a different problem. Collisions with particles carrying a fixed part of the energy flux then force large entropy production. This limits the length of the region of high density and ultimately bounds the density itself.
+
+We construct finite systems of velocity circles which preserve the three fluxes and have strictly decreasing entropy flux along nonconstant trajectories. Compactness transfers the bounds for the exact equation to an exclusion of boundary contacts in these models. A continuation argument then forces a trajectory distinct from the two equilibria. Translating each such trajectory to a point of intermediate density prevents the connection from disappearing in the limit.
+
+Section~\ref{transport} develops the transport estimates. In Section~\ref{reg} two successive collisions give the regularity needed to justify the entropy argument. Section~\ref{grid} constructs the finite systems and passes to whole-line limits. Section~\ref{connection} proves existence of the connection and returns to the original equation.
+
+Constants may depend on $m$. In estimates $C,c$ denote finite positive constants which may change from line to line, and we specify other dependences. The letter $e$ denotes the natural base in exponentials and otherwise the energy parameter.
+
+\section{Fluxes and whole-line estimates}\label{transport}
+\subsection{Collision measure and normalization}
+It will be useful to follow the distribution of one outgoing velocity even when the incoming distribution is only a measure.
+
+We use Borel representatives for Lebesgue classes. For integration we use monotone and dominated convergence, Tonelli's theorem for nonnegative functions and Fubini's theorem for absolutely integrable functions on $\sigma$-finite products, H\"older's inequality and completeness of $L^p$ for $1\le p\le\infty$ \cite[3.11, 3.31, 5.28, 5.32, 7.9, 7.24]{Axler}. Fatou's inequality follows by applying monotone convergence to the infima of successive tails. In changes of variables we use the absolute Jacobian of a $C^1$ diffeomorphism between open sets \cite[Theorems 8.31 and 27.1]{Driver}. In particular the polar volume element in three dimensions is $r^2\,dr\,dt\,d\varphi$ with $t$ the height on the unit sphere and $\varphi$ the longitude. The seam and the axis have zero volume by sections.
+
+For compactness in finite dimensions we use subsequence selection by successive bisection of boxes. On compact sets a uniformly bounded equicontinuous sequence of functions has a uniformly convergent subsequence by selection on successively finer finite nets and uniform Cauchy comparison. We use diagonal selection for local convergence.
+
+All measures in velocity are nonnegative, finite and invariant under rotations about $e_1$, unless explicitly indicated otherwise. Write $f$ for such a measure or its density, and set
+\[
+ M_k=\int |v|^k\,df(v),\qquad n=M_0 .
+\]
+For a pair of incoming velocities $v,w$ and an outgoing direction $\sigma$ define
+\[
+ V=(v+w)/2,\quad a=|v-w|/2,\quad U=V+a\sigma,\quad W=V-a\sigma,
+\]
+\[
+ G(f,f)=\iint df(v)df(w)\,2a\int d\sigma\,\delta_U,\qquad
+ \ell_f(v)=\int |v-w|\,df(w),\qquad B(f)=G(f,f)-\ell_f f .
+\]
+The point mass at $U$ is denoted by $\delta_U$. The ordered gain $G$ also takes two possibly different measures in the displayed order.
+
+For densities of finite first moment, $Q=2\pi B$. Indeed the reflection in the definition of $Q$ preserves pair volume and absolute normal speed, so one can put the reflection on the test. Relative to the incoming direction the outgoing cosine is $1-2t^2$, $t$ the absolute cosine of the normal. The two hemispheres give $2t\,dt\,d\varphi$ after removing $|v-w|$, with uniform azimuth up to a shift. This gives $2\pi\,d\sigma$. Zero relative speed has zero rate.
+
+The collision measure
+\[
+ d\Gamma=|v-w|\,dv\,dw\,d\sigma
+\]
+allows interchange of input and output pairs in integrals of functions of the two pairs. Indeed $dv\,dw=8\,dV\,d((v-w)/2)$, and polar coordinates interchange the two independent uniform directions at fixed $V,a$. The factors $2a$ and $a^2$ depend only on the radius.
+
+\subsection{The flux parameter}
+We keep the mass and axial momentum fluxes fixed and vary the energy flux. We measure the latter using the squared speed $q$. With $n$ the spatially varying mass density, we construct solutions in a coordinate $y$ with
+\begin{equation}\label{optical}
+ x\partial_y f=B(f)/n,\qquad
+ \int x(1,x,q)\,df=(j,A,je),\qquad A=j^2+1 .
+\end{equation}
+The coordinate change $dz/dy=1/(2\pi n)$ will recover the physical equation once the upper and lower bounds on $n$ are known.
+The three test functions $1,x,q$ have zero pair increment, so their collision integrals vanish whenever absolutely convergent. These identities follow by exchanging the two particles and using $U+W=v+w$, $|U|^2+|W|^2=q+|w|^2$. To vary the third flux, set
+\[
+ s=A/j,\qquad e_0=j^2+5,\qquad e_c=25s^2/16,\qquad I=[e_0,e_c+1].
+\]
+Throughout the continuation $e\in I$. We have $n\ge n_*=j^2/A$ by Cauchy--Schwarz and $e\ge e_0>s^2$, since $e_0-s^2=3-j^{-2}>0$.
+
+For a Maxwellian the fluxes are $\rho u,\rho(u^2+T),\rho u(u^2+5T)$, by the centered second moment $T$ in each direction and oddness. The Gaussian normalization follows by squaring the one-dimensional integral and using polar coordinates, and integration by parts gives the second moment. Thus
+\begin{equation}\label{roots}
+ \rho=j/u,\qquad T=u(s-u),\qquad e=5su-4u^2=e_c-4(u-5s/8)^2,\qquad 0<u<s .
+\end{equation}
+At $e_0$ the larger root is $j>5s/8$ and the smaller is $5s/4-j=j/r$. Substituting $j^2=5m^2/3$ gives the temperatures of the theorem.
+
+Hence $e_0<e_c$. The roots for $e\in I$ lie between these positive roots strictly below $s$, coalescing at $e_c$, with none above it. Their parameters form a compact set away from vacuum and zero temperature.
+
+To distinguish the two roots along a solution we use the entropy flux
+\[
+ H(f)=\int x(f\log f-f)\,dv .
+\]
+For a Maxwellian this is $j[\log(\rho/(2\pi T)^{3/2})-5/2]$. At $e_0$ the larger velocity gives strictly larger $H$. In fact for $b=m^2>1$,
+\[
+ \frac{d}{db}\log(T_+^{3/2}/r)
+ =\frac{15(b-1)^2}{2b(b+3)(5b-1)}>0
+\]
+and the logarithm vanishes at $b=1$. We shall also obtain the strict order from dissipation for any nonconstant connection.
+
+\subsection{Whole-line trajectories and the loss rate}
+We first obtain estimates for the exact equation. We shall need them even for limits of translated trajectories of the finite systems in Section~\ref{grid}. In particular, no conditions at infinity will be imposed in deriving the estimates.
+
+For a curve of measures all suprema are over its actual slices. Narrow continuity means continuity against bounded continuous functions. Integrals of Borel functions against a narrowly continuous curve are measurable for nonnegative integrands jointly Borel in the parameter and velocity. For use here, indicators of opens are increasing limits of bounded continuous distance cutoffs. The extension from rectangles to Borel sets follows since the class with the integration property contains the full space, is closed under differences of nested sets and countable disjoint unions, and contains the intersection-stable rectangles of open sets by the distance approximation.
+
+To see the last extension, take the smallest such class containing the rectangles. Intersecting with a fixed rectangle preserves membership by minimality, then intersecting with any fixed member does likewise. This makes the class a sigma algebra. Simple functions and increasing limits finish the assertion. This argument also gives uniqueness of finite measures tested against bounded continuous functions.
+
+For mixtures, integrating the sections of an indicator against successive measure kernels gives a measure by increasing convergence. The corresponding formula for any nonnegative function follows by simple approximation. Independent factors may be interchanged by the product integration theorem at fixed values of their conditioning variables.
+
+Consider for now a narrowly continuous solution of \eqref{optical} on the whole line, in the weak sense against compact velocity tests and smooth spatial tests, satisfying
+\begin{equation}\label{pre}
+ \sup_y(n+M_4)<\infty,\qquad f_y\{x=0\}=0\quad\text{for every }y.
+\end{equation}
+The subscript in $f_y$ indicates the slice at $y$. Bounds depending on \eqref{pre} will be distinguished from bounds depending only on $j$. In particular the latter must be obtained before choosing the region for continuation.
+
+Here and below, uniformly bounded fourth moment controls integrals of order $k<4$ outside radius $L$ by $L^{k-4}\sup M_4$. On compact sets, continuous pair tests are uniformly approximated by finite sums of products using piecewise linear partitions on small rectangular meshes. Thus products of narrowly converging measures with bounded masses and this tail estimate converge against continuous tests of growth below fourth order in the larger speed. This applies to the angular average in $B$ on bounded continuous tests by continuity, also at $a=0$. In particular $\ell_f/n$ is continuous jointly in $y,v$ and is 1-Lipschitz in $v$.
+
+There is a constant $c>0$ depending for now on \eqref{pre} such that
+\begin{equation}\label{floor}
+ L_y(v):=\ell_{f_y}(v)/n(y)\ge c(1+|v|).
+\end{equation}
+Indeed $L_y(v)\ge |v-(j/n)e_1|$ by symmetry and the triangle inequality. This suffices at infinity. If $L_{y_i}(v_i)\to0$ for bounded $v_i$, take a subsequence with $v_i\to v_0$ and $n(y_i)\to n_0\ge n_*$. Markov's inequality outside each ball about $v_0$ gives convergence to $n_0\delta_{v_0}$. The three fluxes pass by the fourth moment, and the mean is axial, so $v_0=s e_1$ and $e=s^2$, a contradiction. If $e$ varies in $I$, pass to a converging subsequence of it here as well.
+
+\subsection{Integration along characteristics}
+Particles move in opposite axial directions according to the sign of $x$. This determines which endpoint to use when integrating the equation.
+On compact subsets away from $x=0$ the equation has the integrating-factor formula. Indeed for each continuous test supported there the scalar integral of $f$ has continuous distributional derivative given by testing $B/n$ divided by $x$. Subtract the integral of this derivative. A continuous function with zero distributional derivative is constant since every smooth compact test of integral zero is the derivative of a compactly supported smooth primitive. Test with the difference of smooth unit masses shrinking to any two points.
+
+Continuous velocity tests follow from smooth ones by uniform approximation (average against shrinking smooth balls). The product rule for tests continuously differentiable in $y$ with continuous derivative follows by difference quotients, using bounded mass. Applying it with the exponential of the integrated loss, then sending the incoming endpoint to infinity, gives for every $y$
+\begin{equation}\label{flight}
+ \begin{aligned}
+ f_y(dv)&=\int_{\mathbb R} k(y,t,v)\,G(f_t,f_t)(dv)\,dt,\\
+ k(y,t,v)&=\frac{{\bf1}_{(y-t)x>0}}{n(t)|x|}
+ \exp\left(-\frac{\int_{\min(t,y)}^{\max(t,y)}L_b(v)\,db}{|x|}\right).
+ \end{aligned}
+\end{equation}
+Set $k=0$ at $x=0$. The homogeneous term vanishes since $L_y/|x|\ge c$ and $n$ is bounded. Exhaust the two open half spaces and use \eqref{pre}. This formula is equality of measures, by the test uniqueness above.
+
+On a finite incoming interval the formula includes the nonnegative endpoint term multiplied by the attenuation. It works verbatim for finitely many nonzero $x$ and any nonnegative gain and loss with a positive lower bound on $L/|x|$ on the velocities being estimated.
+
+\subsection{Nearly tangential velocities}
+The factor $1/|x|$ in \eqref{flight} is large for velocities nearly parallel to the shock plane. The angular distribution of the gain and the short distance traveled before a collision compensate for this factor. We give estimates for both continuous and finite collisions. Let $D=\max(|v|,|w|)$ and write $\mathcal K_{vw}$ for the ordered output rate measure (for $G$ this is $2a\,d\sigma$ pushed to $U$). Suppose its outputs $u$ have $|u|\le\sqrt2 D$ and its mass in $|u_1|\le d$ is at most $C d$ for every $d>0$. The exact rate has these properties since the axial marginal for $a>0$ is Lebesgue measure on an interval of length $2a$.
+
+For $p=2,4$ and $0<\theta\le1$ we get
+\begin{equation}\label{cone}
+ \int_{\{0<|u_1|\le\theta|u|\}} |u|^{p-1}\,d\mathcal K_{vw}
+ \le C_p\theta D^p .
+\end{equation}
+For the exact rate there is also the bound $C\sqrt{\theta}$ for $p=0$.
+Indeed if $|V|\ge2a>0$, use $|U|\ge |V|/2$ and the axial interval bound with $d=\theta(|V|+a)$. Otherwise split at $|U|=\sqrt\theta\,a$. Above this threshold use $d=3\theta a$. Below it use
+$\Pr(|V+a\sigma|\le h)\le C\min(1,h^2/a^2)$.
+If nonempty the cap lies within chord distance $2h$ of any one of its points, and its area bound follows by uniform height. Summing the reciprocal speed on shells $2^{-i-1}\sqrt\theta\,a<|U|\le2^{-i}\sqrt\theta\,a$ gives the stated bound after multiplication by $2a$. Zero radius contributes nothing. In particular the full integral of $1/|u|$ is bounded.
+
+For any output set on which $L_y(u)\ge c_0|u|$ uniformly, consider its part in the cone of \eqref{cone}. Split into bands
+$\lambda/2<|u_1|/|u|\le\lambda$ with $\lambda=\theta 2^{-i}$, $i\ge0$. The factor $1/|u_1|$ in \eqref{flight} is at most $2/(\lambda |u|)$ and the attenuation at most $e^{-c_0|t-y|/\lambda}$. Integrating \eqref{cone} for each input pair, then the pairs divided by $n(t)$, gives a bound
+\begin{equation}\label{bands}
+ C_p\lambda^{\gamma_p-1}\int e^{-c_0|t-y|/\lambda}M_p(t)\,dt,\qquad
+ \gamma_2=\gamma_4=1,\quad\gamma_0=1/2 ,
+\end{equation}
+for that band's $p$-moment from the binary gain. Here $D^p\le |v|^p+|w|^p$ for $p>0$ and $\iint df\,df/n=n$ for $p=0$.
+
+Consequently the cone contributes at most $C_{p,c_0}\theta^{\gamma_p}\sup M_p$. On the complementary directions the bound is $C_{p,\theta}\int e^{-c_0|t-y|}M_p(t)\,dt$ by the full estimate at $\theta=1$. In these statements $p=0$ is used only for the exact operator.
+
+\subsection{A bound for the fourth moment}
+Another common estimate concerns the third power of speed. Suppose the ordered pair rate, invariant under simultaneous exchange of the incoming and outgoing labels within each pair, has total at most $C D$, preserves the sum of squared speeds, and whenever $D\ge1$ and the smaller speed is at most $\eta D$, satisfies
+\begin{equation}\label{unbalanced}
+ \int (|U|^3+|W|^3-|v|^3-|w|^3)\,d\mathcal K_{vw}\le -c_1 D^4 .
+\end{equation}
+Here $\mathcal K$ retains both outputs when needed. For exact collisions divide the speeds by $D$. At smaller speed zero the output energy fractions are $b,1-b$ with $b$ uniform on $[0,1]$, so the mean output sum of cubes is $4/5$. Continuity on compact normalized data gives \eqref{unbalanced}.
+
+On comparable pairs $D^4\le\eta^{-2}|v|^2|w|^2$. On $D<1$ the increment in absolute value times the rate is bounded by $C D^4$. For the exact operator \eqref{unbalanced} holds also on these small unbalanced pairs by scaling. Symmetrize the collision integral and use $\iint D^4\,df\,df\ge n M_4$ to obtain for $J=\int x |v|^3\,df$
+\begin{equation}\label{pov}
+ J'\le -c_2 M_4+C M_2^2/n+C_0,\qquad |J|\le M_4 .
+\end{equation}
+For exact collisions $C_0=0$. Without small-speed scaling an additional $C n$ suffices in $C_0$. An additive forcing contributes at most its absolute third moment to the right side.
+
+The identity for $J$ on each closed interval follows first for compact velocity cutoffs as above and then by dominated convergence, using the fourth moment at each endpoint and the uniform fourth moment for the integrated collision rate. Thus $J$ is an integral of its displayed collision derivative plus its initial value, even if pointwise continuity of $M_4$ is unknown.
+
+If the positive terms in \eqref{pov} are bounded above by $C_*$, the two inequalities $J'+c_2J\le C_*$ and $J'-c_2J\le C_*$, integrated with exponential factors from the left and from the right respectively (the product rule for an integral primitive times a smooth factor follows by interchanging the two interval integrations), imply $|J|\le C_*/c_2$. Boundedness on each individual entire curve suffices to discard the distant endpoints. Integrating \eqref{pov} now bounds $\int_b^{b+1} M_4(t)\,dt$ uniformly in $b$.
+
+In particular if $L\ge c_0|u|$ above a fixed radius $R_0$, \eqref{bands} gives
+\begin{equation}\label{upgrade}
+ \sup M_4\le R_0^2\sup M_2+C\theta\sup M_4+
+ C_\theta\sup_b\int_b^{b+1}M_4(t)\,dt
+\end{equation}
+for binary gain alone, with constants depending on $c_0$ and the rate bounds. Sum the exponential on consecutive unit intervals in both directions for the last term. Additional nonnegative gain must be estimated separately. Choose $\theta$ small enough to absorb the middle term.
+
+\paragraph{Application to the exact equation.}
+The fixed flux $A$ controls the second moment outside the cone. Inside it, the transverse component of the velocity alone gives sufficient attenuation.
+For the exact equation, $L\ge |v_\perp|$ and $L\ge |v|-s$ since $j/n\le s$. Thus on the cone $\theta\le1/2$ we have $c_0=1/2$, and outside it $|v|^2\le x^2/\theta^2$. Applying \eqref{bands} at $p=2$ gives
+\[
+ \sup M_2\le C\theta\sup M_2+A/\theta^2 .
+\] After absorption use \eqref{pov} and \eqref{upgrade} with $R_0=2s$, $c_0=1/2$. We have proved
+\begin{equation}\label{univmom}
+ \sup_y(M_2+M_4)\le C(j)
+\end{equation}
+for every exact curve satisfying \eqref{pre}, independently of its initial bounds.
+
+\section{Regularity, entropy and the density bound}\label{reg}
+The moment estimate \eqref{univmom} alone does not bound the mass near $v=0$. We shall first show that the slices have densities. This will allow us to estimate the contribution of particles with small speeds to entropy production.
+
+\subsection{Two successive gains}
+Here constants may again depend on \eqref{pre}. Insert \eqref{flight} in the first argument of its own gain. At fixed inner inputs $b,d$, outer partner $p$, and spatial parameters $y,t,h$, the intermediate and final velocities are
+\[
+ w=C_*+r_1\sigma,\quad C_*=(b+d)/2,\quad r_1=|b-d|/2,\qquad
+ v=(w+p)/2+R\tau,\quad R=|w-p|/2 ,
+\]
+with independent uniform directions. The output measure uses
+\[
+ 4r_1R\,d\sigma\,d\tau\ k(t,h,w)\,k(y,t,v).
+\]
+It is mixed against $df_h(b)df_h(d)df_t(p)\,dh\,dt$. This identity is for nonnegative integrands. At $r_1=0$ or $R=0$ the corresponding collision contributes zero.
+
+First omit the two factors $k$. For $r_1>0$ the density with respect to $dv$ is
+\begin{equation}\label{circle}
+ \frac{1}{\pi|v-p|}\,
+ {\bf1}_{|(v-C_*)\cdot(v-p)|<r_1|v-p|}.
+\end{equation}
+For continuous bounded weights in $w,v$, multiply this density by their average at the given $v$ over the circle on the first sphere cut out by $(v-w)\cdot(v-p)=0$, uniformly in azimuth. To verify both formulas, approximate the outer sphere integral $2R\,d\tau$ by
+\[
+ \pi^{-1}(2\epsilon)^{-1}{\bf1}_{|(v-w)\cdot(v-p)|<\epsilon}\,dv .
+\]
+In polar coordinates about $(w+p)/2$ the squared radial variable has volume element $2\pi\sqrt{l}\,dl\,d\tau$ with $l$ the squared radius. The approximation converges on continuous compact tests and its mass is bounded by $2\sqrt{R^2+\epsilon}$, including $R=0$.
+
+In the opposite order $(w-C_*)\cdot(v-p)$ is uniform on an interval of half-length $r_1|v-p|$. The average over azimuth is continuous at interior heights. This gives \eqref{circle} and the weighted version by domination on compact $v$ sets by a constant times $|v-p|^{-1}$. Equality on the boundary of the indicator can be ignored since squaring gives the zero set of a nonzero polynomial, null by induction on dimension using one-variable roots and sections.
+
+For $t\ne y$, $h\ne t$, the two weights are continuous even across grazing by \eqref{floor} with value zero there. The circle averages are Borel in the parameters, for instance by choosing a perpendicular frame using the first coordinate vector in a list not parallel to $v-p$ and normalizing its perpendicular component.
+
+\subsection{An integrable bound in the two flight lengths}
+For $l>0$ put $b_0(l)=e^{-cl/2}l^{-7/8}$ with $c$ from \eqref{floor}. Splitting the exponential in \eqref{flight} and using boundedness of $u^{7/8}e^{-cu/2}$ for $u\ge0$ gives
+\[
+ k(y,t,v)\le C b_0(|y-t|)|v_1|^{-1/8}.
+\]
+Let $g$ denote the weighted output density for the fixed data. It is the density \eqref{circle} times the circle average of the two flight factors multiplied together. Apply Cauchy--Schwarz to this average. Of the two copies of \eqref{circle} in the bound for $g^2$, estimate one by $1/(\pi|v-p|)$. Integrate the other against the circle average of the squared product. The weighted formula for \eqref{circle}, read in reverse, puts this integral back on the two spheres with measure $4r_1R\,d\sigma\,d\tau$. The preceding estimate for each flight factor now gives
+\[
+ \frac{\|g\|_2^2}{b_0(|y-t|)^2 b_0(|t-h|)^2}
+ \le C\int r_1R\,|v-p|^{-1}|v_1|^{-1/4}|w_1|^{-1/4}\,d\tau\,d\sigma .
+\]
+On a sphere of radius $R$ the integral against uniform probability of the inverse $\beta$-power of distance to any point is at most $C_\beta R^{-\beta}$ for $0<\beta<2$, by the cap estimate and dyadic shells. For distance to the axial zero plane the same holds for $0<\beta<1$ by uniform height. H\"older with exponents $3/2,3$ thus bounds the inner integral of $|v-p|^{-1}|v_1|^{-1/4}$ by $C R^{-5/4}$. On the first sphere the integral of $R^{-1/4}|w_1|^{-1/4}$ is at most $C r_1^{-1/2}$ by Cauchy--Schwarz. Therefore
+\begin{equation}\label{twogain}
+ \|g\|_2\le C r_1^{1/4} b_0(|y-t|)b_0(|t-h|).
+\end{equation}
+This bound is integrable for the stated mixture, uniformly in $y$, by the mass and fourth moment bounds and $b_0\in L^1(0,\infty)$. The norm of the mixture is bounded by the integral of the norms, as is seen by squaring, using Tonelli and applying Cauchy--Schwarz to each cross product. Thus every slice has a density with uniformly bounded $L^2$ norm. The integral formula gives a jointly Borel representative, redefining infinite values by zero on their null sections.
+
+\subsection{Compactness of the slices}
+In fact the family of slices is relatively compact in $L^1((1+|v|^k)\,dv)$ for any $0\le k<4$. On a fixed output ball we may first truncate the two spatial differences in absolute value to $[\epsilon,1/\epsilon]$ and the three input speeds to $1/\epsilon$. The omitted $L^1$ norm there tends uniformly to zero by \eqref{twogain}, Cauchy--Schwarz on the ball and the fourth-moment tails of the input measures, including the factor $r_1^{1/4}$. Large output speeds are uniformly negligible by \eqref{pre}.
+
+For fixed truncations the weights as functions of their respective velocities on bounded balls are uniformly bounded and equicontinuous. Near the axial zero plane use exponential attenuation over length at least $\epsilon$, elsewhere use the Lipschitz bound on $L$ and its uniform bound on balls. Extract uniformly converging weights and converging inputs along any sequence of such data. For limiting $r_1>0$, the circle formula converges almost everywhere, since the cutting planes and circles vary continuously off the exceptional sets specified above (locally choose a continuous frame). The majorants $C/|v-p|$ have uniformly small integrals on a ball of shrinking radius about the limiting $p$ along the sequence, by integrating on a ball of twice that radius about each nearby $p$. Elsewhere use dominated convergence. For limiting $r_1=0$ the mass is $O(r_1)$ directly.
+
+Hence the individual truncated densities on a fixed ball have finite $L^1$ nets of any accuracy, since otherwise a separated sequence could be selected. Their positive mixtures have uniformly bounded mixing mass on the truncated domain. Replacing each kernel by its first net neighbor within tolerance gives the same conclusion for mixtures, since the coefficient vectors are bounded in a fixed finite-dimensional box. This replacement is measurable by integrating the absolute difference with each net element. Taking successively finer nets and using completeness proves the compactness assertion.
+
+Narrow continuity and uniqueness of the narrow limit now give continuity in all the indicated norms. In particular $y\mapsto B(f_y)/n(y)$ is continuous into $L^1$, since differences of products in the gain and loss can be estimated by expanding one factor at a time and using $|v-w|\le |v|+|w|$.
+
+The curve $x f_y$ is continuously differentiable into $L^1$ with that derivative. Indeed the integrated identity tested by compact continuous functions determines the measures on both sides, and difference quotients of the right hand integral converge in norm by continuity.
+
+\subsection{The entropy inequality}
+Recall that $H$ is the flux of $f\log f-f$, weighted by the signed velocity $x$.
+The entropies $\int (1+|v|)|f\log f|\,dv$ are uniformly bounded for now with constants depending on \eqref{pre}. They have uniformly small tails. For $f\le1$ use $-f\log f\le q f+e^{-q}/\mathrm e$ from minimizing $u\log u+qu$. For $f>1$ use $f\log f\le C f^{3/2}$ and
+\[
+ \int_E(1+|v|) f^{3/2}\le
+ \left(\int_E(1+|v|)^2 f\right)^{1/2}\|f\|_2 .
+\]
+On bounded velocity balls truncation at $f>K$ costs $O(K^{-1/2})$ there by the $L^2$ bound, and the truncated continuous integrand passes to limits by uniform continuity and convergence in measure. These estimates also apply to limits in $L^1$ by passing to almost everywhere convergent subsequences and Fatou. Such a subsequence follows by taking summably small $L^1$ differences from the limit and integrating their sum.
+
+In particular $H$ is continuous on the compact closure of the slices in the norm with $k=3$.
+
+Set $a_0=f(v)f(w)$, $a_1=f(U)f(W)$ at a common slice and
+\[
+ \mathcal D(f)=\frac14\int (a_0-a_1)\log(a_0/a_1)\,d\Gamma .
+\]
+The integrand is zero at a double zero and infinite at exactly one zero. We claim
+\begin{equation}\label{entropy}
+ H(f_\beta)+\int_\alpha^\beta \mathcal D(f_t)\frac{dt}{n(t)}
+ \le H(f_\alpha)\qquad(\alpha<\beta).
+\end{equation}
+First replace the entropy integrand $f\log f-f$ by
+$\int_0^f \min(K,\log(u+\epsilon e^{-q}))\,du$ for $K>1$, $0<\epsilon<1$, and integrate on $|v|\le R$, $|x|\ge1/R$. There the derivative of this scalar primitive is bounded and Lipschitz uniformly in $v$ at fixed truncations. The slice is differentiable in $L^1$ there.
+
+The chain rule under the integral follows by writing the difference quotient as the quotient for $f$ times the averaged scalar derivative. The former converges in $L^1$, the latter is bounded and converges in measure to the derivative at $f$, so the product converges in $L^1$ by first cutting off the fixed integrable limit of the former. The same argument gives continuity of the integrated derivative. Multiplication of the primitive by $x$ thus yields the equation tested by the truncated logarithm, integrated from $\alpha$ to $\beta$.
+
+Let $R$ and then $K$ tend to infinity. The primitive is bounded in modulus by $C(f+ f|\log f|)$ since its negative part before integration is bounded by $\log^-u$ and its positive part by $\log(1+u)$, where $\log^-$ denotes the negative part of the logarithm. The logarithmic test has negative part bounded by $|\log\epsilon|+q$, integrable against both rates by the third moment. For the positive part, the loss uses the entropy bounds above.
+
+For the gain use, for $a\ge0$, $b\in\mathbb R$,
+$a b\le a\log a-a+e^b$, with $a=a_0$, $b=\log(1+f(U))-|U|^2-|W|^2$. The terms with $a_0$ are integrable against $d\Gamma$ by the entropy and moment bounds. The exponential is integrable by pair reversal and the Gaussian factors. All bounds are uniform on the spatial interval at fixed $\epsilon$. This proves the limiting identity by dominated convergence.
+
+Symmetry and reversal give the negative of the integrated production with logarithm
+$\log(a_{0,\epsilon}/a_{1,\epsilon})$, where both products use $f+\epsilon e^{-q}$, and with difference still $a_0-a_1$.
+
+If $a_0>a_1$ but $a_{0,\epsilon}<a_{1,\epsilon}$, the magnitude of the negative product is at most $a_{1,\epsilon}-a_1$ by $\log b\le b-1$. The reverse case costs at most $a_{0,\epsilon}-a_0$. Both errors have integral $O(\epsilon)$ on the interval by finite first moments and reversal. Add the errors, apply Fatou and let $\epsilon\downarrow0$, using the primitive domination at the endpoints. This proves \eqref{entropy}.
+
+\subsection{Vanishing production and limits at infinity}
+We show that the only densities of zero production among the slices and their limits are Maxwellians. If $\mathcal D=0$, then $a_0=a_1$ almost everywhere. In center and relative coordinates this says that $f(v)f(w)$ depends, up to null sets, only on the center and length of the relative velocity, by averaging over the second direction. Thus its probability normalization is invariant under any orthogonal transformation of the relative vector at fixed center. For
+$\phi(\xi)=n^{-1}\int e^{i\xi\cdot v}f(v)\,dv$, it follows by applying this invariance to the exponential of a linear functional of the pair that
+\[
+ \phi(c+h)\phi(c-h)\quad\text{is independent of the direction of }h
+ \quad(c,h\in\mathbb R^3).
+\] The two derivatives of $\phi$ are continuous by the second moment and dominated convergence. Near zero use the logarithm given by the power series at 1. The second derivative in $h$ at zero of the product, divided by $2\phi(c)^2$, is the Hessian of $\log\phi(c)$. It is scalar by directional invariance. On a small cube each first partial derivative therefore depends only on its own coordinate, and equality of the diagonal entries forces them to be one constant. At zero the gradient is $i(j/n)e_1$ and the Hessian is minus the covariance, necessarily $-T$ times the identity with $T>0$ since a probability density cannot be supported on one point. Thus locally
+$\phi(\xi)=\exp(i(j/n)\xi_1-T|\xi|^2/2)$. For the pair $(\xi,0)$ rotate the relative vector perpendicular to the center to obtain two arguments of norm $|\xi|/\sqrt2$. This propagates the same formula to all radii by iteration.
+
+It identifies $f$ with the corresponding Maxwellian. Indeed the Gaussian transform follows by differentiating the one-dimensional integral and integrating by parts, giving derivative $-T\xi$ times the centered transform, then taking products. The same computation expresses a normalized Gaussian of variance $\delta$ as $(2\pi)^{-3}\int e^{i\xi\cdot v-\delta|\xi|^2/2}\,d\xi$. Convolution of the difference of the two finite measures with this Gaussian vanishes by Fubini, and testing against compact continuous functions and sending $\delta$ to zero gives equality by uniform continuity and Gaussian tails.
+
+Production is lower semicontinuous under $L^1$ convergence of these slices. Pass to a subsequence realizing the lower limit and converging almost everywhere. The null sets lift to $\Gamma$-null sets for both pairs by reversal and sigma finiteness. Use Fatou and lower semicontinuity of the scalar integrand including its zero conventions.
+
+By \eqref{entropy}, boundedness of $H$ and the individual mass bound there are sequences at both infinities on which $\mathcal D\to0$. Compactness gives subsequential limits with all three fluxes, hence Maxwellians from \eqref{roots}. In particular $e\le e_c$, and the limiting values of $H$ are attained at such Maxwellians. Consequently
+\begin{equation}\label{budget}
+ \int_{\mathbb R}\mathcal D(f_t)\,\frac{dt}{n(t)}\le C(j)
+\end{equation}
+by compactness of the Maxwellian parameter set.
+
+Every other limit at either end is also a Maxwellian. In fact, for any $y_i\to\pm\infty$ choose $t_i\in[y_i,y_i+1]$ with $\mathcal D(f_{t_i})\to0$. On this interval the variation of $x f$ in $L^1$ tends to zero. To see this, reversal and Cauchy--Schwarz give
+\[
+ \|B(f)\|_1\le \int |a_0-a_1|\,d\Gamma
+ \le \left(2\mathcal D(f)\int(a_0+a_1)\,d\Gamma\right)^{1/2},
+\]
+since $(a-b)\log(a/b)\ge 2(a-b)^2/(a+b)$ by differentiating the logarithmic inequality on $a/b\ge1$. The remaining integral is bounded by $4nM_1$. Divide by $n$ and integrate using \eqref{budget}. Two limits of the paired sequences agree after multiplication by $x$, hence agree as densities.
+
+At $e=e_0$ the two possible entropy fluxes are distinct. A nonconstant curve then has the two indicated ends in the required order, since equal endpoint entropies would imply zero production almost everywhere, $B=0$ there, and constancy of $x f$ and hence of $f$.
+
+\subsection{Uniform control of the mass density}
+We next eliminate the dependence of the mass bound on \eqref{pre}. By \eqref{univmom} and $je\ge je_0$, there are $d>0$, $K>4d$ depending only on $j$ such that the set
+$E=\{w:w_1\ge4d,\ |w|\le K\}$ has mass at least $c(j)>0$ at each slice. Indeed the positive flux outside is bounded by $4d M_2+M_4/K$, and $w_1|w|^2\le K^3$ on $E$.
+
+Hence on $|v|\le d$, $\ell_f(v)\ge c(j)>0$. Combining with $L_y(v)\ge |v|-j/n$ gives $L_y(v)\ge c'(j)|v|$ there (use $|v|\ge 2j/n$ or its complement).
+
+For $n$ sufficiently large at least $n/2$ lies in $|v|\le d/4$, by the second moment. Pair this set with $E$ and restrict to $|\sigma_1|\le d/(2K)$. Both output axial speeds exceed $d$, since $V_1\ge15d/8$ and $a\le K$. On this event $S$ the integral of $a_0$ against $\Gamma$ is at least $c n$, whereas the integral of $a_1$ is at most $2\sqrt2 K(A/d^2)^2$ by pair reversal, the speed cutoff and axial pressure.
+
+For $\lambda\ge0$ the scalar inequality
+\[
+ (a-b)\log(a/b)\ge a\log(a/b)-a+b\ge \lambda a-(e^\lambda-1)b
+\]
+follows from nonnegativity of $b\log(b/a)-b+a$ and minimization in $a/b$.
+
+Apply on $S$ with $\lambda=\log n$. For all sufficiently large $n$ this gives
+\[
+ \mathcal D/n\ge c\log n-C
+\]
+with constants depending only on $j$. Thus $\{t:n(t)>N\}$ has length tending uniformly to zero as $N\to\infty$ by \eqref{budget}.
+
+The small length of this set allows us to bound the mass even on the set itself. Use \eqref{bands} with $p=0$ on $|v|\le d$ and the uniform lower bound there. Outside this ball use $M_2/d^2$. We find
+\[
+ \sup n\le C+C\sqrt\theta\sup n+
+ C_\theta\sup_y\int e^{-c'|y-t|} n(t)\,dt .
+\]
+Choose $\theta$ to make the middle coefficient below $1/4$. Split the integral at $n=N$. The high part costs at most $\sup n$ times the length just estimated, the other at most $2N/c'$. Choosing $N$ large and absorbing gives
+\begin{equation}\label{mass}
+ \sup_y(n+M_2+M_4)\le C(j)
+\end{equation}
+for every exact entire curve in \eqref{pre} and every $e\in I$. This argument used only finiteness of the original bound to justify absorption, regularity and the entropy limits.
+
+\section{Reversible finite systems and their limits}\label{grid}
+\subsection{A grid in axial velocity and squared speed}
+We give the construction since conservation alone in a discrete velocity model would not justify a limit of shock profiles. Represent an axisymmetric measure by its image on
+$\{(x,q):q\ge x^2\}$. Lift each point by uniform angle on its transverse circle of radius $\sqrt{q-x^2}$, including a point mass at radius zero. The operations are inverse by averaging tests over rotations. In these coordinates Lebesgue measure is $\pi\,dx\,dq$ times uniform angular probability, by the planar polar Jacobian.
+
+Take an integer speed cutoff $B_0$ tending to infinity. For each cutoff use
+\[
+ h=B_0/(N+1/2),\quad k=h^2/4,\quad
+ x_i\in h(\mathbb Z+1/2),\quad q_i\in k\mathbb Z,\quad
+ x_i^2\le q_i\le B_0^2,\qquad \mu=\pi h k .
+\]
+There is one index per pair, with cell weight $\mu$, including the boundary. The top row, endpoints and parabolic lower vertices are on the grid. A state $f_i$ represents masses $\mu f_i$ on these circles. Write $n,M_l$ for the corresponding sums. In sums, $j'$ is a partner index distinct in notation from the flux $j$.
+
+We conserve the sums of $x$ and $q$ exactly on this grid. For the transverse momentum constraint we first smooth in the transverse plane and then take a sufficiently fine mesh. For the smoothing we use a continuous nonnegative even radial function $\zeta$ of integral one on the transverse plane, supported in its unit ball (normalize a continuous tent). Put $\zeta_\delta(p)=\delta^{-2}\zeta(p/\delta)$, $\delta=1/B_0$.
+
+For ordered input indices $i,j'$ and output indices $l,b$, require
+$x_i+x_{j'}=x_l+x_b=X_0$ and $q_i+q_{j'}=q_l+q_b=S_0$. The coefficient is zero otherwise. On these constraints use the rate
+\begin{equation}\label{rate}
+ c_{ij'lb}=2\pi h k\,
+ {\mathbb E}\,\zeta_\delta(v_{i,\perp}+v_{j',\perp}-v_{l,\perp}-v_{b,\perp}),
+\end{equation}
+where independent angles are used at all four places even for coincident indices. Thus the rate is symmetric within either pair and under reversing the pairs. Write
+\[
+ B_i^d(f)=\mu\sum_{j',l,b} c_{ij'lb}(f_l f_b-f_i f_{j'}).
+\]
+Equivalently the gain acts on tests by integrating the ordered output rate against the two input masses, by reversal. Write $K_{ij'}=\sum_{l,b}c_{ij'lb}$, $\ell_i^d=\sum_{j'}\mu f_{j'}K_{ij'}$. For the estimates below a rate on $(x,q)$ tests corresponds to the lifted measure. The speeds of the two outputs are at most $\sqrt2D$ for $D=\max(\sqrt{q_i},\sqrt{q_{j'}})$.
+
+\subsection{Angular control and consistency}\label{angular}
+Fix $B_0,\delta$. With the input circles fixed, first replace the sum over outputs in \eqref{rate} by the integral $2\pi\,dX\,dQ$ over
+\begin{equation}\label{interval}
+ X^2\le Q\le B_0^2,\qquad (X_0-X)^2\le S_0-Q\le B_0^2 ,
+\end{equation}
+where $(X,Q)$ gives the first output coordinates and the second follows by subtraction. Keep the angular expectation. Conditional on actual input velocities $v,w$ this continuous rate has the following description. Put $P=(X_0,P_\perp)$ where $P_\perp$ is integrated with density $\zeta_\delta(P_\perp-v_\perp-w_\perp)$. For
+\[
+ a_P^2=S_0/2-|P|^2/4>0
+\]
+use $2a_P\,d\sigma$ on $(P/2+a_P\sigma,P/2-a_P\sigma)$, retaining only outputs within the speed cutoff. For nonpositive squared radius the rate is zero.
+
+Here is a direct verification including the axial marginal. At fixed $X$ let $z,z'$ be the two transverse output vectors. In $dz\,dz'$ the squared radii and uniform angles have factor $\pi^2$. Restrict their summed squared radii to within $\epsilon$ of
+$S_0-X^2-(X_0-X)^2$, divide by $2\epsilon$ and multiply by $2/\pi$. At fixed $X$ this gives in the limit exactly the $2\pi\,dQ$ rule by integrating one squared radius first. Endpoint equalities in that inner integration affect at most two values of the other squared radius for each cutoff constraint, and a collapsed interval has zero length.
+
+In the other order change to $P_\perp=z+z'$ and $p=(z-z')/2$, with unit Jacobian. The sum of squared radii becomes $|P_\perp|^2/2+2|p|^2$. In the variable $2|p|^2$ the area factor is $\pi/2$ times uniform angle. The resulting density in $dX$ before imposing the cutoff is the integral of the mollifier over
+$|X-X_0/2|<a_P$. Tangency gives a null circle or point in $P_\perp$. At positive transverse relative radius the speed cut boundaries have zero angular measure for $P_\perp\ne0$, and the exceptional center has planar measure zero.
+
+Both orders are dominated on bounded sets by integrating the normalized interval in one squared radial variable, with fixed bounded mollifier. This proves the claim for continuous tests on the output pairs, since uniform $X$ on that interval and uniform azimuth give $2a_P\,d\sigma$. In particular the continuous axial density is at most one, including after cutoff.
+
+For each fixed $B_0$ take $N$ large enough that $h<1/B_0$, and that the discrete rate at each output $X$, divided by $h$, differs from the continuous axial density by at most $1/B_0$. This is possible uniformly in the inputs. Indeed at fixed $X$ the admissible $Q$ form one closed interval or the empty set. The angular integral is uniformly continuous on the compact admissible domain including zero radii. The error of the $k$-sum is bounded by the interval length times its modulus at $k$, plus at most a constant times $k$ times its supremum. The second index automatically belongs to the mesh by subtraction.
+
+The same argument followed by the $X$ sum gives uniform convergence for continuous tests of both output coordinate pairs. The inner integral is continuous in all parameters since the lower and upper bounds are maxima and minima of continuous functions and at a collapse its integral tends to zero.
+
+For all tests bounded by one and 1-Lipschitz in the four scalar output coordinates the convergence is uniform, by the common modulus on the compact domain or finite uniform nets. Choose $N$ still larger so the total error for those tests is at most $1/B_0$. We may also impose $h\le B_0^{-10}$. These choices fix one sequence and require no rate as a function of cutoff.
+
+It follows that the discrete mass at any axial output is at most $2h$. The number of half-mesh points with $|X|\le d$ is zero if $d<h/2$, and at most $2d/h+1$ otherwise. Hence the marginal bound $C d$ and total bound $C D$ used in \eqref{cone} and \eqref{pov} hold.
+
+On bounded input sets the discrete rates converge uniformly against fixed continuous output coordinate tests to the exact angular rates averaged over the input circles. Indeed the output cutoff eventually disappears there, the shift of total transverse momentum is at most $\delta$, and the positive-part square root in $a_P$ is continuous, with the factor $2a_P$ killing degeneracy. On the bounded output domain approximate a continuous test uniformly by Lipschitz interpolation on boxes (extend coordinate tests to $q<x^2$ by replacing $q$ by $\max(q,x^2)$). These conclusions include $K_{ij'}$.
+
+\paragraph{Unequal incoming speeds near the cutoff.}
+The constants in \eqref{unbalanced} can be chosen uniformly for large $B_0$, and $K_{ij'}\ge c_1D$ there for the same unbalanced pairs. To check both statements, suppose the smaller to larger ratio goes to zero with $B_0\to\infty$ and $D\ge1$. Divide speeds by $D$ and the rate by $D$. In the continuous rule $|P|/D\to1$, $a_P/D\to1/2$ uniformly in the angles and shift. The cutoff in these units is at least one. The two normalized squared speeds equal
+\[
+ S_0/(2D^2)\ \pm\ (|P|a_P/D^2)\,t,\qquad t\ \text{uniform on }[-1,1].
+\]
+Except at the endpoints the limits are strictly below one. Bounded convergence gives limiting mass one and mean sum of cubes $4/5$, even at the speed boundary.
+
+The quadrature error after normalization tends to zero. Indeed one can test each cube by $\min(q/D^2,2)^{3/2}$, with uniformly bounded Lipschitz constant on $q\ge0$, and use the mass test for the input terms. This sequential argument gives some fixed $\eta,c_1>0$ for all sufficiently large cutoffs, by taking ratios at most $1/i$ and cutoffs at least $i$ if uniformity failed.
+
+\subsection{Positivity and entropy}
+Use the affine flux plane
+\[
+ \sum_i\mu x_i(1,x_i,q_i)f_i=(j,A,je),\qquad e\in I .
+\]
+The three rows are independent by the presence of noncollinear $(x_i,q_i)$ with $x_i\ne0$. In its nonnegative part the normalized unweighted moments
+$\bar p=\sum_i\mu f_i(x_i,q_i)/n$ are in the interior of the convex hull of the grid. The upper edge $q=B_0^2$ would give $e=B_0^2$, excluded at large cutoff. The lower boundary consists of segments joining consecutive parabolic vertices, since the successive slopes strictly increase and both extreme vertices meet the upper edge.
+
+A boundary average requires support on the corresponding edge by the affine supporting inequality. An all-negative edge contradicts $j>0$. On the straddling edge $e=h^2/4$. On a positive edge weights $\mu x_i f_i/j$ are probabilities with variance $e-s^2$ in an interval of length $h$, impossible for fine mesh since $e_0>s^2$.
+
+There is a unique exponential
+\[
+ Z_i=\exp(\alpha+\beta x_i+\gamma q_i)
+\]
+with the same moments of $1,x,q$ as the state. Indeed minimize
+$\log\sum_i\mu\exp(\lambda\cdot(p_i-\bar p))$, $p_i=(x_i,q_i)$, over $\lambda\in\mathbb R^2$. An interior ball of radius $d$ about $\bar p$ gives a lower bound $\log\mu+d|\lambda|$ by the maximum projection. The Hessian is a positive definite covariance since no line contains the grid. The gradient at the minimum matches the means, and normalization fixes $\alpha$.
+
+The dependence is smooth in a neighborhood of each such state. For clarity, for any smooth finite-dimensional map $T$ with derivative $D_0$ invertible at a point, solving $T(a)=b$ locally amounts to iterating $a\mapsto a+D_0^{-1}(b-T(a))$. On a small closed ball the derivative norm is below $1/2$ and for nearby $b$ the ball maps into itself. The iterates converge by geometric summation, giving a unique local solution Lipschitz in $b$. Taking differences in the original equation gives inverse derivative $(DT)^{-1}$ and then smoothness by iteration. This argument also supplies a unique nearby root with invertible derivative under sufficiently small $C^1$ perturbations.
+
+To make the production strict outside the family of exponentials we add a relaxation term with coefficient $\varepsilon=h B_0^{-6}$. The finite equations are
+\begin{equation}\label{finite}
+ x_i f_i'=\frac{B_i^d(f)}{n}+\varepsilon(Z_i-f_i).
+\end{equation}
+The flux constraints are preserved by the symmetries and moment matching. A trajectory remaining nonnegative for all $y$ is strictly positive in each coordinate since at a zero its derivative would be nonzero by the positive source, impossible at a minimum.
+
+For positive states the derivative of
+$H_d=\sum_i\mu x_i(f_i\log f_i-f_i)$
+has binary contribution
+\[
+ -\frac{\mu^2}{4n}\sum_{i,j',l,b} c_{ij'lb}
+ (f_i f_{j'}-f_l f_b)\log\frac{f_i f_{j'}}{f_l f_b}\le0 .
+\]
+Indeed average over input exchange and pair reversal. The other contribution is
+$-\varepsilon\sum_i\mu(f_i-Z_i)(\log f_i-\log Z_i)$
+since $\log Z$ is a linear combination of the three matched moments. It is strictly negative unless $f=Z$. Conversely every exponential has zero binary term by pair conservation and matches itself. These are precisely the equilibria in the nonnegative plane.
+
+\subsection{Compactness within a fixed region}\label{within}
+We pass to the exact equation in two steps. We first work within fixed bounds on density and energy, allowing the estimates to depend on these bounds. The stronger estimate \eqref{mass} then applies to each limiting curve.
+Fix a constant $B_1>0$. Consider any entire nonnegative trajectories of \eqref{finite} for $e\in I$ staying in
+\begin{equation}\label{region}
+ n\le B_1,\qquad M_2\le B_1.
+\end{equation}
+All constants in this subsection may depend on $B_1,j$ until explicitly specified. For sufficiently large $B_0$ we first obtain
+\begin{equation}\label{finite4}
+ \sup_y M_4\le C(B_1,j).
+\end{equation}
+In \eqref{pov} the bounded small-speed error suffices, and the last term in \eqref{finite} has absolute third moment at most $2\varepsilon B_0^3 n$. We obtain a uniform unit-interval integral of $M_4$.
+
+For speed $D_i=\sqrt{q_i}\ge R_0$ sufficiently large, at least half the mass has speed at most $\eta D_i$ by $M_2\le B_1$ and $n\ge n_*$. Decrease $\eta$ below one if necessary. For these partners the estimate for unequal incoming speeds at the end of Subsection~\ref{angular} gives $K_{ij'}\ge c_1D_i$. Hence $\ell_i^d/n+\varepsilon\ge c_0 D_i$.
+
+The finite analogue of \eqref{flight} on these speeds uses this loss and gain equal to the binary gain divided by $n$ plus $\varepsilon Z$. The latter contributes at most
+\[
+ \int_{\mathbb R}e^{-c_0|y-t|}(2/h)\varepsilon B_0^4 B_1\,dt
+ \le C B_1 B_0^{-2}
+\]
+to the high-speed fourth moment, using the minimum axial speed. The estimate \eqref{upgrade} with this addition proves \eqref{finite4} by absorption, permissible since for each grid $M_4\le B_0^4 B_1$.
+
+We also have $\ell_i^d/n+\varepsilon\ge c(1+D_i)$ at all indices. For $D_i\le R_0$ the discrete total rate averaged against the state and divided by $n$ differs from the exact $L_y$ of the lifted state at a representative input velocity by $o(1)$ uniformly. Indeed restrict the partner first to a fixed ball using the linear rate bound and \eqref{region}, then use compact consistency and rotational invariance. Bound \eqref{floor} used only moments, symmetry and fluxes and now applies by \eqref{finite4}. Together with the high-speed bound this proves the assertion.
+
+In particular for $0<d\le1$ the binary gain supplies mass at most $C d$ in $|x|\le d$ at any slice. In each band $l/2<|x|\le l$, $l=2^{-i}d$, use the marginal $C l$, the factor $2/l$, and attenuation $e^{-c|y-t|/l}$, then sum the bounds $C l$ after integrating in $t$. The extra gain contributes at most $C B_0^{-6}$ as in the previous bound without the fourth power. This proves
+\begin{equation}\label{strip}
+ f_y\{|x|\le d\}\le C(d+B_0^{-6}).
+\end{equation}
+Here $f_y$ denotes the lifted finite state.
+
+Away from $|x|<d$ the norm of the time derivative as a signed measure in total variation is at most $C/d$, because the integrated rate divided by $n$ is bounded by $C M_1$, and the relaxation has norm at most $2\varepsilon n$. Thus slices tested by any measurable function bounded by one differ at $y,t$ by at most $C(|y-t|/d+d+B_0^{-6})$.
+
+\paragraph{Passage to a measure curve.}
+For any sequence $B_0\to\infty$ of such trajectories, with arbitrary translations and $e\to e_\infty\in I$, we may extract a subsequence converging narrowly, locally uniformly in $y$ against each bounded continuous test, to a narrowly continuous curve. We give details to specify the compactness used. At each rational $y$ select convergent masses of all half-open dyadic cubes of side $2^{-i}$, $i\ge0$, and of the whole space, by one countable diagonal selection. For each such $y$ the limiting cubes add consistently over children and their unit cubes sum to the limiting total mass by the common tail bound.
+
+Partition a real interval of that total length into half-open intervals of the limiting unit masses and subdivide recursively by children. Outside the countably many endpoints a point selects nested closures of cubes with diameters tending to zero, hence a unique limiting point. This assignment is measurable by taking limits of the centers. The image of length measure gives narrow convergence at that $y$, as seen by ignoring the uniformly small mass outside a large finite union of unit cubes and replacing a continuous test there by its values at centers of small cubes. No assertion on convergence of boundary masses is needed.
+
+The difference estimate after \eqref{strip} makes the scalar tests uniformly Cauchy on compact time intervals by finite rational nets, first taking $d$ small and then the mesh of times small. At any other $y$ the same cube argument gives a representing measure for a subsequence, necessarily unique for these scalar limits. The difference bound gives their continuity.
+
+Fourth moments pass as upper bounds by truncation, and moments of order below four converge by tails. The curve is axisymmetric by testing rotations and has no mass at $x=0$ at any $y$ by testing continuous cutoffs inside the strips and sending $d$ to zero.
+
+The limit solves \eqref{optical} at $e_\infty$. Indeed the fluxes pass by the preceding convergence. For the equation test first by a continuous compact velocity function and a smooth compact spatial function. Average the velocity test over rotations, which leaves both the lifted states and the exact operator unchanged in pairing. The average is continuous in $(x,q)$.
+
+On compact input pairs the finite binary action converges uniformly to the exact averaged action. Outside the compact set use the common linear growth of total rates and the moment tails. Product convergence and $n\ge n_*$ allow passage in the quotient, and the relaxation vanishes in total variation. Spatial integration is on a compact interval with bounded integrands. This proves the equation also for joint smooth compact tests by approximating the dependence on velocity by a finite partition of unity on a mesh, uniformly for the test and its spatial derivative. All requirements of \eqref{pre} hold.
+
+\paragraph{Exclusion of boundary points.}
+Choose now $B_1$ strictly larger by at least two than the bound in \eqref{mass} and the values of $n,M_2$ at all Maxwellian roots. For every sufficiently large grid, every entire trajectory in the closed nonnegative region \eqref{region} lies in its relative interior on the affine flux plane. Otherwise translate a boundary hit to zero and pass to the limit along offending grids, extracting $e_\infty$ by compactness. No coordinate vanishes by positivity, so a subsequence has $n=B_1$ or $M_2=B_1$ at zero. Both quantities pass to the limit, contradicting \eqref{mass}.
+
+For $e=e_c+1$ there are no such entire trajectories on sufficiently large grids, by the same limit and the necessity of \eqref{roots} at the ends.
+
+\section{Existence of a connecting trajectory}\label{connection}
+\subsection{The finite equilibria at the target flux}\label{equilibria}
+From now on we use the value of $B_1$ just chosen. Recall that $e_0=j^2+5$ is the prescribed flux parameter, while at $e_c+1$ the closed region contains no entire trajectory for large $B_0$.
+For $e=e_0$ the closed region on the flux plane contains exactly two equilibria on sufficiently large grids. To see existence and local uniqueness, let $\Phi$ be the continuum map from $(\alpha,\beta,\gamma)$, $\gamma<0$, to the three fluxes of $\exp(\alpha+\beta x+\gamma q)$. Near the two Maxwellian parameter triples its discrete sums $\Phi_d$ converge with first derivatives.
+
+Indeed on compact parameter neighborhoods with $\gamma$ bounded away from zero on the negative side, all integrands including derivatives are bounded by $C(1+q^k)e^{-c q}$ for some fixed integer $k$ (here $k$ in the power denotes an integer, not the mesh). On $a\le q<a+1$, $a$ a nonnegative integer, the sum of cell weights is at most $C(1+\sqrt{a+1})$ by counting axial and energy sites. Thus tails are uniformly summable and on bounded sets convergence follows from rectangular quadrature with the parabolic boundary, whose strip of width tending to zero has vanishing area. Explicitly one may sum first in $q$ on each vertical interval with endpoint errors at most twice the mesh times a uniform maximum, and then in $x$. The same reasoning applies to mass, second moment and $H_d$ for these exponentials.
+
+The change to $(\rho,u,T)$ is smoothly invertible by completing the square. In variables $(j,s,u)$, with $j=\rho u$, $s=u+T/u$ near the positive roots, the fluxes are $(j,js,j(5su-4u^2))$. The derivative is nonsingular since $5s-8u\ne0$ there. The contraction argument above gives one discrete solution converging to each triple, locally unique with nonsingular flux derivative, lying inside the chosen region. Entropy fluxes converge with the strict order already computed.
+
+For exclusion of additional equilibria take a putative sequence of them as constant trajectories. The preceding compactness gives a limit which is a constant solution of \eqref{optical}, hence one of the two Maxwellians by \eqref{entropy}. Its mean coordinates $(\bar x,\bar q)$ obey $\bar q>\bar x^2$. Discrete mean vectors converge to it.
+
+In the minimization defining $Z$ the parameters $(\beta,\gamma)$ stay bounded. In detail, the limiting mean lies strictly inside the convex hull of finitely many interior points of $q>x^2$, for instance the vertices of a sufficiently small square centered there. Take small closed rectangles of positive area about each vertex in this open set. For every unit direction, one of the rectangles has projection relative to the discrete mean at least a fixed positive $d$ everywhere, for all large indices. Each rectangle has total grid weight at least a fixed $c>0$. Hence the objective is at least $\log c+d|\lambda|$, while its value at $(0,-1)$ stays bounded by the tail estimate and bounded means.
+
+For these bounded parameters normalization and a fixed rectangle bound $\alpha$ above. If $\alpha\to-\infty$ on a subsequence there is vanishing mass on compact sets, impossible. Take a converging subsequence of triples. Quadrature against compact tests identifies its limiting exponential with the limiting Maxwellian, and thus the parameters agree by uniqueness of coefficients on an open set. This contradicts the local uniqueness.
+
+\subsection{Linearization on the flux plane}
+Both equilibria are hyperbolic on the affine plane, meaning the derivative there has no eigenvalue with zero real part. Here are the details. At an equilibrium $F_i$ write $f_i=F_i(1+g_i)$ and use the inner product $\sum_i\mu F_i g_i h_i$ on perturbations. Let $X$ be multiplication by $x_i$, $U_0$ the span of $1,x,q$. The tangent space is $T_0=(XU_0)^\perp$.
+
+The derivative of the right side of \eqref{finite} divided componentwise by $F_i$ is a symmetric negative semidefinite operator $S$ in this inner product. Indeed the binary quadratic form is
+\[
+ -\frac{\mu^2}{4n}\sum c_{ij'lb}F_iF_{j'}(g_i+g_{j'}-g_l-g_b)^2
+\]
+with the associated symmetric bilinear expression obtained by putting a test in one factor, by the pair symmetries. The denominator derivative contributes zero. The derivative of $Z$ in relative variables is orthogonal projection onto $U_0$, by differentiating its exponential and the matched moments. Thus $S$ has kernel exactly $U_0$.
+
+The matrix of $\langle u,Xv\rangle$ on the three basis vectors of $U_0$ is the nonsingular flux derivative. Hence $T_0\cap U_0=0$, and $\langle h,Xg\rangle$ restricted to $T_0$ is nondegenerate, since a vector in its radical has $Xg\in XU_0$.
+
+The linearized vector field $D=X^{-1}S$ maps $T_0$ to itself by conservation. In any basis there it has matrix $-J_0^{-1}K_0$ with $J_0$ symmetric nonsingular and $K_0$ positive definite, the matrices of $X$ and $-S$ as forms. It is similar to $-K_0^{1/2}J_0^{-1}K_0^{1/2}$, symmetric nonsingular. A real symmetric matrix has an orthonormal eigenbasis by extremizing on the unit sphere and iterating on the invariant orthogonal complement, which also gives the positive square root for a positive definite matrix. This proves real diagonalizability and hyperbolicity.
+
+\subsection{The invariant sets along the parameter interval}\label{index}
+We must rule out the possibility that the two equilibria exhaust the entire trajectories at $e_0$. We follow the exit-set description of the Conley index (see Manolescu \cite[\S 2.2]{Manolescu}). We give the continuation argument here, using only contractibility of a pointed quotient.
+
+Identify all flux planes for one grid with the same Euclidean space by translating a fixed nullspace by a particular solution affine in $e$ (use a right inverse of the three flux rows). Denote by $N_e$ the nonnegative region \eqref{region} in these coordinates. The set of pairs $(e,f)$ in these regions is compact because $I$ is compact and all coordinates of the state are bounded by $B_1/\mu$. The fields are smooth on a neighborhood of this compact set by the strict interiority of the mean coordinates.
+
+Extend them to smooth compactly supported fields in the joint variables, unchanged on a neighborhood of the set. For example take a finite cover by balls with twice their closures in the domain and use one minus the product of one minus each smooth cutoff equal to one on its ball and zero outside the doubled ball. The cutoffs can be formed by translation and scaling from $\exp(-1/t)$ for $t>0$ extended by zero for $t\le0$. Such a finite cover follows by compactness (if no finite subcover, repeatedly bisect a containing box and choose a subbox still with no finite subcover, contradicting coverage of the limiting point).
+
+These fields give global continuous flows $\varphi^e_t$ depending continuously on $e$, with uniform Lipschitz bounds in the initial point on bounded time intervals. Indeed, integrating the field on continuous paths over a short time interval is a contraction after adding the initial value, with factor at most the length times a uniform derivative bound. Uniform Cauchy iteration converges to a continuous solution, and uniqueness gives the flow law.
+
+The same estimate bounds path differences by twice the initial difference plus twice the length times the uniform field difference if the factor is below $1/2$. Iteration in either time direction proves the assertions. At a fixed initial point on a bounded time interval, the flow difference for nearby parameters is $O(|t||\Delta e|)$ by this argument and bounded parameter derivative.
+
+Write $S_e$ for the points staying in $N_e$ at all real times. Their graph is compact by continuity and closedness for each time. We have proved all the defining inequalities strict on $S_e$ for every $e$ on sufficiently large grids. In particular any fixed open neighborhood of $S_e$ contains $S_{e'}$ for all sufficiently close $e'$ by subsequence compactness. A compact subset of the strict region remains in the strict region at nearby parameters.
+
+\subsection{Blocks and their exit sets}
+For a fixed flow we use compact sets $B$, called blocks, whose maximal entire invariant set is $S_e$ and lies in their interior. In other words, $\{p:\varphi_t p\in B\text{ for all }t\}=S_e\subset\operatorname{int}B$. Require the boundary to be covered by two closed sets $E,F$, such that starting at $E$ the flow is outside $B$ for all sufficiently small positive times and starting at $F$ it is outside for all sufficiently small negative times. Corners may belong to both. Require also that at any nonexit boundary point there be a relative neighborhood in the block remaining in the block for a common positive time.
+
+Use the quotient $B/E$ collapsing $E$ to a basepoint, adjoining a separate basepoint when $E$ is empty. We use the property of being contractible to the basepoint through maps fixing it. The empty block gives a point. These quotients are compact metric spaces, using distance between representatives shortened by the possible route via $E$ (sum of distances to $E$), or an isolated point if needed.
+
+This property is independent of the block. Let $B,C$ be two such blocks with the same entire invariant set. For some $T>0$ every segment staying in $B$ for $[-T,T]$ has midpoint in $\operatorname{int}C$, and conversely. Otherwise a limit of violating midpoints as the lengths go to infinity stays in the first block for all times and lies outside the interior of the second.
+
+Define a based map from the quotient for $B$ to that for $C$ by following the flow for $3T$ if it stays in $B$ for $[0,2T]$ and in $C$ for $[T,3T]$, and mapping to the basepoint otherwise.
+
+The map is continuous. The success conditions are closed. A successful segment with final point outside the exit of $C$ is in the interior of $B$ at intermediate times of the first interval and in the interior of $C$ at intermediate times of the second, by the boundary conditions. At $T$ it is interior to $C$ and at $2T$ interior to $B$ by the midpoint property.
+
+Perturbations cannot first leave near time zero through a nonexit point, since every first outward crossing must be in the closed exit set (a nonexit boundary point is immediately outside in backward time). For starts at entrance-only points use the common positive stay required in the definition. Thus a sequence failing near the start cannot approach a successful start. At the terminal time a loss of success would similarly put the unperturbed final point in the closed exit set, by taking first exits from the interior. This proves continuity, including when a successful final point is collapsed. Starting in the exit always fails. Interchanging the two blocks gives the reverse map.
+
+The composition is the flow on the first quotient stopped at exit at time $6T$ (sent to the basepoint if the trajectory leaves). Indeed staying in $B$ for $[0,6T]$ implies staying in $C$ for $[T,5T]$. Conversely that middle stay forces the stay in $B$ on $[2T,4T]$, joining the two tested pieces. An intermediate exit cannot survive a positive additional stay.
+
+The stopped flow at times from zero to $6T$ is a based homotopy from the identity, by the same continuity argument for a single segment, also with varying endpoint time. At zero time use the common positive stay at a nonexit boundary point and continuity of the flow at collapsed points. Therefore contractibility of either quotient implies contractibility of the other.
+
+\subsection{Persistence under a change of the flux}
+For completeness a single block with unchanged exit works locally in $e$. If $S_e$ is empty this follows from compactness of the graph. Otherwise choose a compact neighborhood $K$ of $S_e$ in the strict region, with $S_e\subset\operatorname{int} K$. Write $d(p)=\min(1,\operatorname{dist}(p,K))$. For some $W<\infty$ and $\eta>0$, any point whose segment for $[-W,W]$ stays in $d\le\eta$ is in $\operatorname{int}K$. Failure with $W\to\infty$ and $\eta\downarrow0$ gives by compactness an entire point in $K$ outside $\operatorname{int}K$, impossible.
+
+Take $0<\alpha<\eta e^{-W}$, and $T>W$ with $e^{-T}<\alpha$ (the exponential here uses the natural base). For the fixed flow put
+\[
+ b_\pm(p)=\max_{0\le t\le T}\exp(-t)d(\varphi_{\pm t}^e p),
+ \qquad B=\{b_+\le\alpha,\ b_-\le\alpha\}.
+\]
+These functions are Lipschitz, and $B$ is compact, lies in $\operatorname{int}K$ and contains $S_e$ in its interior. On the corresponding equality faces
+$E=\{b_+=\alpha\}\cap B$, $F=\{b_-=\alpha\}\cap B$, maximizers avoid both endpoints, because $d(p)=0$ and $\exp(-T)<\alpha$. In a neighborhood of either face, for sufficiently small $u$ of either sign,
+\[
+ b_\pm(\varphi_u^e p)=\exp(\pm u)b_\pm(p)
+\]
+for the indicated face function. Indeed the maximizing interval is shifted by $\pm u$, with the added and lost end pieces strictly below the maximum by continuity and compactness. These uniform strict crossing signs persist for nearby flows since the error in $b_\pm$ is $O(|u||\Delta e|)$.
+
+Thus the equality faces remain exit and entrance respectively. Near a nonexit boundary point the inactive constraint is strict and the entrance constraint decreases in forward time, giving the common short stay used above.
+
+The entire set of the nearby flow in $B$ is precisely $S_{e'}$, by compactness of the graph and persistence of the strict inequalities on $B$. This proves local constancy of the quotient property and hence constancy on $I$ by connectedness (a proper nonempty relatively open and closed subset containing the left endpoint would have a first limiting point of its complement, an impossibility).
+
+\subsection{A nonconstant trajectory}
+At $e_c+1$ the property holds by the empty block. If at $e_0$ the entire set comprised just the two equilibria, take disjoint small products of closed balls around them in the real diagonalizing coordinates, one ball for positive and one for negative eigenvalues. On the positive coordinate boundary the derivative of squared radius is strictly positive and on the negative coordinate boundary strictly negative, since equal small radii give linear contributions bounded away from zero in units of radius squared and the remainder is little-oh of radius squared. Missing factors are points with empty boundary. These products are contained in the strict region.
+
+Their union is a block as above, with the required short stay by the strict signs, since every entire trajectory in the union already belongs to $S_{e_0}$. Its quotient retracts onto the quotient of one positive ball with boundary collapsed, by contracting the negative factor and sending the other component to the basepoint.
+
+For a zero-dimensional positive ball this gives two points including the basepoint. In dimension $l>0$ the quotient is a sphere $S^l$, as seen by identifying the open ball with $\mathbb R^l$ by $p\mapsto p/(1-|p|)$ after rescaling, and then using inverse stereographic projection sending infinity to the missing pole. It cannot be contractible since a contraction would extend the identity of the sphere to its ball by using the contraction as the radius decreases from one to zero, contradicting the no-retraction theorem for a closed ball of positive dimension \cite[Corollary 2.15]{Hatcher}. A retract of a based contractible space would be based contractible by composition. This contradiction forces a nonequilibrium entire trajectory at $e_0$.
+
+\subsection{Passage to the shock}
+The nonequilibrium trajectory at $e_0$ connects the two discrete equilibria. Indeed its closure is contained in the compact $S_{e_0}$, which lies in the positive region. The function $H_d$ is bounded there and decreases strictly off the equilibria. Each limit point at either end has its entire orbit at the corresponding limiting entropy by continuity of the flow. It must therefore be an equilibrium. The limiting entropies are distinct by strict decrease, and the two equilibria are ordered as above. Uniqueness of the limit point at each end implies convergence by compactness.
+
+For every sufficiently large grid translate this trajectory so that $n(0)=(1+r)/2$, possible by continuity and convergence of the endpoint masses to $1$ and $r>1$. By Subsection~\ref{within} a subsequence converges to an entire solution of \eqref{optical} satisfying \eqref{pre}, with $e=e_0$ and this same value at zero. The mass excludes both constant equilibria. By the regularity and entropy arguments the curve has a jointly measurable density, is continuous in the required weighted norm, has uniformly bounded absolute entropy, and converges to the specified Maxwellians in that norm with the larger velocity on the left.
+
+Finally set $z(y)=\int_0^y (2\pi n(t))^{-1}\,dt$. The positive upper and lower mass bounds give a continuously differentiable increasing bijection of the line with continuously differentiable inverse. Set $F(z,v)=f_{y(z)}(v)$. The $L^1$ derivative of $xF$ is $2\pi n(y)\,B(f_y)/n(y)=Q(F,F)$ by the chain rule and the normalization at the start. This implies the required distributional identity by testing and integration by parts. Both ends, continuity and entropy are preserved under this change of coordinate, proving Theorem~\ref{main}.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+
+\bibitem{AIM}
+AIM problem catalogue,
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/378-boltzmann-arbitrary-mach-shocks.md}{\emph{Hard-sphere Boltzmann shock profiles at arbitrary Mach number}},
+Problem 378, revision \texttt{b2ec0fac559f}.
+
+\bibitem{Axler}
+S.~Axler, \emph{Measure, Integration \& Real Analysis}, Springer, 2020.
+Numbering in the \href{https://measure.axler.net/MIRA.pdf}{author's edition of December 14, 2026}.
+
+\bibitem{CN}
+R.~E. Caflisch and B.~Nicolaenko,
+\href{https://doi.org/10.1007/BF01206009}{Shock profile solutions of the Boltzmann equation},
+\emph{Comm. Math. Phys.} \textbf{86} (1982), 161--194.
+
+\bibitem{Driver}
+B.~K. Driver, \href{https://mathweb.ucsd.edu/~bdriver/240-01-02/Lecture_Notes/anal2p.pdf}{\emph{Analysis Tools with Applications}},
+Math 240 lecture notes, April 10, 2003.
+
+\bibitem{Hatcher}
+A.~Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{\emph{Algebraic Topology}},
+Cambridge University Press, 2002.
+
+\bibitem{Manolescu}
+C.~Manolescu,
+\href{https://stanford.edu/~cm5/conley.pdf}{The Conley index, gauge theory, and triangulations},
+\S 2.2.
+
+\bibitem{PZ}
+A.~Pogan and K.~Zumbrun,
+\href{https://doi.org/10.1016/j.jde.2018.01.049}{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks},
+\emph{J. Differential Equations} \textbf{264} (2018), 6752--6808.
+Numbering in \href{https://arxiv.org/abs/1612.05676}{arXiv:1612.05676}.
+
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the proof, drafted the manuscript and checked the mathematical argument.
+
+\end{document}

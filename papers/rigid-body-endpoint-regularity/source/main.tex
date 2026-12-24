@@ -1,0 +1,1262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An endpoint regularity criterion for a rigid body in a bounded viscous fluid},pdfauthor={Kaiwen Jin}}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\title{An $L^\infty_t L^3_x$ regularity criterion for a rigid body\\
+in a bounded viscous fluid}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a finite $L^\infty_tL^3_x$ norm of the fluid velocity
+implies smoothness for a weak solution of the three-dimensional
+Navier--Stokes equations coupled to a rigid body in a smooth bounded
+container with no slip. The body must stay a positive distance from
+the container wall. The conclusion holds at positive times through the
+terminal time and includes the fluid side of the moving interface.
+This removes the smallness assumption in the endpoint criterion of
+Maity and Takahashi. The weak equations give square-integrable body
+accelerations on intervals bounded away from the initial time.
+The resulting inertial forces vanish in the
+boundary scaling limit, and a pressure estimate transfers regularity
+of the flat unforced limit to a gain of integrability in the moving
+fluid.
+\end{abstract}
+
+\section{Introduction}
+
+A rigid body moving in a viscous fluid is driven by the stress on its
+surface. With no slip the fluid has the velocity of the body there,
+so the motion determines a boundary value on a surface whose position
+is itself unknown. For the three-dimensional incompressible
+Navier--Stokes equations coupled to Newton's laws in a bounded
+container, we ask whether control of the fluid velocity alone rules
+out loss of smoothness before contact.
+
+Consider a smooth solid of constant positive density, with the fluid
+density and viscosity normalized to one. We use the weak solutions
+of Maity and Takahashi \cite[Definition 1.1]{MT}, in which a single
+velocity is defined on the whole container and is rigid in the solid.
+Weak existence is recalled in \cite[Theorem 1.2]{MT}. For regularity
+the natural scale of velocity is seen by replacing $u(t,x)$ locally
+by $r u(r^2t,rx)$. This preserves the mixed norms with time exponent
+$p$ and space exponent $q$ satisfying $2/p+3/q=1$.
+Maity and Takahashi \cite[Theorems 1.3 and 1.4]{MT} prove smoothness
+under this Prodi--Serrin condition for $q>3$ and finite $p$, and for
+$(p,q)=(\infty,3)$ when the norm is sufficiently small.
+
+The distinction appears in their contraction estimate
+\cite[(4.24)--(4.25)]{MT}. The coefficient contains a velocity norm
+on a short time interval. A finite time exponent makes this term small
+on short intervals. An essential supremum can stay large on every
+such interval. Can one remove the smallness restriction at $q=3$?
+This is the endpoint question discussed in \cite[Remark 1.7]{MT}
+and formulated in \cite{AIM}.
+
+We prove that for any of these weak solutions on a finite interval
+$[0,T]$ with positive clearance from the container wall, the bound
+\[
+ \esssup_{0<t<T}\|u(t)\|_{L^3(F(t))}<\infty ,
+\]
+where $F(t)$ is the fluid region, implies smoothness of the rigid
+motion and fluid velocity at all positive times through $T$.
+This includes the fluid side of the moving interface. Theorem~\ref{thm:main}
+uses the same weak identity and the same set of smoothness as in the
+small-norm criterion. It requires neither strong time continuity in
+$L^3$ nor bounds on pressure or body acceleration as extra hypotheses.
+The assertion concerns the interval of separation and gives no
+continuation through contact.
+
+The difficulty at the moving surface is that fixing the body and
+subtracting its velocity introduces the unknown accelerations.
+We first keep the entire transport term of the given solution as a
+prescribed force. A coupled linear estimate at a low spatial exponent
+then gives a pressure gradient and square-integrable accelerations
+locally in time away from zero, up to and including $T$.
+In particular the inertial forces in the body frame tend to zero on
+rescaling about the boundary.
+
+This brings the flat boundary theorem of Seregin \cite{Ser} into play.
+It applies to the unforced limit, while the problem at any positive
+scale still has curvature and, at the body, inertial terms. Strong
+convergence of velocities gives smallness on finitely many successive
+scales. Over these scales a local Stokes estimate reduces the pressure
+gradient enough to start a decay estimate for both quantities. Back in
+physical coordinates the resulting bound is integrable to the fourth
+power across the boundary layer. This suffices to return to the
+finite-time-exponent theorem of Maity and Takahashi.
+
+Section~\ref{sec:weak} gives the formulation and analytic conventions.
+Section~\ref{sec:linear} recovers pressure and acceleration,
+Section~\ref{sec:wall} proves the boundary decay, and
+Section~\ref{sec:final} returns to the coupled motion.
+We put time on the outside in mixed norms. Constants denoted by $C$
+may change and may depend on the solution, geometry and positive-time
+neighborhood under consideration. In the unit-cylinder estimates the
+constants are uniform under the stated graph bounds.
+\section{The weak problem and the regularity criterion}\label{sec:weak}
+
+\subsection{Motion and test fields}
+
+Let $\Omega\subset\R^3$ be a bounded connected domain with smooth boundary.
+Let $S$ be a bounded connected smooth domain with centroid zero,
+$\overline S\subset\Omega$, and suppose that $\Omega\setminus\overline S$
+is connected.  The fluid density and viscosity are one. The body has
+constant density $\rho_S>0$. Fix $0<T<\infty$ and let
+\[
+ (h,Q)\in W^{1,\infty}(0,T;\R^3\times SO(3)),\qquad h(0)=0,\quad Q(0)=I.
+\]
+Use the Lipschitz representatives. The solid, fluid and density are
+\[
+ S(t)=h(t)+Q(t)S,\qquad F(t)=\Omega\setminus\overline{S(t)},\qquad
+ \rho(t)=\mathbf1_{F(t)}+\rho_S\mathbf1_{S(t)} .
+\]
+We assume that for some $\delta>0$,
+\begin{equation}\label{eq:clearance}
+ \dist(\overline{S(t)},\partial\Omega)\ge\delta\qquad (0\le t\le T).
+\end{equation}
+In particular the body stays in the container, since a trajectory leaving
+it would meet the boundary.
+
+Write $Du=(\nabla u+\nabla u^\top)/2$, with $(\nabla u)_{ij}=\partial_j u_i$,
+and $\mathcal S(b)y=b\times y$. Let $a\in L^2(\Omega)^3$ be solenoidal,
+with zero normal trace on $\partial\Omega$, and rigid on $S$. The first
+two conditions together mean orthogonality to gradients of smooth scalar
+functions up to the boundary. A rigid velocity is the sum of a constant
+and an infinitesimal rotation.
+
+We use the weak formulation of Maity and Takahashi
+\cite[Definition 1.1]{MT}. The velocity on the whole container satisfies
+\[
+ u\in L^\infty(0,T;L^2(\Omega)^3)\cap L^2(0,T;H^1_0(\Omega)^3),
+ \qquad \divg u=0 .
+\]
+For almost every $t$ we require
+\[
+ u(t,x)=\ell(t)+\omega(t)\times(x-h(t))\quad(x\in S(t)),\qquad
+ h'=\ell,\qquad Q'=\mathcal S(\omega)Q.
+\]
+Thus the two velocities have the same trace on the moving interface.
+The test fields are all
+\[
+ \varphi\in H^1(0,T;L^2(\Omega)^3)\cap L^\infty(0,T;H^1_0(\Omega)^3),
+ \quad \divg\varphi=0,\quad D\varphi=0\ \text{in }S(t),\quad \varphi(T)=0 .
+\]
+For every such test field the identity is
+\begin{equation}\label{eq:weak}
+\begin{aligned}
+ &-\int_0^T\!\!\int_\Omega \rho u\cdot
+       \big(\partial_t\varphi+(u\cdot\nabla)\varphi\big)
+   +2\int_0^T\!\!\int_\Omega Du:D\varphi\\
+ &\hspace{32mm}=\int_\Omega\rho(0,x)a(x)\cdot\varphi(0,x)\,dx .
+\end{aligned}
+\end{equation}
+In particular the initial velocity of the body is part of $a$.
+We impose no separate energy inequality.
+
+\begin{theorem}\label{thm:main}
+For every weak solution $(h,Q,u)$ as above, suppose that
+\begin{equation}\label{eq:critical}
+ \esssup_{0<t<T}\|u(t)\|_{L^3(F(t))}<\infty .
+\end{equation}
+Then $h,Q\in C^\infty((0,T])$, and the fluid velocity has a
+$C^\infty$ representative on
+\[
+ E=\{(t,x):0<t\le T,\ x\in\Omega\cap\overline{F(t)}\}.
+\]
+Derivatives at the moving interface are taken from the fluid and those
+at $T$ from below.
+\end{theorem}
+
+The outer container wall is excluded from $E$. There is no assertion of
+smooth matching to the rigid extension. The condition on the fluid in
+\eqref{eq:critical} also bounds the whole velocity in $L^\infty_tL^3_x$,
+since the two rigid speeds are essentially bounded by the kinematics.
+For the proof we shall obtain
+\begin{equation}\label{eq:goal}
+ u\in L^\infty(\tau,T;L^4(F(t)))\qquad \text{for every }0<\tau<T.
+\end{equation}
+This will allow the use of \cite[Theorem 1.3]{MT} once we recover
+\eqref{eq:weak} with initial time $\tau$.
+
+\subsection{Traces and mixed norms}\label{sub:analysis}
+
+We use $L_{s,l}=L^l_tL^s_x$, with norm $\|\cdot\|_{s,l}$.
+The norm in $W^{2,1}_{s,l}$ is the sum of these norms for the function,
+all its spatial derivatives through order two and its first time
+derivative. In $W^{1,0}_{s,l}$ we take just the function and its spatial
+gradient. Write $B_r$ for the ball about zero of radius $r$,
+$\mathcal Q_r=B_r\times(-r^2,0)$, and use a superscript $+$ to restrict to
+the upper half-space. We denote a translated cylinder with top center
+$(x,t)$ by $\mathcal Q((x,t),r)$. Pressures may be changed by functions of
+time, and $[p]_B$ denotes the average over $B$ at the time in question.
+
+We give some details about the exponents and boundary operations used
+below. We use the integration and $L^p$ results of
+\cite[Theorems 4.22, 4.24, 5.21, 7.10 and 7.14, Corollary 7.11]{Meas}
+and the product and interpolation inequalities in
+\cite[Theorems 1.9--1.10 and Lemma 1.11]{PDE}.
+For smooth bounded sets, the half-space density and trace results
+\cite[Theorems 3.42 and 3.44]{PDE} apply in a finite cover by graph
+patches. Indeed, cutoffs and smooth coordinate changes on smaller
+patches have bounded derivatives through the orders used, as do the
+inverse changes. Interior mollification commutes with weak derivatives
+by transfer to the kernel. See \cite[Theorems 1.28--1.29, 1.31,
+1.44 and 1.46, Proposition 3.21]{PDE} for localization, changes of
+variables and integration by parts. This gives density of smooth fields
+up to the wall through order two for finite exponents. At order one,
+a zero trace permits approximation away from the wall. The two traces
+of an $H^1$ field on a smooth internal surface agree by smooth
+approximation. Conversely, matching traces give an $H^1$ field on
+gluing, by cancellation of boundary terms.
+
+In particular we can integrate a $W^{1,6/5}$ stress by parts against
+an $H^1$ field whose trace is rigid or zero on each wall. For smooth
+stress approximate the test field in $H^1$, then approximate the stress
+with the test field fixed. By the Sobolev embedding
+\cite[Theorem 3.49(1)]{PDE}, the stress converges in $L^2$, its
+derivative converges in $L^{6/5}$ against $L^6$ and its trace converges
+in $L^{6/5}$ against the bounded boundary values.
+
+The condition $D\Phi=0$ on a connected open set implies rigidity, since
+\[
+ \partial_{ij}\Phi_k
+ =\partial_i(D\Phi)_{jk}+\partial_j(D\Phi)_{ik}-\partial_k(D\Phi)_{ij}.
+\]
+Mollification on balls and agreement on overlaps give an affine field
+with skew linear part. Affine fields form a closed finite-dimensional
+space on the bounded sets here. Their coefficients are recovered by
+pairings with a basis since the Gram matrix is positive definite.
+The same argument gives constancy for a zero weak gradient.
+
+On a unit ball or half-ball $B$ we shall use
+\begin{equation}\label{eq:sob}
+ \|p-[p]_B\|_{9/5}\le C\|\nabla p\|_{9/8},\qquad
+ \|z\|_6\le C(\|\nabla z\|_2+\|z\|_2).
+\end{equation}
+Even reflection gives a $W^{1,p}$ field on the ball by trace gluing
+locally across the open disk and doubling the integrals. Thus the
+continuous embeddings and compactness into the original finite
+exponent follow from the same Sobolev theorem. Failure of the
+mean-zero Poincar\'e bound would give a sequence of original norm one
+with gradients tending to zero and a subsequence converging in that
+norm to a mean-zero constant, a contradiction. This argument also
+works at exponent $6/5$ on a smooth connected bounded set. The first
+inequality in \eqref{eq:sob} scales without loss since
+$3/(9/8)-3/(9/5)=1$. On a unit time interval it bounds the space-time
+$L^{3/2}$ norm of $p-[p]_B$ by $C\|\nabla p\|_{9/8,3/2}$.
+On fixed balls and half-balls, interpolation of $L^\infty L^2$ and
+$L^2L^6$ with weights $2/5,3/5$ gives the energy bound in $L^{10/3}$
+of space-time.
+
+We recall the convergence facts used with these estimates.
+For $1<s,l<\infty$, the dual and double dual of $L_{s,l}$ are
+identified by successive duality in space and time
+\cite[Theorems 6.28 and 6.30, Proposition 6.29]{PDE}.
+Finite sums with smooth scalar time factors and spatial values in a
+countable dense set give separability of the dual, using rational
+approximations of smooth functions on grids. Thus for a bounded
+sequence, diagonal extraction on a countable dense subset of the dual
+gives a bounded limit functional there, hence a weak limit in the
+original space. Norms are weakly lower semicontinuous by duality.
+Weak derivatives pass by distributional testing and plane traces
+pass under weak $L^2H^1$ convergence by the bounded trace map.
+Completeness of the derivative spaces follows from completeness in
+the component norms and testing the derivative identities. In particular
+$H^1$ is a closed graph in a finite product of $L^2$ spaces. For a
+separable Hilbert space one can represent a bounded functional using
+Gram--Schmidt on a countable dense family. Testing finite sums bounds
+the partial sums of squares of its coefficients and gives a convergent
+representing series.
+
+Translations converge in every finite Bochner exponent used here by
+density of smooth finite sums after extension by zero. If a function
+has a derivative in the same space, the integral representation
+\cite[Theorem 6.35]{PDE} expresses its difference quotients locally
+as averages of translates of the derivative. Hence these quotients
+converge in norm, as do local smooth time averages. We shall also
+use \cite[Theorem 6.41]{PDE} for a dense continuous Hilbert triple
+$\mathcal V\subset\mathcal H\subset\mathcal V'$. A field in
+$L^2\mathcal V$ with derivative in $L^2\mathcal V'$ has a continuous
+$\mathcal H$ representative, and the derivative of its squared norm is
+twice the dual pairing with its time derivative.
+
+\section{Pressure and acceleration from the weak identity}\label{sec:linear}
+
+The equation in the body frame will contain derivatives of both rigid
+speeds. At present the speeds are only bounded. To recover their
+derivatives we use the given velocity in the transport term. Indeed,
+the product of an $L^\infty L^3$ field and an $L^2L^2$ gradient belongs
+to $L^2L^{6/5}$. At this spatial exponent two derivatives in the fluid
+still give one derivative in $L^2$, which will allow identification in
+the energy space.
+
+\subsection{A reference configuration}
+
+Fix $t_0\in(0,T]$. Put the configuration there at $(0,I)$ by changing
+$x$ to $Q(t_0)^\top(x-h(t_0))$, rotating velocities, angular velocities
+and tests by the same constant rotation. A proper isometry preserves
+the cross product, the local equations and the norms. In this frame
+continue to use $\Omega,h,Q,u$, and set $F=\Omega\setminus\overline S$.
+
+We use the volume-preserving flow of \cite[(2.1)--(2.11), Lemmas
+2.1--2.3]{MT}. Choose $0<\alpha<\delta/2$ and a smooth cutoff $\psi$
+compactly supported in the container at distance greater than
+$\alpha/2$ from the outer boundary and equal to one at distance
+at least $\alpha$. The field
+\[
+ \lambda(t,x)=\tfrac12\operatorname{curl}_x\!
+ \left[\psi(x)\{\ell(t)\times(x-h(t))-|x-h(t)|^2\omega(t)\}\right]
+\]
+is solenoidal, bounded with every spatial derivative and equal to the
+rigid velocity near the solid. With the prescribed Lipschitz motion
+and \eqref{eq:clearance}, the cited lemmas give the unique flow
+$X_t(t,y)=\lambda(t,X(t,y))$, $X(t_0,y)=y$, a smooth spatial
+diffeomorphism mapping $F$ onto $F(t)$. Apply them on each side of
+$t_0$, reversing time and both speeds on the earlier interval. Applied
+from the original initial configuration they also give connectedness
+of each fluid region. We have
+\[
+ X(t,y)=h(t)+Q(t)y\quad\text{near }\overline S,\qquad
+ X(t,y)=y\quad\text{near }\partial\Omega.
+\]
+In fact rigid trajectories in a fixed small neighborhood of $\overline S$
+stay where $\psi=1$, so uniqueness gives the first identity.
+For $A=\nabla_yX$ we have $\det A=1$. The matrices $A,A^{-1}$ are
+Lipschitz in time in each spatial $C^k$, in particular
+\begin{equation}\label{eq:matrix}
+ \|A-I\|_{C^2}+\|A^{-1}-I\|_{C^2}\le C|t-t_0|.
+\end{equation}
+
+The change of velocity that preserves divergence is
+\[
+ U=A^{-1}u(t,X),\qquad \Lambda=A^{-1}X_t,\qquad G=A^\top A .
+\]
+Testing against scalar gradients and changing variables gives
+$\divg_y(A^{-1}w(X))=(\divg_x w)(X)$. Thus $U,\Lambda$ are solenoidal
+in $L^\infty L^3\cap L^2H^1_0$ and both restrict to
+\[
+ L+b\times y\quad\text{on }S,\qquad L=Q^\top\ell,\qquad b=Q^\top\omega .
+\]
+Their difference has zero trace on both walls. The matrix $G$ is
+uniformly positive and equals $I$ near either wall.
+
+Let $\mathcal V$ consist of the solenoidal fields in $H^1_0(\Omega)^3$
+rigid on $S$. Write $(L_W,b_W)$ for the rigid coefficients of $W$
+and $(c,d)$ for those of a test $\Phi$. Set
+\[
+ m=\rho_S|S|,\qquad J=\rho_S\int_S (|y|^2 I-y\otimes y)\,dy .
+\]
+The matrix $J$ is positive definite since no line contains $S$.
+Centering gives $\int_S\rho_S W\cdot\Phi=mL_W\cdot c+Jb_W\cdot d$.
+The mass and viscosity forms on $\mathcal V$ are
+\begin{align*}
+ B_t(W,\Phi)&=\int_F GW\cdot\Phi+mL_W\cdot c+Jb_W\cdot d,\\
+ a_t(W,\Phi)&=2\int_F D_X W:D_X\Phi,\qquad
+ D_X W=\operatorname{sym}\big[\nabla_y(AW) A^{-1}\big],
+\end{align*}
+where $\operatorname{sym}$ denotes the symmetric part.
+The first form on the diagonal is comparable to the squared whole
+$L^2$ norm. Its coefficient derivative $\dot B_t$ is bounded on $L^2$
+pairs in $\mathcal V$. The second form is bounded on $\mathcal V$ and
+nonnegative. Regard $B_t W$ and $a_t W$ as elements of $\mathcal V'$
+and interpret $B_t W'$ distributionally as
+$\partial_t(B_tW)-\dot B_tW$.
+
+\subsection{The forcing in the reference frame}
+
+Take a short interval $I_0=(a_0,a_1)$ about $t_0$ in positive time,
+ending at $T$ when $t_0=T$. For a finite sum $\Phi$ of compactly
+supported smooth time factors in $I_0$ times elements of $\mathcal V$,
+use $\varphi(t,X)=A\Phi$ in \eqref{eq:weak}, extending by zero in time.
+The divergence identity and the two rigid coordinate formulas give the
+required constraints. The time derivative at fixed $x$, composed with
+$X$, is $(A\Phi)_t-\Lambda\cdot\nabla_y(A\Phi)$ in $L^2L^2$.
+Differentiate the inverse map first with smooth spatial factors, then
+use $H^1$ approximation, bounded coefficients and the unit Jacobian.
+Consequently
+\[
+ \big(\partial_t\varphi+(u\cdot\nabla)\varphi\big)(t,X)
+ =(A\Phi)_t+((U-\Lambda)\cdot\nabla_y)(A\Phi).
+\]
+
+Move the relative transport off the test using zero divergence and zero
+trace. One may approximate the relative field in $H^1_0(F)$ at each
+time, as the error in its divergence pairs with a product of $H^1$
+fields in $L^2$. The triple products in space-time are integrable
+with factors in $L^\infty L^3,L^2L^2,L^2L^6$ in the order of advector,
+derivative and remaining factor. In the fluid the time term
+$-AU\cdot(A\Phi)_t$ gives, after time integration,
+\[
+ GU'\cdot\Phi+A^\top A_t U\cdot\Phi
+\]
+in the mass derivative convention, since $G'=A_t^\top A+A^\top A_t$.
+In the body, $Q^\top Q'=\mathcal S(b)$ gives, in addition to the
+derivatives of $mL$ and $Jb$, the pairings of $mb\times L$ with $c$
+and $b\times Jb$ with $d$. For the latter use
+\[
+ \int_S\rho_S(b\times y)\cdot[b\times(d\times y)]\,dy
+ = (Jb)\cdot(b\times d).
+\]
+Indeed $b\times(d\times y)=(b\times d)\times y+d\times(b\times y)$,
+and the last term is perpendicular to $b\times y$. The negative sign
+in \eqref{eq:weak} gives the stated torque.
+
+Take $\chi$ smooth in time, vanishing near $a_0$ and equal to one near
+$t_0$, through $T$ if $t_0=T$. We have obtained a linear equation for
+$W=\chi U$ in $\mathcal V'$,
+\begin{equation}\label{eq:mass}
+ B_tW'+a_tW=\mathcal R,\qquad
+ \mathcal R(\Phi)=\int_F f\cdot\Phi+g_1\cdot c+g_2\cdot d,
+\end{equation}
+where
+\begin{equation}\label{eq:known}
+\begin{aligned}
+ f&=\chi'GU-\chi A^\top\{A_tU+((U-\Lambda)\cdot\nabla_y)(AU)\},\\
+ g_1&=m(\chi'L-\chi b\times L),\qquad
+ g_2=\chi'Jb-\chi b\times Jb .
+\end{aligned}
+\end{equation}
+We keep these data fixed. No derivatives of the rigid speeds occur in
+them. Since $1/3+1/2=5/6$, we have $f\in L^2L^{6/5}$ and $g_i\in L^2$.
+Sobolev embedding and finite dimensionality give $\mathcal R\in
+L^2(I_0;\mathcal V')$.
+
+\subsection{A solution with mixed derivatives}
+
+We solve \eqref{eq:mass} with zero initial data in the class
+\begin{equation}\label{eq:MR}
+ w|_F\in W^{2,1}_{6/5,2},\qquad \pi\in L^2 W^{1,6/5}(F),\qquad
+ L_w,b_w\in H^1(I_0).
+\end{equation}
+For a spatial field in $W^{2,6/5}(F)^3$ define
+\[
+ K_t w=A^\top\left(\big[\Delta_x((Aw)\circ X^{-1})\big]\circ X\right).
+\]
+For solenoidal $w$ the Laplacian here is the divergence of twice the
+symmetric gradient of the physical field. We impose zero divergence,
+zero outer value and inner value $L_w+b_w\times y$, and solve
+\begin{equation}\label{eq:strong}
+\begin{aligned}
+ G w'-K_t w+\nabla_y\pi&=f &&\text{in }F,\\
+ mL_w'&=-\int_{\partial S}(2Dw-\pi I)n\,dS+g_1,\\
+ Jb_w'&=-\int_{\partial S}y\times(2Dw-\pi I)n\,dS+g_2 .
+\end{aligned}
+\end{equation}
+Here $n$ points out of $F$ into $S$. The coordinate change is rigid in
+a neighborhood of $S$, which accounts for the ordinary stress in the
+last two equations.
+
+For $G=I$, $K_t=\Delta$, we use Maity and Tucsnak
+\cite[(1.7), Theorem 5.1 and (5.3)]{MuT}. On the smooth separated
+reference configuration with mass $m$ and inertia $J$, take viscosity
+one, time exponent $2$, space exponent $6/5$, weight parameter zero
+and auxiliary divergence datum zero. The required sum is
+$1/2+5/12=11/12\ne1$. The zero initial data belong to the prescribed
+initial spaces and satisfy full boundary compatibility. For the three
+data in the classes just obtained, translated to start at zero and
+extended by zero to the half-line, the theorem gives a unique solution
+in \eqref{eq:MR} with zero-mean pressure. More precisely, (5.3)
+bounds the fluid and pressure norms and the $L^2$ norms of both rigid
+speeds by a constant times
+\[
+ \|f\|_{L^2L^{6/5}}+\|g_1\|_{L^2}+\|g_2\|_{L^2}.
+\]
+The last two equations in \eqref{eq:strong} bound the rigid derivatives
+by the same expression using the stress traces from
+Section~\ref{sub:analysis}. Restriction gives a linear solution
+operator bounded independently of the length of $I_0$. The initial
+values hold by the integral representation for time derivatives.
+The rigid extension belongs to $L^2(I_0;\mathcal V)$ by matching traces
+and $W^{2,6/5}(F)\hookrightarrow H^1(F)$.
+
+Each $\partial_{x_i}$ pulls back to $\sum_j(A^{-1})_{ji}\partial_{y_j}$.
+In the expansion of $K_t-\Delta$ the leading coefficients vanish for
+$A=I$, and each lower-order coefficient contains a spatial derivative
+of $A$ or $A^{-1}$. By \eqref{eq:matrix},
+\[
+ \|(I-G)w'+(K_t-\Delta)w\|_{L^2L^{6/5}}
+ \le C|I_0|\,\|w\|_{W^{2,1}_{6/5,2}}.
+\]
+Add the expression inside the norm to $f$ in the fixed-configuration
+problem. The divergence constraint, boundary conditions and rigid
+equations are unchanged. For short enough $I_0$ the resulting map on
+fluid velocities in $W^{2,1}_{6/5,2}$ has Lipschitz constant at most
+$1/2$. Iteration from zero converges by geometric summation, and the
+pressures and rigid coefficients converge by the same linear estimate.
+The equations pass to the limit by the perturbation estimate and
+continuity of the traces. The interval length may depend on the
+configuration at $t_0$.
+
+To check \eqref{eq:mass}, put $p=\pi\circ X^{-1}$, so that
+$A^\top(\nabla_x p)\circ X=\nabla_y\pi$. Integrate the physical stress
+by parts against $(A\Phi)\circ X^{-1}$ as in Section~\ref{sub:analysis}.
+The test is divergence free, hence the pressure has no volume term.
+The viscosity gives $a_t(w,\Phi)$. The outer test vanishes and at the
+body the traction is $Q(2Dw-\pi I)n$. Thus the boundary term on the left
+is
+\[
+ -\int_{\partial S}(2Dw-\pi I)n\cdot(c+d\times y)\,dS
+ =(mL_w'-g_1)\cdot c+(Jb_w'-g_2)\cdot d .
+\]
+The product rule for the Lipschitz coefficients gives precisely the
+time derivative convention of \eqref{eq:mass}. This identifies the
+equation solved by the extension of $w$.
+
+\subsection{Uniqueness for the prescribed forcing}\label{sub:identify}
+
+Let $Z=W-w$ and extend by zero a little before $a_0$, continuing the
+forms constantly there. Then $Z\in L^2\mathcal V$ and
+\[
+ Y=B_tZ\in W^{1,2}(\mathcal V'),\qquad Y'=\dot B_tZ-a_tZ .
+\]
+There is no jump of the mass at $a_0$. The cutoff solution vanishes
+near $a_0$, and the other has zero initial values in $L^{6/5}(F)$
+and in the rigid variables, enough for the zero $\mathcal V'$ trace.
+
+With $+$ denoting translation by a small time increment $\xi$ on
+compact subintervals, symmetry gives
+\[
+ B_+(Z_+,Z_+)-B_t(Z,Z)
+ =\langle Y_+-Y,Z_++Z\rangle-(B_+-B_t)(Z_+,Z).
+\]
+Divide by $\xi$ and test in time. The first quotient on the right
+converges to $2\langle Y',Z\rangle$ in $L^1_{\rm loc}$ by translation
+continuity and the difference quotient limit of
+Section~\ref{sub:analysis}. In the second term replace $Z_+$ by $Z$
+using the uniform coefficient quotient bound and translation
+continuity. Dominated convergence against $|Z|^2$ then gives
+$\dot B_t(Z,Z)$. Thus $e(t)=B_t(Z,Z)$ is locally absolutely continuous
+after choice of representative and
+\[
+ e'=2\langle Y',Z\rangle-\dot B_t(Z,Z)
+    =\dot B_t(Z,Z)-2a_t(Z,Z)\le Ce .
+\]
+The nonnegative function $\exp(-Ct)e(t)$ is nonincreasing from zero
+on the extended interval. Hence $Z=0$.
+
+On a smaller closed interval about $t_0$, relative to $(0,T]$, we have
+\eqref{eq:MR} for $U$ itself. In particular $\ell=QL$ and $\omega=Qb$
+have derivatives in $L^2$. On $\chi=1$,
+\[
+ GU'+A^\top A_tU+A^\top((U-\Lambda)\cdot\nabla_y)(AU)
+ =A^\top\big((u_t+(u\cdot\nabla)u)\circ X\big).
+\]
+Returning to physical coordinates in \eqref{eq:strong} gives
+\begin{equation}\label{eq:physical}
+ u_t-\Delta u+(u\cdot\nabla)u+\nabla p=0,\qquad \divg u=0,
+ \qquad p=\pi\circ X^{-1}.
+\end{equation}
+In fixed interior subcylinders the time derivative and spatial
+derivatives through order two belong to $L^2L^{6/5}$ and
+$p\in L^2W^{1,6/5}$, locally through the top. To justify the time
+calculation, approximate $AU$ by space-time convolutions in smaller
+interior sets. For the smooth factors the time rule along Lipschitz
+paths holds almost everywhere by the integral representation. After
+testing, the composed terms converge locally in $L^{6/5}$ by the
+Jacobian and velocity bounds. The formulas then give the mixed norm
+bounds by spatial change of variables at each time. Near the walls
+we have the same regularity in fixed collars using the explicit
+isometry or identity. This argument requires no continuation past $T$.
+
+\section{Decay of velocity and pressure at the walls}\label{sec:wall}
+
+\subsection{The equation in a fixed collar}
+
+Work on one of the positive-time intervals from
+Section~\ref{sub:identify}. Near the fixed outer wall take
+$v=u$, $p_*=p$ and $f_*=0$. At the moving wall put
+\[
+ v(t,y)=Q^\top u(t,h+Qy)-L-b\times y,\qquad
+ p_*(t,y)=p(t,h+Qy),
+ \quad L=Q^\top\ell,\quad b=Q^\top\omega .
+\]
+In both cases $v$ is solenoidal on a fixed fluid collar, vanishes
+on the wall and solves
+\begin{equation}\label{eq:collar}
+ v_t-\Delta v+(v\cdot\nabla)v+\nabla p_*=f_* .
+\end{equation}
+At the body the force is
+\[
+ f_*=-Q^\top\ell'-b'\times y-b\times(b\times y)-2b\times v .
+\]
+Indeed the physical velocity is $\ell+Q(b\times y+v)$ and the
+material derivative on functions of $(t,y)$ is
+$\partial_t+v\cdot\nabla_y$. Differentiating $Q$ contributes
+$b\times(b\times y+v)$ after rotation back, and transport of
+$b\times y$ contributes a second $b\times v$. The affine field has
+zero Laplacian. We have
+\begin{equation}\label{eq:collarreg}
+\begin{aligned}
+ &v\in L^\infty L^3\cap L^2H^1\cap W^{2,1}_{6/5,2},\qquad
+ p_*\in L^2W^{1,6/5}\subset L^2L^2,\\
+ &|f_*|\le A_0(t)+C|v|,\qquad A_0\in L^2 .
+\end{aligned}
+\end{equation}
+Here one may use the spatial embeddings on the smooth reference
+fluid region before restriction, or on smaller patches.
+
+For a smooth scalar cutoff $\zeta$ supported away from the initial
+and artificial lateral faces, allowed to meet the wall, we have
+\begin{equation}\label{eq:energy}
+\begin{aligned}
+ &\int\zeta(s)|v(s)|^2+2\iint_{t<s}\zeta|\nabla v|^2\\
+ &\quad=\iint_{t<s}\big\{|v|^2(\partial_t+\Delta)\zeta
+ +(|v|^2+2p_*)v\cdot\nabla\zeta+2\zeta f_*\cdot v\big\}.
+\end{aligned}
+\end{equation}
+In fact $v_t,\Delta v,\nabla p_*,(v\cdot\nabla)v$ belong to
+$L^2L^{6/5}$ and $v$ belongs locally up to the wall to $L^2L^6$,
+so we can pair \eqref{eq:collar} with $2v\zeta$. Localize $v$ by a
+spatial cutoff equal to one on the support of $\zeta$. On the fixed
+domain the localized field is in $L^2H^1_0$ with derivative in
+$L^2H^{-1}$ by \eqref{eq:sob} and duality. The dense triple
+$H^1_0\subset L^2\subset H^{-1}$ gives the continuous $L^2$ trace.
+Time mollification and passage in the dual pairings yield the
+derivative of the weighted square including the $\zeta_t$ term.
+Spatial integration by parts uses the zero trace. In the cubic term
+$\partial_i |v|^2=2v\cdot\partial_i v$ by $H^1$ approximation on
+almost every slice. The scalar $|v|^2\zeta$ has gradient in
+$L^{3/2}$ and zero trace, so the divergence identity can be paired
+with it by smooth zero-trace approximation of the localized field.
+The factors in time and space are controlled by
+$L^\infty L^3,L^2L^6,L^2L^2$. Since $\int v\cdot\nabla\zeta=0$,
+any change of pressure by a spatial constant giving integrable terms
+preserves \eqref{eq:energy}. The same proof applies to physical
+interior cylinders with $(v,p_*,f_*)=(u,p,0)$, giving in particular
+the local energy inequality there.
+
+\subsection{Boundary coordinates and the size of the force}
+
+At a wall point choose orthonormal coordinates centered there with
+$e_3$ pointing into the fluid. The wall is the graph
+$y_3=g(y')$ with $g(0)=0$ and $\nabla g(0)=0$.
+The chart radius and bounds through order three can be chosen
+uniformly on a small wall patch. Indeed, projection of one smooth
+graph onto nearby tangent planes has derivative uniformly close to
+an isometry on a small disk. After that isometry and translation it
+is the identity plus a map with derivative norm less than $1/2$.
+Successive substitution gives the inverse on a smaller disk and
+differentiating the inverse identity bounds its first three derivatives.
+
+The shear $y=(z',z_3+g(z'))$ has unit Jacobian. Write
+\[
+ D_i^g=\partial_i-(\partial_i g)\partial_3\quad(i=1,2),
+ \qquad D_3^g=\partial_3,\qquad
+ \nabla_g=(D_i^g)_{i=1}^3,\qquad \Delta_g=\sum_i(D_i^g)^2 ,
+\]
+and use the same derivatives for $\divg_g$. These are the physical
+derivatives after composition. We keep the vector components in the
+orthonormal frame. For top time $\tau$ and small radius $r$ put
+\begin{equation}\label{eq:scale}
+\begin{aligned}
+ t&=\tau+r^2s,\qquad y=(rz',rz_3+g(rz')),\qquad g_r(z')=g(rz')/r,\\
+ V&=rv(t,y),\qquad \Pi=r^2 p_*(t,y),\qquad H=r^3f_*(t,y).
+\end{aligned}
+\end{equation}
+On the unit disk $\|g_r\|_{W^{3,\infty}}\le Cr$ by the vanishing
+value and slope. All momentum terms acquire the same factor $r^3$,
+and on $\mathcal Q_1^+$ we have
+\begin{equation}\label{eq:graph}
+\begin{aligned}
+ V_s-\Delta_{g_r}V+(V\cdot\nabla_{g_r})V+\nabla_{g_r}\Pi&=H,\\
+ \divg_{g_r}V&=0,\qquad V|_{z_3=0}=0 .
+\end{aligned}
+\end{equation}
+Equation \eqref{eq:energy} holds with the graph operators, including
+the graph gradient in the dissipation. That gradient and the ordinary
+one are uniformly comparable. On the patch, for fixed finite $M,K$
+and all these cylinders,
+\begin{equation}\label{eq:force}
+ \|V\|_{L^\infty L^3}\le M,\qquad \|H\|_{L^2}\le Kr^2 .
+\end{equation}
+The spatial norm in the first estimate is invariant under
+\eqref{eq:scale}. In the second, the time change costs $r^{-1}$
+in the $L^2$ norm of $A_0$ in \eqref{eq:collarreg}, leaving $r^2$.
+The other term is bounded by $Cr^2|V|$.
+
+\subsection{A pressure bound at all scales}\label{sub:pressure}
+
+Use the spatial and temporal exponents
+$s_0=9/8$, $l_0=3/2$, and abbreviate $X_0=L_{s_0,l_0}$.
+The pair in \eqref{eq:graph} belongs to
+$W^{2,1}_{s_0,l_0}\times W^{1,0}_{s_0,l_0}$ on each fixed cylinder
+by \eqref{eq:collarreg}. At one center define
+\[
+ U(r)=\|V\|_{L^3(\mathcal Q_1^+)},\quad
+ P(r)=\|\nabla\Pi\|_{X_0(\mathcal Q_1^+)},\quad
+ Y(r)=U(r)+P(r)+r^{3/2}.
+\]
+Here $U(r)$ is the scalar velocity size in the wall chart. We use the
+ordinary flattened pressure gradient, so the gauge drops out.
+For $0<\theta<1$,
+\begin{equation}\label{eq:shrink}
+ U(\theta r)=\theta^{-2/3}\|V\|_{L^3(\mathcal Q_\theta^+)},\qquad
+ P(\theta r)=\theta^{-1}\|\nabla\Pi\|_{X_0(\mathcal Q_\theta^+)},
+\end{equation}
+since $3/s_0+2/l_0=4$ and the gradient scales with the third power.
+
+On $\mathcal Q_{3/4}^+$ set
+\[
+ \mathcal E=\|V\|_{L^\infty L^2}+\|\nabla V\|_2,\qquad
+ N=\|H-(V\cdot\nabla_{g_r})V\|_{X_0}.
+\]
+Subtract $[\Pi]_{B_1^+}$ and use \eqref{eq:energy} with a nonnegative
+cutoff equal to one on $\mathcal Q_{3/4}^+$ and supported away from
+the round wall and bottom of $\mathcal Q_1^+$. Its graph derivatives
+through order two are uniformly bounded. By \eqref{eq:sob} the
+pressure in this gauge has space-time $L^{3/2}$ norm at most $CP(r)$.
+Pair it with $V$ in $L^3$ and the force with $V$ in $L^2$.
+Taking the supremum of the instantaneous term and integrating the
+dissipation up to zero gives
+\begin{equation}\label{eq:En}
+ \mathcal E^2\le C\{U(r)^2+U(r)^3+P(r)U(r)+Kr^2U(r)\}.
+\end{equation}
+The convection is bounded in $L^2L^{6/5}$ by $CM\mathcal E$.
+Restricting to $X_0$ and using $U(r)\le CM$, $r\le1$, we get
+\begin{equation}\label{eq:sublinear}
+ N\le C(Kr^2+M\mathcal E),\qquad
+ \mathcal E+N\le C_{M,K}(1+P(r))^{1/2}.
+\end{equation}
+
+To improve the spatial integrability of part of the pressure we split
+off a particular solution of the perturbed Stokes equations. We use
+\cite[Theorems 2.1 and 2.4]{VS} of Vialov and Shilkin. Here are the
+two applications, with the same graph on their common region.
+
+Choose a fixed smooth bounded domain $\mathcal D$ diffeomorphic to a
+ball in the upper half-space, containing $B_{3/4}^+$ and with a planar
+boundary on its base. For example start with the ball of radius $4$
+centered at $4e_3$. Subtract from the vertical coordinate the lower
+height $4-\sqrt{16-|z'|^2}$ times a smooth horizontal cutoff between
+zero and one, equal to one on $|z'|\le1$ and vanishing on $|z'|\ge2$.
+Extend the subtracted function by zero. This is a smooth invertible
+shear. Extend $g_r$ horizontally, multiplying by a fixed cutoff equal
+to one through radius $3/4$ and vanishing before radius one, then by
+zero. The $W^{3,\infty}$ norm is still $O(r)$.
+
+On $\mathcal D\times(-9/16,0)$ solve
+\[
+ w_s-\Delta_{g_r}w+\nabla_{g_r}\pi_w
+ =H-(V\cdot\nabla_{g_r})V,\qquad \divg_{g_r}w=0,
+\]
+extending the right hand side by zero from $\mathcal Q_{3/4}^+$,
+with zero initial and boundary values for $w$.
+Theorem 2.1 of \cite{VS} with zero divergence datum gives a solution
+with pressure of spatial mean zero in $W^{1,0}_{s_0,l_0}$ and
+\begin{equation}\label{eq:part}
+ \|w\|_{W^{2,1}_{s_0,l_0}}+\|\nabla\pi_w\|_{X_0}\le CN .
+\end{equation}
+Choose the upper bound for $r$ small enough for the graph thresholds
+of both theorems, with the fixed domains, times and exponents used
+here. On $\mathcal Q_{3/4}^+$ the pair
+\[
+ v_h=V-w,\qquad \pi_h=\Pi-\pi_w
+\]
+solves the homogeneous system with zero trace on the plane.
+It has the low mixed regularity just stated for $(V,\Pi)$.
+Theorem 2.4 of \cite{VS}, specifically (2.9) with $m_0=12\ge s_0$
+and unchanged $l_0$, bounds
+\[
+ \|v_h\|_{W^{2,1}_{m_0,l_0}(\mathcal Q_{1/2}^+)}
+ +\|\nabla\pi_h\|_{m_0,l_0;\mathcal Q_{1/2}^+}
+\]
+by $C(\|\nabla v_h\|_{X_0}+
+\inf_{\beta\in L^{l_0}_s}\|\pi_h-\beta(s)\|_{X_0})$ on
+$\mathcal Q_{3/4}^+$. The two terms are bounded by
+$C(\mathcal E+N)$ and $C(P(r)+N)$, the latter by taking the spatial
+mean on $B_{3/4}^+$ and using \eqref{eq:sob}. Thus with
+$\mathcal B=\mathcal E+P(r)+N$ we have on $\mathcal Q_{1/2}^+$
+\begin{equation}\label{eq:hom}
+ \|v_h\|_{W^{2,1}_{m_0,l_0}}+
+ \|\nabla\pi_h\|_{m_0,l_0}\le C\mathcal B,\qquad
+ \|V\|_{W^{2,1}_{s_0,l_0}}\le C\mathcal B ,
+\end{equation}
+where we also used \eqref{eq:part}.
+
+A fixed small dilate of $\mathcal D$ about zero lies in $B_{1/2}^+$
+and contains $B_c^+$ for some fixed $0<c<1/4$. On this smooth
+domain with the corresponding restricted time interval the parabolic
+embedding of Albritton and Barker \cite[Lemma B.1]{AB} gives H\"older
+exponent $2-3/12-4/3=5/12$ in the distance
+$|z-\tilde z|+|s-\tilde s|^{1/2}$. Its continuous extension has the
+zero trace on the base, so on $\mathcal Q_c^+$
+\begin{equation}\label{eq:holder}
+ \|v_h\|_\infty\le C\mathcal B,\qquad
+ |v_h(s,z)|\le C\mathcal B z_3^{5/12}.
+\end{equation}
+The pressure gradient in \eqref{eq:hom} gains a factor
+$\theta^{3/s_0-3/m_0}$ from spatial restriction to $B_\theta^+$.
+Even without a time gain, after the factor $\theta^{-1}$ in
+\eqref{eq:shrink} the power is $\gamma=17/12$. By
+\eqref{eq:part} and \eqref{eq:sublinear}, for $0<\theta<c$,
+\begin{align}
+ P(\theta r)&\le C\theta^\gamma\mathcal B+C\theta^{-1}N,
+       \label{eq:pressure}\\
+ &\le C\theta^\gamma P(r)+C_{M,K,\theta}(1+P(r))^{1/2}.
+       \label{eq:pressure2}
+\end{align}
+Fix $\theta_0<c$ making the linear coefficient at most $1/4$.
+The last term is then at most $P(r)/4+C'_{M,K,\theta_0}$.
+Starting at a fixed sufficiently small $r_0$, where $P(r_0)$ is
+finite by \eqref{eq:collarreg}, this bounds $P$ at the successive
+powers of $\theta_0$ times $r_0$. Between them use
+$P(\lambda r)\le\lambda^{-1}P(r)$ for $\theta_0\le\lambda\le1$.
+Thus at each center
+\begin{equation}\label{eq:Pbound}
+ P_0=\sup_{0<r\le r_0}P(r)<\infty .
+\end{equation}
+
+\subsection{Decay from one small scale}\label{sub:decay}
+
+\begin{lemma}\label{lem:decay}
+Recall that $Y(r)=U(r)+P(r)+r^{3/2}$.
+There exist $\theta\in(0,c)$ and $\epsilon>0$, common on the wall
+patch, such that
+\[
+ Y(r)\le\epsilon\quad\Longrightarrow\quad
+ Y(\theta r)\le\theta^{5/4}Y(r).
+\]
+Consequently, whenever $Y(r)\le\epsilon$,
+\begin{equation}\label{eq:decay}
+ U(\sigma)+P(\sigma)\le C_\theta(\sigma/r)^{5/4}Y(r)
+ \qquad (0<\sigma\le r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $Y=Y(r)\le1$. By \eqref{eq:En}, $\mathcal E\le C_KY$.
+On $\mathcal Q_{3/4}^+$ interpolation of $L^\infty L^2$ and $L^2L^6$
+with weights $2/3,1/3$ gives $\|V\|_{L^6_tL^{18/7}_x}\le C\mathcal E$.
+Pairing with the $L^2$ gradient gives exactly $X_0$, since
+$1/6+1/2=2/3$ and $7/18+1/2=8/9$. Thus
+\[
+ N\le C_K(Y^2+r^2)\le C_KY^{4/3},\qquad \mathcal B\le C_KY .
+\]
+Here the term $r^{3/2}$ in $Y$ makes the force superlinear.
+
+We need the particular velocity $w$ in space-time $L^3$.
+By \eqref{eq:part} its $L^{9/8}$ norm is $O_K(Y^{4/3})$.
+On $\mathcal Q_c^+$ its $L^{10/3}$ norm is $O_K(Y)$ by writing
+$w=V-v_h$ and using the energy bound together with \eqref{eq:holder}.
+For $\mu=3/53$ we have
+$1/3=\mu(8/9)+(1-\mu)(3/10)$, hence
+\[
+ \|w\|_{L^3(\mathcal Q_c^+)}\le C_KY^{1+\mu/3}.
+\]
+The homogeneous velocity in \eqref{eq:holder} gains
+$\theta^{5/12}$ at the wall. Multiplication by the volume factor
+$\theta^{5/3}$ and the prefactor $\theta^{-2/3}$ in
+\eqref{eq:shrink} gives the same exponent $\gamma=17/12$ as for
+the pressure. Combining with \eqref{eq:pressure} yields
+\[
+ Y(\theta r)\le C_K\theta^\gamma Y+\theta^{3/2}Y+
+ C_K\big(\theta^{-2/3}Y^{1+\mu/3}+\theta^{-1}Y^{4/3}\big).
+\]
+Since $\gamma,3/2>5/4$, first fix $\theta$ making the first two terms
+together at most $\theta^{5/4}Y/2$. Then choose $\epsilon\le1$ so the
+last two obey the same bound for $Y\le\epsilon$. Iterate, using
+\eqref{eq:shrink} to restrict to intermediate radii.
+\end{proof}
+
+\subsection{Starting the decay at every wall point}\label{sub:start}
+
+\begin{proposition}\label{prop:wall}
+Every positive-time wall center has a relative neighborhood of wall
+centers on which
+\[
+ U(r)+P(r)\le C r^{5/4}\qquad (0<r\le r_1)
+\]
+for common $C,r_1>0$. The neighborhood is taken in the coordinates
+of the fixed collar, including left neighborhoods at $T$.
+\end{proposition}
+
+\begin{proof}
+Fix one center and take $r_j\downarrow0$. On $\mathcal Q_{1/2}^+$,
+\eqref{eq:sublinear}, \eqref{eq:part}, \eqref{eq:hom} and
+\eqref{eq:Pbound} bound $V_j$ in $W^{2,1}_{9/8,3/2}$ and
+$L^\infty L^2\cap L^2H^1$. After subtracting $[\Pi_j]_{B_1^+}$
+we have a bound in $W^{1,0}_{9/8,3/2}$ by \eqref{eq:sob}.
+Use the compactness theorem \cite[Theorem 6.9]{PDE} on the fixed
+half-ball, with $H^1$ compactly embedded in $L^2$ and $L^2$
+continuously embedded in $L^{9/8}$. The first and last spaces are
+reflexive and the time derivative is bounded in $L^{3/2}_tL^{9/8}_x$.
+We obtain a subsequence converging strongly in $L^2$, hence strongly
+in $L^3$ by the uniform $L^{10/3}$ bound. Take weak limits of the
+indicated derivatives and pressures as in Section~\ref{sub:analysis}.
+After further extraction there is almost everywhere convergence,
+so Fatou on spatial slices gives the $L^\infty L^3$ bound $M$ for
+the limit and thus an $L^\infty L^2$ bound. Weak $L^2H^1$ convergence
+preserves the zero plane trace.
+
+The coefficients of the graph derivatives converge with first
+derivatives to the flat coefficients, and $H_j\to0$ in $L^2$ by
+\eqref{eq:force}. Since $D_i^{g_{r_j}}$ are skew under integration by
+parts on compact supports, convection is the row-wise graph divergence
+of $V_j\otimes V_j$. These tensors converge in $L^{3/2}$. We obtain the
+unforced Navier--Stokes equations with ordinary derivatives in
+distributions, hence almost everywhere by the limit spaces.
+
+Seregin's flat boundary theorem \cite[Theorem 1.1]{Ser} applies to an
+unforced viscosity-one pair on $\mathcal Q_1^+$ with zero plane
+velocity, velocity in
+\[
+ L^\infty L^2\cap L^2H^1\cap W^{2,1}_{9/8,3/2}\cap L^\infty L^3,
+ \qquad\text{and pressure in } W^{1,0}_{9/8,3/2}.
+\]
+It gives H\"older continuity of the velocity on the closed half-cylinder
+of radius $1/2$. Apply it to the limit at $(z/2,s/4)$ with factors
+$1/2$ and $1/4$ on velocity and pressure. Thus the limit is bounded on
+$\mathcal Q_{1/4}^+$. By strong $L^3$ convergence and
+\eqref{eq:shrink}, for each fixed $0<\lambda<1/4$,
+\begin{equation}\label{eq:limit}
+ \limsup_j U(\lambda r_j)\le C_*\lambda ,
+\end{equation}
+where $C_*$ can depend on this limit.
+
+The pressure need only be controlled at finitely many more scales.
+With $P\le P_0$, equations \eqref{eq:En} and \eqref{eq:sublinear}
+give $\mathcal E+N\to0$ uniformly as $U+r\to0$. At the fixed ratio
+$\theta_0$ from \eqref{eq:pressure2} we have by \eqref{eq:pressure}
+\[
+ P(\theta_0 r)\le P(r)/4+C_{\theta_0}(\mathcal E+N).
+\]
+Choose $k$ so that $4^{-k}P_0<\epsilon/8$, with $\epsilon$ from
+Lemma~\ref{lem:decay}. Choose $\lambda$ small enough, then $j$ large
+enough, so that at all the radii
+$r=\theta_0^i\lambda r_j$, $0\le i\le k$, the error above is below
+$\epsilon/8$ and $U(r)+r^{3/2}<\epsilon/2$. This uses
+\eqref{eq:limit} at finitely many fixed ratios. At the last radius
+the pressure bound is below $\epsilon/8+\epsilon/6$ by geometric
+summation. This starts \eqref{eq:decay} at the chosen center.
+
+Finally we make the starting radius common to nearby centers.
+By shrinking the patch, a chart of radius $R$ in unflattened
+coordinates contains the fluid portion of the concentric ball of
+radius $R/2$ and is contained in the ball of radius $2R$, by the
+uniform small slope. Take $R$ well down the iteration just proved.
+For wall centers within $R/8$ use radius $R/8$. Their spatial regions
+lie in the original chart, and for top times in
+$[\tau-R^2/4,\tau]$ their time intervals are also contained. The two
+sizes at $R/8$ are bounded by a fixed multiple of $U(R)+P(R)$ at the
+original center by norm restriction, rotation and uniform gradient
+comparability. If the top is slightly later than $\tau$, the extra
+parts are bounded, for fixed $R$, by constants times the $L^3$ norm
+of $v$ and the $L^{3/2}_tL^{9/8}_x$ norm of $\nabla p_*$ over the
+whole patch during the extra time. These vanish with its length.
+First choose $R$ so the contained parts together with $(R/8)^{3/2}$
+total less than $\epsilon/2$, then shorten the added time accordingly.
+Apply \eqref{eq:decay} throughout this neighborhood, cutting off the
+times at $T$.
+\end{proof}
+
+\section{The physical velocity and the restart}\label{sec:final}
+
+\subsection{An integrable bound near the walls}\label{sub:strip}
+
+The estimate at the moving wall concerns the relative velocity.
+Adding the rigid field back costs one power of the radius in the
+scaled velocity. We use interior regularity to turn the resulting
+integral bound into a pointwise estimate sufficient for \eqref{eq:goal}.
+
+Recall the interior criterion of Seregin and \v Sver\'ak
+\cite[Definition 1.1 and Lemma 1.2]{SS}. In a cylinder of radius $R$,
+let a pair solve the unforced equations in distributions, with velocity
+in $L^\infty L^2\cap L^2H^1$, pressure in $L^{3/2}$, and satisfy the
+local energy inequality, namely \eqref{eq:energy} with $\le$ and zero
+force for nonnegative cutoffs away from the parabolic boundary and
+almost every top time. Such a pair is called suitable. If
+\begin{equation}\label{eq:small}
+ R^{-2}\iint_{\mathcal Q((x,t),R)}(|u|^3+|p|^{3/2})<\epsilon_*
+\end{equation}
+for a universal $\epsilon_*>0$, all spatial derivatives of order
+$k\ge0$ are H\"older continuous on the closure of the concentric
+half-radius cylinder. Their supremum satisfies
+\[
+ \|\nabla^k u\|_{L^\infty(\mathcal Q((x,t),R/2))}\le C_kR^{-1-k}.
+\]
+We have suitability in physical
+interior cylinders by \eqref{eq:physical} and \eqref{eq:energy}.
+
+Take a physical fluid point $(\tau,x)$ near a wall at distance $d>0$
+from it at that time. Work in a smaller neighborhood from
+Proposition~\ref{prop:wall} so that a nearest wall point at time $\tau$
+lies in the original neighborhood. Use $y(t,x')=Q(t)^\top(x'-h(t))$
+at the body and the identity at the outer wall.
+For $R=d/4$ and small $d$, $\mathcal Q((x,\tau),R)$ is contained in
+the fluid. Indeed, in the collar the center moves by $O(d^2)<d/4$
+during this time by Lipschitz motion, and the other wall stays
+separated. In fixed coordinates each spatial section lies within $2d$
+of the nearest wall point at time $\tau$, hence within its chart of
+radius $8d$.
+
+Let $\beta_0(t)$ be the spatial average of $p_*$ on that larger
+chart. On $\mathcal Q_1$ put
+\[
+ w(z,s)=R u(t,x+Rz),\qquad q(z,s)=R^2\big(p(t,x+Rz)-\beta_0(t)\big),
+ \qquad t=\tau+R^2s .
+\]
+The sizes $U(8d)$ and $P(8d)$ in \eqref{eq:scale}--\eqref{eq:shrink}
+are $O(d^{5/4})$ by Proposition~\ref{prop:wall}. The pressure minus
+its spatial mean in that unit chart has $L^{3/2}$ norm at most
+$CP(8d)$ by \eqref{eq:sob}. The time-dependent isometries preserve
+volume, and restriction from radius $8d$ to $d/4$ costs at most
+$32^{2/3}$ and $32^{4/3}$ in the scaled velocity and pressure norms,
+respectively. Adding the bounded rigid velocity costs $O(d)$.
+The pressure in \eqref{eq:collar} was left unchanged by the subtraction
+of the rigid field. We obtain
+\begin{equation}\label{eq:local}
+ \|w\|_{L^3(\mathcal Q_1)}\le C(d^{5/4}+d),\qquad
+ \|q\|_{L^{3/2}(\mathcal Q_1)}\le Cd^{5/4}.
+\end{equation}
+
+Suitability is preserved under this scaling and change of pressure
+gauge. For all sufficiently small $d$, \eqref{eq:small} on the unit
+cylinder gives a universal bound for the sixth spatial derivatives on
+$\mathcal Q_{1/2}$. The cutoff calculation in \eqref{eq:En}, now
+without wall or force, gives
+\[
+ \|w\|_{L^\infty L^2(\mathcal Q_{1/2})}^2
+ \le C\big(\|w\|_3^2+\|w\|_3^3+\|q\|_{3/2}\|w\|_3\big)\le C d^2
+\]
+with space-time norms on the right taken on $\mathcal Q_1$.
+For almost every time in the half-radius cylinder expand $w$ at
+zero through degree five on $B_\eta$, $0<\eta\le1/4$.
+The remainder is at most $C\eta^6$. Evaluation at zero of a polynomial
+of degree at most five is bounded by $C\eta^{-3/2}$ times its
+$L^2(B_\eta)$ norm, by the positive definite monomial Gram matrix on
+the unit ball and dilation. Thus, choosing $\eta=d^{2/15}$ for small $d$,
+\[
+ |w(0,s)|\le C(\eta^{-3/2}d+\eta^6)\le Cd^{4/5}.
+\]
+By continuity this holds at the top. Undoing the factor $R$ gives
+\begin{equation}\label{eq:distance}
+ |u(\tau,x)|\le C d^{-1/5}.
+\end{equation}
+Continuous representatives on backward neighborhoods with a common
+top point agree there by almost everywhere agreement on overlapping
+interiors. We next justify a single representative on full relative
+neighborhoods in the fluid.
+
+\subsection{Interior neighborhoods}\label{sub:interior}
+
+Take any positive-time fluid point, possibly at $T$, and a closed
+backward cylinder inside the fluid in an interval from
+Section~\ref{sub:identify}. Rescale to $\mathcal Q_1$, retaining the
+notation $u,p$ and writing $M$ for a bound of the $L^\infty L^3$ norm.
+The local $L^2$ continuity in the proof of \eqref{eq:energy} gives a
+terminal trace in $L^3$ on a smaller concentric ball. Indeed, take
+earlier slices of $L^3$ norm at most $M$ converging in $L^2$, extract
+almost everywhere convergence and use Fatou.
+
+We apply \cite[Theorem 1.5]{SS} to this suitable pair. To see all the
+conditions, take the constants $\beta_0=1$, $T_1=4$, $\rho_1=1$
+in the notation of that theorem. Its terminal-slice condition (1.10)
+tests balls with centers $Rx_*$ for $x_{*3}\ge1$. The third axis here
+is arbitrary in the interior cylinder. Writing $B(x,r)$ for the ball
+of center $x$ and radius $r$, we have for every fixed $x_*$
+\[
+ R^{-1}\int_{B(Rx_*,R)}|u(x,0)|^2\,dx
+ \le C\|u(0)\|_{L^3(B(Rx_*,R))}^2\longrightarrow0 .
+\]
+For (1.11) and (1.12) we have
+\begin{align*}
+ \sup_{z\in\mathcal Q_{1/2},\,0<R\le1/4}
+ R^{-2}\iint_{\mathcal Q(z,R)} |u|^3&\le M^3,\\
+ \limsup_{a\to\infty}\limsup_{R\downarrow0}
+ R^{-2}\int_{-4R^2}^0\!\int_{B_{Ra}}|u|^3&\le 4M^3 .
+\end{align*}
+For the latter, each fixed $a$ is allowed once $R$ is sufficiently
+small. The cited theorem gives H\"older continuity on the closure of
+a smaller backward cylinder.
+
+For a point below $T$, a backward cylinder by itself leaves open the
+question of a neighborhood extending to later times. Return to
+physical coordinates centered at the point. Suppose $|u|\le L$ on
+$\mathcal Q_{r_*}$ and set $D_p(r)=r^{-2}\iint_{\mathcal Q_r}|p|^{3/2}$.
+We show that
+\begin{equation}\label{eq:intp}
+ D_p(\theta r)\le C\theta D_p(r)+C_\theta L^3r^3
+ \qquad(0<\theta<1/4,\ 0<r<r_*).
+\end{equation}
+Taking the divergence in \eqref{eq:physical} gives
+$\Delta p=-\sum_{i,j}\partial_{ij}(u_i u_j)$ on $B_r$ at almost every
+time. For $\phi\in C^\infty_c(B_r)$ two integrations by parts give
+$\|\nabla^2\phi\|_2=\|\Delta\phi\|_2$. The functional
+\[
+ \Delta\phi\longmapsto -\int_{B_r}\sum_{i,j}u_i u_j\partial_{ij}\phi
+\]
+therefore has $L^2$ operator norm at most $CL^2r^{3/2}$.
+Represent it on the closure of these Laplacians by $p_0\in L^2(B_r)$
+with that norm bound. A countable dense family of the Laplacians
+suffices both for the almost-every-time assertion, since $p(t)\in L^2$,
+and for measurability of the representing series in
+Section~\ref{sub:analysis}. The remainder $p_1=p-p_0$ is
+distributionally harmonic in space, so
+\[
+ \int_{B_{\theta r}}|p_1|^{3/2}\le C\theta^3\int_{B_r}|p_1|^{3/2}.
+\]
+Indeed smooth mollifications are harmonic on smaller balls. Their
+spherical averages are constant in the radius since the radial
+derivative is the average flux, zero by the divergence theorem.
+Average over balls of radius $r/2$ centered in $B_{r/4}$ and apply
+H\"older's inequality, then pass by local norm convergence.
+Also $\iint_{\mathcal Q_r}|p_0|^{3/2}\le CL^3r^5$ by its $L^2$ bound.
+Combining these estimates and dividing by $(\theta r)^2$ gives
+\eqref{eq:intp}.
+
+Fix $\theta$ with $C\theta<1/2$. Iteration gives
+$D_p(\theta^j r)\to0$ since the errors decay geometrically. The
+velocity part of \eqref{eq:small} tends to zero by boundedness.
+Choose a radius with strict smallness and room inside the original
+physical patch. Both integrals at this radius are continuous under
+small shifts of the top and center by dominated convergence, since
+cylinder boundaries have measure zero. For a top below $T$ move it
+slightly forward so the half-radius cylinder contains the point in
+its interior. At $T$ the left neighborhood suffices. Thus
+\eqref{eq:small} gives a continuous representative on a full
+relative neighborhood. These representatives agree by continuity.
+A countable cover suffices by the countable base of space-time,
+so the resulting representative equals $u$ almost everywhere.
+
+\subsection{Integration and return to the coupled system}
+
+Fix $0<\tau<T$. By continuity of the rigid motion and boundedness of
+the container the space-time closure of the fluid over $[\tau,T]$
+is compact. A finite cover of both walls by neighborhoods from
+Proposition~\ref{prop:wall} and Section~\ref{sub:strip} gives a common
+constant and strip thickness for \eqref{eq:distance}. Indeed, narrow
+each neighborhood to its distance threshold. Outside their union a
+sequence with distance tending to zero would have a subsequence
+converging to a point on a wall. The remainder is a compact interior
+set covered by finitely many neighborhoods from
+Section~\ref{sub:interior}.
+
+The spatial measure of a strip of small width $\xi$ is at most $C\xi$
+uniformly in time. In a finite smooth graph cover any point of the
+strip lies vertically within $(1+\|\nabla g\|_\infty)\xi$ of a graph
+on a slightly larger patch, and rigid motions preserve volume.
+By \eqref{eq:distance} the fourth-power integral on dyadic strips is
+bounded by a constant times
+\[
+ \sum_{j\ge0}2^{-j(1-4/5)}<\infty .
+\]
+This proves \eqref{eq:goal}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We can now restart at any $t_*\in(0,T)$. In the coordinates of
+Section~\ref{sec:linear} near $t_*$ the whole transformed velocity is
+in $L^2H^1_0$ with time derivative in $L^2L^{6/5}$, including the
+rigid part. It is continuous into $L^2$ by the Hilbert triple used for
+\eqref{eq:energy}. This holds in physical coordinates as well.
+The maps $W\mapsto(AW)\circ X^{-1}$ are uniformly bounded on $L^2$
+and continuous in time on fixed smooth fields by uniform continuity
+of $X,X^{-1},A$, hence on fixed $L^2$ fields by density. Traces from
+different intervals agree. Solenoidality and the zero outer normal
+pass by testing gradients. Rigidity passes in body coordinates by
+continuity and finite dimensionality.
+
+For any test field on the restarted interval multiply by a smooth
+nondecreasing time cutoff vanishing near $t_*$ and equal to one
+after $t_*+\xi$, then extend by zero to earlier times. This is an
+admissible test in \eqref{eq:weak}. The test field before multiplication
+is continuous into $L^2$. So is $\rho u$ near $t_*$, since the
+indicators converge off the limiting smooth surface and we may apply
+dominated convergence against the fixed squared velocity, using $L^2$
+continuity for the difference. The negative term with the cutoff
+derivative, moved to the right, therefore tends as $\xi\downarrow0$ to
+\[
+ \int_\Omega \rho(t_*,x)u(t_*,x)\cdot\varphi(t_*,x)\,dx
+\]
+because that derivative has integral one. All other terms pass by
+integrability. In particular $u\in L^4L^4$ on the whole container
+by equal interpolation of $L^\infty L^3$ with $L^2L^6$.
+
+Translate time by $t_*$ and apply the constant proper isometry
+$x\mapsto Q(t_*)^\top(x-h(t_*))$. The new motion is given by
+$Q(t_*)^\top(h(t)-h(t_*))$ and $Q(t_*)^\top Q(t)$, and the angular
+speed is rotated by the same constant rotation. We have the initial
+configuration $(0,I)$ in the transformed container, connected fluid
+by Section~\ref{sec:linear}, the same clearance, density and test
+class, and the required rigid initial velocity.
+
+For precisely this weak problem, Maity and Takahashi
+\cite[Definition 1.1 and Theorem 1.3]{MT} give the claimed smoothness
+of the motion and of the fluid velocity on the specified fluid-side
+set if $u\in L^r_tL^q(F(t))$, $2/r+3/q=1$, $2\le r<\infty$,
+$3<q\le\infty$. On the finite restarted interval \eqref{eq:goal}
+gives $r=8$, $q=4$, with $2/8+3/4=1$. Undo the isometry and take a
+sequence $t_*\downarrow0$. The smooth representatives agree on
+overlapping fluid interiors by almost everywhere equality and at
+the body interface and terminal time by continuous extension of
+their derivatives. This proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{AIM}
+AIM, \emph{Critical velocity control for a rigid body moving in a
+bounded viscous fluid}, \href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/749-critical-velocity-control-for-a-rigid-body-moving-in-a-bounded-viscous-fluid.md}{Problem 749}.
+
+\bibitem{AB}
+D.~Albritton and T.~Barker, \emph{Localised necessary conditions for
+singularity formation in the Navier--Stokes equations with curved
+boundary}, \href{https://arxiv.org/abs/1811.00507v2}{arXiv:1811.00507v2}.
+
+\bibitem{Meas}
+J.~K.~Hunter, \emph{Measure Theory},
+\href{https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf}{University of California, Davis, lecture notes}.
+
+\bibitem{PDE}
+J.~K.~Hunter, \emph{Notes on Partial Differential Equations},
+\href{https://www.math.ucdavis.edu/~hunter/pdes/pde_notes.pdf}{University of California, Davis, lecture notes}, revised June 18, 2014.
+
+\bibitem{MT}
+D.~Maity and T.~Takahashi, \emph{Regularity of weak solutions of a
+fluid-rigid body interaction system in a bounded domain under the
+Prodi--Serrin condition}, J. Differential Equations \textbf{424}
+(2025), 726--759. Numbering refers to the
+\href{https://hal.science/hal-04599986v1/document}{author manuscript, hal-04599986v1}.
+
+\bibitem{MuT}
+D.~Maity and M.~Tucsnak, \emph{$L^p$-$L^q$ maximal regularity for
+some operators associated with linearized incompressible fluid-rigid
+body problems}, \href{https://arxiv.org/abs/1712.00223v1}{arXiv:1712.00223v1}.
+
+\bibitem{Ser}
+G.~Seregin, \emph{On smoothness of $L_{3,\infty}$-solutions to the
+Navier--Stokes equations up to boundary},
+\href{https://arxiv.org/abs/math/0410056v1}{arXiv:math/0410056v1}.
+
+\bibitem{SS}
+G.~Seregin and V.~\v Sver\'ak, \emph{On smoothness of suitable weak
+solutions to the Navier--Stokes equations}, J. Math. Sci.
+\textbf{130} (2005). Numbering refers to the
+\href{https://www.pdmi.ras.ru/~seregin/Recent\%20Publications/hom-1c.pdf}{author manuscript}.
+
+\bibitem{VS}
+V.~Vialov and T.~Shilkin, \emph{Estimates of solutions to the perturbed
+Stokes system}, \href{https://arxiv.org/abs/1402.7183v1}{arXiv:1402.7183v1}.
+
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the argument, drafted the manuscript and checked
+the mathematical reasoning.
+
+\end{document}
