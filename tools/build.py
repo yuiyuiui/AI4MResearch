@@ -183,6 +183,28 @@ def check_platforms(papers):
     require(len(platforms) <= 1, 'Use only the first problem platform across all parts')
 
 
+def check_history_files(p, path):
+    """Check the latest version of each file independently."""
+    pdf_hash = lean_hash = None
+    for h in p['history']:
+        url = urlparse(h.get('url', ''))
+        if h.get('artifact') == 'lean':
+            require(p.get('lean') and url.path.endswith('.lean'), 'Link the original Lean proof file')
+            if url.hostname == 'github.com':
+                require(re.fullmatch(r'/[^/]+/[^/]+/blob/[0-9a-f]{40}/.+\.lean', url.path),
+                        'Use the Lean file permalink at the original commit')
+            require(re.fullmatch(r'[0-9a-f]{64}', h.get('sha256', '')), 'Add the Lean file SHA-256')
+            lean_hash = h['sha256']
+        else:
+            require(not url.path.endswith('.lean') and not re.search(r'\bLean(?:\s*4)? proof\b', h['change'], re.I),
+                    'Set artifact to lean for Lean proof history')
+            pdf_hash = h.get('current_pdf_sha256', h.get('sha256', pdf_hash))
+    if pdf_hash:
+        require(checksum(path / 'paper.pdf') == pdf_hash, 'Changed paper requires a new history entry')
+    if lean_hash:
+        require(checksum(path / 'lean' / 'Solution.lean') == lean_hash, 'Lean proof SHA-256 mismatch')
+
+
 def check(w, directory):
     require(SLUG.fullmatch(directory.name), 'Use a permanent lowercase slug')
     require('status' not in w, 'Set the status on each paper’s platform record')
@@ -222,10 +244,7 @@ def check(w, directory):
         if p.get('lean'):
             for name in ('Solution.lean', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'Check.lean'):
                 require((path / 'lean' / name).is_file(), 'Incomplete Lean package')
-        last = p['history'][-1]
-        expected = last.get('current_pdf_sha256', last.get('sha256'))
-        if expected:
-            require(checksum(pdf) == expected, 'Changed paper requires a new history entry')
+        check_history_files(p, path)
         abstract(p['abstract'])
 
 
@@ -314,15 +333,30 @@ def bibtex(p, path):
 '''
 
 
+def history_links(h, markdown=False):
+    url = h.get('url')
+    if not url:
+        return
+    if h.get('artifact') == 'lean':
+        yield url, 'Original Lean proof'
+        # GitHub cannot preview large proofs. Keep the raw link pinned to the same commit.
+        parsed = urlparse(url)
+        if parsed.hostname == 'github.com':
+            _, owner, repo, _, source = parsed.path.split('/', 4)
+            yield f'https://raw.githubusercontent.com/{owner}/{repo}/{source}', 'Raw source'
+    elif markdown:
+        yield url, 'Original'
+    else:
+        yield url, 'File history' if '/commits/' in url else 'Original file' if 'sha256' in h else 'Materials'
+
+
 def history(p):
     out = []
     for h in public_events(p):
         if 'listing' in h:
             out.append(f'<li><time>{h["date"]}</time><div><b>{link(h["listing"], h["change"])}</b><small>{esc(h["utc"])}</small></div></li>')
             continue
-        links = []
-        if h.get('url'):
-            links.append(link(h['url'], 'File history' if '/commits/' in h['url'] else 'Original file' if 'sha256' in h else 'Materials'))
+        links = [link(url, label) for url, label in history_links(h)]
         if h.get('activity'):
             links.append(link(h['activity'], 'GitHub event ' + str(h['event'])))
         if h.get('pr'):
@@ -426,12 +460,14 @@ def paper_readme(w, p, path):
             lines.append(f'- {h["date"]} · [{md(h["change"])}]({h["listing"]}) · {h["utc"]}')
             continue
         entry = '- ' + h['date'] + ' · ' + h['change']
-        if h.get('url'):
-            entry += f' · [Original]({h["url"]})'
+        for url, label in history_links(h, markdown=True):
+            entry += f' · [{label}]({url})'
         if h.get('activity'):
             entry += f' · [GitHub event {h["event"]}]({h["activity"]}) · {h["utc"]}'
         if h.get('pr'):
             entry += f' · [PR #{h["pr"]}]({AIM}{h["pr"]})'
+        if h.get('artifact') == 'lean':
+            entry += ' · Lean SHA-256 `' + h['sha256'] + '`'
         lines.append(entry)
     body.extend(['\n'.join(lines), 'PDF SHA-256 · `' + checksum(ROOT / path / 'paper.pdf') + '`'])
     return '\n\n'.join(body) + '\n'

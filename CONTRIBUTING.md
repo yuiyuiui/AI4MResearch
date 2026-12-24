@@ -94,6 +94,12 @@ If a submission ends without acceptance, remove the inactive `journal` object. T
 
 For a new edition, preserve the old version's permalink, replace the released files and append a `history` entry with `date`, `change`, and the public `url` when available. A complete formalization uses a `lean/` package and the final theorem name in `lean`. For a multipart problem, keep the shared record and set a unique `part` folder name for each paper.
 
+### Record a Lean proof
+
+When releasing a Lean proof separately, append a new `history` entry like [AIM 255](papers/localized-navier-stokes-global-null-control/record.json). Set `artifact` to `lean`, link `url` to the original `.lean` source at its fixed commit and use the SHA-256 of that source. Preserve the manuscript entry and its PDF hash. The site generates a raw source link for GitHub files too large to preview.
+
+Check the published file itself. Download the raw source from the pinned revision and compare its bytes with `lean/Solution.lean`. Verify both timeline links after deployment. The offline build checks the latest PDF and Lean hashes separately.
+
 ## Rebuild and check the site
 
 ```sh
@@ -101,6 +107,6 @@ python3 -B tools/build.py
 python3 -B tools/build.py --check
 ```
 
-When changing the status rules, run `python3 -B tools/test_status.py` as well.
+When changing record rules, run `python3 -B -m unittest discover -s tools` as well.
 
 Review the changed paths and open the paper page before committing. Publish the record, its released files and generated changes together. GitHub Pages serves the root of `main`. No downstream submission or messaging is performed by these commands.
