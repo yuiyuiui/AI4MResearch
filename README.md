@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-179 problems · 180 papers · 2 Lean 4 proofs
+180 problems · 181 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -36,6 +36,7 @@ Titles open the files in this repository. First public dates link to version rec
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
 | [A spectral criterion for boundary null controllability of coupled heat equations](papers/boundary-null-control-coupled-heat/) · AIM 257 | [2026-12-25](papers/boundary-null-control-coupled-heat/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/270) |
+| [Global exact controllability to trajectories for semilinear heat equations under subcritical logarithmic growth](papers/semilinear-heat-trajectory-control-logarithmic-growth/) | [2026-12-25](papers/semilinear-heat-trajectory-control-logarithmic-growth/#public-record) | 6.3 Astra | — | Posted |
 | [Null control of the Grushin heat equation with an interior inverse-square potential](papers/singular-grushin-heat-null-control/) · AIM 300 | [2026-12-25](papers/singular-grushin-heat-null-control/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/272) |
 | [Global approximate and null controllability of the focusing cubic heat equation](papers/global-cubic-heat-null-control/) · AIM 140 | [2026-12-21](papers/global-cubic-heat-null-control/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.06109v1](https://hexagonmath.org/2612.06109v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/262) |
 | [Small-time null controllability of the no-slip Navier–Stokes equations by an interior force](papers/localized-navier-stokes-global-null-control/) · AIM 255 | [2026-12-03](papers/localized-navier-stokes-global-null-control/#public-record) | 6.2 Sol | [✓](papers/localized-navier-stokes-global-null-control/lean/) | [Preprint · Hexagon 2612.06683v1](https://hexagonmath.org/2612.06683v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/210) |
