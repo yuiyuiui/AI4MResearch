@@ -143,7 +143,7 @@ Titles open the files in this repository. First public dates link to version rec
 | [Nonexistence of classical solutions near a critical nonisentropic vortex sheet](papers/critical-nonisentropic-vortex-sheet/) · AIM 942 | [2026-12-26](papers/critical-nonisentropic-vortex-sheet/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/306) |
 | [Uniqueness of a self-similar hydraulic fracture profile with positive toughness](papers/hydraulic-fracture-profile-uniqueness/) · AIM 755 | [2026-12-26](papers/hydraulic-fracture-profile-uniqueness/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/299) |
 | [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |
-| [The Overman conjecture for corotating vortex pairs](papers/overman-corotating-vortex-pairs/) | [2026-12-26](papers/overman-corotating-vortex-pairs/#public-record) | 6.3 Astra | — | Posted |
+| [The Overman conjecture for corotating vortex pairs](papers/overman-corotating-vortex-pairs/) · AIM 1057 | [2026-12-26](papers/overman-corotating-vortex-pairs/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/309) |
 
 ## Geometry and spectral theory
 
