@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-211 problems · 212 papers · 2 Lean 4 proofs
+212 problems · 213 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -150,6 +150,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [A logarithmic saving in the fractal Weyl bound for a family of cusped hyperbolic surfaces](papers/logarithmic-saving-fractal-weyl-hecke-double-covers/) | [2026-12-27](papers/logarithmic-saving-fractal-weyl-hecke-double-covers/#public-record) | 6.3 Astra | — | Posted |
 | [Holomorphic convexity of transport twistor spaces of Anosov surfaces](papers/anosov-transport-twistor-convexity/) · AIM 387 | [2026-12-26](papers/anosov-transport-twistor-convexity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/285) |
 | [Bishop's mean-eigenvalue conjecture for three regions on the sphere](papers/bishops-mean-eigenvalue-conjecture-on-the-sphere/) · AIM 1012 | [2026-12-26](papers/bishops-mean-eigenvalue-conjecture-on-the-sphere/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/294) |
 | [A continuous path to the ball for the first Dirichlet eigenvalue and torsional rigidity](papers/continuous-path-to-the-ball-dirichlet-eigenvalue-and-torsion/) · AIM 425 | [2026-12-26](papers/continuous-path-to-the-ball-dirichlet-eigenvalue-and-torsion/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/292) |

@@ -8,7 +8,7 @@ Does Datchev's fractal Weyl upper bound hold in every fixed complex disk centere
 
 **Scope**
 
-Solution claimed. Independent verification is pending.
+Solution claimed. Independent verification is pending. The linked follow-up studies the failure of a matching lower bound on cusped Hecke covers. [Cited release](https://yuiyuiui.github.io/AI4MResearch/papers/logarithmic-saving-fractal-weyl-hecke-double-covers/)
 
 ## Public record
 
