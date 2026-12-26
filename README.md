@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-180 problems · 181 papers · 2 Lean 4 proofs
+181 problems · 182 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -152,6 +152,12 @@ Titles open the files in this repository. First public dates link to version rec
 | [Integral optimal flat-norm decompositions in codimension one](papers/integral-flat-norm-codimension-one/) · AIM 501 | [2026-10-13](papers/integral-flat-norm-codimension-one/#public-record) | 6.1 Sol | — | [AIM-Solved](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/501-integral-flat-norm-codimension-one.md) |
 | [Uniqueness of a smooth real potential on a known Riemannian manifold](papers/potential-on-general-manifold/) · AIM 051 | [2026-10-13](papers/potential-on-general-manifold/#public-record) | 6.1 Sol | — | [AIM-Solved](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/051-potential-on-general-manifold.md) |
 | [A variational characterization of geodesic scattering on simple disks](papers/range-of-geodesic-scattering/) · AIM 063 | [2026-10-12](papers/range-of-geodesic-scattering/#public-record) | 6.1 Sol | — | [AIM-Solved](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/063-range-of-geodesic-scattering.md) |
+
+## Geophysical PDEs and nonlinear transport
+
+| Problem or paper | First public | Research model | Lean 4 | Record |
+|:--|:--|:--|:--:|:--|
+| [Nonuniqueness of bounded potential vorticity for the three-dimensional semigeostrophic equations](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/) | [2026-12-26](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/#public-record) | 6.3 Astra | — | Posted |
 
 ## Numerical analysis and approximation
 
