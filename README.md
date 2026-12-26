@@ -219,7 +219,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Systematic updates vs. random updates in the ferromagnetic Ising model](papers/ising-systematic-scan/) | [2026-12-26](papers/ising-systematic-scan/#public-record) | 6.3 Astra | — | Posted |
+| [Systematic updates vs. random updates in the ferromagnetic Ising model](papers/ising-systematic-scan/) · AIM 267 | [2026-12-26](papers/ising-systematic-scan/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/310) |
 | [A Degree-Two Spectral Gap for the Brownian Energy Process](papers/brownian-energy-quadratic-gap/) · AIM 608 | [2026-12-03](papers/brownian-energy-quadratic-gap/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/215) |
 | [Weak survival of the contact process on nonamenable Cayley graphs](papers/contact-process-nonamenable-weak-survival/) · AIM 314 | [2026-12-03](papers/contact-process-nonamenable-weak-survival/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/212) |
 | [A stationary isotropic gas of non-colliding disks](papers/stationary-noncolliding-billiards/) · AIM 165 | [2026-12-03](papers/stationary-noncolliding-billiards/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/217) |
