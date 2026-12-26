@@ -198,7 +198,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Backward Euler convergence for hyperbolic systems with small total variation](papers/backward-euler-small-bv/) | [2026-12-27](papers/backward-euler-small-bv/#public-record) | 6.3 Astra | — | Posted |
+| [Backward Euler convergence for hyperbolic systems with small total variation](papers/backward-euler-small-bv/) · AIM 947 | [2026-12-27](papers/backward-euler-small-bv/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/316) |
 | [Optimal cubature for Triebel–Lizorkin spaces of small mixed smoothness](papers/cubature-small-mixed-smoothness/) · AIM 554 | [2026-12-20](papers/cubature-small-mixed-smoothness/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/239) |
 | [Failure of intermediate-time recovery for rounded expanding circle maps](papers/expanding-circle-rounding/) · AIM 605 | [2026-12-20](papers/expanding-circle-rounding/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/244) |
 | [Convergence of the standard Nelder–Mead method on strictly convex quadratics in the plane](papers/nelder-mead-plane-quadratics/) · AIM 621 | [2026-12-20](papers/nelder-mead-plane-quadratics/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/249) |
