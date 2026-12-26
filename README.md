@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-188 problems · 189 papers · 2 Lean 4 proofs
+190 problems · 191 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -38,6 +38,7 @@ Titles open the files in this repository. First public dates link to version rec
 | [Injectivity of the geodesic ray transform with attenuation of finite angular degree](papers/finite-angular-attenuation/) · AIM 062 | [2026-12-26](papers/finite-angular-attenuation/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/288) |
 | [The non-Abelian ray transform for simple Gaussian thermostats](papers/non-abelian-ray-transform-gaussian-thermostats/) · AIM 070 | [2026-12-26](papers/non-abelian-ray-transform-gaussian-thermostats/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/286) |
 | [Injectivity of the broken ray transform with two smooth convex obstacles](papers/two-convex-obstacles-broken-rays/) · AIM 060 | [2026-12-26](papers/two-convex-obstacles-broken-rays/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/284) |
+| [A proof of Conjecture 2.11 of Mazzeo and Monard on weighted geodesic X-ray normal operators](papers/weighted-geodesic-x-ray-normal-operators/) | [2026-12-26](papers/weighted-geodesic-x-ray-normal-operators/#public-record) | 6.3 Astra | — | Posted |
 | [A spectral criterion for boundary null controllability of coupled heat equations](papers/boundary-null-control-coupled-heat/) · AIM 257 | [2026-12-25](papers/boundary-null-control-coupled-heat/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/270) |
 | [Global exact controllability to trajectories for semilinear heat equations under subcritical logarithmic growth](papers/semilinear-heat-trajectory-control-logarithmic-growth/) | [2026-12-25](papers/semilinear-heat-trajectory-control-logarithmic-growth/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.07583v1](https://hexagonmath.org/2612.07583v1) |
 | [Null control of the Grushin heat equation with an interior inverse-square potential](papers/singular-grushin-heat-null-control/) · AIM 300 | [2026-12-25](papers/singular-grushin-heat-null-control/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/272) |
@@ -140,6 +141,7 @@ Titles open the files in this repository. First public dates link to version rec
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
 | [Holomorphic convexity of transport twistor spaces of Anosov surfaces](papers/anosov-transport-twistor-convexity/) · AIM 387 | [2026-12-26](papers/anosov-transport-twistor-convexity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/285) |
+| [The sharp magnetic Berezin–Li–Yau inequality for varying fields in the plane](papers/sharp-magnetic-berezin-li-yau/) | [2026-12-26](papers/sharp-magnetic-berezin-li-yau/#public-record) | 6.3 Astra | — | Posted |
 | [Stein interiors of transport twistor spaces over simple surfaces](papers/stein-interiors-of-transport-twistor-spaces/) · AIM 795 | [2026-12-26](papers/stein-interiors-of-transport-twistor-spaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/287) |
 | [A counterexample to Sunada's no-gap conjecture for maximal abelian covers of closed hyperbolic surfaces](papers/sunada-no-gap-hyperbolic-surfaces/) · AIM 096 | [2026-12-26](papers/sunada-no-gap-hyperbolic-surfaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/289) |
 | [The ratio of the first two Dirichlet eigenvalues of a polygon](papers/polygonal-ppw/) · AIM 019 | [2026-12-21](papers/polygonal-ppw/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/263) |
