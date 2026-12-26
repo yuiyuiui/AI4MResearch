@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-204 problems · 205 papers · 2 Lean 4 proofs
+206 problems · 207 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -114,6 +114,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Nonconvergence of axial rotation for thin straight rods in Stokes flow](papers/axial-rotation-thin-straight-rods/) | [2026-12-26](papers/axial-rotation-thin-straight-rods/#public-record) | 6.3 Astra | — | Posted |
 | [Global weak solutions of the periodic HIZ equation with a momentum bound](papers/periodic-hiz-equation-momentum-bound/) · AIM 1042 | [2026-12-26](papers/periodic-hiz-equation-momentum-bound/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/303) |
 | [Polynomial growth of the linearized Euler group for columnar vortices](papers/polynomial-growth-columnar-vortices/) · AIM 1055 | [2026-12-26](papers/polynomial-growth-columnar-vortices/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/305) |
 | [Bedrossian–Latocca Conjecture 1.10 for σ > 0 — Quasi-invariance under the two-dimensional Euler flow](papers/bedrossian-latocca-quasi-invariance-euler/) · AIM 399 | [2026-12-25](papers/bedrossian-latocca-quasi-invariance-euler/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/issues/274) |
@@ -138,6 +139,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Nonexistence of classical solutions near a critical nonisentropic vortex sheet](papers/critical-nonisentropic-vortex-sheet/) | [2026-12-26](papers/critical-nonisentropic-vortex-sheet/#public-record) | 6.3 Astra | — | Posted |
 | [Uniqueness of a self-similar hydraulic fracture profile with positive toughness](papers/hydraulic-fracture-profile-uniqueness/) · AIM 755 | [2026-12-26](papers/hydraulic-fracture-profile-uniqueness/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/299) |
 | [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |
 
