@@ -157,7 +157,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Nonuniqueness of bounded potential vorticity for the three-dimensional semigeostrophic equations](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/) | [2026-12-26](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/#public-record) | 6.3 Astra | — | Posted |
+| [Nonuniqueness of bounded potential vorticity for the three-dimensional semigeostrophic equations](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/) · AIM 389 | [2026-12-26](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/282) |
 
 ## Numerical analysis and approximation
 
