@@ -1,0 +1,984 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Polynomial mixing of Glauber dynamics for the critical four-state Potts model on the square torus},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\raggedbottom
+\title{Polynomial mixing of Glauber dynamics for the critical four-state Potts model on the square torus}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that single-site heat-bath Glauber dynamics for the critical
+four-state Potts model on the $n\times n$ square torus mixes in
+polynomial time from every initial configuration. This improves the
+quasi-polynomial upper bound of Gheissari and Lubetzky. The proof
+compares expected conditional variances in overlapping rectangles.
+By resampling small boxes just beyond the ends of the overlap we
+can extend it to boundaries of a common color. A comparison for the
+indicators of this color then reduces the coupling of two block
+updates to a crossing estimate in the interior of a rectangle.
+\end{abstract}
+
+\section{Introduction}
+
+How long does a local update rule take to sample a spin system at
+its critical temperature? In the planar Potts model the expected
+answer depends on the number of colors. On the square torus the
+inverse spectral gap of the critical Glauber dynamics is expected
+to grow polynomially for two, three and four colors
+\cite{LS,GL}. Lubetzky and Sly proved a polynomial upper bound for
+the Ising model \cite[Theorem 4.2]{LS}. Gheissari and Lubetzky obtained a
+polynomial bound for three colors and a bound of $n^{O(\log n)}$
+for four \cite[Theorem 1]{GL}. The four-color case is the endpoint
+of the continuous phase transition regime \cite{DST,GL}.
+We prove a polynomial upper bound at this endpoint.
+Theorem numbers in citations refer to the indicated arXiv versions.
+
+Let $V_n=(\mathbb Z/n\mathbb Z)^2$ for $n\ge3$ and let $E_n$ consist
+of the unordered nearest-neighbor edges. For
+$\sigma\in\{1,2,3,4\}^{V_n}$ put
+\[
+  \pi(\sigma)=\frac1{Z_n}\exp\left((\log 3)
+        \sum_{\{x,y\}\in E_n}\mathbf 1_{\{\sigma_x=\sigma_y\}}\right),
+\]
+where $Z_n$ is the normalizing sum. At each site an independent
+rate-one Poisson clock rings. At a ring the spin is sampled from
+its conditional law under $\pi$ given all other spins. Write
+$P_t(\sigma,\cdot)$ for the time-$t$ law started at $\sigma$ and
+\[
+ t_{\rm mix}(n)=\inf\left\{t\ge0:
+    \max_\sigma\|P_t(\sigma,\cdot)-\pi\|_{\rm TV}\le\tfrac14\right\},
+ \qquad \|\mu-\nu\|_{\rm TV}=\tfrac12\sum_\tau|\mu(\tau)-\nu(\tau)|.
+\]
+
+\begin{theorem}\label{thm:main}
+There are finite constants $C,\gamma>0$ such that
+$t_{\rm mix}(n)\le Cn^\gamma$ for every integer $n\ge3$.
+\end{theorem}
+
+This answers the question in \cite{AIM} for the specified single-site
+dynamics, uniformly over the initial coloring. The proof gives a
+polynomial bound on the inverse spectral gap. The exponent obtained
+by the argument is far from a determination of the dynamic critical
+exponent.
+
+The block argument of \cite{LS,GL} divides a region into overlapping
+pieces. A crossing of the overlap can separate a part of the region
+from spins on which two initial states disagree. To obtain a polynomial
+bound it is enough to make this separation with probability bounded
+away from zero at each scale. For the four-state model there is a
+difficulty at the ends of the overlap. The random-cluster crossing
+bounds of \cite{DST} are uniform when the rectangle to be crossed
+has room on all sides. For a crossing all the way to the boundary,
+the lower estimate used in \cite[Theorems 3.1 and 3.4]{GL} loses
+a power of the side length. These losses compound over logarithmically
+many scales. The related edge dynamics is studied in \cite{GLFK}.
+
+We keep the equilibrium law on the entire torus throughout the
+recursion. The quantity to be bounded for each rectangle is the
+expected variance when its spins are resampled given the exterior.
+We may then use spins just outside the rectangle. In a small box
+past each end of the overlap we look for a boundary of color $1$,
+stopping the exploration before revealing the spins on its inner
+side. A variance inequality charges the cost of arranging these
+boundaries to resampling the two boxes. It holds even for functions
+supported on configurations where the exploration fails.
+
+On success we extend the overlap up to the observed boundaries.
+To couple two block updates we compare the indicators of color $1$
+in both samples with a single reference field. An interior crossing
+estimate in a larger rectangle gives a uniform positive chance that
+no path of other colors crosses this field from side to side. The conditional variances
+on the resulting random regions can be bounded using two fixed
+rectangles. Their slight increase in height is more than offset by
+the decrease in width.
+
+Section~\ref{sec:spin} gives the color comparison and crossing
+estimates. Section~\ref{sec:variance} proves the variance inequalities
+and coupling. Section~\ref{sec:cuts} constructs the random regions
+and iterates the bounds.
+
+\section{Spin comparisons and crossings}\label{sec:spin}
+
+We use one color to separate two parts of a region. The other three colors
+may all occur on its boundary. The first step is to see which boundary
+conditions make a path of the chosen color least likely.
+
+\subsection{A comparison for one color}
+
+Work on a finite graph. We give each agreeing edge weight $3$ and each
+disagreeing edge weight $1$. Conditioning on exterior spins leaves this
+same interaction on the free sites, with one fixed spin for each edge
+going outside. We call such an edge a \emph{contact}. We can give each
+contact its own leaf carrying the prescribed spin, even when several
+contacts lead to the same exterior vertex. Edges entirely outside
+contribute a constant. In particular, two sets with no edge between them
+are conditionally independent given the spins off their union.
+
+Write $\eta_x=\mathbf 1_{\{\sigma_x=1\}}$. This is a fuzzy Potts
+projection. For positive correlations in the unpinned model see
+H\"aggstr\"om \cite{Hag}. We order configurations of these indicators
+coordinatewise. An indicator law is \emph{attractive}
+if the conditional probability of a one at any site is nondecreasing in
+the indicators at all the other sites.
+
+\begin{lemma}\label{lem:order}
+Mark any set of contacts and fix their spins to $1$. In the reference
+law every unmarked contact carries spin $2$. In the second law the
+unmarked contacts may carry arbitrary spins.
+The reference indicator field is attractive and is stochastically
+dominated by the second indicator field. The comparison persists after
+prescribing indicators on any common subset, provided their values in
+the reference field are at most the corresponding values in the second
+field.
+\end{lemma}
+
+We recall two finite probability arguments used in the proof.
+For a strictly positive law on subsets, log-supermodularity of its
+weight $w$ means
+\[
+   w(S\cup T)w(S\cap T)\ \ge\ w(S)w(T).
+\]
+It implies attraction by taking the sets $S\cup\{x\}$ and $T$ with
+$S\subseteq T$ and $x\notin T$ and comparing the odds at $x$.
+Conversely, an increasing increment for every one-element addition to
+$\log w$ gives the displayed inequality by adding the elements of
+$S\setminus T$ successively to $S\cap T$ and to $T$.
+
+Suppose the full single-site conditional probabilities of two positive
+laws are ordered whenever the other indicators are ordered. Fix any
+ordered partial assignments. Repeatedly sweep the remaining sites,
+using a common uniform random variable at each update. The order is
+preserved. Each marginal converges to its conditional law, since this
+law is invariant and one sweep has positive probability of resetting
+all the updated indicators to zero from every starting state. Indeed,
+all the uniform variables can exceed the largest of the finitely many
+conditional probabilities. Coupling to a stationary start gives
+geometric convergence for this fixed system. Taking a subsequential
+limit of the joint probability vectors gives an ordered coupling.
+This proves the comparison also for partial conditionings.
+
+Attraction implies positive association. To see this, condition two
+increasing functions on the last bit. Their conditional covariance is
+nonnegative by induction. Both conditional means increase with that bit
+by the comparison just proved. Their covariance is the product of their
+increments times the variance of the bit, which also proves the
+one-bit case. The covariance decomposition proves the assertion.
+It applies to two decreasing functions by negation, and gives the
+product lower bound for intersections of increasing events, or of
+decreasing events.
+
+For the second argument, let $F$ be a set of open edges on a graph
+with edge set $E$. The Fortuin--Kasteleyn (FK) random-cluster weight is
+\[
+   p^{|F|}(1-p)^{|E|-|F|}q^{k(F)},\qquad 0<p<1,\quad q\ge1,
+\]
+where $k(F)$ counts connected components, including isolated vertices,
+after the identifications given by a boundary partition.
+For $v=p/(1-p)$ the conditional odds of opening an edge are $v$ if its
+endpoints are already connected and $v/q$ otherwise. Thus the edge
+law is attractive. Removing edges, equivalently fixing them closed,
+can only decrease connectivity. Given the edges outside a subgraph,
+the law inside is again FK, identifying the vertices joined through
+the exterior or by the original identifications. This follows by
+contracting exterior components, since those missing the subgraph
+contribute a constant to the component count.
+
+In the spin law with $k$ available colors, expanding the product of
+\[
+   3^{\mathbf 1_{\{i=j\}}}=1+2\mathbf 1_{\{i=j\}}
+\]
+gives weight $2^{|F|}$ times the number of compatible colorings of the
+components. With no pins this is the Edwards--Sokal representation
+\cite{ES}, with $p=2/3$ and $q=k$. When all pins have the same color,
+each component touching a pin has one choice and each other component
+has $k$ choices. We therefore identify all pins in the FK formula.
+The identified component contributes a constant factor $k$ that
+cancels in normalization. Conditional on the edges, the components
+missing the pins receive independent uniform colors. For pins with
+different colors the expansion deletes exactly the terms with an
+open path between differently colored pins. Such paths use actual
+open edges, without the identifications.
+
+\begin{proof}[Proof of Lemma~\ref{lem:order}]
+First allow every leaf to carry either spin $1$ or spin $2$.
+Write $V'$ for the vertices including leaves, $S$ for the sites of
+color $1$ including the leaves of that color, and $E(S)$ for the edges
+induced by $S$. The unnormalized weight of the indicator set is
+\begin{equation}\label{eq:fuzzy}
+   w(S)=3^{|E(S)|} Z_3(V'\setminus S),
+\end{equation}
+where $Z_3(U)$ sums over colors $2,3,4$ on the graph induced by $U$,
+with all its leaves from the original pin set fixed to $2$. Edges
+between the two color classes have weight one. We regard the membership
+of the leaves in $S$ as specifying the boundary and prove
+log-supermodularity jointly in the interior and boundary indicators.
+
+Keep the full vertex set and fix all leaves to $2$ in the three-color
+model. Regard its partition function as a function of the available
+edges. Inserting $xy$ multiplies it by
+\[
+  1+2\Pr(\sigma_x=\sigma_y),\qquad
+  \Pr(\sigma_x=\sigma_y)
+     =\tfrac13+\tfrac23\Pr_{\rm FK}(x\leftrightarrow y).
+\]
+The probabilities are taken before insertion. Here connectivity
+includes identification of the leaves. In distinct components the
+chance of agreement is $1/3$ even when one component is pinned.
+By edge monotonicity, the increment of the log partition function
+is nonnegative and nondecreasing with the set of available edges.
+
+It follows that restricting the edge set to $E(U)$ gives a
+log-supermodular function of $U$. Indeed, $E(U\cap U')=E(U)\cap E(U')$
+and $E(U\cup U')\supseteq E(U)\cup E(U')$. Dropping the isolated
+vertices outside $U$ subtracts from the logarithm $\log 3$ per free
+vertex and zero per leaf, a modular correction. Complementation
+interchanges unions and intersections. Also $|E(S)|$ is supermodular
+by counting one edge at a time. This proves log-supermodularity
+in \eqref{eq:fuzzy}.
+
+Now keep the set of pinned ones fixed and change some of the other
+pins from $2$ to $3$ or $4$. For this fixed pattern of leaf indicators
+the new weight is $w(S)T(S)$, where
+\[
+   T(S)=\Pr_{\rm FK}\bigl(
+       \text{no open path joins pins of different residual colors}
+                           \bigr).
+\]
+This probability uses the homogeneous three-color representation on
+$V'\setminus S$. The component count identifies the residual pins,
+whereas the event tests only physical paths. The formula follows
+term by term in the expansion. For each surviving edge set $F$,
+recoloring the pins leaves the number of free components unchanged.
+We have $T(S)>0$ by the empty
+edge configuration. As $S$ grows, the residual graph loses edges and
+retains the same pins. The event is decreasing, so $T(S)$ can only
+increase. Isolated vertices left by the deletion do not affect it.
+
+Consequently, for a fixed environment of the free indicators, assigning
+the distinct residual colors can only increase the odds of a one.
+For two ordered environments, first compare at the larger environment
+with its residual pins all changed to $2$. Then use
+\eqref{eq:fuzzy} to lower the extra pinned ones and the interior
+indicators to the reference values. This orders the full conditional
+odds, and the partial comparison follows from the sweep argument.
+\end{proof}
+
+The comparison of a next indicator probability with the reference
+probability also holds for a mixture of admissible boundary conditions.
+After the observations, each term in the posterior mixture satisfies
+the same lower bound. We will use this fact when some neighboring
+spins have yet to be sampled.
+
+\subsection{Crossings at a positive distance from the boundary}
+
+For the crossing estimates we use only nearest-neighbor square-lattice
+interactions, including their periodic versions. In particular, edges
+leaving a lattice patch can touch it only at boundary sites.
+Integer intervals include their endpoints. A side with $a$ sites
+has span $a-1$. A crossing joins the indicated opposite sides by
+nearest-neighbor steps inside the rectangle. In the spin model a
+\emph{1-crossing} consists entirely of sites of color $1$.
+In the FK model we require a path of open edges, without boundary
+identifications. A margin of $r$ means that the rectangle enlarged by
+$r$ on every side is an induced square-lattice patch of sites free
+to fluctuate. On a cylinder we use the same convention in a lift
+where the enlarged patch embeds.
+
+We give the precise Russo--Seymour--Welsh estimate that we need.
+The square-lattice critical point is
+$p_c(q)=\sqrt q/(1+\sqrt q)$ for $q\ge1$ by
+\cite[Theorem 1]{BDC}. At $q=4$ this gives $p_c=2/3$.
+At criticality the infinite wired probability of a connection from
+the origin to infinity vanishes for $1\le q\le4$
+\cite[Theorem 2]{DST}. By \cite[Theorem 3, P1 to P5]{DST} this gives
+a uniform free-boundary lower bound for the interior crossings below.
+Proposition~2 of \cite{DST}, from P5 to P5c, gives both bounds
+uniformly in the boundary partition. Specifically, for fixed
+$\alpha>0$ and positive integers $r$ with $\alpha r$ integral, the
+critical $q=4$ FK measure on
+\[
+   [-r,(\alpha+1)r]\times[-r,2r]
+\]
+with any boundary partition satisfies
+\begin{equation}\label{eq:rsw}
+ c_\alpha\le
+ \Pr\bigl([0,\alpha r]\times[0,r]\text{ has a horizontal open crossing}\bigr)
+ \le 1-c_\alpha
+\end{equation}
+for some $c_\alpha>0$. Translations and rotations preserve the
+estimate. Conditioning on exterior edges in a larger FK system
+produces just such a partition when the patch has no pins.
+
+We use the elementary fact that perpendicular lattice crossings meet
+at a vertex. For completeness, erase loops in a vertical crossing
+and extend its two ends one vertical step beyond the rectangle.
+At a vertex $(x,y)$ off this path count modulo two the path edges
+crossing the horizontal ray to the right from $(x,y+1/2)$. A horizontal
+step off the path preserves the parity, since any edge changing it
+would use a vertex of the step. For a vertical step from $y$ to $y+1$,
+sum the path degrees modulo two in row $y+1$ strictly to the right
+of $x$. They are even, and the horizontal edge across the cut cannot
+be used because the step avoids the path. The two ray counts
+therefore agree modulo two. On the left side the parity is one, since
+the extended path starts and ends on opposite sides of the line and
+no edge is missed. On the right side it is zero. This proves the
+fact for positive spans. For a single row or column it follows by
+visiting each intermediate coordinate.
+
+\begin{lemma}\label{lem:bulk}
+There is an absolute $c>0$ with the following property. For integers
+$s\ge1$ and $2s\le \ell\le 10000s$, a rectangle of spans $\ell,s$
+with margin $16s$ has probability at least $c$ of a long 1-crossing,
+uniformly in the exterior spins.
+\end{lemma}
+
+\begin{proof}
+We first treat $U=[0,2s]\times[0,s]$ with margin $12s$.
+By Lemma~\ref{lem:order}, it suffices to fix all contacts of the
+enlargement to color $2$. We want an open cluster crossing $U$ that
+we are free to color. In
+\[
+  Q=[-3s,5s]\times[-3s,4s]
+\]
+take the four strips of thickness $s$ running along the full sides
+inside $Q$. Require that none have an open crossing through its
+thickness. For the two horizontal strips use \eqref{eq:rsw} after
+rotation with $\alpha=1/8$, $r=8s$. For the other two use
+$\alpha=1/7$, $r=7s$. The required margins extend at most $8s$
+beyond $Q$. By positive association of decreasing edge events the
+four requirements have joint probability at least
+$c_{1/8}^2 c_{1/7}^2$. They prevent an open path from $U$ to the
+outside of $Q$, since its first visit to a side would complete a
+crossing of the corresponding strip.
+
+Reveal all edges except those induced by $[-s,3s]\times[-s,2s]$.
+The four requirements are already decided. Whatever the induced
+partition, \eqref{eq:rsw} gives an open crossing of $U$ with
+conditional probability at least $c_2$. Under the four requirements,
+a crossing cluster chosen by a fixed rule from the edges misses
+every pin. Its chance of receiving color $1$ is $1/4$. This gives
+the required positive bound for the smaller rectangle.
+
+For the general rectangle again take all contacts of its enlargement
+to be $2$. Place windows of spans $2s,s$ starting along the long
+coordinate at multiples of $s$ from $0$ to $\ell-2s$, adding the
+start $\ell-2s$ if necessary. Consecutive windows share a square
+of span $s$. Require a long 1-crossing in each window and a transverse
+1-crossing of each shared square. For the latter one may extend
+the square by $s$ in the transverse direction and use the first
+part of the proof. The margin $16s$ suffices for all tests.
+There are at most $20002$ requirements, each increasing in the
+indicators. Positive association in the all-$2$ reference law
+gives a uniform product lower bound. Each long path crosses the
+shared square, by trimming the path between its visits to the two
+sides. The transverse path thus joins successive crossings.
+\end{proof}
+
+For the first cut of the torus the transverse direction is periodic.
+We record the corresponding consequence. Let $s=\lfloor n/2000\rfloor
+\ge1$, $I_m=[m-20s,m+20s]$, and take the spin law on
+$I_m\times(\mathbb Z/n\mathbb Z)$ with contacts all $2$.
+With uniformly positive probability there is no left-to-right
+crossing by sites of color different from $1$.
+
+Indeed, in the periodic lift take the band $[m,m+s]$ in the first
+coordinate. Along the second coordinate place the preceding windows
+starting at
+\[
+    0,s,\ldots,\lfloor(n-1)/s\rfloor s
+\]
+and repeat periodically. Even across the join consecutive starts
+are at most $s$ apart. Use vertical 1-crossings and the horizontal
+crossings of shared squares. Each local test with its $12s$ margin
+embeds, since $2000s\le n<4000s$ and the band has at least $19s$
+on either side. The number of tests per period is bounded, so
+positive association in the cylinder gives a uniform lower bound.
+Their lifts form a connected union meeting arbitrarily high and low
+rows. A left-to-right path of other colors lifts to a finite path.
+Choose a rectangle of the strip width extending beyond its extreme
+rows. A path in the connected union from below to above, trimmed to
+this rectangle, would have to meet the lifted path.
+
+\section{Conditional variances and the coupling of two blocks}\label{sec:variance}
+
+A rectangular block can have unfavorable boundary spins. We shall
+let the block extend a short distance past two of its sides.
+The following estimates explain how this can help even for a
+function whose variance is concentrated on unfavorable boundaries.
+
+\subsection{Changing the region of a conditional variance}
+
+All expectations in this subsection are for the original torus
+measure $\pi$. For a set of sites $U$ and a real function $f$ of
+the spins put
+\[
+ E_U f=\pi[f\mid\sigma_{U^c}],\qquad Q_U f=f-E_U f,\qquad
+ D_U(f)=\pi[(Q_U f)^2].
+\]
+Thus $D_U(f)$ is the mean conditional variance for a resampling of
+$U$. The residual $Q_U f$ has mean zero on every atom of the
+conditioning, so $E_U$ and $Q_U$ are complementary orthogonal
+projections in $L^2(\pi)$. In particular,
+\begin{equation}\label{eq:min}
+ D_U(f)=\min_{g\ \mathrm{depending\ only\ on}\ \sigma_{U^c}}
+                \pi[(f-g)^2].
+\end{equation}
+This quantity is nondecreasing in $U$. For a law $\mu$ on a smaller
+domain we use $E_U^\mu$ and $D_U^\mu$ with the complement taken
+inside that domain.
+
+If $B$ is a union of $j$ disjoint sets $B_i$ with no edges between
+them, then $E_B=\prod_i E_{B_i}$ in any order by conditional
+independence. Telescoping the difference between the identity and
+this product and using contraction gives
+\begin{equation}\label{eq:product}
+ \|Q_B f\|_2\le\sum_{i=1}^j\|Q_{B_i}f\|_2,\qquad
+ D_B(f)\le j\sum_{i=1}^j D_{B_i}(f).
+\end{equation}
+
+\begin{lemma}\label{lem:prepare}
+Let $R$ and $B$ be disjoint, with no edge joining them.
+Suppose $G$ depends only on the spins in $B$ and
+$\pi(G\mid\sigma_{B^c})\ge p_0>0$ for every exterior. Then
+\begin{equation}\label{eq:prepare}
+ D_R(f)\le \frac{2}{p_0}\pi[\mathbf 1_G(Q_R f)^2]
+          +\frac{8}{p_0}D_B(f).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The projections $E_R$ and $E_B$ commute, so $Q_R E_B f$
+is measurable outside $B$. Hence
+$\sqrt{p_0}\|Q_R E_B f\|_2\le\|\mathbf 1_G Q_R E_B f\|_2$.
+Applying $f=E_B f+Q_B f$ twice gives
+\begin{align*}
+ \sqrt{p_0}\|Q_R f\|_2
+ &\le \sqrt{p_0}\|Q_R E_B f\|_2+\sqrt{p_0}\|Q_B f\|_2\\
+ &\le \|\mathbf 1_G Q_R f\|_2+2\|Q_B f\|_2 .
+\end{align*}
+Squaring proves \eqref{eq:prepare}.
+\end{proof}
+
+We shall examine the exterior until the observed spins allow a good
+coupling. The region still unobserved will depend on the observations.
+The next lemma lets us replace the resulting random blocks by
+deterministic rectangles.
+
+\begin{lemma}\label{lem:history}
+Partition $G$ into disjoint events $h$, each specifying all spins off
+some $D_h\supseteq R$ and imposing no further restriction. Write
+$\mu_h$ for the conditional law on $D_h$. Suppose $A_h,A'_h$ cover
+$D_h$, lie in $D_h$, and satisfy
+\[
+  \operatorname{Var}_{\mu_h} f \le
+     K\bigl(D_{A_h}^{\mu_h}(f)+D_{A'_h}^{\mu_h}(f)\bigr)
+\]
+with a common $K$. If $A_h\subseteq C$ and $A'_h\subseteq C'$
+for deterministic sets $C,C'$ independent of $h$, then
+\[
+  \pi[\mathbf 1_G (Q_R f)^2]\le K\bigl(D_C(f)+D_{C'}(f)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The exterior of $R$ determines $h$ on that event. Thus
+$\mu_h[(Q_R f)^2]\le\operatorname{Var}_{\mu_h}f$ by conditioning
+further on $D_h\setminus R$. In \eqref{eq:min} under $\mu_h$,
+the function $E_C f$ restricted to $h$ is an admissible approximant
+for $A_h$, since it uses only sites outside $A_h$. It follows that
+\[
+  \sum_h\pi(h)D_{A_h}^{\mu_h}(f)
+    \le \sum_h\pi(h)\mu_h[(f-E_C f)^2]\le D_C(f).
+\]
+The second block gives the bound $D_{C'}(f)$ in the same way.
+\end{proof}
+
+\subsection{A common boundary of color one}
+
+Let $\mu$ be a positive spin law on a finite domain $D$ covered by
+$A,A'$. A heat bath on $A$ replaces the spins in $A$ by a sample from
+their conditional law under $\mu$. Suppose that from every pair of
+initial states the two baths on $A$ can be coupled to agree on
+$D\setminus A'$ with probability at least $\delta>0$. Then
+\begin{equation}\label{eq:two}
+ \operatorname{Var}_\mu f
+ \le \frac{D_A^\mu(f)+D_{A'}^\mu(f)}{2(1-\sqrt{1-\delta/4})}.
+\end{equation}
+Indeed, an update on $A'$ following the successful coupling can use
+the same draw in both copies. Put $K_0=(E_A^\mu+E_{A'}^\mu)/2$.
+The probability of choosing the two updates in that order is $1/4$.
+Consequently $K_0^2$ contracts the oscillation
+$\operatorname{osc}(g)=\max g-\min g$ by a factor at most
+$1-\delta/4$, by bounding the difference in expectations on failure.
+For any centered unit vector $g$ in $L^2(\mu)$, repeated
+Cauchy--Schwarz and self-adjointness give, for $k\ge1$,
+\[
+ |\langle g,K_0 g\rangle|^{2^k}
+ \le \langle g,K_0^{2^k}g\rangle
+ \le (1-\delta/4)^{2^{k-1}}\operatorname{osc}(g).
+\]
+Here $K_0$ preserves the mean, so the oscillation of $K_0^{2^k}g$
+bounds its supremum norm, and $\mu[|g|]\le1$.
+Taking $2^k$-th roots and letting $k$ tend to infinity bounds
+$\langle g,K_0g\rangle$ by $\sqrt{1-\delta/4}$.
+Now $\langle f,(1-K_0)f\rangle$ is half the sum of the two
+conditional variances. Centering and scaling proves \eqref{eq:two},
+which also holds for constants.
+
+For the Potts law write $D=L\sqcup W\sqcup J$, with no edge from
+$L$ to $J$, and put
+\[
+ A=L\cup W,\qquad A'=W\cup J.
+\]
+In the applications $W$ lies in one strip or is the union of two
+nonadjacent parts in separate strips. We want the first update to
+couple the spins of $L$ despite arbitrary differences on $J$.
+
+\begin{lemma}\label{lem:couple}
+Fix the exterior of $D$. Mark any contacts from $W$ to this exterior
+that carry color $1$. On $W$ take the reference law of
+Lemma~\ref{lem:order}, with every other contact fixed to color $2$,
+including all contacts to $L$ and $J$. Suppose that with reference
+probability at least $\delta>0$ there is no path in $W$ of sites
+with $\eta=0$ from a neighbor of $J$ to a neighbor of $L$.
+A path may consist of a single vertex. Then the update on $A$ admits
+the above coupling with success probability at least $\delta$, and
+\eqref{eq:two} holds.
+\end{lemma}
+
+\begin{proof}
+We explore from $J$ through the zeros of the reference indicators.
+At the same time we sample indicator values in the two actual updates
+on $A$. Initially list all sites of $W$ adjacent to $J$. Query the
+first unexamined listed site in a fixed order. For each of the three
+laws use the conditional probability of a one there, given the
+indicators already reported for that law. Use the same fresh uniform
+variable to decide all three bits. Whenever the reference bit is zero,
+add every unexamined neighbor in $W$ to the list. Continue until
+the list is exhausted, querying each site at most once.
+
+Each time a reference one is found, both actual indicators are one.
+Indeed, if the previous observations are ordered, we may first
+condition on the spins of $L$ under either actual law.
+Lemma~\ref{lem:order} applies for every such choice of spins, since
+the marked contacts are fixed in both updates. Averaging over the
+conditional law of $L$ gives the required comparison of thresholds.
+This proves the assertion inductively.
+
+At the end complete each sample according to its own law conditional
+on its own reported bits. The order of queries was random, so we
+justify the marginals explicitly. For any function of one sample,
+at each stage take its conditional expectation under that sample's
+original law given its reported bits at the sites queried so far.
+Given the joint history, the next site is fixed, and the two possible
+new expectations are averaged with exactly that law's conditional bit
+probabilities. This returns the current expectation. Keeping it fixed
+after stopping, we can iterate for $|W|$ steps. Conditional completion
+therefore gives the original expectation for every test function,
+regardless of how the three completions are coupled.
+
+The exploration decides whether a reference zero path reaches a
+neighbor of $L$. If none does, every queried reference zero has
+all its $W$ neighbors queried and has no neighbor in $L$.
+No remaining site of $A$ touches $J$. Thus every queried site
+adjacent to the remainder has color $1$ in both updates.
+Summing over still unspecified colors at the queried sites contributes
+a factor independent of the remainder, since every edge into it
+has the same prescribed spin on the queried side.
+The remaining spins therefore have the same conditional law in both
+updates. We draw them identically on this event and finish any
+unspecified labels by conditional sampling. In particular, all spins
+in $L$ agree.
+\end{proof}
+
+\section{Decomposition of the torus}\label{sec:cuts}
+
+We apply the preceding estimates to the expected conditional
+variance $D_R(f)$, always with respect to the original law $\pi$.
+First we cut the torus into two overlapping cylinders. The next cut
+produces ordinary rectangles. In these rectangles we cut along the
+longer coordinate and allow a small increase in the other dimension.
+
+\subsection{Overlaps and the first cut}
+
+Assume $n\ge2000$. Write $x$ for the coordinate to be cut and $y$ for
+the transverse coordinate. The number of sites in the first coordinate
+is $a$. We make a cut when $a\ge2000$. On the torus both coordinates
+are periodic. For a cylinder, $x$ is periodic and $1\le y\le b$ with
+$b\le0.53n$. Thus $a=n$ in these two cases. For an ordinary rectangle
+use coordinates $1\le x\le a$, $1\le y\le b$ with
+\begin{equation}\label{eq:shape}
+   1\le b\le a\le0.60n,\qquad a+b\le1.11n .
+\end{equation}
+All intervals are understood in their chosen lifts on the torus.
+
+Take
+\[
+ s=\lfloor a/2000\rfloor,\qquad I_m=[m-20s,m+20s].
+\]
+The overlap intervals are $I_m$ for $m=\lfloor a/2\rfloor$ in the
+ordinary case, and for both $m=0$ and $m=\lfloor a/2\rfloor$ in the
+periodic case. The constant $2000$ leaves space to extend the ends of
+each overlap while still decreasing the sum of side lengths.
+We have $2000s\le a<4000s$. The cyclic spacings of the centers are
+at least $a/2-1/2$. In the ordinary interval the smaller distance to
+an endpoint is $\lfloor a/2\rfloor-1\ge a/2-3/2$.
+Both bounds exceed $80s+2$. Thus even the intervals with radius
+increased to $40s$ fit, with no adjacency between distinct ones.
+
+Outside the overlaps the $x$ coordinate consists of two intervals.
+Taking them over the full transverse extent of $R$ gives the two
+exclusive parts $L$ and $J$. They have no edge between them.
+Each overlap has $L$ along one side and $J$ along the other.
+Adjoining all overlap intervals to either exclusive interval gives
+two child intervals, each of size at most
+\begin{equation}\label{eq:width}
+    a/2+40s+2\ \le\ 0.53a .
+\end{equation}
+Indeed, the larger size on the circle is $\lceil a/2\rceil+40s+1$.
+In an ordinary interval it is $\lceil a/2\rceil+20s+1$.
+
+For the whole torus, take $D=R=V_n$ in Lemma~\ref{lem:couple}.
+The overlap $W$ consists of the two full vertical strips. There
+are no marked contacts. The reference law is a product of two strips
+with lateral contacts of color $2$. By the periodic crossing argument
+at the end of Section~\ref{sec:spin}, with probability bounded below
+neither has a horizontal path of zeros. This excludes every zero
+path from a neighbor of $J$ to a neighbor of $L$. Hence
+\eqref{eq:two} bounds $\operatorname{Var}_\pi f$ by an absolute
+constant times the sum of the two cylinder variances $D_{L\cup W}(f)$
+and $D_{J\cup W}(f)$. By \eqref{eq:width} each cylinder has at most
+$0.53n$ sites across its nonperiodic direction. We next cut its
+periodic coordinate.
+
+\subsection{Preparing the ends of an overlap}
+
+Consider a cylinder or an ordinary rectangle $R$ as above.
+An overlap now ends at the two rows $y=1,b$. The spins just
+outside these rows need not agree. We choose a new boundary in
+the exterior by exploring towards $R$ from both ends
+of the overlap.
+
+For each end and each center $m$ let $t$ be the outward distance,
+so that $y=b+t$ at the top and $y=1-t$ at the bottom. Define a box
+in the $(x,t)$ coordinates by
+\begin{equation}\label{eq:boxes}
+ H=40s+1,\qquad B_i=[m-40s,m+40s]\times[2,H].
+\end{equation}
+Write $B$ for the union of the two or four boxes. Leaving row
+$t=1$ out of $B_i$ ensures that there is no edge from $B_i$ to $R$.
+The enlarged height satisfies
+\begin{equation}\label{eq:height}
+  b+2H\le b+0.05a
+  \le
+  \begin{cases}
+    0.58n & \text{for a cylinder},\\
+    0.525(a+b)\le0.58275n & \text{for a rectangle}.
+  \end{cases}
+\end{equation}
+The second line uses $b\le a$. Thus no extra adjacency occurs around
+the torus. The boxes are mutually disjoint and nonadjacent.
+Their sizes are $80s+1$ and $40s$, with sum at most $0.061a$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.82cm,y=.76cm,font=\small]
+\definecolor{ink}{RGB}{28,69,99}
+\definecolor{fillblue}{RGB}{219,236,245}
+\definecolor{warm}{RGB}{173,78,32}
+\definecolor{papergray}{RGB}{232,231,229}
+\fill[fillblue] (-.78,-1.36) rectangle (.78,1.36);
+\draw[ink,thick] (-3.25,-1.36) rectangle (3.25,1.36);
+\draw[ink,dashed] (-.78,-1.36)--(-.78,1.36) (.78,-1.36)--(.78,1.36);
+\foreach \u in {1,-1}{
+ \begin{scope}[yscale=\u]
+ \fill[papergray] (-1.56,1.62) rectangle (1.56,3.28);
+ \draw[black!65] (-1.56,1.62) rectangle (1.56,3.28);
+ \draw[dashed,ink] (-.78,1.62)--(-.78,3.28) (.78,1.62)--(.78,3.28);
+ \draw[warm,very thick] (-.78,2.42)--(-.40,2.42)--(-.40,2.53)--(.13,2.53)--(.13,2.38)--(.46,2.38)--(.46,2.43)--(.78,2.43);
+ \draw[->] (0,3.54)--(0,2.85);
+ \end{scope}
+}
+\node at (-2,0) {$L$};
+\node at (2,0) {$J$};
+\node at (0,0) {$I_m$};
+\node at (-2.02,2.45) {$B_i$};
+\node at (-2.02,-2.45) {$B_j$};
+\draw[->] (2.28,1.95) node[right]{gap} -- (.93,1.49);
+\begin{scope}[xshift=8.1cm]
+ \fill[papergray] (-1.48,-3.28) rectangle (1.48,3.28);
+ \fill[fillblue] (-1.48,-2.62)--(-.55,-2.62)--(-.55,-2.23)--(.43,-2.23)--(.43,-2.51)--(1.48,-2.51)--(1.48,2.53)--(.62,2.53)--(.62,2.18)--(-.33,2.18)--(-.33,2.46)--(-1.48,2.46)--cycle;
+ \draw[ink,thick] (-1.48,-3.28) rectangle (1.48,3.28);
+ \draw[ink,dashed] (-1.48,-1.36)--(1.48,-1.36) (-1.48,1.36)--(1.48,1.36);
+ \draw[warm,very thick] (-1.48,2.46)--(-.33,2.46)--(-.33,2.18)--(.62,2.18)--(.62,2.53)--(1.48,2.53);
+ \draw[warm,very thick] (-1.48,-2.62)--(-.55,-2.62)--(-.55,-2.23)--(.43,-2.23)--(.43,-2.51)--(1.48,-2.51);
+ \node at (-.69,0) {$W_m$};
+ \node at (-.67,2.9) {$T\setminus W_m$};
+ \node at (-.67,-2.94) {$T\setminus W_m$};
+ \node at (-2,0) {$L$};
+ \node at (2,0) {$J$};
+ \draw[ink,very thick] (.10,-3.28)--(.10,-1.75)--(.26,-1.75)--(.26,-.38)--(.10,-.38)--(.10,.81)--(.33,.81)--(.33,1.68)--(.15,1.68)--(.15,3.28);
+\end{scope}
+\end{tikzpicture}
+\caption{One overlap, drawn schematically. Left, the two exterior
+boxes and a sufficient pair of horizontal crossings. The arrows
+indicate the direction of exploration. Right, a possible remaining
+set $W_m$ in the extended strip $T$. Its contacts with the removed
+sites have color $1$ on the removed side. The vertical line represents
+a 1-crossing in the auxiliary law used below.}
+\label{fig:ends}
+\end{figure}
+
+In each $B_i$ examine only $I_m\times[2,H]$. Reveal the colors in
+row $H$ of this smaller rectangle. From every revealed site of color
+different from $1$, reveal all its as yet unexamined neighbors within
+the smaller rectangle. Continue until there are none left, using a
+fixed order throughout. Call the exploration successful if it reveals
+no site of color different from $1$ in row $2$.
+
+A horizontal 1-crossing of $I_m\times[20s,21s]$ suffices for
+success. If the exploration failed, a path of sites of colors other
+than $1$ from row $H$ to row $2$ would meet the 1-crossing.
+The spans of the band are $40s,s$, and its margins inside $B_i$
+are at least $16s$, since $20s-2\ge16s$ and $H-21s\ge16s$.
+By Lemma~\ref{lem:bulk}, the probability of success is uniformly
+positive given any spins off $B_i$. The event $G$ that all explorations
+succeed therefore satisfies
+\[
+    \pi(G\mid \sigma_{B^c})\ge p_0>0
+\]
+with an absolute $p_0$, by conditional independence.
+We record only the observations of the exploration. In particular
+we do not condition on the sufficient crossings in Figure~\ref{fig:ends}.
+
+\subsection{The conditional law after exploration}
+
+On success enlarge $R$ to $D$ by including all unexamined sites
+of $I_m\times[1,H]$ at each end. This includes the entire row $t=1$
+over $I_m$. Reveal the remaining spins outside $D$.
+A complete history $h$ now prescribes precisely the exterior of
+$D=D_h$. In fact any completion of these exterior values makes
+the same first query, and inductively all subsequent queries and
+answers are the same. Thus the history places no constraint on the
+spins in $D$.
+
+Keep $L$ and $J$ unchanged. For each overlap let
+\[
+  T=I_m\times[1-H,b+H],\qquad W_m=T\cap D,
+\]
+and let $W$ be the union of the $W_m$. Then $D=L\sqcup W\sqcup J$.
+The top and bottom rows of $T$ have been fully examined.
+Every edge from $W_m$ to $T\setminus W_m$ has color $1$ at
+its removed endpoint. Indeed, an examined site of any other color
+would have caused every neighbor within the search region to be
+examined as well. At the inner limit of the search, success excludes
+a revealed site of any other color in row $t=2$. This accounts also
+for edges to the retained row $t=1$.
+
+Mark the contacts to $T\setminus W_m$ in Lemma~\ref{lem:couple}.
+All other contacts of $W_m$ are lateral, since $W_m$ misses both
+end rows of $T$. The reference law assigns them color $2$.
+We claim that with probability at least a fixed $\delta_0>0$ under
+this law, no path of zeros in $W_m$ joins the two side columns of
+$T$. This bound must hold for every possible shape left by the
+exploration.
+
+To prove the claim, take a separate rectangular box
+\[
+       I_m\times[1-H-16s,b+H+16s]
+\]
+with all contacts fixed to $2$. By Lemma~\ref{lem:bulk} the probability
+of a vertical 1-crossing of
+\begin{equation}\label{eq:vertical}
+        [m,m+s]\times[1-H,b+H]
+\end{equation}
+is uniformly positive. The long span is $b+2H-1$, between $2s$
+and $10000s$ because $b\le a<4000s$. The lateral margins are at
+least $19s$.
+
+Now fix the shape from the history and condition this auxiliary law
+on color $1$ at \emph{every} site of $T\setminus W_m$.
+The conditioning event has positive probability. It and the crossing
+event are increasing in the indicators, so positive association
+in the all-$2$ law can only increase the crossing probability under
+this conditioning. The marginal on $W_m$ is exactly the reference
+law. The two end rows separate it from the added part of the box,
+and its remaining contacts have precisely the prescribed values.
+A crossing in \eqref{eq:vertical} meets every path in $W_m$ joining
+the side columns of $T$. This proves the claim.
+
+Only the spins on the removed side of contacts matter for the marginal
+on $W_m$. The sites farther into the removed set may have had other
+colors in the actual exploration. Assigning all of them color $1$
+in the auxiliary law permits the positive association argument
+without any lower bound on the probability of this assignment.
+
+\subsection{Iteration and mixing}
+
+For a given successful history the reference fields on the one or
+two overlaps are independent. A zero path from a neighbor of $J$
+to a neighbor of $L$ must traverse one overlap from side to side.
+Thus Lemma~\ref{lem:couple} and \eqref{eq:two} give a uniform
+two-block variance bound for the conditional law on $D_h$.
+The two update sets $L\cup W$ and $W\cup J$ lie in deterministic
+rectangles $C,C'$ obtained by taking the child intervals in
+\eqref{eq:width} over the full padded interval $[1-H,b+H]$.
+
+In \eqref{eq:prepare}, Lemma~\ref{lem:history} now bounds
+$\pi[\mathbf 1_G(Q_R f)^2]$ by a constant times $D_C(f)+D_{C'}(f)$.
+Applying \eqref{eq:product} to $D_B(f)$ gives
+\begin{equation}\label{eq:recurse}
+ D_R(f)\le K_*\left(D_C(f)+D_{C'}(f)+\sum_i D_{B_i}(f)\right)
+\end{equation}
+for an absolute finite $K_*\ge1$. We increase it if necessary to
+cover the first cut into cylinders, when there are no exterior boxes.
+All the variances in \eqref{eq:recurse} are computed in the same
+torus law. The right side may therefore extend past $R$.
+
+After the cylinder cut the two rectangles have sides at most $0.53n$
+and $0.58n$, and the boxes $B_i$ are smaller. Thus \eqref{eq:shape}
+holds after ordering the dimensions. For an ordinary rectangle the
+longer side of any child is at most $0.60n$ by \eqref{eq:width}
+and \eqref{eq:height}. Its sum of side sizes is at most
+\[
+       0.53a+b+0.05a=0.58a+b\le0.79(a+b),
+\]
+since $b\le a$. This includes the exterior boxes by \eqref{eq:boxes}.
+We can thus repeat the estimate, cutting a longest side each time.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Stop when the longest side has fewer than $2000$ sites. For
+$n<2000$ take the whole torus as the only terminal set.
+There are at most six children per cut, and the number of cuts on
+any branch is at most
+\[
+    d=3+\left\lceil\frac{\log(1.11n)}{\log(1/0.79)}\right\rceil ,
+\]
+since after the two periodic cuts the sum of side sizes starts at
+most $1.11n$ and remains at least one.
+
+On every terminal set $U$ we have, for a common finite $M$,
+\begin{equation}\label{eq:leaves}
+    D_U(f)\le M\sum_{x\in U}D_{\{x\}}(f).
+\end{equation}
+Indeed, fix the exterior. The sum of one-site conditional variances
+in this conditional law vanishes only on constants, since all
+one-site changes have positive conditional probability and connect
+the product space. On the centered variance-one sphere it has a
+strictly positive minimum. Each coordinate of a function on this
+sphere is bounded by the reciprocal square root of the corresponding
+mass, so a minimizing sequence has a convergent subsequence.
+There are only finitely many internal graphs and fixed contact
+patterns up to relabeling, by the bound $2000^2$ on the number of
+sites and the degree bound four. We can therefore take a common
+constant and integrate over the exterior to get \eqref{eq:leaves}.
+
+Write $\mathcal E(f)=\sum_{x\in V_n}D_{\{x\}}(f)$.
+Bounding every terminal sum by $\mathcal E(f)$ even when sites recur,
+we obtain
+\[
+  \operatorname{Var}_\pi f\le M(6K_*)^d\mathcal E(f)
+                      \le C_0 n^{a_0}\mathcal E(f),
+  \qquad a_0=\frac{\log(6K_*)}{\log(1/0.79)},
+\]
+where one can take $C_0=M(6K_*)^4(1.11)^{a_0}$.
+
+For clarity, let $N=n^2$ and $K=N^{-1}\sum_x E_{\{x\}}$.
+The semigroup of the dynamics is
+\[
+     P_t=e^{-Nt}\sum_{j\ge0}\frac{(Nt)^j}{j!}K^j .
+\]
+Indeed, the independent clocks give density $e^{-Nt}$ for any
+specified sequence of $j$ site labels and ordered ring times in
+$[0,t]$, including no further ring. The simplex has volume $t^j/j!$.
+The series and its derivative converge uniformly on bounded time
+intervals by sup norm contraction of $K$ and the exponential series.
+The generator $\mathcal L=N(K-1)$ is self-adjoint and satisfies
+$-\langle g,\mathcal Lg\rangle_\pi=\mathcal E(g)$.
+If $\pi[g]=0$, the mean remains zero and
+\[
+   \frac{d}{dt}\|P_tg\|_2^2=-2\mathcal E(P_tg)
+        \le -\frac{2}{C_0n^{a_0}}\|P_tg\|_2^2 .
+\]
+Integration gives $\|P_tg\|_2\le e^{-t/(C_0n^{a_0})}\|g\|_2$.
+
+By self-adjointness this applies to the density of the initial law
+relative to $\pi$, minus one. For a point mass at $\sigma$ its initial
+squared norm is $1/\pi(\sigma)-1$. There are $2N$ edges for every
+$n\ge3$, so $\pi(\sigma)\ge4^{-N}3^{-2N}=36^{-N}$.
+Half the $L^1(\pi)$ norm is at most half the $L^2(\pi)$ norm.
+Consequently the time
+\[
+    C_0 n^{a_0}\bigl(\log 2+\tfrac{N}{2}\log 36\bigr)
+\]
+suffices for total variation at most $1/4$ from every starting state.
+This proves the assertion with exponent $a_0+2$ and constant
+$C_0(\log 2+\tfrac12\log 36)$.
+\end{proof}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the argument, drafted the manuscript and checked
+the proof in natural language.
+
+\begin{thebibliography}{10}
+\bibitem{AIM}
+AIM Open Applied Problems.
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/288-critical-four-state-potts-mixing.md}{Polynomial equilibration at the four-state planar Potts critical point}.
+Problem 288, 2026.
+
+\bibitem{BDC}
+V.~Beffara and H.~Duminil-Copin.
+The self-dual point of the two-dimensional random-cluster model is
+critical for $q\ge1$.
+\emph{Probab. Theory Related Fields} \textbf{153} (2012), 511--542.
+\href{https://arxiv.org/abs/1006.5073v2}{arXiv:1006.5073v2}.
+
+\bibitem{DST}
+H.~Duminil-Copin, V.~Sidoravicius and V.~Tassion.
+Continuity of the phase transition for planar random-cluster and
+Potts models with $1\le q\le4$.
+\emph{Comm. Math. Phys.} \textbf{349} (2017), 47--107.
+\href{https://arxiv.org/abs/1505.04159v1}{arXiv:1505.04159v1}.
+
+\bibitem{ES}
+R.~G.~Edwards and A.~D.~Sokal.
+Generalization of the Fortuin--Kasteleyn--Swendsen--Wang representation
+and Monte Carlo algorithm.
+\emph{Phys. Rev. D} \textbf{38} (1988), 2009--2012.
+\href{https://doi.org/10.1103/PhysRevD.38.2009}{doi:10.1103/PhysRevD.38.2009}.
+
+\bibitem{GL}
+R.~Gheissari and E.~Lubetzky.
+Mixing times of critical two-dimensional Potts models.
+\emph{Comm. Pure Appl. Math.} \textbf{71} (2018), 994--1046.
+\href{https://arxiv.org/abs/1607.02182v3}{arXiv:1607.02182v3}.
+
+\bibitem{GLFK}
+R.~Gheissari and E.~Lubetzky.
+Quasi-polynomial mixing of critical two-dimensional random cluster models.
+\emph{Random Structures Algorithms} \textbf{56} (2020), 517--556.
+\href{https://arxiv.org/abs/1611.01147v3}{arXiv:1611.01147v3}.
+
+\bibitem{Hag}
+O.~H\"aggstr\"om.
+Positive correlations in the fuzzy Potts model.
+\emph{Ann. Appl. Probab.} \textbf{9} (1999), 1149--1159.
+\href{https://doi.org/10.1214/aoap/1029962867}{doi:10.1214/aoap/1029962867}.
+
+\bibitem{LS}
+E.~Lubetzky and A.~Sly.
+Critical Ising on the square lattice mixes in polynomial time.
+\emph{Comm. Math. Phys.} \textbf{313} (2012), 815--836.
+\href{https://arxiv.org/abs/1001.1613v4}{arXiv:1001.1613v4}.
+\end{thebibliography}
+\end{document}
