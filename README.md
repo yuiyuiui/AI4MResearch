@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-196 problems · 197 papers · 2 Lean 4 proofs
+198 problems · 199 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -134,6 +134,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Uniqueness of a self-similar hydraulic fracture profile with positive toughness](papers/hydraulic-fracture-profile-uniqueness/) | [2026-12-26](papers/hydraulic-fracture-profile-uniqueness/#public-record) | 6.3 Astra | — | Posted |
 | [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |
 
 ## Geometry and spectral theory
@@ -143,6 +144,7 @@ Titles open the files in this repository. First public dates link to version rec
 | [Holomorphic convexity of transport twistor spaces of Anosov surfaces](papers/anosov-transport-twistor-convexity/) · AIM 387 | [2026-12-26](papers/anosov-transport-twistor-convexity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/285) |
 | [Bishop's mean-eigenvalue conjecture for three regions on the sphere](papers/bishops-mean-eigenvalue-conjecture-on-the-sphere/) · AIM 1012 | [2026-12-26](papers/bishops-mean-eigenvalue-conjecture-on-the-sphere/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/294) |
 | [A continuous path to the ball for the first Dirichlet eigenvalue and torsional rigidity](papers/continuous-path-to-the-ball-dirichlet-eigenvalue-and-torsion/) · AIM 425 | [2026-12-26](papers/continuous-path-to-the-ball-dirichlet-eigenvalue-and-torsion/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/292) |
+| [Datchev's fractal Weyl upper bound conjecture for hyperbolic manifolds with cusps](papers/fractal-weyl-upper-bound-hyperbolic-cusps/) | [2026-12-26](papers/fractal-weyl-upper-bound-hyperbolic-cusps/#public-record) | 6.3 Astra | — | Posted |
 | [Stability of higher Laplace eigenvalue bounds on the sphere and Conjecture 1.8 of Karpukhin, Nahon, Polterovich and Stern](papers/higher-laplace-eigenvalue-stability-sphere/) · AIM 1015 | [2026-12-26](papers/higher-laplace-eigenvalue-stability-sphere/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/295) |
 | [The conjecture of Jung and Zelditch on critical points of eigenfunctions on closed hyperbolic surfaces](papers/hyperbolic-eigenfunction-critical-points/) · AIM 1024 | [2026-12-26](papers/hyperbolic-eigenfunction-critical-points/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/293) |
 | [A series for the sharp inradius constant in the Dirichlet Poincaré–Sobolev inequality](papers/sharp-inradius-constant-dirichlet-poincare-sobolev/) · AIM 1016 | [2026-12-26](papers/sharp-inradius-constant-dirichlet-poincare-sobolev/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/296) |
