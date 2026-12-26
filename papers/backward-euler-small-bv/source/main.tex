@@ -1,0 +1,502 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153E60}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Backward Euler convergence for hyperbolic systems with small total variation},pdfauthor={Kaiwen Jin}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\TV}{TV}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\title{Backward Euler convergence for hyperbolic systems\\with small total variation}
+\author{Kaiwen Jin\\[2pt]\small\texttt{yui.ui.siki@gmail.com}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove convergence of the backward Euler time discretization for one-dimensional systems of conservation laws with flux $F(u)=2u+g(u)$, where $g$ is smooth and its Jacobian is globally Lipschitz with operator norm at most one. Near zero the system is strictly hyperbolic and each field is genuinely nonlinear or linearly degenerate. For integrable data of sufficiently small total variation, the iterates converge in $L^1$ on the whole line at every fixed positive time to the standard admissible solution. This answers the backward Euler question of Bressan in this positive-speed setting. Exchanging space and time gives an upwind chain with a variable inflow. We control both variation along the chain and accumulated variation at every site, uniformly in the length of the chain. Interior comparison with the whole-line upwind evolution then identifies the admissible jumps of the limit.
+\end{abstract}
+
+\section{The time discretization and the inflow problem}\label{sec:step}
+
+For a system of conservation laws, even smooth initial data can produce shocks. An approximation must then select the admissible evolution among weak solutions. Bressan raised the question of convergence for backward Euler time steps with the space variable left continuous \cite[Section 4, item 4]{Open}. His later account \cite[Section 3, item 7]{Survey} singles out the problem of bounding the total variation as the step size decreases. Bianchini \cite{Straight} proved convergence for systems with straight rarefaction curves. We treat the positive-speed normalization of Chiri and Zhang \cite{CZ}, allowing curved rarefaction curves.
+
+\subsection{The convergence theorem}
+
+Suppose $N\ge2$, $g\in C^\infty(\R^N;\R^N)$, $\|Dg\|_{\rm op}\le1$ everywhere and $Dg$ is globally Lipschitz. Put $F(u)=2u+g(u)$. Near zero, assume that $DF$ has distinct real eigenvalues and that each field is genuinely nonlinear or linearly degenerate. This means that the directional derivative of its eigenvalue along a smooth nonzero right eigenvector is respectively nowhere zero or identically zero. Write $S$ for the standard small-variation admissible semigroup of
+\[
+ u_t+F(u)_x=0\qquad (x\in\R).
+\]
+For $h>0$ let $w=E_h v$ solve $w+h\,DF(w)w_x=v$ almost everywhere, with $w$ absolutely continuous and in $L^1(\R;\R^N)$. Existence and uniqueness for $v\in L^1$, and continuity on $L^1$ at fixed $h$, follow from \cite[Theorem 2.1]{CZ} with perturbation $g$.
+
+\begin{theorem}\label{th:target}
+There is a $\delta>0$ depending only on $F$ such that, for every $u_0\in L^1(\R;\R^N)\cap BV$ with $\TV(u_0)\le\delta$ and every $t>0$,
+\[
+ \lim_{m\to\infty}\|E_{t/m}^{\,m}u_0-S_tu_0\|_{L^1(\R)}=0 .
+\]
+\end{theorem}
+
+The smallness condition concerns only the initial variation. The theorem gives no rate. The normalization of $F$ is part of the statement throughout. We make no change to a moving frame.
+
+The argument uses space as the evolution variable and the time level as a lattice index. The prescribed initial function then feeds the first site of a one-sided upwind scheme. Bianchini's upwind theorem \cite{B} concerns Cauchy data on the whole lattice. Here the input varies throughout the evolution, and we need to bound the total change at each fixed site over the whole evolution. We prove such a bound below by estimating the waves leaving each finite part of the lattice. Section~\ref{sec:limit} uses the whole-lattice theorem in the interior, where the effect of the inlet can be estimated separately. The exchange of variables reverses the states at a shock, so we also check how its admissibility condition transforms.
+
+\subsection{A finite upwind chain}
+
+We use Lebesgue measure, Euclidean norms and the total variation of the right-continuous representative, taking the supremum of the sums of successive distances over ordered finite partitions. A finite-variation function has one-sided limits and limits at infinity, since otherwise disjoint intervals of oscillation bounded below would give infinite variation. The right limits realize the least variation in the almost-everywhere class. Indeed, partitions can be approached from the right in any set of full measure, and changing to the right limits changes at most countably many values (only finitely many discrepancies above any given positive threshold by disjoint intervals). The limits at infinity vanish for integrable data.
+
+Set $H=F-F(0)$ and $f=H^{-1}$. The derivative bound and integration along a segment give
+\[
+ |u-v|\le |H(u)-H(v)|\le3|u-v| .
+\]
+To invert at $y$, iterate $u\mapsto (y-g(u)+g(0))/2$. Successive differences decay geometrically, and the limit is the unique preimage. The inverse is smooth since $DH$ has least singular value at least one. Thus $f$ is 1-Lipschitz, $f(0)=0$, and $A(U)=Df(U)$ near zero has distinct positive eigenvalues $\mu_1<\cdots<\mu_N$, the reciprocals in reverse order of those of $DF(f(U))$. Indeed the latter lie in $[1,3]$. Simple eigenvalues vary smoothly by the implicit function theorem on the characteristic polynomial. A nonzero column of the adjugate of the shifted matrix gives a smooth local eigenvector, as a simple eigenvalue has rank defect one.
+
+Write $u_j=E_h^j u_0$. With $s=x/h$ put $U_j(s)=H(u_j(hs))$. Then
+\begin{equation}\label{eq:chain}
+ \dot U_j=f(U_{j-1})-f(U_j)=:V_j,\quad j\ge1,\qquad f(U_0(s))=b(s):=u_0(hs).
+\end{equation}
+A dot denotes differentiation in $s$. The chain rule is valid almost everywhere since $H$ is Lipschitz and smooth. The $U_j$, $j\ge1$, are integrable for fixed $h$, with integrable derivatives, so have zero limits at both ends. For smooth $b$ the equations give classical derivatives successively. For the estimates below one may keep just the indices $1,\ldots,J$ for any finite $J$.
+
+\begin{proposition}\label{prop:inlet}
+There exist $\eta>0$ and $C$ depending only on the flux such that on any compact interval $[s_0,s_1]$ with $C^1$ inlet and
+\[
+ d=\sum_{j=1}^J |V_j(s_0)|+\int_{s_0}^{s_1}|\dot b|\,ds,\qquad
+ |b(s_0)|+d\le\eta ,
+\]
+every solution of \eqref{eq:chain} satisfies
+\begin{equation}\label{eq:cross}
+ \sup_{s_0\le s\le s_1}\sum_{j=1}^J|V_j(s)|
+ +\max_{1\le k\le J}\int_{s_0}^{s_1}|V_k(s)|\,ds\le C d .
+\end{equation}
+\end{proposition}
+
+The two terms in \eqref{eq:cross} have different uses. The sum controls variation across time levels at a given $x$. The integral bounds spatial variation at a single time level. To prove both, we adapt the profile decomposition and interaction functionals of \cite[Sections 3--6]{B}. In particular we keep the reference state fixed when the inlet changes. We will derive the estimates from the first instant, with constants independent of $J$ and of the duration. Write $C$ for constants of this kind that may increase, and $c>0$ for positive lower bounds that may decrease. We write $O(B)$ for a quantity bounded in norm by $C B$ for $B\ge0$.
+
+\section{Waves and their source terms}\label{sec:profiles}
+
+Sections~\ref{sec:profiles} and~\ref{sec:pot} prove Proposition~\ref{prop:inlet}. A wave traveling with fixed speed suggests two coordinates at a site. Its amplitude specifies the size of the derivative, and the ratio of consecutive amplitudes determines the speed locally. We will use a planar vector whose direction is constant on such a wave. Changes of direction can then be estimated by the loss of length and area under upwind transport.
+
+\subsection{Profile coordinates}\label{sec:chart}
+Fix a family $i$ and a left eigenvector $\ell_i$ of $A(0)$, dual to the chosen right eigenbasis at zero. We use the center manifold for the profile equation as described in \cite[Section 3, (3.1)--(3.10), Corollary 3.6]{B}. We specify the base point and normalization explicitly. We follow the numbering and the base point convention in (3.3) of the cited author version.
+
+For $U,a,\sigma$ near $0,0,\mu_i(0)$ there are maps $R_i(U,a,\sigma)$ and $P_i(U,a,\sigma)$. Throughout this section, smoothness of the profile quantities refers to the finite differentiability needed in the estimates. We fix the order first and then shrink the neighborhood. Four continuous derivatives of $R_i$ and $P_i$ suffice. The local profile $\phi$ satisfies
+\[
+ -\sigma\phi'(\xi)=f(\phi(\xi-1))-f(\phi(\xi)),\qquad
+ \phi(0)=U,\quad -\sigma\phi'(0)=aR_i,\quad
+ -\sigma\ell_i\phi'(-1)=aP_i,\quad \ell_i R_i=1 .
+\]
+Here $a=-\sigma\ell_i\phi'(0)$ and $P_i$ is the smooth extension of the amplitude ratio. At $a=0$, $R_i$ is the right eigenvector of $A(U)$ normalized by $\ell_i$, independent of $\sigma$, and
+\begin{equation}\label{eq:disp}
+ P_i(U,0,\sigma)=e^{-\beta},\qquad
+ \frac{\sigma}{\mu_i(U)}=\frac{1-e^{-\beta}}{\beta}
+\end{equation}
+with the removable value at zero and the branch near $\beta=0$.
+These are local statements. The reduced flow on the manifold is a smooth finite-dimensional flow fixing the constant profiles. By shrinking the chart it stays in the chart for the bounded shifts through $-2$ and a neighborhood thereof. Indeed its distance from the reference equilibrium along any such shift is at most the initial distance times an exponential of the local derivative bound times the shift length, by differentiating the squared distance in either direction. Local invariance thus allows the same formulas at the preceding sites.
+
+Omit $i$ in formulas for a single family. Define
+\[
+ \lambda(U,a,\sigma)=\ell_i A(U)R(U,a,\sigma) .
+\]
+The rate $\lambda$ governs transport of the projected amplitude and need not equal the profile speed $\sigma$. In particular $\partial_\sigma R,\partial_\sigma\lambda=O(|a|)$, and $\lambda=\mu_i(U)+O(|a|)$. Rates of distinct families lie in fixed disjoint positive compact intervals about their respective eigenvalues at zero after shrinking the neighborhoods. On the profile the previous state and amplitude are
+\begin{equation}\label{eq:back}
+ U_* = f^{-1}(f(U)+aR),\qquad w=aP(U,a,\sigma).
+\end{equation}
+With the shift $\xi\mapsto\xi-\sigma s$, $\dot U=aR$ and
+\begin{equation}\label{eq:profileflux}
+ \dot a=\lambda(U_*,w,\sigma)w-\lambda(U,a,\sigma)a.
+\end{equation}
+This follows by differentiating the flux difference and projecting by the fixed $\ell_i$. The preceding amplitude obeys the shifted identity. The same $\sigma$ is used throughout that profile.
+
+One can check the normalization and dispersion relation directly from these profile facts. At the reference equilibrium the center tangent consists of constant variations and a linear variation in the $i$-th direction, together with the speed variable \cite[(3.2)]{B}. Thus $P=1$ there. Along the reduced flow in $\xi$, the equation for $a$ from \eqref{eq:profileflux} has the form $a'=\beta(U,a,\sigma)a$ with a smooth coefficient vanishing at that equilibrium. For a small nonzero initial amplitude tending to zero, the profile stays uniformly close on $[-1,0]$ to the constant profile at $U$, and the amplitude divided by its initial value tends uniformly to $e^{\beta \xi}$, with $\beta=\beta(U,0,\sigma)$, by the scalar exponential formula. Put $R^0=R(U,0,\sigma)$. Integrate $\phi'=-a(\xi)R/\sigma$ from $-1$ to $0$ and divide the vector flux difference by the initial amplitude. Passing to the limit yields
+\[
+ R^0=A(U)R^0\,\frac{1-e^{-\beta}}{\sigma\beta}.
+\]
+The covector normalization and continuity from the reference tangent identify the family and give \eqref{eq:disp}, including the zero exponent. This derivation uses the profile base point $U=\phi(0)$ and the fixed covector throughout.
+
+By \eqref{eq:disp}, $\partial_\sigma P(0,0,\mu_i(0))=2/\mu_i(0)$.
+Let $\Sigma(U,a,q)$ invert $P$ in $\sigma$ for $|q-1|\le 4\kappa$, with $\kappa>0$ fixed small enough for all families and $4\kappa<1/2$. Choose a smooth cutoff $\chi\in[0,1]$, equal to one on $|q-1|\le 2\kappa$ and zero on $|q-1|\ge 3\kappa$ (one can smooth the transition using $e^{-1/r}$ for $r>0$ extended by zero). Use $P_0(\sigma)=P(0,0,\sigma)$. For $X=(a,w)$, $q=w/a$, put
+\begin{align}
+ \sigma(U,X)&=\Sigma(U,a,1+\chi(q)(q-1)),\label{eq:sigma}\\
+ Z(U,X)&=\big(a,w+a\chi(q)[P_0(\Sigma(U,a,q))-q]\big).
+ \label{eq:Z}
+\end{align}
+In \eqref{eq:Z} the reference slope $P_0$ is evaluated at $\Sigma(U,a,q)$, even in the transition region where this speed can differ from \eqref{eq:sigma}. Use the unclamped inverse only on the support of the correction and set the correction to zero elsewhere. At $a=0$ take the clamped argument $1$ and $Z=X$. Call $X$ good if $a\ne0$ and $|q-1|\le\kappa$, bad otherwise. On the larger cone $|q-1|\le2\kappa$, $Z=a(1,P_0(\sigma))$. On an exact profile, suppose the amplitude pairs at the current and preceding sites are both in this cone. The two $Z$ vectors then have the common slope $P_0(\sigma)$. Hence the two components of $Z$ obey the same transport law by \eqref{eq:profileflux}.
+
+\subsection{Regularity of the two coordinate maps}\label{sec:maps}
+
+Let $\varepsilon$ be a sufficiently small bound on the states and wave sizes. All estimates below are uniform as $\varepsilon$ decreases. The map
+\[
+ G(U,X)=a R(U,a,\sigma(U,X))
+\]
+is $C^1$ through $X=0$. In fact it is $a r_i(U)+a^2 R_1(U,a,\sigma)$ for a smooth bounded $R_1$, where $r_i(U)=R_i(U,0,\sigma)$ is normalized by $\ell_i$. In the transition and inner cones the derivatives of $q$ in $X$ are $O(1/|a|)$, and outside them the clamped argument is constant. Thus
+\begin{equation}\label{eq:Greg}
+ D_X G=(r_i(U),0)+O(|a|),\qquad D_U G=O(|a|).
+\end{equation}
+These bounds and the expansion give the derivative also on the axis $a=0$.
+
+Write $M_U(X)$ for \eqref{eq:Z} with $a$ replaced by zero \emph{only as the second argument of $\Sigma$}. It is homogeneous of degree one, odd, and its difference from the identity on the unit circle has $C^2$ norm at most $C|U|$. Indeed $P_0(\Sigma(0,0,q))=q$ throughout the support of the correction. Smoothness on the cone and the fixed cutoff give
+\begin{equation}\label{eq:reg}
+ \begin{split}
+ &|Z-X|\le C\varepsilon |X|,\quad
+ |Z-M_U(X)|\le C|X|^2,\qquad |D_U Z|\le C |X|,\\
+ &D_X Z=D M_U(X)+O(|X|)\quad(X\ne0).
+ \end{split}
+\end{equation}
+For the estimate of $Z-M_U$ the bracket changes by $O(|a|)$, also after up to two $q$ derivatives. Differentiation in $X$ loses at most one power of $|a|$. In particular $Z$ is locally Lipschitz, also across zero by splitting segments there. In formulas along Lipschitz paths we set $D_X Z=I$ at $X=0$. This gives the chain rule almost everywhere, since both the path $X$ and its image $Z$ have derivative zero almost everywhere on $\{X=0\}$ (differentiate along zero sequences, excluding the countable isolated points).
+
+\subsection{Decomposition and source bounds}\label{sec:res}
+Extend the states to $j\le0$ by $U_0$, with $V_j=0$ and all amplitudes zero there. This convention for $V$ on $j\le0$ records that the prescribed inlet contributes separately through $\dot b$. Use superscripts $-$ and $--$ for the previous one and two sites. At site $j$ choose amplitudes $a_{ij}$ by
+\begin{equation}\label{eq:decomp}
+ V_j=\sum_i G_i(U_j,X_{ij}),\qquad X_{ij}=(a_{ij},a_{i,j-1}).
+\end{equation}
+For small $|U_j|,|V_j|$ these are the small solutions, with $\sum_i|a_{ij}|\le C|V_j|$. To see this, proceed in increasing $j$. With previous amplitudes fixed and small, the map of the current amplitudes vanishes at zero and has derivative uniformly close to the matrix of right eigenvectors at zero by \eqref{eq:Greg}. Multiplying by its fixed reference inverse gives identity plus a map of Lipschitz constant less than $1/2$ on a fixed ball. Subtracting that map from the transformed target gives a contraction of the ball into itself for small targets. Summing the geometric series of successive differences gives existence, uniqueness there and the stated bound, uniform in $j$. The amplitudes are $C^1$ by implicit differentiation. At fixed states the derivative of the whole map in \eqref{eq:decomp} has uniformly bounded inverse on the finite array with sum norm. Indeed its block diagonal has bounded inverse and the subdiagonal has norm $O(\max |a_{ij}|)$ by \eqref{eq:Greg}, so the geometric inverse series is bounded independently of $J$.
+
+At each site set $\lambda_{ij}=\lambda_i(U_j,a_{ij},\sigma_i(U_j,X_{ij}))$ and $Z_{ij}=Z_i(U_j,X_{ij})$. Let $M=\sum_{ij}|a_{ij}|$, summing over all families and $1\le j\le J$. We work for $M,\max_j|U_j|\le\varepsilon$, including $U_0$. For $Z$ and $Z^-$ at adjacent sites of the same family define
+\[
+ D(Z,Z^-)=|Z^-|-\frac{Z}{|Z|}\cdot Z^- \quad(Z\ne0),\qquad D(0,Z^-)=0.
+\]
+Write $\wedge$ for the signed determinant of two planar vectors. The quantity $D$ measures the loss when the incoming vector is projected onto the current direction. We will also need adjacent determinants, the size of pairs outside the good cone, and products of nearby waves of distinct families. Use the nonnegative quantities
+\begin{align*}
+ \mathcal D &= \sum_{ij}D(Z_{ij},Z_{i,j-1}),&
+ \mathcal A &= \sum_{ij}|Z_{ij}\wedge Z_{i,j-1}|,\\
+ \mathcal B &= \sum_{ij}|X_{ij}|^2{\bf1}_{X_{ij}\ {\rm bad}},&
+ \mathcal T &= \sum_{i\ne l}\ \sum_{\substack{1\le j,k\le J\\ |j-k|\le2}}
+                        |a_{ij}a_{lk}|.
+\end{align*}
+Put $\mathcal I=\mathcal T+\mathcal A+\mathcal B$. Define the actual sources by
+\begin{align}
+ \dot a_{ij}&=\lambda_{i,j-1}a_{i,j-1}-\lambda_{ij}a_{ij}+\omega_{ij},\label{eq:scalar}\\
+ \dot Z_{ij}&=\lambda_{i,j-1}Z_{i,j-1}-\lambda_{ij}Z_{ij}+e_{ij}.\label{eq:pair}
+\end{align}
+We claim, almost everywhere,
+\begin{equation}\label{eq:sources}
+ \Omega:=\sum_{ij}|\omega_{ij}|\le C(\mathcal I+|\dot b|),\qquad
+ \mathcal E:=\sum_{ij}|e_{ij}|\le C(\mathcal I+\varepsilon\mathcal D+|\dot b|).
+\end{equation}
+
+Fix a family and site. Write
+\[
+ U=U_j,\quad X=(a,w),\quad Y=(w,z)=X^-,\qquad
+ d_a=\lambda^-w-\lambda a,\quad d_w=\lambda^{--}z-\lambda^-w .
+\]
+Use $G=G_i(U,X)$, $G^-=G_i(U^-,Y)$ and the same convention for $Z$. For $W=G,Z$ put
+\[
+ \mathcal L W=D_UW\,V_j+D_XW(d_a,d_w).
+\]
+It suffices to estimate the two residuals
+\begin{equation}\label{eq:residual}
+ R_G=\mathcal L G+A(U)G-A(U^-)G^- ,\qquad
+ R_Z=\mathcal L Z+\lambda Z-\lambda^- Z^- .
+\end{equation}
+Indeed $\dot V_j=A(U^-)V_{j-1}-A(U)V_j+{\bf1}_{j=1}\dot b$. Thus the derivative of the array map in the amplitudes applied to $\omega$ is $\mathbf1_{j=1}\dot b-\sum_i R_G$. Its inverse bound gives the first claim from the sum of $|R_G|$. Also $e=R_Z+D_X Z(\omega_{ij},\omega_{i,j-1})$, with zero inlet sources. It remains to bound the residual sums by $C\mathcal I$ and $C(\mathcal I+\varepsilon\mathcal D)$ respectively.
+
+Write $S=|a|+|w|+|z|$ and let $B$ denote the sum of the absolute amplitudes of \emph{other} families at $j,j-1$. Then $\sum_{ij} SB\le C\mathcal T$. By the Lipschitz inverse of $f$ and \eqref{eq:decomp},
+\begin{equation}\label{eq:state}
+ |V_j|+|U^--U|+|U^{--}-U^-|\le C(S+B).
+\end{equation}
+At $j=1$ the second backward difference is zero. Each of $\lambda,\lambda^-,\lambda^{--}$ differs from $\mu_i(U)$ by at most $C(S+B)$ regardless of assigned speeds.
+
+
+\subsection{At least one bad pair}\label{sec:bad}
+In this case $S^2\le C(|X|^2{\bf1}_{X\ {\rm bad}}+|Y|^2{\bf1}_{Y\ {\rm bad}})$.
+Indeed a good pair has both entries comparable in absolute value, and $w$ is shared. This includes all vanishing cases. The first residual in \eqref{eq:residual} is $O(S^2+SB)$. By \eqref{eq:Greg} and \eqref{eq:state} its linear part at fixed $U$ is
+\[
+ r_i(U)\mu_i(U)(w-a)+A(U)r_i(U)(a-w)=0 .
+\]
+For the second, \eqref{eq:reg} and \eqref{eq:state} give
+\begin{equation}\label{eq:hom}
+ R_Z=\mu_i(U)\big[DM_U(X)Y-M_U(Y)\big]+O(S^2+SB).
+\end{equation}
+Here the leading velocity of $X$ is $\mu_i(U)(Y-X)$, $DM_U(X)X=M_U(X)$, and replacing $M_{U^-}(Y)$ by $M_U(Y)$ costs at most $C|Y||U^--U|$. When $X=0$ take $DM_U(0)=I$ in this formula only. Then $Y=(0,z)$, so the bracket vanishes. It also vanishes at $Y=0$.
+
+For nonzero $X,Y$, write $n(X)=X/|X|$. The bracket in \eqref{eq:hom} has norm bounded by
+\[
+ C|U|\,|Y|\,|n(X)-n(Y)|^2 .
+\]
+In fact, subtract the identity from $M_U$ and apply Taylor's formula between the two unit vectors, using homogeneity to cancel the constant and linear terms. The second derivative is $O(|U|)$ on $1/2\le |X|\le 2$. When the unit vectors are at distance at least $1/2$ the zeroth and first derivative bounds suffice. On the circle $n\circ M_U$ differs from the identity by a function of Lipschitz constant $O(|U|)$, by the derivative bound and the bounded ratio of shorter arc to chord. Thus the distance of the unit vectors is bounded by twice that of their images. Replacing the images by $n(Z),n(Z^-)$ costs at most $C(|X|+|Y|+|U-U^-|)$ by \eqref{eq:reg}, since normalization at a vector of size $r$ costs at most $2/r$ times the perturbation. Now
+\[
+ |Z^-|\,|n(Z)-n(Z^-)|^2=2D(Z,Z^-),\qquad |Z^-|\ge |Y|/2 .
+\]
+Since $|Y|(S+B)^2\le C(S^2+SB)$ for small sizes, we obtain
+$|R_Z|\le C(S^2+SB)+C\varepsilon D(Z,Z^-)$, as needed.
+
+\subsection{Two good pairs}\label{sec:good}
+In this case a quadratic error in the wave sizes alone would be too large. Instead we compare with the exact profile through the current pair and measure the difference in speeds at adjacent sites.
+Now $q=w/a$ and $p=z/w$ both lie in $[1-\kappa,1+\kappa]$, and $S\le C|a|$. Let $\sigma,\sigma^-,\sigma^{--}$ be the assigned speeds. By the local invertibility of $P_0$ and the common sign of $a,w$,
+\begin{equation}\label{eq:angle}
+ \begin{split}
+ |a|^2|\sigma-\sigma^-|&\le C|Z\wedge Z^-|,\\
+ |a||\sigma-\sigma^-|^2&\le C D(Z,Z^-).
+ \end{split}
+\end{equation}
+The absolute determinant is $|aw|$ times the absolute slope difference. The squared sine of the angle is at most $2(1-\cos)$, and the slopes stay bounded. This proves both inequalities.
+
+First, in $\lambda^{--}$ replace the speed parameter $\sigma^{--}$ by $\sigma^-$. By $\partial_\sigma\lambda=O(|z|)$ there and boundedness of $D_XG,D_XZ$, the cost in either residual is at most $C |z|^2|\sigma^{--}-\sigma^-|$. If $X^{--}$ is good this is controlled by the preceding determinant using \eqref{eq:angle} one site back. Otherwise it is bounded by $C|X^{--}|^2$ on that bad pair. This deals with the third pair without any restriction on its slope.
+
+Next make a single-family comparison. Retain $U,a,w,z$ and replace $V_j$ by $G$, $U^-$ by $U_*$ in \eqref{eq:back}, and the preceding speed by $\sigma_*^-=\Sigma(U_*,w,p)$. Replace $U^{--}$ by
+\[
+ U_{**}= f^{-1}\big(f(U_*)+G_i(U_*,Y)\big).
+\]
+Use these states and the speed $\sigma_*^-$ at both preceding sites for the rates, leaving the current rate unchanged. Both changes of state and the change of preceding speed are $O(B)$ by \eqref{eq:decomp}, Lipschitz inversion and smoothness, since only the contributions of other families have been discarded in each backward difference. The resulting changes of $G^-,Z^-$ are $O(|w|B)$ by their state derivatives, the rates change by $O(B)$, and the replacement of $V_j$ is multiplied by $O(|a|)$. Thus these replacements together cost at most $C SB$.
+
+For the modified residuals define
+\[
+ p_* = P(U_*,w,\sigma).
+\]
+Since $w=aP(U,a,\sigma)$, we have $|p_*-q|\le C|a|$. In particular $p_*$ and the segment from $p$ to $p_*$ are in $|p-1|\le 2\kappa$ for small data. At $p=p_*$ both modified residuals vanish exactly. Indeed \eqref{eq:back} then reconstructs the two previous profile states with common speed $\sigma$. Formula \eqref{eq:profileflux} and its shift give $d_a,d_w$ as the actual derivatives. Differentiating the vector flux difference gives the identity for $G$. Differentiating $Z=a(1,P_0(\sigma))$ along this profile gives the one for $Z$, since the factor is constant along the profile.
+
+Write the modified residuals as $a\,g_1(U,a,q,p)$ and $a\,g_2(U,a,q,p)$ respectively. The quotients are smooth even at $a=0$ in these coordinates. Indeed $X=a(1,q)$, $Y=aq(1,p)$, and differentiation of $aL(U,a,w/a)$ in $(a,w)$ gives $(L+aL_a-qL_q,L_q)$ for either map in the cone. All rates are smooth in the displayed coordinates after the two-back substitution. Each term has a factor $a$. At $a=0$, $g_1$ is identically zero by the eigenvector cancellation above. Therefore $|\partial_p g_1|\le C|a|$.
+By the same linearization as \eqref{eq:hom}, using odd homogeneity also for negative $a$,
+\[
+ g_2(U,0,q,p)=
+ \mu_i(U)q\big[DM_U(1,q)(1,p)-M_U(1,p)\big].
+\]
+Its $p$ derivative vanishes at $p=q$ and the second $p$ derivative is $O(|U|)$. By smoothness,
+$|\partial_p g_2(U,a,q,p_*)|\le C|a|$ and
+$|\partial_p^2g_2|\le C(|U|+|a|)$ throughout the segment. Taylor expansion from $p_*$ thus bounds the modified residuals by
+\begin{align*}
+ C |a|^2 |p-p_*|,\qquad
+ C |a|^2 |p-p_*|+ C\varepsilon |a| |p-p_*|^2 ,
+\end{align*}
+respectively. Finally $p=P(U^-,w,\sigma^-)$, so $|p-p_*|\le C(|\sigma^--\sigma|+B)$. Equations \eqref{eq:angle} and $|a|B^2\le C SB$ give the desired bounds. Summing over the sites and families, each preceding term is counted a bounded number of times. This proves \eqref{eq:sources}.
+
+\section{Uniform estimates on finite chains}\label{sec:pot}
+All sums here are finite. The functions differentiated below are locally Lipschitz in $s$. The derivative inequalities hold almost everywhere, including on zero sets by differentiation there as in Section~\ref{sec:maps}. At a vanishing absolute value we can bound its derivative above by the norm of the input derivative. We never differentiate the time-dependent rates.
+
+\subsection{Interaction between different families}\label{sec:trans}
+The five offsets in the following sum account for the two preceding sites in the residual estimates. Choose $i<l$ and constants $L_0,\gamma>0$ such that the slower rates are at most $L_0$ and the faster rates at least $L_0+\gamma$. Define
+\[
+ W(n)=\gamma^{-1}\min(1,(1+\gamma/L_0)^n).
+\]
+For each integer $r$ with $|r|\le 2$ take the sum
+$\sum_{j,k} W(j-k-r)|a_{ij}||a_{lk}|$. Denote their sum over offsets and $i<l$ by $Q_T$. Then
+\begin{equation}\label{eq:trans}
+ Q_T\le CM^2,\qquad \dot Q_T\le -c\mathcal T+C M\Omega .
+\end{equation}
+Indeed, taking absolute values in \eqref{eq:scalar} gives the transport inequality with incoming and outgoing rates and source $|\omega|$. With $n=j-k-r$ the coefficient of a product from transport is at most
+\[
+ \lambda_{ij}[W(n+1)-W(n)]+\lambda_{lk}[W(n-1)-W(n)] .
+\]
+An unavailable outgoing destination only drops a nonnegative gain. For $n<0$ this is
+$W(n)(\gamma/L_0)(\lambda_{ij}-\lambda_{lk}/(1+\gamma/L_0))\le0$.
+For $n>0$ it vanishes, and for $n=0$ it is $-\lambda_{lk}/(L_0+\gamma)\le-1$. Each source is paired with mass at most $M$ and bounded weights, proving \eqref{eq:trans}.
+
+\subsection{Length and area}\label{sec:length}
+Define
+\[
+ L=\sum_{ij}|Z_{ij}|,\qquad Q_A=\sum_i\sum_{1\le j<k\le J}|Z_{ij}\wedge Z_{ik}|.
+\]
+Then $M\le L\le CM$, $Q_A\le CM^2$ and
+\begin{equation}\label{eq:length}
+ \dot L\le -c\mathcal D+\mathcal E,\qquad
+ \dot Q_A\le -c\mathcal A+C M\mathcal E .
+\end{equation}
+For length, at a nonzero pair the incoming term in the derivative is $\lambda^-(|Z^-|-D(Z,Z^-))$. At zero use the incoming norm. On summation the rate terms cancel except for outflow at $J$. For area, the transport losses on $(j,k)$ are $(\lambda_j+\lambda_k)|Z_j\wedge Z_k|$ with the family suppressed. Gains are bounded by $\lambda_{j-1}|Z_{j-1}\wedge Z_k|$ and $\lambda_{k-1}|Z_j\wedge Z_{k-1}|$. A diagonal determinant vanishes. On summation the loss moving the first index of $(k-1,k)$ to the diagonal is uncompensated, as is the loss at the right boundary. The determinant with one source is bounded by the product of norms. This proves \eqref{eq:length}.
+
+\subsection{Energy outside the profile cone}\label{sec:energy}
+Choose a smooth even function $\theta$ on the unit circle, extended homogeneously of degree zero, with $0\le\theta\le1$. On $Z=(a,b_2)$, take it zero where $|b_2/a-1|\le\kappa/4$, and one where $|b_2/a-1|\ge 3\kappa/4$, including the vertical directions. Define $\theta(0)=0$ for evaluation. Then $\theta(Z)=1$ on nonzero bad pairs and $\theta(Z)>0$ implies
+\[
+ (a-w)^2\ge c |X|^2.
+\]
+In fact for $a\ne0$ the slope correction is $O(\varepsilon)$ by \eqref{eq:Z}, uniformly even for large $|w/a|$ since the correction is supported on the bounded cone. Thus on the support $|w/a-1|\ge\kappa/8$, which implies the inequality. At $a=0$ it holds directly.
+
+Let $Q_B=\sum_{ij}a_{ij}^2\theta(Z_{ij})$. Then $0\le Q_B\le M^2$ and
+\begin{equation}\label{eq:energy}
+ \dot Q_B\le -c\mathcal B+C\mathcal A+CM\mathcal E .
+\end{equation}
+To prove this, the function $\Phi(Z)=a^2\theta(Z)$ is $C^1$ with $|\nabla\Phi|\le C|Z|$ including zero, so the source contribution is at most $CM\mathcal E$. Since $Z\cdot\nabla\theta=0$ away from zero,
+\[
+ |a^2\nabla\theta(Z)\cdot Z^-|\le C|Z\wedge Z^-| .
+\]
+Also
+\[
+ w^2|\theta(Z)-\theta(Z^-)|\le C|Z\wedge Z^-|.
+\]
+Indeed $|w|\le C\min(|Z|,|Z^-|)$ by \eqref{eq:reg} and the first entry of $Z^-$. Evenness and Lipschitz continuity on the circle bound the difference by a constant times the absolute sine of the angle, using the shorter distance up to sign. With a zero vector $w=0$ and the zero derivative of $\Phi$ suffices.
+
+Suppressing the family, sum the transport contributions to $-\dot Q_B$. Splitting the outgoing factor $2\lambda$ and shifting one copy gives, up to an error bounded by $C\mathcal A$ and an additional nonnegative outflow,
+\[
+ \sum_j\big[\lambda a^2\theta(Z)+\lambda^-w^2\theta(Z^-)
+                  -2\lambda^-aw\theta(Z)\big].
+\]
+Replacing $\theta(Z^-)$ by $\theta(Z)$ costs at most $C\mathcal A$ again. The resulting summand is
+$\theta(Z)[\lambda^-(a-w)^2+(\lambda-\lambda^-)a^2]$.
+The rate difference is uniformly $O(\varepsilon)$, while $\lambda^-\ge c>0$. Taking $\varepsilon$ sufficiently small gives \eqref{eq:energy}.
+
+\subsection{Closing the estimates and measuring outflow}\label{sec:closure}
+On any initial subinterval of $[s_0,s_1]$ where the smallness assumptions hold, write $I_*,D_*$ for the integrals of $\mathcal I,\mathcal D$ there. Recall that $d$ is the sum of $\sum_{j=1}^J|V_j(s_0)|$ and the full inlet variation $\int_{s_0}^{s_1}|\dot b|\,ds$. Combining \eqref{eq:trans}, \eqref{eq:length} for area and \eqref{eq:energy} with a sufficiently large fixed weight on area absorbs its occurrence on the right of \eqref{eq:energy}. The initial sum of weighted potentials is at most $C d^2$ by \eqref{eq:decomp}. Integrating and using \eqref{eq:sources}, and then integrating the length inequality separately, yields
+\begin{align*}
+ I_*&\le C d^2+C\varepsilon (d+I_*+\varepsilon D_*),\\
+ D_*&\le C (d+I_*+\varepsilon D_*).
+\end{align*}
+First absorb the last term of the second inequality, and then insert it into the first. Fixing $\varepsilon$ sufficiently small and $d\le1$ gives $I_*+D_*\le C d$, hence $\int\Omega\,ds\le C d$. In particular, summing the absolute-value inequalities of \eqref{eq:scalar} only through $k$ gives
+\begin{equation}\label{eq:cut}
+ \sum_i\sum_{j=1}^k|a_{ij}(s)|
+ +\int_{s_0}^s\sum_i\lambda_{ik}|a_{ik}|\,ds'
+ \le M(s_0)+\int_{s_0}^s\Omega\,ds'\le C d ,
+\end{equation}
+where $1\le k\le J$. There is no incoming transport at the first site. For $k=J$ this bounds $M$, and
+\[
+ |U_j|\le 3\left(|b|+\sum_{l=1}^j |V_l|\right)
+ \le 3|b(s_0)|+C d
+\]
+by telescoping and \eqref{eq:decomp}. Choose $\varepsilon$ inside the coordinate neighborhoods, so $|U_j|\le\varepsilon$ implies small enough differences to define \eqref{eq:decomp}. Initially the bounds are strict by taking $\eta$ sufficiently small, and the last two estimates then improve them to at most $\varepsilon/2$. Continuity excludes a first exit on the whole compact interval. Finally \eqref{eq:decomp} gives $|V_k|\le C\sum_i|a_{ik}|$, and \eqref{eq:cut} with the positive lower rate proves \eqref{eq:cross} for every $k$. This proves Proposition~\ref{prop:inlet}.
+
+\section{From the inlet estimate to convergence}\label{sec:limit}
+
+We now prove Theorem~\ref{th:target}. We first use both bounds in Proposition~\ref{prop:inlet} to obtain compactness on the entire spatial line. We then identify the limit at positive times.
+
+\subsection{Approximation of the inlet and tightness}\label{sec:tails}
+Fix $T>0$ and $h=T/m$. Let $\rho=\TV(u_0)\le\delta$, with $\delta$ chosen small in terms of the flux alone. The case $\rho=0$ is the zero solution. Choose compactly supported $C^1$ functions $v_m$ of variation at most $\rho$ with
+\begin{equation}\label{eq:density}
+ \|v_m-u_0\|_1+\|E_h^m v_m-E_h^m u_0\|_1\le 1/m ,
+ \qquad
+ \lim_{R\to\infty}\sup_m \int_{|x|>R}|v'_m|\,dx=0.
+\end{equation}
+Here and below $\|\cdot\|_1$ is the spatial $L^1$ norm unless specified.
+To obtain these approximants, sample $u_0$ at the left endpoints of a partition of $[-n,n]$ of mesh at most $1/n$, with zero outside. The $L^1$ error there is at most $\rho/n$ by summing cell oscillations times cell lengths, and the omitted tails tend to zero. Including the zero limits at infinity shows that the variation is at most $\rho$. Replace each jump by a monotone traversal of its segment with zero endpoint derivatives, in disjoint intervals of radii less than $1/n$, so the additional $L^1$ error is at most $2\rho/n$. For $R>3$, variation of these ramps outside $[-R,R]$ is bounded by the sum of the variations of $u_0$ on $(-\infty,-R+2]$ and $[R-2,\infty)$, since all involved samples lie there on the corresponding side and the exterior zero is the limit. These tail variations tend to zero by finiteness of variation, since otherwise arbitrarily many disjoint intervals would carry variation bounded below. For a $C^1$ ramp the integral of the derivative norm equals the distance of its endpoints by monotonicity along the segment. The fixed-step continuity in \cite[Theorem 2.1]{CZ} iterated finitely often allows the selection in \eqref{eq:density} for each $m$.
+
+In all arrays below, $v_j^h=E_h^jv_m$ for $0\le j\le m$. Thus $v_0^h=v_m$. With $b(s)=v_m(hs)$, start Proposition~\ref{prop:inlet} arbitrarily far to the left, where $|b|+\sum_j |V_j|\to0$ for this finite chain. Pass to the limit in the nonnegative integrals and then extend to the right. Since $V_j(s)=v_{j-1}^h(hs)-v_j^h(hs)$ and $\dot U_j=V_j$, we get
+\begin{align}
+ \sup_x\sum_{j=1}^m |v_j^h(x)-v_{j-1}^h(x)|&\le C\rho,\label{eq:row}\\
+ \int_\R |v_k^h-v_{k-1}^h|\,dx\le Ch\rho,\qquad
+ \TV(v_k^h)&\le C\rho,\qquad 1\le k\le m.\label{eq:time}
+\end{align}
+The last bound uses $v_k^h(x)=f(U_k(x/h))$ and $\|Df\|\le1$. In particular all states are uniformly small. Restricting the same argument to $x\le -R$ bounds the first integral in \eqref{eq:time} on this half-line by $Ch\int_{-\infty}^{-R}|v_m'|$.
+
+To estimate the right tail we can restart the chain wherever the sum of its initial differences is small. For this purpose, \eqref{eq:time} gives a point $y\in[R,2R]$, $R\ge1$, with
+\[
+ \sum_{j=1}^m|V_j(y/h)|\le CT\rho/R .
+\]
+Restart Proposition~\ref{prop:inlet} at $y/h$. Its smallness hypothesis follows from \eqref{eq:row} and $|v_m|\le\rho$ regardless of $T/R$. Thus
+\[
+ \int_{2R}^\infty |v_k^h-v_{k-1}^h|\,dx
+ \le Ch\left(T\rho/R+\int_R^\infty |v_m'|\right).
+\]
+Telescope from $v_m$ up to any $k\le m$. Since $mh=T$ and the $v_m$ converge in $L^1$, the two tail bounds show that
+\begin{equation}\label{eq:tight}
+ \lim_{R\to\infty}\sup_m\max_{0\le k\le m}
+ \int_{|x|>2R}|v_k^h(x)|\,dx=0 .
+\end{equation}
+Only the size of the interval needed for tightness depends on $T$ and the datum here.
+
+\subsection{Strong compactness and the equation}\label{sec:compact}
+Interpolate the indexed values linearly in time on $[0,T]$. By \eqref{eq:time} the paths are $C\rho$-Lipschitz into $L^1$, have variation in $x$ at most $C\rho$ and inherit \eqref{eq:tight}. On each bounded interval, replacing a slice by its averages on cells of mesh $\Delta$ costs at most $C\rho\Delta$ in $L^1$ by the same oscillation estimate. The vectors of averages are bounded. For any sequence $m\to\infty$, extract a diagonal subsequence with convergent vectors at a countable dense set of times and for partitions of $[-n,n]$ of mesh $1/n$ for every $n$. The tails and the averaging error give $L^1$ Cauchy sequences at these times, and finite time nets and the Lipschitz bound give uniform Cauchy convergence. Completeness here follows by taking at any time a subsequence with summable $L^1$ increments. Their absolute sum is integrable by nonnegative summation, giving an almost-everywhere limit and $L^1$ error bounded by the sum of the remaining norms. Thus we have a Lipschitz path $u:[0,T]\to L^1$ with $u(0)=u_0$.
+
+Each limit slice has variation at most $C\rho$. On the full-measure set of pointwise convergence along such a subsubsequence this follows by passing any finite partition to the limit. On a dense full-measure set of finite variation one has right limits everywhere by the disjoint-interval argument. They agree almost everywhere with the values on the set and preserve the bound by approximation from the right. This also proves the lower semicontinuity used below.
+
+Set $u^h(\tau,x)=v_j^h(x)$ for $(j-1)h<\tau\le jh$, $u^h(0)=v_m$. The $L^1$ difference from the interpolant is at most $Ch\rho$ at every time. For a $C^1$ test function $\psi$ compactly supported inside $(0,T)\times\R$, take $h$ smaller than its time separation from the endpoints. With $H=F-F(0)$ as before, the step equation, integration by parts in $x$ and the shift $\tau\mapsto\tau+h$ give
+\[
+ \iint \left(u^h\,\frac{\psi(\tau+h,x)-\psi(\tau,x)}h
+                 +H(u^h)\psi_x\right)\,dx\,d\tau=0 .
+\]
+The tests are extended by zero, and the involved products are integrable by compact support and \eqref{eq:time}. The difference quotient tends uniformly to $\psi_\tau$ and $H$ is Lipschitz. Uniform $L^1$ convergence therefore gives the weak equation for $u$. A jointly measurable representative for spacetime use is obtained by summable $L^1$ differences on the strip, and agrees with the path for almost every time by Fubini.
+
+\subsection{Identifying interior patches}\label{sec:patch}
+In the exchanged coordinates $x$ is the evolution variable and $\tau$ the continuous variable approximated by the lattice $jh$. We compare the limit near an interior point with the solution of a Cauchy problem posed on a nearby line $x=x_0$. We recall the Cauchy estimates in these coordinates. For a smooth strictly hyperbolic flux with positive speeds, on the entire lattice $j\in\mathbb Z$, \cite[Theorems 1.1 and 1.2]{B} give a uniform variation bound and a uniform $\ell^1$ Lipschitz estimate at equal evolution times for sufficiently small variation. The scheme with mesh $h$ is obtained from the unit scheme by dividing the evolution time by $h$. The step-function reconstruction on $((j-1)h,jh]$ has $L^1$ norm equal to $h$ times the lattice sum norm. For initial cell averages of fixed small-variation integrable data the reconstruction converges in $L^1$ to the vanishing viscosity trajectory. We apply this only with left limit zero.
+
+For clarity concerning locality, either $H$ or $f$ can be extended from a small ball to a smooth globally strictly hyperbolic positive-speed flux by replacing it outside a slightly larger ball by its linearization at zero. Indeed multiply the nonlinear remainder by a smooth cutoff at radius $r$ equal to one on the ball of radius $r/2$ and zero outside radius $r$. The remainder and its derivative are $O(r^2),O(r)$, and the cutoff derivative is $O(1/r)$. The resulting Jacobian is uniformly close to the one at zero, which has simple positive eigenvalues. Denote the extensions by $\bar H,\bar f$, fixing the radii before taking the data small. We only use their inverse relation near zero. The estimates for the actual chain still use the original flux.
+
+For both fluxes the local viscosity theory \cite[Theorem 1]{BB} applies with compact set $\{0\}$. Extension does not affect its trajectories for sufficiently small data. In fact the viscous solutions have variation at most a constant times initial variation and are integrable by comparison with zero in the stability estimate. They therefore remain in the agreement ball for each viscosity, solve both equations there, and agree by uniqueness. Passing to the viscosity limit proves the assertion. In particular for $H$ the viscosity semigroup coincides with $S$ by the field assumptions and \cite[Theorem 1]{BB}. Subtracting $F(0)$ does not change any of these equations.
+
+Let $U^h(x,\tau)=H(u^h(\tau,x))$, $U(x,\tau)=H(u(\tau,x))$. Passing to a further subsequence with summable spacetime errors, we have
+\[
+ U^h(x_0,\cdot)\longrightarrow U(x_0,\cdot)
+ \quad\text{in }L^1(0,T)\quad\text{for a.e. }x_0.
+\]
+Indeed integrate the sum of the absolute errors first in $\tau$ and then in $x$. At any such $x_0$, extend these slices by zero outside $(0,T]$. By \eqref{eq:row} and the uniform state bound, their variations including both end jumps are at most $C\rho$, also for the limit by lower semicontinuity.
+
+Use the extended discrete slice at $x_0$ as full-line initial data for the upwind chain with flux $\bar f$ and mesh $h$, evolving forward in $x$. Its reconstruction $W^h$ converges at each $x>x_0$ in $L^1(d\tau)$ to the viscosity trajectory issued from the extended limit slice. Indeed the averages of this limit slice have variation at most that of the slice, by averaging ordered sequences of point values at a common offset in the cells. Their $L^1$ distance from the slice is at most $h$ times its variation by summing the cell oscillation bounds (one-sided endpoint conventions do not affect the integral). Thus the difference in the two initial reconstructions tends to zero, and the stated equal-time Lipschitz bound transfers the fixed-data Cauchy convergence. This convergence holds also in $L^1$ on every finite $x$ interval from $x_0$, by dominated convergence and the same bound against zero. All data meet the Cauchy threshold once $\delta$ is small.
+
+Recall that $U_j(x/h)=H(v_j^h(x))$ for $0\le j\le m$, with inlet $U_0(x/h)=H(v_m(x))$. For $1\le j\le m$, $U_j(x/h)$ solves the same scaled equations with $\bar f$, since the actual states are small. For the difference from $W_j^h(x)$ write $d_j(x)=|U_j(x/h)-W_j^h(x)|$, including $j=0$. At $j=0$ the whole-line chain is zero, because its initial data vanish for $j\le0$ and the coupling is one-sided. More explicitly, the supremum on those indices is bounded by its integral from $x_0$ times $2\,\mathrm{Lip}(\bar f)/h$ by the equations, hence vanishes by the integrating factor inequality. The supremum is locally bounded, for fixed $h$, by the full-line $\ell^1$ estimate against zero. In particular $d_0\le C\rho$. For the remaining sites $d_j(x_0)=0$ and
+\[
+ d_j(x)\le \frac{K}{h}\int_{x_0}^x (d_j+d_{j-1})(y)\,dy,\qquad K=\mathrm{Lip}(\bar f).
+\]
+Taking the maximum of $e^{-j}d_j$ over $0\le j\le m$ gives a bound by $C\rho$ plus $2K/h$ times its integral. Differentiating the latter majorant after multiplying by $e^{-2K(x-x_0)/h}$ gives
+\begin{equation}\label{eq:cone}
+ d_j(x)\le C\rho\exp(2K(x-x_0)/h-j).
+\end{equation}
+Fix any $(x_*,\tau_*)$ with $0<\tau_*<T$. Choose $x_0<x_*$ from the full-measure set so close that $2K(x_*-x_0)<\tau_*/4$. In a neighborhood of the point with $x>x_0$, $2K(x-x_0)<\tau_*/3$ and $\tau>\tau_*/2$, the exponent in \eqref{eq:cone} is at most $-\tau_*/(6h)$. Hence $U$ agrees almost everywhere there with the full-line viscosity trajectory in the exchanged coordinates. This conclusion holds around every interior point, even though the choice of initial slice uses almost-everywhere convergence.
+
+
+\subsection{Jump orientation and uniqueness}\label{sec:jump}
+Consider an interior approximate jump of $u$ with left and right states $u_-,u_+$ and speed $\nu$, in the sense of \cite[(1.10)--(1.11)]{BDL}. The rescalings
+$u(\tau_*+r t,x_*+r y)$ tend as $r\downarrow0$ in $L^1$ on bounded rectangles to the step with these states on $y<\nu t$ and $y>\nu t$, respectively. The square version implies this by enclosing any rectangle in a larger square and rescaling. Applying the weak equation to rescaled tests and passing to the limit by Lipschitz continuity gives the equation for the step. Integrating on its two half-planes yields
+\[
+ H(u_+)-H(u_-)=\nu (u_+-u_-).
+\]
+A nontrivial jump across a constant-time line would similarly require $u_+=u_-$. For distinct states the bound on $Dg$ gives $|\nu-2|\le1$. In particular the coordinate exchange gives a jump of $U$ with speed $1/\nu$ and with states
+\begin{equation}\label{eq:reverse}
+ U_{\rm left}=H(u_+),\qquad U_{\rm right}=H(u_-).
+\end{equation}
+Indeed $y>\nu t$ is $t<y/\nu$, and the transformation of the blow-up is valid in $L^1$ by the Lipschitz bound.
+
+By the patch result and \cite[Theorem 1 and Section 13, (13.19)--(13.23)]{BB} this jump satisfies Liu's condition for $\bar f$. To see also the slice version of the approximate jump in that reference, the viscosity trajectory is Lipschitz in evolution time into $L^1$. After rescaling the state in both variables by evaluating at offsets $r$ times the coordinates, the factor $1/r$ in the space integral cancels the factor $r$ in this Lipschitz bound. The step itself has the same type of bound on bounded space intervals by translation. The spatial $L^1$ discrepancy is therefore uniformly Lipschitz on bounded time intervals and tends to zero in integral there. It tends to zero at time one, using an interval containing one in its interior. This supplies the forward slice limit.
+
+We give the small-shock argument explicitly. For a smooth strictly hyperbolic flux $J_0$ near zero and left state $l$, put
+\[
+ B_l(d)=\int_0^1 DJ_0(l+\theta d)\,d\theta .
+\]
+For small $l,d$ its eigenvalues and normalized right vectors are smooth, with families labeled by the distinct eigenvalues at zero, by the same simple-root argument as before (differentiation under this integral uses bounded derivatives on a compact neighborhood). Any nonzero small Rankine--Hugoniot increment $d$ is an eigenvector of $B_l(d)$ for its speed. Normalize the corresponding vector $r_l(d)$ by a fixed covector of value one on the reference vector. Then $d=\alpha r_l(d)$ where $\alpha$ is that covector applied to $d$. This relation defines a unique smooth branch $d(\alpha)$ near zero by the implicit function theorem, since the derivative in $d$ of $d-\alpha r_l(d)$ is identity at $\alpha=0$. The parameter $l$ can vary in a common small neighborhood, and all small jumps are covered by these finitely many branches. Denote the speed by $s(\alpha)$ and the corresponding characteristic speed at a state by $\lambda_i$. Thus $s(0)=\lambda_i(l)$. Liu's condition on this branch requires $s(\alpha)\le s(\beta)$ for every $\beta$ between $0$ and $\alpha$.
+
+Apply this first to \eqref{eq:reverse}. The corresponding family for $H$ at $u_-$ has eigenvalue near $\nu$, and its reciprocal is the family of the exchanged jump, by the disjoint speed neighborhoods and continuity of the averaged matrices. Liu's inequality at the left endpoint of the exchanged branch gives
+\[
+ 1/\nu\le 1/\lambda_i(u_+),\qquad \nu\ge\lambda_i(u_+),
+\]
+where $\lambda_i$ now denotes the original family. For $J_0=H$, $l=u_-$, write $r=r_l(0)$. We have
+\[
+ d'(0)=r,\qquad s'(0)=\tfrac12 D\lambda_i(l)r,\qquad
+ \left.\frac d{d\alpha}\left(\lambda_i(l+d(\alpha))-s(\alpha)\right)\right|_0
+ =\tfrac12 D\lambda_i(l)r.
+\]
+Indeed the derivative of the averaged matrix along the branch at zero is $\tfrac12 D(DH)(l)[r]$ and differentiation of its eigenvector equation against a left eigenvector dual to $r$ gives the stated eigenvalue derivative. For a genuinely nonlinear field the last two derivatives keep their common nonzero sign on a uniform small neighborhood. Since $\lambda_i(u_+)-\nu\le0$, the endpoint is on the side where $s$ decreases from its value at zero, giving Liu's full inequality. For a linearly degenerate field the local integral curve of the normalized right eigenvector of $DH$ has constant characteristic speed. Such a curve exists uniformly for small $l$ by iterating the integrated equation on continuous paths in a fixed small closed ball, for parameter lengths making the Lipschitz constant times the length less than one and the displacement smaller than the available radius. Geometric convergence in the supremum norm gives a continuous solution, differentiable by the integral equation. Its covector parameter is $\alpha$. Integrating the eigenvector identity gives the Rankine--Hugoniot relation with constant speed on the curve, so branch uniqueness gives Liu's inequality with equality.
+
+Consequently the weak solution $u$ is Liu-admissible at every approximate jump. It also solves the equation with $\bar H$ because its values remain in the agreement ball. Its $L^1$ continuity, initial value and uniform small variation put it in the setting of \cite[Theorem 1.1]{BDL}, using the small-variation domain of \cite[Theorem 1]{BB}. Hence $u(\tau)=S_\tau u_0$ on $[0,T]$. All smallness requirements above are finitely many flux-dependent neighborhood and variation thresholds applied to quantities bounded by $C\rho$. They can be met by a single $\delta>0$ independent of $T$ and $\|u_0\|_1$. Every subsequence with $m\to\infty$ has a further subsequence converging to this same terminal value. A subsequence remaining a positive distance from it would contradict that property. Finally \eqref{eq:density} transfers convergence at $T$ to the original initial value, proving Theorem~\ref{th:target}.\hfill$\square$
+
+\section*{AI disclosure}
+OpenAI Codex developed the mathematical argument, drafted the manuscript and checked the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Straight}
+S.~Bianchini,
+\href{https://doi.org/10.3934/cpaa.2003.2.51}{A note on singular limits to hyperbolic systems of conservation laws},
+\emph{Commun. Pure Appl. Anal.} \textbf{2} (2003), 51--64.
+
+\bibitem{B}
+S.~Bianchini,
+\href{https://doi.org/10.1007/s00205-002-0237-2}{BV solutions of the semidiscrete upwind scheme},
+\emph{Arch. Ration. Mech. Anal.} \textbf{167} (2003), 1--81.
+\href{https://people.sissa.it/~bianchin/Papers/Hyperbolic_Systems/semidiscrgc.pdf}{Author version of December 21, 2002}.
+
+\bibitem{BB}
+S.~Bianchini and A.~Bressan,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v161-n1-p06.pdf}{Vanishing viscosity solutions of nonlinear hyperbolic systems},
+\emph{Ann. of Math.} \textbf{161} (2005), 223--342.
+
+\bibitem{Open}
+A.~Bressan,
+\href{https://doi.org/10.1007/978-1-4419-9554-4_1}{Open questions in the theory of one dimensional hyperbolic conservation laws},
+in \emph{Nonlinear Conservation Laws and Applications}, Springer, 2011, 1--22.
+
+\bibitem{Survey}
+A.~Bressan,
+\href{https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2024/09/Erice-revised2024.pdf}{One Dimensional Hyperbolic Conservation Laws: Past and Future},
+author revision of September 10, 2024.
+
+\bibitem{BDL}
+A.~Bressan and C.~De Lellis,
+\href{https://doi.org/10.1007/s00205-023-01936-y}{A remark on the uniqueness of solutions to hyperbolic conservation laws},
+\emph{Arch. Ration. Mech. Anal.} \textbf{247} (2023), article 106.
+\href{https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/10/hypremark-10.pdf}{Author version of June 23, 2023}.
+
+\bibitem{CZ}
+M.~T.~Chiri and M.~Zhang,
+\href{https://doi.org/10.1007/s00030-023-00920-5}{On backward Euler approximations for systems of conservation laws},
+\emph{NoDEA Nonlinear Differential Equations Appl.} \textbf{31} (2024), article 37.
+\href{https://cvgmt.sns.it/media/doc/paper/5361/BackEuler-Revision.pdf}{Revised manuscript of December 29, 2023}.
+\end{thebibliography}
+\end{document}

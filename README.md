@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-215 problems · 216 papers · 2 Lean 4 proofs
+216 problems · 217 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -198,6 +198,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Backward Euler convergence for hyperbolic systems with small total variation](papers/backward-euler-small-bv/) | [2026-12-27](papers/backward-euler-small-bv/#public-record) | 6.3 Astra | — | Posted |
 | [Optimal cubature for Triebel–Lizorkin spaces of small mixed smoothness](papers/cubature-small-mixed-smoothness/) · AIM 554 | [2026-12-20](papers/cubature-small-mixed-smoothness/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/239) |
 | [Failure of intermediate-time recovery for rounded expanding circle maps](papers/expanding-circle-rounding/) · AIM 605 | [2026-12-20](papers/expanding-circle-rounding/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/244) |
 | [Convergence of the standard Nelder–Mead method on strictly convex quadratics in the plane](papers/nelder-mead-plane-quadratics/) · AIM 621 | [2026-12-20](papers/nelder-mead-plane-quadratics/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/249) |
