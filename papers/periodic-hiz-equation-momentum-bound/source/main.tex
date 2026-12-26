@@ -1,0 +1,729 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{164D75}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={Global weak solutions of the periodic HIZ equation with a momentum bound},
+  pdfauthor={Kaiwen Jin},pdfkeywords={nonlinear surface waves, HIZ equation, weak solutions, momentum}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\av}[1]{\overline{#1}}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{1em}
+\title{Global weak solutions of the periodic HIZ equation with a momentum bound}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove global weak existence for the periodic Hamilton--Il'insky--Zabolotskaya
+(HIZ) equation for nonlinear surface waves. Every real mean-zero
+\(H^{1/2}\) datum admits a weakly continuous solution whose momentum
+never exceeds its initial value. This proves the weak existence part of
+Hunter's conjecture on global admissible weak solutions of the HIZ equation
+in the periodic setting. Our construction leaves viscous admissibility
+open. We express a quadratic flux as an average of squares.
+This makes the error in a weak limit nonnegative and allows us to
+remove it by adding high-frequency oscillations.
+\end{abstract}
+
+\section{Introduction}
+
+The Hamilton--Il'insky--Zabolotskaya (HIZ) equation models the
+evolution of a nondispersive surface wave. It arises, in particular,
+for the displacement of a tangential discontinuity in incompressible
+magnetohydrodynamics \cite{AH,Hunter}. For a real periodic displacement
+\(\phi\) the equation is
+\begin{equation}\label{eq:hiz}
+ \partial_t\phi+H[(H\phi)(H\phi)_x]_x+(H\phi)\phi_{xx}=0 ,
+\end{equation}
+where \(H\) is the Hilbert transform. The two spatial derivatives
+in the quadratic terms make it unclear how to interpret this equation
+after a cusp forms.
+
+Hunter proved short-time existence for smooth periodic data in a
+class of Hamiltonian wave equations that includes \eqref{eq:hiz}
+\cite{short,Hunter}. For the real-line problem Secchi \cite{Secchi}
+proved continuous dependence in the local theory. The computations
+of Al\`i and Hunter \cite{AH} suggest that the displacement can stay
+continuous as the slope becomes unbounded. Pierre and Coulombel
+\cite[discussion after Theorem 4.1]{PC} also point out the global
+existence problem for the amplitude equation in their construction
+of current-vortex sheets.
+
+The quantity that suggests a space for continuation is the momentum.
+On \(\T=\R/(2\pi\Z)\), write
+\[
+ \mean f=\frac1{2\pi}\int_0^{2\pi} f(x)\,dx,\qquad
+ f_k=\mean{f(x)e^{-ikx}},\qquad
+ P(f)=\sum_{k\ne0}|k|\,|f_k|^2 .
+\]
+Smooth solutions conserve \(P\) \cite{Hunter}, whereas the numerical solutions
+in \cite{AH} exhibit a decrease after the onset of a singularity.
+Hunter \cite[p.~11 of the corrected version]{Hunter} conjectured
+global existence of admissible weak solutions. We ask whether a global
+weak solution can be found with momentum bounded at every time by
+its initial value.
+
+Let \(\widehat{Hf}(k)=-i\sgn(k)f_k\), with \(\sgn(0)=0\).
+Write \(H^{1/2}_0\) for the real mean-zero Sobolev space on \(\T\),
+with equivalent squared norm \(P\). Define
+\[
+ T(k,m,n)=\frac{2|kmn|}{|k|+|m|+|n|},\qquad T(0,0,0)=0 .
+\]
+The Fourier formulation in the theorem defines the nonlinearity
+at this regularity. Indeed, for \(m+n=k\),
+\(T(-k,m,n)\le |k|\sqrt{|mn|}\), so the sum converges absolutely
+by Cauchy--Schwarz.
+
+\begin{theorem}\label{thm:main}
+For every \(\phi^{\rm in}\in H^{1/2}_0\) there exists
+\(\phi\in C_{\rm w}([0,\infty);H^{1/2}_0)\) with \(\phi(0)=\phi^{\rm in}\)
+such that
+\[
+ P(\phi(t))\le P(\phi^{\rm in})\qquad(t\ge0).
+\]
+For every \(k\in\Z\) and \(t\ge0\),
+\begin{equation}\label{eq:weak}
+ \phi_k(t)=\phi_k^{\rm in}
+   +i\sgn(k)\int_0^t\sum_{m+n=k}
+      T(-k,m,n)\phi_m(\tau)\phi_n(\tau)\,d\tau .
+\end{equation}
+Here \(C_{\rm w}\) denotes continuity in the weak topology.
+\end{theorem}
+
+In particular the theorem applies to every smooth real mean-zero
+datum, since two integrations by parts give
+\(|\phi_k^{\rm in}|\le \|(\phi^{\rm in})''\|_\infty/k^2\) for \(k\ne0\).
+It gives no monotonicity assertion between two positive times and
+does not identify a vanishing-viscosity limit.
+
+\paragraph{Sign convention.}
+The sign in \eqref{eq:weak} follows from \eqref{eq:hiz}, as in
+\cite[(1)--(4)]{Secchi}. The spectral equation (5.2) of
+\cite{Hunter} has the opposite sign with the positive kernel (5.3).
+Indeed, writing \(\sigma_j=\sgn(j)\), the symmetrized coefficient
+of \(\phi_m\phi_n\) in \(\partial_t\phi_k\) from \eqref{eq:hiz}
+for smooth data is
+\[
+ \frac i2\big(\sigma_k k^2\sigma_m\sigma_n
+                       -\sigma_m n^2-\sigma_n m^2\big).
+\]
+The first term comes from \(-H\partial_{xx}((H\phi)^2)/2\).
+For \(k>0\) the coefficient is \(imn\) if both inputs are positive,
+and \(i(m^2-n^2-k^2)/2=ik|n|\) if \(m>0>n\).
+These agree with \(iT(-k,m,n)\), since the denominator of \(T\)
+is twice the largest magnitude. Symmetry and conjugation give the
+other cases, with zero contribution at a zero index. In particular
+the initial time derivative for \(\cos x\) is \(-\tfrac12\sin 2x\).
+
+\paragraph{Idea of the proof.}
+Two neighboring high frequencies can contribute to the first Fourier
+mode even as they disappear in a weak limit. We use the freedom to
+choose the spatial mean of a flux in the equation. With the right
+choice the flux is nonnegative and its mean equals the momentum.
+A weak limit then leaves a nonnegative error. As long as the momentum
+stays at its initial value, the error vanishes.
+
+If the momentum drops, we use the difference to construct a smooth
+approximation with a strictly positive flux error after the infimum
+of the drop times. We then add oscillations which use up a fixed
+fraction of the error on each compact time interval. A close precedent
+is the convex integration argument of Demmel and Wiedemann for
+incompressible Euler. They continue from a lower energy and vary
+the smoothing scale in time \cite[proof of Lemma 3]{DW}, then perturb
+by oscillatory waves \cite[Lemma 4]{DW}. Here the flux is a scalar
+nonlocal quadratic form. Its representation as an average
+of squares and the different strengths of the interactions of waves
+of equal and opposite frequency signs are central to the construction.
+
+Section~\ref{sec:positive} proves positivity. Section~\ref{sec:integrated}
+constructs a limit and averages continuations from times of lower
+momentum. Section~\ref{sec:smooth} smooths this average, and
+Section~\ref{sec:osc} removes the error and recovers the trace.
+
+\section{A positive quadratic flux}\label{sec:positive}
+
+To work directly with momentum, use the noncanonical variable
+\(u=|D|^{1/2}\phi\) of Hunter \cite[Section 2.2]{short}, where
+\(|D|^\alpha\) multiplies the nonzero modes by \(|k|^\alpha\) and sets
+the mean to zero. Write \(X\) for the real Hilbert space of sequences
+\[
+ u_{-k}=\overline{u_k},\qquad u_0=0,\qquad
+ \|u\|^2=\sum_{k\in\Z}|u_k|^2<\infty .
+\]
+We identify a function with its Fourier sequence when convenient.
+Since \(|k|\le (1+k^2)^{1/2}\le\sqrt 2 |k|\) for \(k\ne0\), the map
+\(\phi\mapsto u\) is a bounded isomorphism of \(H^{1/2}_0\) onto \(X\)
+with bounded inverse. It preserves weak continuity in both directions,
+and \(P(\phi)=\|u\|^2\).
+
+On a bounded ball of \(X\), weak convergence is equivalent to convergence
+of each coefficient. Indeed the values of any bounded real linear functional
+on the normalized sine and cosine basis are square summable, as one sees
+by testing finite combinations with those values as weights.
+Truncation and Cauchy--Schwarz then approximate the functional uniformly
+on the ball by finite tests. We take time averages of weakly continuous
+paths coefficient by coefficient. An average with nonnegative weights of
+total mass one stays in the ball, as is seen by projecting onto finitely
+many modes and then increasing the projection.
+
+Set \(L=\partial_x |D|^{1/2}\), with symbol \(\ell_k=ik\sqrt{|k|}\).
+We use \(L\) coefficientwise, and on smooth functions take \(L^{-1}\)
+to divide by \(\ell_k\) off zero and give zero mean. Write
+\begin{equation}\label{eq:q}
+ q(m,n)=\frac{2\sqrt{|mn|}}{|m|+|n|+|m+n|},\qquad
+ Q_k(u,v)=\sum_{m+n=k}q(m,n)u_m v_n ,
+\end{equation}
+where \(q=0\) for a zero input. Denote the sequence on the right by
+\(Q(u,v)\) and put \(Q(u)=Q(u,u)\).
+For nonzero output \(k=m+n\) we have
+\(k q(m,n)\sqrt{|mn|}=\sgn(k)T(-k,m,n)\).
+Thus \eqref{eq:weak} is equivalent to
+\begin{equation}\label{eq:evol}
+ u_k(t)-u_k(s)=\ell_k\int_s^t Q_k(u(\tau))\,d\tau
+ \qquad (0\le s<t,\ k\in\Z).
+\end{equation}
+In particular the equation leaves the mean of the flux free. Our choice
+\(q(m,-m)=1\) for \(m\ne0\) gives
+\begin{equation}\label{eq:mass}
+ Q_0(u)=\|u\|^2 .
+\end{equation}
+
+Since \(0\le q\le1\), Cauchy--Schwarz and bilinearity give
+\begin{equation}\label{eq:bound}
+ |Q_k(u,v)|\le\|u\|\|v\|,\qquad
+ |Q_k(u)-Q_k(v)|\le(\|u\|+\|v\|)\|u-v\|.
+\end{equation}
+Weak convergence alone is insufficient. For instance,
+\(u=\cos Nx+\cos((N+1)x)\) has norm one and tends weakly to zero
+as \(N\to\infty\), whereas \(Q_1(u)=\tfrac12\sqrt{N/(N+1)}\).
+What survives the weak limit is an inequality.
+
+For a bounded sequence \(B\) with \(B_{-k}=\overline{B_k}\) write \(B\ge0\)
+if \(\sum_k B_k p_{-k}\ge0\) for every nonnegative real trigonometric
+polynomial \(p\). We compare sequences by their difference, identifying
+a scalar with the constant function. This order is closed under
+coefficientwise limits with bounded limit sequence. Testing against
+\(1\pm\cos(kx+\theta)\) with suitable phase gives
+\begin{equation}\label{eq:order}
+ B\ge0\quad\Longrightarrow\quad |B_k|\le B_0 .
+\end{equation}
+For continuous functions this is the pointwise order. Indeed, translates
+of the Fej\'er kernels \(M^{-1}|\sum_{j=0}^{M-1}e^{ijx}|^2\) are allowed
+tests. These kernels have mean one and are \(O(M^{-1})\) outside any
+fixed neighborhood of zero by geometric summation, so convolution
+converges uniformly to the function. This also gives uniqueness of
+continuous functions from their coefficients. For smooth functions,
+integration by parts thus gives Fourier reconstruction by absolutely
+convergent series. All weighted absolute sums with polynomial weights
+are locally bounded in time for a jointly smooth function and its time
+derivatives, by taking sufficiently many spatial derivatives.
+This also justifies termwise differentiation of \(Q\) on smooth
+inputs, since \(|q|\le1\) and \(1+|m+n|\le(1+|m|)(1+|n|)\).
+
+\begin{lemma}\label{lem:positive}
+For every \(u\in X\), \(Q(u)\ge0\). For a bounded family in \(X\)
+and probability weights \(\lambda_j\),
+\begin{equation}\label{eq:jensen}
+ Q\Big(\sum_j\lambda_j u^j\Big)\le\sum_j\lambda_j Q(u^j).
+\end{equation}
+If \(u^j\) converge weakly to \(u\) in a bounded ball and
+\(B^j\ge Q(u^j)\) converge coefficientwise to a bounded sequence \(B\),
+then \(B\ge Q(u)\).
+\end{lemma}
+
+\begin{proof}
+Let \(P_y\) have symbol \(e^{-y|k|}\) for \(y>0\). It is convolution
+with the positive Poisson kernel \(p_y(x)=\sinh y/(\cosh y-\cos x)\)
+of mean one, by summing the geometric series. For real trigonometric
+polynomials of mean zero,
+\begin{equation}\label{eq:square}
+ Q(u)=2\int_0^\infty P_y\big[(|D|^{1/2}P_yu)^2\big]\,dy .
+\end{equation}
+In fact the two inputs supply \(e^{-y(|m|+|n|)}\) and the output
+supplies \(e^{-y|m+n|}\). Integration gives exactly \eqref{eq:q},
+including at output zero. The square is real and nonnegative.
+Truncation of \(u\) and \eqref{eq:bound} give positivity on \(X\).
+
+For finite weights of sum one, the right side of \eqref{eq:jensen}
+minus the left is \(\sum_j\lambda_j Q(u^j-\bar u)\), where
+\(\bar u=\sum_j\lambda_j u^j\). For countably many weights truncate
+and assign the omitted weight to the zero vector, using \eqref{eq:bound}
+to pass to the limit. The same inequality for continuous averages of
+norm-continuous paths follows by normalized Riemann sums.
+
+Finally,
+\(B^j\ge Q(u)+2Q(u,u^j-u)\).
+For fixed \(k\) the last mixed coefficient tends to zero. Truncate the
+fixed input, use coordinate convergence on the finite sum, and control
+the remaining terms uniformly by \eqref{eq:bound}. This gives the
+assertion on each polynomial test.
+\end{proof}
+
+\section{Time averages and continuation}\label{sec:integrated}
+
+Fix \(u^{\rm in}\in X\) and write \(E=\|u^{\rm in}\|^2\).
+We first replace the flux by an unknown with the right mean.
+It is convenient to keep its time primitive \(A\), since all the
+inequalities we need can be stated on intervals. Write
+\[
+ \av{u}_{s,t}=\frac{1}{t-s}\int_s^t u(\tau)\,d\tau,\qquad
+ B_{s,t}=\frac{A(t)-A(s)}{t-s}.
+\]
+An \emph{integrated subsolution} consists of a weakly continuous
+\(X\)-valued path \(u\) on \([0,\infty)\) from \(u^{\rm in}\), with
+\(\|u(t)\|^2\le E\), and bounded conjugate-symmetric sequences \(A(t)\)
+with \(A(0)=0,\ A_0(t)=Et\), satisfying for every \(0\le s<t\)
+\begin{equation}\label{eq:sub}
+ u_k(t)-u_k(s)=\ell_k(A_k(t)-A_k(s))\quad(k\in\Z),\qquad
+ B_{s,t}\ge Q(\av{u}_{s,t}).
+\end{equation}
+In particular \(B_{s,t}\ge0\) and \((B_{s,t})_0=E\). Thus every
+coefficient of \(A\) is \(E\)-Lipschitz by \eqref{eq:order}.
+
+\begin{lemma}\label{lem:gal}
+Every datum \(u^{\rm in}\in X\) admits an integrated subsolution.
+\end{lemma}
+
+\begin{proof}
+Truncate the datum to \(0<|k|\le M\) and solve
+\(\dot u^M_k=\ell_k Q_k(u^M)\) on these modes, setting the other
+coefficients of \(u^M\) to zero. The finite vector field preserves
+conjugate symmetry. On the ball of radius \(\sqrt E+1\) it is bounded
+and Lipschitz by \eqref{eq:bound}, say with bounds \(C_M,D_M\).
+On a time interval of length \(h\) with \(h(1+C_M+D_M)<1/2\),
+iteration of the integral equation from the constant initial path stays
+in this ball and contracts successive uniform differences by \(hD_M\).
+The uniform limit solves the equation.
+
+To continue, put \(\psi_k=u_k^M/\sqrt{|k|}\) on the retained modes
+and zero elsewhere. Conjugating the tested mode and writing \(p=-k\)
+gives
+\[
+ \frac{d}{dt}\|u^M\|^2
+  =2\Re\sum_{p+m+n=0}(-ip)T(p,m,n)\psi_p\psi_m\psi_n=0.
+\]
+All three indices range over the retained modes. Symmetrizing the
+sum replaces \(p\) by \((p+m+n)/3\), so we can repeat the local
+construction with the same \(h\).
+
+Now retain \emph{all} outputs in
+\[
+ A_k^M(t)=\int_0^t Q_k(u^M(\tau))\,d\tau .
+\]
+This preserves the inequality in \eqref{eq:sub} by
+Lemma~\ref{lem:positive}. The mean is \(t\|u^M(0)\|^2\).
+By \eqref{eq:bound}, \(A_k^M,u_k^M\) have Lipschitz constants at most
+\(E,|\ell_k|E\), respectively. Extract a common subsequence converging
+at all nonnegative rational times in every coefficient of both sequences.
+A finite rational net and these bounds give uniform convergence per
+coefficient on compact time intervals.
+
+The limit \((u,A)\) has the required initial values and \(A_0(t)=Et\).
+Passing to the limit in finite sums of squares gives the state bound,
+hence weak continuity follows from the continuous coefficients.
+The linear identity in \eqref{eq:sub} holds for each \(k\) as soon as
+\(M\ge |k|\), so it passes to the limit. On each interval the state
+averages converge weakly, by their norm bound and convergence of the
+individual coefficients. The last assertion of Lemma~\ref{lem:positive}
+gives the inequality in \eqref{eq:sub} on every interval along the
+same subsequence.
+\end{proof}
+
+\subsection*{Where the momentum stays at its initial value}
+
+For this subsolution define
+\[
+ \mathcal D=\{t\ge0:\|u(t)\|^2<E\},\qquad
+ a=\inf\mathcal D,\qquad \inf\varnothing=\infty .
+\]
+The path is norm continuous on \([0,a)\). Indeed weak continuity at a
+time when the norm reaches \(\sqrt E\) gives norm continuity by expanding
+the squared distance to the state at that time. For any subinterval
+\([s,t]\) of a compact interval in \([0,a)\), positivity of the
+difference in \eqref{eq:sub} gives
+\begin{equation}\label{eq:saturation}
+ |(B_{s,t})_k-Q_k(\av{u}_{s,t})|
+       \le E-\|\av{u}_{s,t}\|^2 .
+\end{equation}
+Partition the compact interval and apply \eqref{eq:saturation} to
+each piece. The right sides tend uniformly to zero with the mesh,
+since the norm distance of each average from its left endpoint value
+is bounded by the modulus of continuity of \(u\). Multiplying by
+the lengths and summing, we obtain
+\(A_k(t)-A_k(s)=\int_s^t Q_k(u(\tau))\,d\tau\) on the original
+interval by \eqref{eq:bound}. This proves \eqref{eq:evol} there.
+
+If \(a=\infty\) we have a solution, including when \(E=0\).
+For finite \(a\), \eqref{eq:evol} holds up to \(a\) by weak
+continuity and \(|Q_k(u)|\le E\). When \(a=0\) we keep just the
+initial value. In all cases with \(a<\infty\) we must continue from
+the actual trace \(u(a)\).
+
+\subsection*{Gaining a strict inequality after \(a\)}
+
+A drop at time \(s\) allows us to start again with less momentum.
+There may be no first such time. To obtain a strict inequality at
+\emph{every} time after \(a\), we average countably many continuations.
+
+Choose \(a_j\in\mathcal D\cap[a,a+1/j)\) for \(j\ge1\), allowing
+repetitions, and put \(d_j=E-\|u(a_j)\|^2>0\).
+Apply Lemma~\ref{lem:gal} with datum \(u(a_j)\), obtaining
+\((\widetilde u^j,\widetilde A^j)\) at level \(E-d_j\).
+Keep \((u,A)\) through \(a_j\) and use for \(t>a_j\)
+\[
+ u^j(t)=\widetilde u^j(t-a_j),\qquad
+ A^j(t)=A(a_j)+\widetilde A^j(t-a_j)+d_j(t-a_j).
+\]
+The last term is constant in space. It restores the mean \(Et\)
+and disappears under \(L\). At the join the states agree weakly
+and the primitives agree in each coefficient. On intervals starting
+at or after \(a_j\) the lower bound in \eqref{eq:sub} improves by
+\(d_j\). On an interval crossing \(a_j\), both the difference quotient
+and the state average split with weights proportional to the two
+lengths. Inequality \eqref{eq:jensen} then gives \eqref{eq:sub}.
+
+Take \((v,A^*)=\sum_{j\ge1}2^{-j}(u^j,A^j)\). The state series converges
+uniformly in norm by the ball bound, and the primitive series uniformly
+per coefficient on compact time intervals since \(|A^j_k(t)|\le Et\).
+The sum is a subsolution coinciding with \((u,A)\) through \(a\).
+Indeed its weak continuity and the linear identities follow coefficientwise,
+and averaging the inequalities as in \eqref{eq:jensen} yields, for \(a<s<t\),
+\begin{equation}\label{eq:improved}
+ \frac{A^*(t)-A^*(s)}{t-s}\ge Q(\av{v}_{s,t})+d(s),\qquad
+ d(s)=\sum_{a_j\le s}2^{-j}d_j .
+\end{equation}
+For the other intervals the original inequality follows in the same way.
+The nondecreasing function \(d\) is strictly positive on \((a,\infty)\),
+since for every \(s>a\) some \(a_j<s\).
+
+\section{Smoothing with a time-dependent scale}\label{sec:smooth}
+
+We next construct smooth real fields \(w,f\) on
+\((a,\infty)\times\T\) with
+\begin{equation}\label{eq:strict}
+ \partial_t w=Lf,\qquad \mean w=0,\qquad
+ \mean f=E,\qquad R:=f-Q(w)>0
+\end{equation}
+and \(w(t)\rightharpoonup u(a)\) in \(X\) as \(t\downarrow a\).
+Smoothing must become finer near \(a\) to retain this trace. Changing
+the scale produces two errors in the flux. We arrange that their sum
+costs at most \((E+2\sqrt E)r'(t)\), where \(r(t)\) is the scale.
+
+Choose \(b(x)=e^{-1/x}\) for \(x>0\) and zero otherwise, and set
+\begin{equation}\label{eq:scale}
+ r(t)=\int_a^t \frac{\sum_{j\ge1}2^{-j}d_j b(y-a_j)}
+                           {4(1+E+2\sqrt E)}\,dy .
+\end{equation}
+Every derivative of \(b\) tends to zero on the right at zero, since
+each is a polynomial in \(1/x\) times \(e^{-1/x}\). On bounded time
+intervals all the differentiated series converge uniformly by the
+geometric weights and \(d_j\le E\). Hence \(r\) is smooth and, for \(t>a\),
+\[
+ r(a+)=0,\qquad r(t)>0,\qquad
+ 0<r'(t)\le \frac{d(t)}{4(1+E+2\sqrt E)} .
+\]
+Only terms with \(a_j<t\) can contribute, and at least one does.
+This choice accommodates jumps of \(d\).
+
+\subsection*{Forward time averages}
+
+Fix a nonnegative \(\eta\in C_c^\infty((0,1))\) of integral one
+and set \(\mu=\int_0^1 y\eta(y)\,dy\).
+With \(r=r(t)\), define
+\[
+ V(t)=\int_0^1\eta(y)v(t+ry)\,dy,\qquad
+ C(t)=\int_0^1\eta(y)A^*(t+ry)\,dy.
+\]
+These averages have smooth coefficients. Indeed their kernel in physical
+time \(s\) is \(r^{-1}\eta((s-t)/r)\). On a compact time interval in
+\((a,\infty)\) the scale is bounded away from zero and this kernel
+and all its time derivatives are bounded with support in a fixed compact
+\(s\)-interval. There \(|v_k(s)|\le\sqrt E\) and
+\(|A^*_k(s)|\le Es\), so the bounds for each derivative are uniform in \(k\).
+
+The averaged linear identity reads \(V_k=u^{\rm in}_k+\ell_k C_k\).
+Since \(C_0=E(t+\mu r)\), we take
+\[
+ G=C'-\mu E r',\qquad G_0=E,\qquad V'_k=\ell_k G_k .
+\]
+Here the subtraction is spatially constant. Also \(\|V(t)\|\le\sqrt E\)
+and \(V(t)\rightharpoonup u(a)\) as \(t\downarrow a\), since
+\([t,t+r(t)]\) shrinks to the joining time.
+
+We claim that
+\begin{equation}\label{eq:time}
+ G(t)\ge Q(V(t))+d(t)-\mu E r'(t).
+\end{equation}
+To see how \eqref{eq:improved} applies to the derivative, differentiate
+the kernel at fixed \(s\) and substitute \(s=t+ry\). This gives
+\[
+ C'(t)=-\frac1r\int_0^1\frac{d}{dy}
+       \big[\eta(y)(1+r'y)\big]\, A^*(t+ry)\,dy.
+\]
+Take a partition \(0=y_0<\dots<y_N=1\), with \(s_i=t+ry_i\),
+\(h_i=y_{i+1}-y_i\). By summation by parts, \(C'(t)\) is the
+coefficientwise limit as the mesh tends to zero of
+\begin{equation}\label{eq:sum}
+ \sum_{i=0}^{N-1} h_i\eta(y_i)(1+r'y_i)
+     \frac{A^*(s_{i+1})-A^*(s_i)}{s_{i+1}-s_i}.
+\end{equation}
+Indeed the weight \(\eta(y)(1+r'y)\) vanishes at both endpoints,
+and the primitive is continuous in each coordinate.
+
+Divide the full sum in \eqref{eq:sum} by
+\(\sigma=\sum_i h_i\eta(y_i)\), which tends to one and is eventually
+positive. Each difference quotient is nonnegative in the polynomial
+test order, so dropping the \(r'y_i\) terms gives a lower bound.
+By \eqref{eq:improved}, \(d(s_i)\ge d(t)\) and \eqref{eq:jensen},
+the full normalized sum is at least
+\[
+ Q\left(\sum_i\frac{h_i\eta(y_i)}{\sigma}
+                   \av{v}_{s_i,s_{i+1}}\right)+d(t).
+\]
+The state in parentheses converges weakly to \(V(t)\), by continuity
+of every coordinate and the common norm bound. Applying
+Lemma~\ref{lem:positive} to the normalized sums minus \(d(t)\)
+gives \(C'(t)\ge Q(V(t))+d(t)\), proving \eqref{eq:time}.
+
+\subsection*{Spatial averages}
+
+For the spatial smoothing we want a positive kernel whose variation with
+the scale is small at low frequencies. Both properties hold for
+\[
+ J_r=2P_r-P_{2r},\qquad j_r(k)=2e^{-r|k|}-e^{-2r|k|},
+\]
+where \(j_r\) is the symbol of \(J_r\). Recall that \(P_r\) is convolution
+with the Poisson kernel \(p_r(x)=\sinh r/(\cosh r-\cos x)\).
+The kernel of \(J_r\) has mean one and, with \(c=\cos x\) and \(h=\cosh r\),
+\[
+ 2p_r(x)-p_{2r}(x)=
+ \frac{2\sinh r\,(h-1)(h+1+c)}{(h-c)(\cosh(2r)-c)}>0 .
+\]
+It follows that \(J_r\) preserves the order on sequences. By evenness
+one can move \(J_r\) to the polynomial test, where it preserves
+nonnegativity. Also
+\begin{equation}\label{eq:spatial}
+ J_r Q(z)\ge Q(J_r z)\qquad (z\in X).
+\end{equation}
+For polynomials this follows by averaging translates in
+\eqref{eq:jensen}, since \(Q\) commutes with translations.
+Truncation gives the result for \(z\in X\) by \eqref{eq:bound} and
+\(0<j_r(k)\le1\). Both sides are smooth, so the inequality is pointwise.
+
+The cancellation in \(\partial_r j_r\) keeps the change in flux bounded
+as \(r\downarrow0\). Put \(D_r=L^{-1}\partial_r J_r\). Since
+\[
+ |\partial_r j_r(k)|=2|k|e^{-r|k|}(1-e^{-r|k|})
+             \le 2r k^2 e^{-r|k|},
+\]
+Cauchy--Schwarz on the absolute sum of the nonzero modes gives
+\begin{equation}\label{eq:variation}
+ \|D_r z\|_\infty
+ \le \left(8r^2\sum_{k=1}^\infty k e^{-2rk}\right)^{1/2}\|z\|
+ =\sqrt2\,\frac{r}{\sinh r}\|z\|\le 2\|z\|.
+\end{equation}
+We used \(|\ell_k|=|k|^{3/2}\) and the differentiated geometric series.
+
+We can now take
+\[
+ w=J_r V,\qquad f=J_r G+r'D_r V .
+\]
+The exponential decay of the multipliers on compact time intervals
+absorbs all polynomial factors arising from differentiation. Together
+with the uniform coefficient bounds for the time averages, this gives
+joint smoothness. The means are \(0,E\), respectively. Since
+\(LD_r=\partial_r J_r\), differentiation gives \(\partial_t w=Lf\).
+Applying \(J_r\) to \eqref{eq:time} and using \eqref{eq:spatial}
+and \eqref{eq:variation}, we obtain
+\[
+ f-Q(w)\ge d(t)-(E+2\sqrt E)r'(t)>0
+\]
+by \eqref{eq:scale}. Thus \eqref{eq:strict} holds. Taking means gives
+\(\|w\|^2\le E\), and \(j_{r(t)}(k)\to1\) for every \(k\) as \(t\downarrow a\),
+which proves the required weak trace.
+
+\section{Removing the flux error}\label{sec:osc}
+
+For a smooth pair satisfying \eqref{eq:strict}, the mean of
+\(R=f-Q(w)\) is \(E-\|w\|^2\). We will reduce \(R\) by a fixed
+fraction on any prescribed compact interval. A single oscillation
+suffices at each step. Its square in the flux retains a second harmonic,
+but that harmonic has only half the amplitude of the nonoscillating term.
+
+\begin{lemma}\label{lem:step}
+Let \(I\) be a compact interval in the interior of a compact interval
+\(J\subset(a,\infty)\). Given a smooth pair \((w,f)\) as in
+\eqref{eq:strict}, there is another such pair \((w_+,f_+)\), equal to
+it off \(J\), with
+\[
+ R_+:=f_+-Q(w_+)\ge R/8 \ \text{on }J\times\T,\qquad
+ R_+\le 7R/8 \ \text{on }I\times\T.
+\]
+At every \(t>a\), \(\|w_+(t)-w(t)\|\le\mean{R(t)}^{1/2}\).
+\end{lemma}
+
+\begin{proof}
+Choose a smooth time cutoff \(0\le\chi\le1\), equal to one on \(I\)
+and supported in the interior of \(J\). With \(\beta=\chi\sqrt R\)
+and a positive integer \(M\) set
+\[
+ z_M=\beta\cos(Mx)-\mean{\beta\cos(Mx)},\qquad
+ g_M=L^{-1}\partial_t z_M .
+\]
+Strict positivity makes \(\beta\) smooth. Adding \((z_M,g_M)\)
+to \((w,f)\) preserves the means and the linear equation, since
+\(\partial_t z_M\) has zero mean. Neither correction enlarges the time
+support. By orthogonality the squared norm of \(z_M\) is the mean
+square of \(\beta\cos(Mx)\) minus the square of its mean. Thus
+\[
+ \|z_M(t)\|\le\mean{\beta^2}^{1/2}=\chi(t)\mean{R(t)}^{1/2}.
+\]
+
+For this fixed pair and cutoff, uniformly on \(J\times\T\),
+\begin{align}
+ g_M&=o(1),\qquad Q(w,z_M)=o(1),\label{eq:mixed}\\
+ Q(z_M)&=\beta^2\left(\frac12+\frac14\cos(2Mx)\right)+o(1)
+       \qquad (M\to\infty).\label{eq:self}
+\end{align}
+First truncate \(w,\beta,\partial_t\beta\) to frequencies of modulus
+at most \(K\). Their absolute Fourier tails are uniformly small on
+\(J\) for large \(K\). In the absolute sum norm, multiplication by
+the cosine, deletion of the mean and application of \(L^{-1}\) each
+cost at most one. Both the product and the bilinear map \(Q\) are
+bounded by the product of the two absolute sums, since \(|q|\le1\).
+The error from the truncations is therefore uniformly small independently
+of \(M\), also in the leading term in \eqref{eq:self}.
+
+For fixed \(K\) and \(M>2K\), the truncated oscillation has zero mean.
+The inverse multiplier on its frequencies is bounded by
+\((M-K)^{-3/2}\). For \(|m|,|j|\le K\), formula \eqref{eq:q} gives
+\(q(m,\pm M+j)\to0\). This proves \eqref{eq:mixed} for the truncated
+functions. For the self-interaction, divide the numerator and
+denominator by \(M\). For each \(|i|,|j|\le K\),
+\[
+ q(M+i,-M+j)\longrightarrow 1,\qquad
+ q(\pm M+i,\pm M+j)\longrightarrow\tfrac12
+\]
+with the same sign in the second pair. Each ordered product has
+the factor \(1/4\) from the two cosines. Thus the two opposite signs
+give \(\beta_K^2/2\) in total, including its mean, where \(\beta_K\)
+is the truncated amplitude. The two equal signs give
+\(\beta_K^2(e^{2iMx}+e^{-2iMx})/8\), up to a uniformly vanishing
+error in both computations. There are only finitely many offsets.
+Taking \(K\) large for the tails and then \(M\) large for those
+offsets proves \eqref{eq:mixed}--\eqref{eq:self}.
+
+For \(w_+=w+z_M,\ f_+=f+g_M\) the estimates give
+\[
+ R_+=R\left[1-\chi^2\left(\frac12+\frac14\cos(2Mx)\right)\right]+o(1).
+\]
+Choose \(M\) so large that the absolute error on \(J\times\T\)
+is smaller than \(\min_{J\times\T}R/8\). The expression in square
+brackets is at least \(1/4\) on \(J\) and at most \(3/4\) on \(I\).
+This proves both inequalities, with \(R\) unchanged outside \(J\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start with \(u^{\rm in}=|D|^{1/2}\phi^{\rm in}\). By
+Section~\ref{sec:integrated} we need only treat the case \(a<\infty\)
+and find a continuation from \(u(a)\).
+Use the smooth pair of Section~\ref{sec:smooth} as
+\((w^{(0)},f^{(0)})\). At step \(j\ge1\) apply
+Lemma~\ref{lem:step} with
+\[
+ I_j=[a+1/(j+1),a+j+1],\qquad J_j=I_{j+1},
+\]
+and denote the resulting pair and remainder by
+\(w^{(j)},f^{(j)},R^{(j)}\). For any fixed \(m\ge1\) and \(j\ge m\),
+\[
+ 0<R^{(j)}\le(7/8)^{j-m+1}R^{(m-1)}
+              \qquad\text{on }I_m\times\T .
+\]
+The last factor is bounded there, so the successive increments of the
+states in \(X\) are bounded on \(I_m\) by a constant depending on \(m\)
+times \((7/8)^{(j-m)/2}\). They are summable. Consequently \(w^{(j)}\)
+converges in \(X\), locally uniformly on \((a,\infty)\), to a norm
+continuous path \(U\). Its squared norm is \(E\) there, since
+\(E-\|w^{(j)}\|^2=\mean{R^{(j)}}\).
+For every fixed \(k\),
+\[
+ f_k^{(j)}=Q_k(w^{(j)})+R_k^{(j)}\longrightarrow Q_k(U)
+\]
+locally uniformly by \eqref{eq:bound}. Integrating the linear equation
+and passing to the limit proves \eqref{eq:evol} on \((a,\infty)\).
+
+The convergence just obtained is local in the open interval, so the
+trace needs a separate argument. Each finite iterate agrees with
+\(w^{(0)}\) near \(a\), and \(f^{(j)}=Q(w^{(j)})+R^{(j)}\) is positive
+of mean \(E\). In particular \(|f_k^{(j)}|\le E\). Integrate from
+\(s\in(a,t)\) and let \(s\downarrow a\) for fixed \(j\) to obtain
+\[
+ |w_k^{(j)}(t)-u_k(a)|\le |\ell_k| E(t-a).
+\]
+This bound passes to \(U\). Thus \(U(t)\rightharpoonup u(a)\) as
+\(t\downarrow a\), and \eqref{eq:evol} extends to the endpoint by
+\(|Q_k(U)|\le E\).
+
+Keep the original path through \(a\) and use \(U\) thereafter.
+The identities add across \(a\), even if the norm at \(a\) is smaller
+than \(\sqrt E\). Each integrand is bounded and continuous except
+possibly at that one time. We have a weakly continuous path of squared
+norm at most \(E\) everywhere, also when \(a=0\). Applying
+\(|D|^{-1/2}\) gives the asserted real mean-zero solution with
+\eqref{eq:weak} and the momentum bound.
+\end{proof}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the argument, drafted the manuscript and checked
+the proof and exposition.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{AH}
+G.~Al\`i and J.~K.~Hunter,
+\href{https://www.math.ucdavis.edu/~hunter/papers/mhd.pdf}{Nonlinear
+surface waves on a tangential discontinuity in magnetohydrodynamics},
+\emph{Quart. Appl. Math.} \textbf{61} (2003), 451--474.
+
+\bibitem{DW}
+J.~Demmel and E.~Wiedemann,
+Global existence of admissible weak solutions for the incompressible
+Euler equations, \href{https://arxiv.org/abs/2612.15427v1}{arXiv:2612.15427v1}
+(2026).
+
+\bibitem{short}
+J.~K.~Hunter,
+Short-time existence for scale-invariant Hamiltonian waves,
+\href{https://arxiv.org/abs/math/0511066v1}{arXiv:math/0511066v1} (2005).
+
+\bibitem{Hunter}
+J.~K.~Hunter,
+Nonlinear hyperbolic surface waves, in \emph{Nonlinear Conservation
+Laws and Applications}, IMA Volumes in Mathematics and its
+Applications \textbf{153}, Springer, 2011, 303--314.
+\href{https://www.math.ucdavis.edu/~hunter/papers/surf_corrected.pdf}{Corrected author version}.
+
+\bibitem{PC}
+O.~Pierre and J.-F.~Coulombel,
+Weakly nonlinear surface waves in magnetohydrodynamics,
+\href{https://arxiv.org/abs/1807.00536v1}{arXiv:1807.00536v1} (2018).
+
+\bibitem{Secchi}
+P.~Secchi,
+\href{https://iris.unibs.it/retrieve/handle/11379/483529/46169/Amplitude3.pdf}{Data
+dependence for the amplitude equation of surface waves},
+\emph{Z. Angew. Math. Phys.} \textbf{67} (2016), article 33.
+
+\end{thebibliography}
+\end{document}
