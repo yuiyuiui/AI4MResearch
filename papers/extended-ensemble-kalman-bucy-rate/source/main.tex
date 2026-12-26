@@ -1,0 +1,753 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={The sharp uniform Monte Carlo rate for the extended ensemble Kalman--Bucy filter},pdfauthor={Kaiwen Jin}}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Law}{Law}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\title{The sharp uniform Monte Carlo rate for the extended ensemble Kalman--Bucy filter}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\begin{document}
+\date{December 27, 2026}
+\maketitle
+
+\begin{abstract}
+The extended ensemble Kalman--Bucy filter estimates a mean and covariance
+from particles driven by a common observation. An earlier uniform error
+bound left the exponent of the ensemble size unspecified. We prove the
+optimal-rate conjecture of Del Moral, Kurtzmann and Tugaut in the case
+of Gaussian initialization and a bounded Jacobian, under quantitative
+dissipativity and isotropic observation assumptions with moment order
+$\delta\ge4$. For $N$ particles the unconditional Wasserstein errors are
+$O(N^{-1/2})$ uniformly in time, in order $\delta$ for the mean and
+covariance together and in order two for a tagged particle. The initial
+mean error makes the joint rate sharp. We allow any fixed positive
+definite initial covariance. The proof weights the joint error by an
+exponential of the smoothed distance between the signal and the limiting
+filter mean. The drift of this weight absorbs the growth caused by
+the error in the coefficient of the observation increment.
+\end{abstract}
+
+\section{Introduction}
+
+A filter that runs continuously must keep estimating a signal as new
+observations arrive. If an ensemble of $N$ particles is used for this
+purpose, can the sampling error stay at the initial Monte Carlo scale
+$N^{-1/2}$ for all time? A bound with a constant growing in the time
+horizon leaves open how large the ensemble must be to maintain a given
+accuracy.
+
+We study this question for the extended ensemble Kalman--Bucy filter
+of Del Moral, Kurtzmann and Tugaut \cite{DKT}. The signal has nonlinear
+drift and is observed through a linear map with additive Brownian noise.
+The extended filter propagates a mean and a covariance by linearizing
+the drift at the current mean. Its ensemble approximation linearizes at
+the sample mean and uses the sample covariance to weight each observation
+increment. Sampling fluctuations therefore affect both the linearization
+and the gain applied to the next observation. The error studied here
+is the error in approximating the extended filter and its comparison
+diffusion. The accuracy of the extended filter as an approximation to
+the exact nonlinear Bayesian filter is a separate question.
+
+For linear signals, Del Moral and Tugaut \cite[Theorem 3.6, (29)]{DT}
+obtained the uniform Monte Carlo rate for the covariance and a tagged
+particle when the drift matrix has negative Euclidean logarithmic norm
+and the observation information matrix is a positive multiple of the
+identity. For the extended model,
+\cite[Theorem 2.3, (24)--(25)]{DKT} gives uniform Wasserstein bounds
+of order $N^{-\beta}$ for some $\beta\in(0,1/2]$. The proof of
+\cite[Theorem 5.4, p.~28]{DKT} balances a decaying term against a
+sampling term with an exponentially growing coefficient by choosing a
+time proportional to $\log N$. The authors conjecture $\beta=1/2$
+immediately after Theorem~2.3 \cite[p.~15]{DKT}. The choice of
+linearization matters here. Ertel \cite[Theorem 24 and Remark 26]{Ertel}
+discusses the distinction in a study of a different nonlinear ensemble
+filter, where the quantitative estimate is on a finite time interval.
+
+We obtain $\beta=1/2$ for both distances in the formulation with
+Gaussian initial data, a bounded Lipschitz Jacobian and the quantitative
+conditions of Section~\ref{sec:model}. In the range $\delta\ge4$, the
+coupling controls the $L^\delta$ error of the mean and covariance
+together and the $L^2$ error of one particle, uniformly over deterministic
+times. There is no upper restriction on the fixed initial covariance.
+Theorem~\ref{thm:main} gives the precise parameter range and a sufficient
+ensemble size.
+
+The difficulty is that the covariance error in the gain multiplies
+the difference between the signal and the limiting mean. Taking absolute
+values in the joint energy estimate leaves a random coefficient growing
+linearly in the norm of this difference. Dissipativity
+makes a smoothed version of the same norm drift down at a linear rate
+when it is large. Multiplying the error moment by the exponential of
+this smoothed norm lets the two terms compensate each other. The
+observation noise also drives the weight, so we retain its mixed
+quadratic covariation with the error throughout the estimate.
+
+Section~\ref{sec:model} specifies the model and the two distances.
+Section~\ref{sec:moments} controls the covariance fluctuations and the
+weight. Section~\ref{sec:error} proves the weighted estimate and deduces
+the tagged particle bound.
+
+\section{Model and main result}\label{sec:model}
+
+\subsection{The signal and the filter}
+
+Let $d,q\ge1$. Write $|\cdot|$ for the Euclidean norm, $\|\cdot\|$ for the
+operator norm and $\|\cdot\|_F$ for the Frobenius norm, with inner product
+$\langle U,V\rangle_F=\tr(U^T V)$. Let $R_1,R_2$ be symmetric positive
+definite matrices of orders $d,q$, respectively. Square roots are symmetric
+and positive. Assume that $B\in\mathbb R^{q\times d}$ satisfies
+\begin{equation}\label{eq:sensor}
+ B^T R_2^{-1}B=\rho I_d,\qquad \rho>0 .
+\end{equation}
+The drift $A\colon\mathbb R^d\to\mathbb R^d$ is $C^2$ with bounded
+Jacobian. Its dissipativity and the variation of its Jacobian are
+quantified by
+\begin{equation}\label{eq:drift}
+ \lambda=-\sup_x\lambda_{\max}\big(DA(x)+DA(x)^T\big)>0,\qquad
+ \|DA(x)-DA(y)\|\le\kappa|x-y|
+\end{equation}
+for all $x,y$, with a fixed $\kappa>0$.
+
+The signal $X$ and its observation $Y$ solve
+\begin{equation}\label{eq:signal}
+ dX_t=A(X_t)\,dt+R_1^{1/2}\,dW_t,\qquad
+ dY_t=BX_t\,dt+R_2^{1/2}\,dV_t,\qquad Y_0=0 .
+\end{equation}
+Here $X_0$ has law $\mathcal N(m_0,P_0)$ for a fixed $m_0\in\mathbb R^d$
+and a symmetric positive definite $P_0$. The Brownian motions $W,V$ are
+standard of dimensions $d,q$, independent of each other and of $X_0$.
+All stochastic equations use the It\^o convention.
+We denote the extended Kalman--Bucy mean by $h$ and the covariance by $P$.
+Starting from $(h_0,P_0)=(m_0,P_0)$, they satisfy
+\begin{equation}\label{eq:limit}
+ \begin{aligned}
+ dh_t&=A(h_t)\,dt+P_tB^TR_2^{-1}(dY_t-Bh_t\,dt),\\
+ \dot P_t&=DA(h_t)P_t+P_tDA(h_t)^T+R_1-\rho P_t^2 .
+ \end{aligned}
+\end{equation}
+
+\subsection{The ensemble and a comparison particle}
+
+For an integer $N\ge2$, take independent samples $\xi_0^1,\ldots,\xi_0^N$
+from $\mathcal N(m_0,P_0)$, independent of $(X_0,W,V)$. Introduce
+standard Brownian motions $(W^i,V^i)_{1\le i\le N}$ of the same dimensions
+as $(W,V)$, all mutually independent and independent of the preceding
+inputs. Define the empirical mean and covariance by
+\[
+ m_t^N=\frac1N\sum_{i=1}^N\xi_t^i,\qquad
+ p_t^N=\frac1{N-1}\sum_{i=1}^N
+       (\xi_t^i-m_t^N)(\xi_t^i-m_t^N)^T .
+\]
+In the extended ensemble filter each particle uses the linearization at
+$m_t^N$ and its own perturbation of the common observation,
+\begin{equation}\label{eq:particle}
+ \begin{aligned}
+ d\xi_t^i={}&\big[A(m_t^N)+DA(m_t^N)(\xi_t^i-m_t^N)\big]\,dt
+                    +R_1^{1/2}\,dW_t^i\\
+ &+p_t^N B^TR_2^{-1}\big[dY_t-B\xi_t^i\,dt+R_2^{1/2}\,dV_t^i\big] .
+ \end{aligned}
+\end{equation}
+To measure the effect on a single particle, set $\zeta_0^1=\xi_0^1$
+and use the same drivers for the comparison diffusion
+\begin{equation}\label{eq:comparison}
+ \begin{aligned}
+ d\zeta_t^1={}&\big[A(h_t)+DA(h_t)(\zeta_t^1-h_t)\big]\,dt
+                    +R_1^{1/2}\,dW_t^1\\
+ &+P_tB^TR_2^{-1}\big[dY_t-B\zeta_t^1\,dt+R_2^{1/2}\,dV_t^1\big] .
+ \end{aligned}
+\end{equation}
+
+\subsection{The uniform rate}
+
+We use the ratios of \cite{DKT} to specify the range of moments.
+With $e$ the base of the natural logarithm, put
+\begin{equation}\label{eq:params}
+ \begin{aligned}
+ \lambda_S&=\frac{\lambda}{\rho},\qquad
+ \lambda_R=\frac{\lambda}{\tr R_1},\qquad
+ \lambda_K=\frac{\lambda}{\kappa},\\
+ \lambda_{R,S}&=\frac{\lambda_R\sqrt{\lambda_S}}{8e}
+       \left(1+\frac{2}{\lambda_R\lambda_S}\right)^{-1},\qquad
+ \delta=\min\left\{e\lambda_{R,S},\frac{\sqrt{\lambda_S}}{2}\right\}.
+ \end{aligned}
+\end{equation}
+We assume
+\begin{equation}\label{eq:regime}
+ \min\left\{\frac{\lambda_K\lambda_R}{4},\lambda_{R,S},
+                         \frac{\lambda_S}{4}\right\}>1,\qquad \delta\ge4 .
+\end{equation}
+All laws below are unconditional, averaging also over the observations.
+For $j\ge1$, $W_j$ denotes the infimum of the $L^j$ norm of the distance
+over all couplings of two laws. For a mean and covariance we use the norm
+$\|(x,D)\|_{\rm pair}=(|x|^2+\|D\|_F^2)^{1/2}$.
+
+\begin{theorem}\label{thm:main}
+Under the assumptions above, let $N_0=1+\lceil 2(3\delta-1)\rceil$.
+For each integer $N\ge N_0$ the system has a unique global strong solution.
+There is a finite $C$ depending only on the fixed model parameters and
+initial law such that for all these $N$,
+\begin{equation}\label{eq:rate}
+ \sup_{t\ge0}\max\left\{
+  W_\delta\big(\Law(m_t^N,p_t^N),\Law(h_t,P_t)\big),\
+  W_2\big(\Law(\xi_t^1),\Law(\zeta_t^1)\big)
+                   \right\}\le \frac{C}{\sqrt N}.
+\end{equation}
+The left side is at least $\sqrt{\tr(P_0)/N}$.
+\end{theorem}
+
+The supremum runs over deterministic times. The upper bounds hold for
+the particular couplings in \eqref{eq:signal}--\eqref{eq:comparison}.
+In particular the result covers the initial condition in
+\cite[Theorem 2.3, (24)]{DKT},
+\[
+ (\tr P_0)^2\le\frac{\lambda_S}{\lambda_R}
+                  \left(\frac12+\frac{1}{\lambda_R\lambda_S}\right).
+\]
+We will use only that $P_0$ is fixed and positive definite. Its trace
+determines how long we wait for a uniform drift inequality with a
+negative coefficient.
+
+\section{Covariance fluctuations and moment bounds}\label{sec:moments}
+
+\subsection{Scaling and local solutions}
+
+For the proof write $m=m^N$ and $p=p^N$, keeping the superscript on
+$m_0^N$ to distinguish it from $m_0$. We measure drift and quadratic
+covariation per unit of $d\tau=\lambda\,dt$ and write their densities
+as $\mathcal L$ and $\Gamma$, respectively. We use $\Gamma(L)$ for the
+matrix of covariation densities of a vector process $L$ and
+$\Gamma(L_1,L_2)$ for a cross density. With physical time still denoted
+by $t$, set $d\mathcal W=\sqrt{\lambda}\,dW$,
+$d\mathcal V=\sqrt{\lambda}\,dV$, and likewise for the particle drivers.
+Put
+\[
+ f=A/\lambda,\quad J=DA/\lambda,\quad R=R_1/\lambda,\quad
+ H=B^TR_2^{-1/2}/\sqrt{\lambda},\qquad
+ r=\tr R,\quad k=\kappa/\lambda,\quad s=\rho/\lambda .
+\]
+Then $HH^T=sI_d$, $J+J^T\le-I_d$, and $J$ is $k$-Lipschitz.
+Taking scalar projections along line segments in \eqref{eq:drift} gives
+\begin{equation}\label{eq:contract}
+ 2(x-y)^T(f(x)-f(y))\le-|x-y|^2,\qquad
+ |f(x)-f(y)|\le K|x-y|,\qquad K=\sup_x\|J(x)\|<\infty .
+\end{equation}
+Indeed, one can take the projections in the directions of $x-y$ and
+$f(x)-f(y)$, respectively, when these vectors are nonzero.
+Since $(k,r,s)=(1/\lambda_K,1/\lambda_R,1/\lambda_S)$,
+\eqref{eq:params}--\eqref{eq:regime} give
+\[
+ kr<\tfrac14,\qquad
+ \delta=\min\left\{\frac{1}{8r\sqrt s(1+2rs)},\frac{1}{2\sqrt s}\right\}
+ \ge4 .
+\]
+Thus $\sqrt s\le1/8$ and $r\sqrt s\le1/32$. We will use
+\begin{equation}\label{eq:small}
+ s\le1/64,\qquad sr\le1/256,\qquad \delta s\le1/16 .
+\end{equation}
+
+Use the usual augmentation of the filtration generated by all initial
+values and driving motions. The joint Brownian increments are independent
+of the past also in this filtration. Indeed independence holds first
+on finite cylinders of the raw past and then on its generated
+$\sigma$-field by uniqueness of finite measures on a generating class
+closed under intersection. For an event in the right limit at $t$, take
+representatives up to null sets at $u\downarrow t$. Test against bounded
+Lipschitz functions of future increments based at $u$, then pass to $t$
+by $L^2$ continuity. Bounded ramps decreasing to indicators of closed
+rectangles give the independence assertion. Products of Brownian
+coordinates minus their deterministic covariations are martingales by
+expanding increments. In particular each scaled Brownian block has
+identity bracket density per $d\tau$, and distinct blocks are orthogonal.
+A noise coefficient $D$ therefore contributes $\|D\|_F^2$ to the trace
+of the bracket density. For two integrals against the same block we
+multiply one coefficient by the transpose of the other.
+
+Substitute \eqref{eq:signal} for $dY$ and consider the state
+$\mathcal X=(X,h,P,\xi^1,\ldots,\xi^N,\zeta^1)$, with $P$ in the
+symmetric subspace. The drift there preserves symmetry, and all
+coefficients are locally Lipschitz and bounded on balls since $f,J$
+are Lipschitz and the sample statistics are polynomials. The initial
+vector is independent of the drivers. Thus there is a pathwise unique
+strong solution up to the increasing limit of exits from balls
+\cite[Corollary 2.19 and Theorem 2.20]{Eb19}. In that formulation, the
+current-state maps on c\`adl\`ag paths are nonanticipating and
+c\`adl\`ag, with the same bounds and Lipschitz constants in the
+supremum norm on bounded sets. One can use a singleton mark space
+with zero intensity and zero jump coefficient. The paths are continuous,
+and uniqueness also identifies each autonomous subsystem up to its
+lifetime. We recover $Y$ by integration.
+
+We use the stopping and substitution rules for stochastic integrals,
+the continuous bracket formula and It\^o's formula
+\cite[Theorem 2.11]{Eb12}, \cite[pp.~49--53]{Teh}.
+All integrands are continuous and adapted before explosion, with
+bounded coefficients on stopped intervals of finite length. Constants
+$C$ may change from line to line and depend on the fixed data and
+moment orders. Except for bounds used to prove existence for fixed $N$,
+they are uniform in $N$ in the indicated range and in time.
+
+\subsection{The two covariances}
+
+The empirical covariance $p$ is positive semidefinite. The limiting
+covariance $P$ stays positive definite. At a first singularity, for
+a unit kernel vector $w$ the left derivative of $w^TPw$ would be
+nonpositive, whereas \eqref{eq:limit} gives $w^TRw>0$ per $d\tau$.
+The least eigenvalue is continuous by the unit quadratic form formula.
+For any positive semidefinite $U$,
+$\|U\|\le\|U\|_F\le\tr U$, and for $V\ge0$,
+$0\le\tr(UV)\le\tr(U)\|V\|$ by taking an eigenbasis of $U$.
+Thus $\mathcal L\tr P\le-\tr P+r$. Integration gives
+\begin{equation}\label{eq:envelope}
+ \tr P_t\le L(t):=r+e^{-\lambda t}\tr P_0\le L_*:=r+\tr P_0,\qquad
+ L(t)\le\tfrac32 r\quad(t\ge t_*) ,
+\end{equation}
+where $t_*=\lambda^{-1}\max\{0,\log(2\tr(P_0)/r)\}$.
+
+To estimate the fluctuations of $p$ we derive the sample equations
+directly, as in the fluctuation analysis of \cite[Theorem 3.2]{DKT}.
+For a symmetric matrix process $U$ write
+\[
+ Q(U)=R+sU^2,\qquad
+ dZ_i(U)=R^{1/2}\,d\mathcal W^i+UH\,d\mathcal V^i,\qquad
+ d\bar Z=\frac1N\sum_i dZ_i(p) .
+\]
+Here differentials denote stochastic integrals with the indicated
+current coefficients. Set $c_i=\xi^i-m$ and $u=\tr p$.
+Since $\sum_i c_i=0$, averaging \eqref{eq:particle} and subtracting
+the average give
+\begin{equation}\label{eq:mean}
+ \begin{aligned}
+ dm&=[f(m)+sp(X-m)]\,d\tau+pH\,d\mathcal V+d\bar Z,\\
+ dc_i&=[J(m)-sp]c_i\,d\tau+dZ_i(p)-d\bar Z .
+ \end{aligned}
+\end{equation}
+The cross densities of $Z_i(p),Z_j(p)$ are $\delta_{ij}Q(p)$. The
+average has density $Q(p)/N$ and each centered noise has density
+$(1-1/N)Q(p)$. Apply It\^o's formula to $(N-1)^{-1}\sum_i c_ic_i^T$.
+The average noise drops out of the linear terms. The correction is
+$N(1-1/N)Q(p)/(N-1)=Q(p)$, so the drift term $-2sp^2$ becomes $-sp^2$.
+We obtain
+\begin{equation}\label{eq:cov}
+ \begin{aligned}
+ dp&=\big[J(m)p+pJ(m)^T+R-sp^2\big]\,d\tau+dM,\\
+ dM&=\frac1{N-1}\sum_i\big(dZ_i(p)c_i^T+c_i\,dZ_i(p)^T\big).
+ \end{aligned}
+\end{equation}
+In particular $M$ has zero bracket with the signal and common
+observation drivers.
+
+For a matrix process let $\Tr\Gamma(M)$ be the sum of the bracket
+densities of all its entries. Then
+\begin{equation}\label{eq:brackets}
+ \Tr\Gamma(M)\le\frac{4u\,\tr Q(p)}{N-1},\qquad
+ \Gamma(\tr M)=\frac4{N-1}\tr(pQ(p)) .
+\end{equation}
+Indeed, a noise column $w$ in $dZ_i(p)$ contributes at most
+$4|w|^2|c_i|^2/(N-1)^2$ to the first sum by the triangle inequality.
+Sum over columns and use $\sum_i|c_i|^2=(N-1)u$. For the second
+identity, the trace increment is $2\sum_i c_i^T dZ_i(p)/(N-1)$.
+These calculations allow rank-deficient $p$.
+
+\subsection{Trace moments and global existence}
+
+The negative quadratic drift of $p$ controls the cubic term in the
+trace bracket. In fact $\mathcal L u\le-u+r-s\tr(p^2)$, and the
+second derivative term in $\mathcal L u^j$ for $j\ge2$ is
+$2j(j-1)u^{j-2}\tr(pQ(p))/(N-1)$. Use $\tr(pR)\le ru$ and
+$\tr(p^3)\le u\tr(p^2)$. For $N-1\ge2(j-1)$ this gives
+\begin{equation}\label{eq:trace}
+ \begin{aligned}
+ \mathcal L u^j
+ &\le -ju^j+jr\left(1+\frac{2(j-1)}{N-1}\right)u^{j-1}\\
+ &\quad-js\left(1-\frac{2(j-1)}{N-1}\right)u^{j-1}\tr(p^2)
+ \le -\tfrac j2 u^j+C_j .
+ \end{aligned}
+\end{equation}
+We used that a lower power is bounded by an arbitrarily small multiple
+of a higher power plus a constant, by splitting at a large fixed value.
+For real $j>2$ we extend the power by zero on the negative half-line
+to get a $C^2$ function. For $j=2$ use the ordinary square.
+The trace noise vanishes at zero.
+
+Consider now the signal errors and the centered comparison particle
+\[
+ z=X-h,\qquad z_N=X-m,\qquad v=\zeta^1-h .
+\]
+Subtracting the equations with the common observation gives
+\begin{equation}\label{eq:states}
+ \begin{aligned}
+ dz&=[f(X)-f(h)-sPz]\,d\tau+R^{1/2}\,d\mathcal W-PH\,d\mathcal V,\\
+ dz_N&=[f(X)-f(m)-spz_N]\,d\tau
+               +R^{1/2}\,d\mathcal W-pH\,d\mathcal V-d\bar Z,\\
+ dv&=[J(h)-sP]v\,d\tau+dZ_1(P).
+ \end{aligned}
+\end{equation}
+For each $w=z,z_N,v$, twice the inner product of $w$ with its drift
+is at most $-|w|^2$ by \eqref{eq:contract}, the bound on $J+J^T$ and
+positivity. Their respective trace bracket densities are
+$\tr Q(P),(1+1/N)\tr Q(p),\tr Q(P)$.
+Also $\mathcal L|X|^2\le-|X|^2/2+2|f(0)|^2+r$ by \eqref{eq:contract}.
+
+For $N\ge3$ set
+\[
+ U=1+|X|^2+|z|^2+|z_N|^2+|v|^2+u^2 .
+\]
+By \eqref{eq:envelope}, \eqref{eq:trace} with $j=2$ and
+$\tr Q(p)\le r+su^2$, we have $\mathcal L U\le C U$ for some $C>0$.
+Moreover $|\mathcal X|^2\le C_N U$. Indeed $h=X-z$, $m=X-z_N$,
+$\zeta^1=h+v$, and $\sum_i|\xi^i|^2=N|m|^2+(N-1)u$.
+Stop $e^{-C\lambda t}U_t$ at the first exit $\sigma_n$ of $\mathcal X$
+from the open ball of radius $n$. On a fixed finite horizon the
+stopped stochastic integral has bounded total bracket, since all
+derivatives and coefficients are bounded before exit and the integral
+is zero if we start outside. Its expectation vanishes
+\cite[p.~36]{Teh}. Consequently
+\[
+ \frac{n^2}{C_N}e^{-C\lambda t}\Pr(\sigma_n\le t)
+ \le \E\big[e^{-C\lambda(t\wedge\sigma_n)}U_{t\wedge\sigma_n}\big]
+ \le \E U_0<\infty .
+\]
+All initial moments here are finite by Gaussianity. Explosion by $t$
+would require exit for every $n$. Taking $n\to\infty$ and then a
+countable union over integer horizons proves global existence.
+
+We record the expectation estimate used below. Let $\Phi$ be a
+nonnegative $C^2$ state functional satisfying
+$\mathcal L\Phi\le\beta\Phi+g$ on a deterministic interval $[l,t]$,
+where $\beta$ is constant, $g$ is continuous, adapted and nonnegative,
+and $\E\Phi_l<\infty$. Then
+\begin{equation}\label{eq:factor}
+ \E\Phi_t\le e^{\beta\lambda(t-l)}\E\Phi_l+
+         \int_l^t e^{\beta\lambda(t-w)}\E g_w\,\lambda\,dw .
+\end{equation}
+Indeed, start the same stopping argument at $l$ with integrating
+factor $e^{-\beta\lambda(w-l)}$. Enlarge the nonnegative forcing
+integral to the full interval. Almost surely, continuity and
+nonexplosion place all sufficiently large exits after $t$.
+Apply Fatou's lemma to the terminal values and Tonelli's theorem to
+the forcing \cite[Corollary 1.4.47 and Theorem 1.7.15]{Tao}.
+Continuity gives joint measurability by step approximation.
+This argument needs no integrability assumption on the unstopped
+local martingale.
+
+\subsection{Initial errors and uniform moments}
+
+Let $Y_i^0=\xi_0^i-m_0$, $\overline Y^0=N^{-1}\sum_iY_i^0$.
+For any scalar coordinate $F_i$ of $Y_i^0$ or
+$Y_i^0(Y_i^0)^T-P_0$ we have
+\[
+ \E\left|N^{-1}\sum_i F_i\right|^{2n}\le C_n N^{-n}
+ \qquad(n=1,2,\ldots).
+\]
+In the expansion, any index occurring exactly once kills the expectation
+by centering and independence. At most $n$ different indices remain,
+so there are at most $\sum_{l=1}^n N^l l^{2n}$ terms, each bounded
+in expectation by fixed Gaussian moments. For any fixed $j>0$ choose
+$2n\ge j$. The power mean inequality then gives
+$(\E|N^{-1}\sum_i F_i|^j)^{1/j}\le C_j N^{-1/2}$. Since
+\[
+ p_0-P_0=\frac{N}{N-1}\left[\frac1N\sum_i
+ \big(Y_i^0(Y_i^0)^T-P_0\big)-\overline Y^0(\overline Y^0)^T\right]
+                  +\frac{P_0}{N-1},
+\]
+the finitely many coordinates together satisfy, for every fixed $j>0$,
+\begin{equation}\label{eq:initial}
+ \E\big(|m_0^N-m_0|^2+\|p_0-P_0\|_F^2\big)^{j/2}\le C_j N^{-j/2},
+ \qquad \E u_0^j\le C_j .
+\end{equation}
+Here $p_0=p_0^N$, $\|\overline Y^0(\overline Y^0)^T\|_F=|\overline Y^0|^2$
+and $|\tr(p_0-P_0)|\le\sqrt d\,\|p_0-P_0\|_F$.
+
+For the rest of the proof assume $N\ge N_0$ as in Theorem~\ref{thm:main}.
+The cubic growth of the first bound in \eqref{eq:brackets} will require
+the trace moment of order $3\delta$. At precisely this order the
+threshold ensures $N-1\ge2(3\delta-1)$. Thus
+\eqref{eq:trace}, \eqref{eq:factor} and \eqref{eq:initial} give
+\begin{equation}\label{eq:umoment}
+ \sup_{t\ge0}\E u_t^{3\delta}\le C .
+\end{equation}
+For $w=X,z,v$ the bounds following \eqref{eq:states} and
+\eqref{eq:envelope} yield
+$\mathcal L|w|^2\le-|w|^2/2+C$ and $\tr\Gamma(w)\le C$.
+In particular $\Gamma(|w|^2)\le4C|w|^2$ by Cauchy--Schwarz on the
+noise columns. For $j\ge2$,
+\[
+ \mathcal L(1+|w|^2)^{j/2}
+ \le-\tfrac j4(1+|w|^2)^{j/2}+C_j(1+|w|^2)^{j/2-1} .
+\]
+Absorbing the lower power into half the negative term and a constant,
+then applying \eqref{eq:factor}, gives
+\begin{equation}\label{eq:wmoment}
+ \sup_{t\ge0}\E\big(|X_t|^j+|z_t|^j+|v_t|^j\big)\le C_j .
+\end{equation}
+
+\subsection{A radial weight for the signal error}
+
+The difference between the gains multiplies $z=X-h$ in the mean
+error equation. We will counter a term growing linearly in $|z|$
+by using the drift of a smooth version of this norm. Put
+\[
+ \ell=\sqrt{1+|z|^2},\qquad \bar q(t)=r+sL(t)^2 .
+\]
+The gradient in $z$ is $z/\ell$ and the Hessian is
+$I_d/\ell-zz^T/\ell^3$. Hence \eqref{eq:states} and
+$\tr Q(P)\le\bar q(t)$ give
+\[
+ \mathcal L\ell\le\frac{-|z|^2+\bar q(t)}{2\ell},\qquad
+ \Gamma(\ell)=\frac{z^TQ(P)z}{\ell^2}\le\bar q(t).
+\]
+For every $\theta>0$ it follows that
+\begin{equation}\label{eq:radial}
+ \frac{\mathcal L e^{\theta\ell}}{e^{\theta\ell}}
+ \le\frac{\theta}{2}
+     \left(-\frac{|z|^2}{\ell}+\frac{\bar q(t)}{\ell}
+                         +\theta\bar q(t)\right).
+\end{equation}
+Since $\bar q(t)\le r+sL_*^2$, the right side is below $-1$ for $|z|$
+sufficiently large. On the remaining ball the exponential and the
+upper bound for its drift are bounded. Thus
+$\mathcal L e^{\theta\ell}\le-e^{\theta\ell}+C_\theta$.
+The initial expectation is finite since $\ell_0\le1+|z_0|$ and the
+product of a Gaussian coordinate density and any fixed exponential
+in the absolute coordinate decays at least exponentially on the tails. Indeed, the norm is bounded by $\sqrt d$
+times the maximum absolute coordinate. Equation~\eqref{eq:factor}
+now gives
+\begin{equation}\label{eq:exp}
+ \sup_{t\ge0}\E e^{\theta\ell_t}\le C_\theta .
+\end{equation}
+
+\section{The weighted error estimate}\label{sec:error}
+
+Write $x=m-h$ and $D=p-P$ for the two errors. Denote the squared
+joint error by $Z=|x|^2+\|D\|_F^2$. We will estimate its $\delta/2$
+power with the weight supplied by \eqref{eq:radial}. Set
+\[
+ b=\delta/2,\qquad a=\delta s,\qquad F=e^{a\ell}.
+\]
+The ratio $a/(2b)=s$ matches the coefficient of the signal error in
+the normalized dynamics.
+
+\begin{proposition}\label{prop:joint}
+Under the assumptions of Theorem~\ref{thm:main}, for $N\ge N_0$,
+\begin{equation}\label{eq:weighted}
+ \sup_{t\ge0}\E Z_t^b\le\sup_{t\ge0}\E[F_tZ_t^b]\le C N^{-b}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Drift of the error pair.}
+Put $T_J=J(m)-J(h)$. Subtracting \eqref{eq:limit} from
+\eqref{eq:mean} and \eqref{eq:cov}, in normalized units, gives
+\begin{equation}\label{eq:pair}
+ \begin{aligned}
+ dx&=[f(m)-f(h)-spx+sDz]\,d\tau+DH\,d\mathcal V+d\bar Z,\\
+ dD&=\big[J(m)D+DJ(m)^T+T_JP+PT_J^T-s(pD+DP)\big]\,d\tau+dM .
+ \end{aligned}
+\end{equation}
+Here $d\bar Z$ is the average particle noise and $dM$ is the
+covariance martingale increment. The identity $p^2-P^2=pD+DP$
+requires no commutativity assumption.
+Let $B_Z$ denote twice the inner product of $(x,D)$ with its drift.
+We claim that
+\begin{equation}\label{eq:pairdrift}
+ B_Z\le-|x|^2-2\|D\|_F^2+
+               \big(2s|z|+4kL(t)\big)|x|\|D\|_F .
+\end{equation}
+For $x$ use \eqref{eq:contract} and $p\ge0$.
+Pair $J(m)D$ and $DJ(m)^T$ with $D$ by columns and rows, respectively.
+Each doubled pairing contributes at most $-\|D\|_F^2$. The Riccati
+part is dissipative because
+$\tr(pD^2)+\tr(PD^2)\ge0$ by symmetry of $D$ and positivity of $p,P$.
+Finally $\|T_JP\|_F\le\|T_J\|\|P\|_F\le k|x|L(t)$, which bounds
+both terms involving the change of Jacobian.
+
+\emph{Noise and the mixed bracket.}
+For the bracket density matrix $A_Z$ of $(x,D)$, listing all entries
+of $D$, we have
+\begin{equation}\label{eq:pairnoise}
+ \tr A_Z=s\|D\|_F^2+I_N,\qquad
+ I_N=\frac{\tr Q(p)}{N}+\Tr\Gamma(M)\le\frac{C(1+u^3)}{N}.
+\end{equation}
+The first term of the trace comes from $DH\,d\mathcal V$.
+The bound follows from \eqref{eq:brackets} and $N/(N-1)\le2$.
+The trace uses only the individual variances of the coordinates,
+so the two particle noise terms need not be independent.
+It\^o's formula gives $\mathcal L Z=B_Z+\tr A_Z$ and
+$\Gamma(Z)\le4Z\tr A_Z$ by Cauchy--Schwarz. Since $b\ge2$ and
+$1+2(b-1)=\delta-1$, we obtain
+\begin{equation}\label{eq:power}
+ \mathcal L Z^b\le bZ^{b-1}
+       \big[B_Z+(\delta-1)(s\|D\|_F^2+I_N)\big].
+\end{equation}
+At $Z=0$ the power has zero drift and noise, since $\Gamma(Z)=0$
+there. The $C^2$ extensions used for \eqref{eq:trace} apply here too.
+
+The only shared driver of $z$ and the error pair is the observation
+noise $\mathcal V$. The signal noise cancels from \eqref{eq:pair}.
+Pairing $-z^TPH/\ell$ with $2x^TDH$ gives
+\begin{equation}\label{eq:mixed}
+ \Gamma(\ell,Z)=-2s\,\frac{z^TPD^Tx}{\ell},\qquad
+ |\Gamma(F,Z^b)|\le 2absL(t)FZ^{b-1}|x|\|D\|_F
+                      \le absL(t)FZ^b .
+\end{equation}
+In particular we can allow either sign for this contribution.
+
+\emph{Choice of the weight.}
+By $2|x|\|D\|_F\le Z$ and \eqref{eq:pairdrift}, the term involving
+$z$ in the bound on $F\mathcal L Z^b$ is at most $bFZ^b s|z|$.
+In $Z^b\mathcal L F$ the negative term from \eqref{eq:radial} is
+$-bFZ^b s|z|^2/\ell$ by the choice of $a$. Their sum is at most
+$bFZ^b s$, since
+\[
+ 0\le |z|-\frac{|z|^2}{\ell}
+       =\frac{|z|}{\ell(\ell+|z|)}\le1 .
+\]
+Thus the product rule, \eqref{eq:radial} and
+\eqref{eq:pairdrift}--\eqref{eq:mixed} yield
+\begin{equation}\label{eq:product}
+ \begin{aligned}
+ \mathcal L(F Z^b)&\le b\,c(t)FZ^b+\frac C N FZ^{b-1}(1+u^3),\\
+ c(t)&=-1+2kL(t)+asL(t)+\delta s+s(1+a)\bar q(t) .
+ \end{aligned}
+\end{equation}
+Here $-|x|^2-2\|D\|_F^2\le-Z$, and the residual $s$ combines
+with $(\delta-1)s$ in \eqref{eq:power}. No division by $Z$ is
+needed at zero.
+
+On $[0,t_*]$ the coefficient $c(t)$ is bounded above in terms of
+$L_*$ and the fixed parameters. For $t\ge t_*$ we have
+$2kL(t)\le3kr<3/4$ by \eqref{eq:envelope} and $kr<1/4$.
+The same envelope and \eqref{eq:small} give $sL(t)\le3/512$ and
+$s\bar q(t)=sr+(sL(t))^2\le1/128$. Since $a=\delta s\le1/16$,
+\begin{equation}\label{eq:margin}
+ c(t)\le-1+\frac34+\frac{3}{16\cdot512}
+                   +\frac1{16}+\frac{17}{16\cdot128}<-\frac18 .
+\end{equation}
+
+\emph{The sampling term.}
+For $\eta=(1+u^3)/N$ split according as $C\eta\le bZ/16$ or
+$Z<16C\eta/b$. In either case
+\[
+ C Z^{b-1}\eta\le \frac{b}{16}Z^b+C'\eta^b .
+\]
+By Cauchy--Schwarz, \eqref{eq:umoment} and \eqref{eq:exp},
+\[
+ \E[F(1+u^3)^b]\le
+   (\E F^2)^{1/2}\big(\E(1+u^3)^{2b}\big)^{1/2}\le C ,
+\]
+where $6b=3\delta$. Likewise, \eqref{eq:initial} at $j=4b$ yields
+\[
+ \E[F_0 Z_0^b]\le(\E F_0^2)^{1/2}(\E Z_0^{2b})^{1/2}\le C N^{-b}.
+\]
+Use \eqref{eq:factor} for $FZ^b$ first on $[0,t_*]$, taking
+a constant upper bound for $b(c(t)+1/16)$ as $\beta$.
+The expected forcing is bounded by $C N^{-b}$, and the length of
+this interval is independent of $N$. Hence $\E[F_t Z_t^b]\le C N^{-b}$
+throughout the interval, including the case $t_*=0$ by the initial
+estimate. Starting at $t_*$, we can take $\beta=-b/16$ by
+\eqref{eq:margin}. The resulting exponential kernel has integral
+at most $16/b$ against $\lambda\,dw$. This proves \eqref{eq:weighted}
+since $F\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to control the tagged difference $y=\xi^1-\zeta^1$ and
+pass to laws. Recall $v=\zeta^1-h$. Since $\xi^1-m=y+v-x$ and
+$X-\zeta^1=z-v$, subtracting \eqref{eq:comparison} from
+\eqref{eq:particle} gives
+\begin{equation}\label{eq:tag}
+ \begin{aligned}
+ dy&=\big[(J(m)-sp)y+G\big]\,d\tau+DH(d\mathcal V+d\mathcal V^1),\\
+ G&= f(m)-f(h)-J(m)x+T_Jv+sD(z-v).
+ \end{aligned}
+\end{equation}
+Here $T_J=J(m)-J(h)$ and $y_0=0$. The process noise of the particle
+cancels. The common observation and the particle perturbation give
+two independent Brownian blocks. Therefore, by \eqref{eq:contract},
+the bound on $J+J^T$ and $2|y||G|\le |y|^2/2+2|G|^2$,
+\[
+ \begin{aligned}
+ |G|&\le 2K|x|+k|x||v|+s\|D\|_F(|z|+|v|),\\
+ \mathcal L |y|^2&\le-\tfrac12 |y|^2+2|G|^2+2s\|D\|_F^2 .
+ \end{aligned}
+\]
+The fourth moments in \eqref{eq:wmoment} and $b\ge2$ in
+\eqref{eq:weighted} imply
+\[
+ \E(|G|^2+\|D\|_F^2)
+ \le C(\E Z^2)^{1/2}
+            \big(\E(1+|z|^2+|v|^2)^2\big)^{1/2}\le C/N .
+\]
+This use of Cauchy--Schwarz allows dependence between the errors and
+the tag. Applying \eqref{eq:factor} with $\beta=-1/2$ yields
+$\sup_{t\ge0}\E |y_t|^2\le C/N$.
+
+By \eqref{eq:envelope} and \eqref{eq:wmoment}, $h=X-z$, $P$ and
+$\zeta^1=h+v$ have the required moments. The same follows for their
+ensemble counterparts by the error estimates. At each deterministic
+time the two couplings bound the distances in \eqref{eq:rate} by
+$(\E Z_t^b)^{1/\delta}$ and $(\E |y_t|^2)^{1/2}$, respectively.
+Both are bounded by $C/\sqrt N$ after taking the larger constant.
+Finally, the law of $(h_0,P_0)$ is a point mass. The first distance at
+zero is therefore at least
+\[
+ (\E|m_0^N-m_0|^2)^{1/2}=\sqrt{\tr(P_0)/N}
+\]
+by monotonicity of probability norms and independence of the centered
+initial samples. Thus the power of $N$ for the maximum is sharp.
+\end{proof}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the argument, drafted the manuscript and checked
+the mathematical reasoning.
+
+\begin{thebibliography}{9}
+
+\bibitem{DKT}
+P.~Del Moral, A.~Kurtzmann and J.~Tugaut.
+On the stability and the uniform propagation of chaos of a class
+of extended ensemble Kalman--Bucy filters.
+\href{https://arxiv.org/abs/1606.08256v2}{arXiv:1606.08256v2}, 2016.
+
+\bibitem{DT}
+P.~Del Moral and J.~Tugaut.
+On the stability and the uniform propagation of chaos properties
+of ensemble Kalman--Bucy filters.
+\href{https://arxiv.org/abs/1605.09329v2}{arXiv:1605.09329v2}, 2016.
+
+\bibitem{Eb12}
+A.~Eberle.
+\href{https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/StoAn1112/StochasticAnalysisFinal.pdf}{\emph{Stochastic Analysis}}.
+University of Bonn, lecture notes, March 13, 2012.
+
+\bibitem{Eb19}
+A.~Eberle.
+\href{https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/StoAn_19/StochasticAnalysis2019.pdf}{\emph{Stochastic Analysis}}.
+University of Bonn, lecture notes, November 1, 2019.
+
+\bibitem{Ertel}
+S.~W.~Ertel.
+On the mean field theory of ensemble Kalman filters for SPDEs.
+\href{https://arxiv.org/abs/2306.16863v4}{arXiv:2306.16863v4}, 2024.
+
+\bibitem{Tao}
+T.~Tao.
+\href{https://terrytao.wordpress.com/wp-content/uploads/2012/12/gsm-126-tao5-measure-book.pdf}{\emph{An Introduction to Measure Theory}}.
+Graduate Studies in Mathematics 126, American Mathematical Society, 2011.
+References are to the author's preliminary version.
+
+\bibitem{Teh}
+M.~R.~Tehranchi.
+\href{https://www.statslab.cam.ac.uk/~mrt31/StoCal/notes.pdf}{\emph{Stochastic Calculus}}.
+University of Cambridge, lecture notes, 2015.
+
+\end{thebibliography}
+\end{document}
