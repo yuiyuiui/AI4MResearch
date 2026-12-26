@@ -1,0 +1,3268 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\pv}{pv}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cI}{\mathcal I}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{A counterexample to universal invertibility of the
+Pestov--Uhlmann reconstruction operator}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 27, 2026}
+\maketitle
+\begin{abstract}
+The Pestov--Uhlmann reconstruction operator $I+W^2$ need not be
+invertible on a simple surface. We construct a smooth disk with
+strictly convex boundary on which the smoothing error $W$ has
+eigenvalue $i$. This answers a question of Paternain, Salo and
+Uhlmann. The geodesic integrals still determine the function, but
+the Fredholm right-hand side can vanish for nonzero data.
+The construction uses a rotational metric with a flat outer annulus.
+Changing the boundary at two depths reverses a determinant sign
+defined by finite rank approximation on a real space of Fourier
+coefficients. A uniform estimate for high angular
+frequencies, partly computer-assisted, allows us to retain this
+sign change on smooth disks.
+\end{abstract}
+\section{Introduction}\label{sec:intro}
+
+On a simple Riemannian surface the integrals of a function over maximal
+geodesics determine the function. One way to try to recover it is to
+apply the inversion formula of Pestov and Uhlmann \cite{pu}. From
+the geodesic integrals $I_0 f$ this formula computes
+\[
+ f+W^2 f
+\]
+where $W$ is a smoothing operator determined by the metric
+\cite[Sections 9.3--9.4, Theorem 9.4.1]{psu}. Thus the last step
+is to solve a Fredholm equation. We show that this step can fail
+even with exact data.
+
+Recall that a smooth compact oriented Riemannian surface $(M,g)$ is
+simple if its boundary is strictly convex and each pair of points
+is joined by a unique geodesic depending smoothly on its endpoints.
+On the unit tangent bundle $SM$, let $X$ generate geodesic motion
+at unit speed, $V$ positive rotation of the direction, and
+$X_\perp=[X,V]=XV-VX$. For a smooth scalar function $f$ let
+$Xu^f=-f$ with zero values at entry. Define
+\begin{equation}\label{eq:W}
+ W f(x)=(X_\perp u^f)_0(x)
+ =\frac1{2\pi}\int_{S_x M} X_\perp u^f(x,v)\dd S_x(v)
+\end{equation}
+with arclength measure in the fiber, and use the smoothing extension
+to complex $L^2(M,d\vol_g)$. Taking the primitive zero at exit gives
+the same $W$, since the difference is even in the direction and
+$X_\perp$ changes parity. An overall change of sign of $X_\perp$
+would leave $W^2$ unchanged.
+
+For constant curvature $W$ vanishes. For simple metrics sufficiently
+close in $C^3$ to constant curvature its small norm gives a convergent
+Neumann series \cite[Theorem 2]{krishnan}, \cite[Sections 9.3 and
+15.1]{psu}. Guillarmou and Monard \cite[Theorems 1--2]{gm} give
+related formulas and quantitative estimates under negative curvature
+hypotheses, allowing trapping. Monard \cite{monard} studied the
+numerical implementation of the inversion. Neither loss of contraction
+nor failure of a numerical iteration would establish a kernel. Even
+analytic Fredholm continuation, as in the setting of connections
+in \cite[discussion following Theorem 3]{mp}, leaves a possible
+discrete exceptional set when one member is invertible.
+
+Paternain, Salo and Uhlmann \cite[Section 15.1, Open problem 3]{psu}
+ask whether $Wf\pm if=0$ on a simple surface forces $f=0$.
+Equivalently, is the Pestov--Uhlmann reconstruction operator $I+W^2$
+always invertible? Indeed $W$ is compact and
+$I+W^2=(I+iW)(I-iW)$. We obtain a negative answer.
+
+\begin{theorem}\label{thm:main}
+There exists a smooth compact oriented simple Riemannian surface
+with smooth strictly convex boundary and a nonzero
+$f\in L^2(M,d\vol_g;\C)$ such that $Wf=if$. In particular
+$\ker(I+W^2)\ne\{0\}$.
+\end{theorem}
+
+The eigenfunction is smooth by \eqref{eq:W} and the smoothing
+property. It has $I_0 f\ne0$ by scalar injectivity
+\cite[Theorem 4.4.1]{psu}. The Fredholm formula therefore sends
+two distinct sets of geodesic data, $I_0 f$ and zero, to the same
+right-hand side.
+
+\subsection*{Idea of the construction}
+We put a rotational metric on a disk and leave a flat annulus at its
+edge. The equation $(I+iW)f=0$ can be solved on the inner disk for
+any prescribed exterior component. This reduces the problem to the
+annulus, where cutting the boundary amounts to compression. The
+limiting annular equation is invertible for every circular boundary.
+Its inverse, however, grows on a long rescaled annulus. After dividing
+by the growth factor, in a suitable progression of angular frequencies
+only one half of the progression contributes, with a rank-one radial
+response in each surviving mode.
+
+We use this one-sided response by moving the boundary inward to two
+different radii on rapidly alternating angular intervals. The
+proportions of the intervals vary with angle. We work with real
+Fourier coefficients in the chosen progression. The relevant factor
+is the identity plus a compact operator. When invertible it has a
+sign, defined in Section~\ref{sec:real} by the determinants obtained
+on approximating finite-dimensional ranges. After averaging, the
+comparison of signs reduces to a calculation with multiplication
+operators compressed to one side of the Fourier series. We choose the proportions to reverse this sign. A finite
+oscillation frequency followed by smoothing retains the sign change.
+
+To infer a kernel on a smooth surface, control of each fixed angular
+harmonic would be insufficient, since multiplication by the boundary
+indicator mixes harmonics. We prove a uniform contraction on the tail.
+The local limits there include a family of operators with two linear
+phases. A mixed sine and cosine transform exposes cancellation in
+their kernels. One part of the resulting Schur estimate uses a finite
+computer-assisted inequality with outward rounding. The contraction
+leaves a compact perturbation of the identity whose sign varies
+continuously wherever it is invertible. Two opposite signs along a
+smooth deformation then force a genuine kernel.
+
+Sections~\ref{sec:geometry} and \ref{sec:glue} construct the disks
+and eliminate the interior. Sections~\ref{sec:slope}--\ref{sec:transfer}
+give the tail estimate and the limit on the annulus.
+Sections~\ref{sec:resolvent} and \ref{sec:sign} compute the inverse
+for circular cuts and realize the change of sign. Appendix~\ref{app:analysis}
+gives analytic conventions and auxiliary arguments.
+Appendix~\ref{app:schur} contains the Schur bounds and the finite
+verification.
+
+Angles have period $2\pi$ and Fourier coefficients use normalized
+measure. Inner products are conjugate linear in the first entry.
+All operator norms are induced norms. Kernel bounds may ignore null
+sets. Constants in estimates can change from line to line and are
+uniform in the variables and varying parameters of each assertion
+unless dependence is indicated. We use $O$ for such bounds and $o$
+for a ratio tending to zero. Local notation is reset in each
+calculation.
+
+\section{Simple disks and the operator on the inner disk}\label{sec:geometry}
+
+We construct a rotational disk with a flat outer annulus. We will change the
+boundary inside this annulus. The inner disk, which we call the core, remains
+fixed during this deformation. Two facts make this division useful. We can
+solve the equation on the core, and the scattering of a ray through the core
+determines the kernel between points of the annulus.
+
+\subsection{The metric and the angular displacement}\label{sec:metric}
+Fix $c=1/3$, $\gamma=1-c$, $1<B<\infty$ and a small $d>0$, $d<1$.
+On $r^2\le 1+d^2B^2$ use positively oriented polar coordinates and put
+\begin{equation}\label{eq:metric}
+ g=h(r)^2\dd r^2+r^2\dd\theta^2,\qquad
+ h(r)=c+\gamma\int_r^\infty \frac{\rho_d(a)}{\sqrt{1-r^2/a^2}}\dd a .
+\end{equation}
+The probability density $\rho_d$ on $(0,1)$ prescribes the angular
+displacement of rays which turn inside $r=1$. For $a=\cos\alpha$,
+$0<\alpha<\pi/2$, set
+\begin{align}
+ G_d(\alpha)&=\arg(d\cos\alpha+i\sin\alpha),&
+ G_d'(\alpha)&=\frac{d}{d^2\cos^2\alpha+\sin^2\alpha},\label{eq:Gd}\\
+ \psi(\alpha)&=\exp(-d^6(\sin\alpha)^{-\eps}),\quad \eps=d^2,&
+ \rho_d(a)&=\frac{2C_d G_d'(\alpha)\psi(\alpha)}{\pi\sin\alpha}.\label{eq:rho}
+\end{align}
+The argument starts at zero and varies continuously. The normalizing
+constant is $C_d=1+O(d^3)$. Indeed the mass lost by inserting $\psi$ is
+$O(d^6)$ for $\alpha\ge d^4$, since $d^{-4\eps}$ is bounded, and
+$O(d^3)$ on the remaining interval since $G_d'\le 1/d$.
+
+Extend $\rho_d$ evenly at zero and by zero beyond $1$. The exponential
+makes it flat at $1$, and near zero it is smooth in $a^2$. The substitution
+$a=\sqrt{r^2+t^2}$ turns the integral in \eqref{eq:metric} into
+$\int_0^\infty \rho_d(\sqrt{r^2+t^2})\dd t$. Thus $h$ is smooth and even,
+$h(0)=1$, and $(h^2-1)/r^2$ is smooth in $r^2$ at zero. This proves
+smoothness of $g$ in Cartesian coordinates. For $r\ge1$, $h=c$ and the
+metric is flat. All derivatives of $h-c$ from inside vanish there.
+
+\begin{proposition}\label{prop:simple}
+Every finite rotational truncation of \eqref{eq:metric} is simple.
+If $1\le X(\theta)\le B$ is smooth and periodic, the disk
+\begin{equation}\label{eq:cut}
+ r^2\le 1+d^2 X(\theta)^2
+\end{equation}
+is simple for $d$ sufficiently small in terms of $B$ and an upper bound
+on $\|X\|_{C^2}$. In particular one may use the same $d$ on the segment
+between two fixed profiles.
+\end{proposition}
+
+\begin{proof}
+The cyclic coordinate and unit speed give the equations with signed
+angular momentum $p$,
+\[
+ r^2\dot\theta=p,\qquad h^2\dot r^2=1-p^2/r^2,\qquad
+ \ddot r_*=\frac{p^2}{h r^3},\qquad dr_*=h\dd r .
+\]
+The last equation is the radial geodesic equation in distance radius.
+Circles are strictly convex. A nonradial ray turns once at $|p|$ and
+takes finite time to reach the turn by the integrable square root.
+Radial lines continue through the origin by symmetry.
+
+For $p>0$ the angle from a turn to radius $r$ is
+\[
+ A_r(p)=\int_p^r \frac{p h(s)}{s\sqrt{s^2-p^2}}\dd s .
+\]
+The constant part is $c\arccos(p/r)$. The contribution of a single
+profile in the integral for $h$, before weighting, is
+\[
+ \begin{cases}
+ 0 & p>a,\\
+ \pi/2 & p<a\le r,\\
+ \arctan\bigl(\sqrt{r^2-p^2}/(p\sqrt{1-r^2/a^2})\bigr)&p<r<a .
+ \end{cases}
+\]
+Indeed $s=p\sec t$ reduces the integral to that of
+$\cos t/\sqrt{1-p^2/a^2-\sin^2 t}$ up to the smaller of the two
+upper limits. Substituting $\sin t$ gives the formula. The contributions
+are nonincreasing in $p$ and their mixture tends to $\gamma\pi/2$ at
+zero by domination. For $r<s$, the direct change $A_s-A_r$ increases
+with $p$ by the original integral. The change $A_s+A_r$ on rays that
+turn decreases from $\pi$ to the same terminal value. The direct segment
+at equal radii has limiting length zero. These ranges and reflection for
+negative $p$ give uniqueness, excluding any further winding.
+
+To see regular dependence on the endpoints compare with a Euclidean
+chord of the same $p$, endpoint radii $r,s$ and branch. Write $\delta$
+for its signed angular displacement, $u,v$ for its signed initial and
+terminal longitudinal coordinates, and $L=v-u$ for its length. Then
+\begin{equation}\label{eq:chord}
+ u^2=r^2-p^2,\quad v^2=s^2-p^2,\quad
+ uL=rs\cos\delta-r^2,\quad pL=rs\sin\delta .
+\end{equation}
+For the true angular displacement $\Delta$ put $Q=\partial_\delta\Delta$.
+The monotonicities give $Q\ge c$ on both branches, also with the radii
+interchanged. On the direct branch apply the increasing-integrand
+argument to $h-c$. Along the ray, in signed longitudinal coordinate $w$,
+the radius is $\sqrt{w^2+p^2}$, the length element is $h\dd w$ and the
+angular derivative is $ph/(w^2+p^2)$. This proves smoothness across a
+turn for $p\ne0$.
+
+Let $b$ be the signed transverse separation at terminal arclength per
+radian of initial direction, with initial derivative one. We have
+\begin{equation}\label{eq:b}
+ b=LQ\ge cL.
+\end{equation}
+Indeed the initial angle in the orthonormal frame varies per unit
+$\delta$ by $|v|/L$ in magnitude, by differentiating the Euclidean
+chord vector. The transverse end displacement has magnitude $|v|Q$,
+since the terminal radial component is $v/s$ and the change of terminal
+time is tangential. This gives the magnitude in \eqref{eq:b}. Continuity
+extends the lower bound to a terminal turn or diameter by varying
+direction and time, and the sign is positive on short segments. At a
+center endpoint the separation is the other radius by rotation or
+reversal. In fact in the frame for $dr_*^2+r(r_*)^2 d\theta^2$ the
+connection form is $(dr/dr_*)d\theta$, and the transverse variation
+satisfies
+\[
+ \ddot b+Kb=0,\qquad K=-\frac{1}{r}\frac{d^2r}{dr_*^2},\qquad
+ b(0)=0,\quad\dot b(0)=1 .
+\]
+This also follows from the brackets below. Its Wronskian is constant,
+giving the reversal assertion. The geodesic equation extends smoothly
+past each boundary. There are no conjugate points, so the inverse
+function theorem for the exponential map gives smooth endpoint dependence,
+including at coincidence.
+
+Finally $r^2$ has Hessian $2g/c^2$ in the flat annulus. Thus
+$r^2-1-d^2 X^2$ has positive definite Hessian there for the indicated
+$d$, and nonzero gradient at its zero set. This proves strict convexity.
+A geodesic between retained points leaving the cut would give a positive
+interior maximum of this function during an excursion. This contradicts
+the Hessian bound, proving simplicity by restriction.
+\end{proof}
+
+On the unit circle measure the angle $\alpha$ counterclockwise from the
+positive tangent, with $0<\alpha<\pi$ incoming. Let $D(\alpha)$ be the
+displacement through the core, increasing from $0$ to $2\pi$. In the
+first quadrant $D=2A_1(\cos\alpha)$, so the nonconstant part of $h$
+contributes $\gamma\pi$ times the mass above $\cos\alpha$. Consequently
+\begin{align}
+ D(0)&=0,\quad D(\pi/2)=\pi,\quad D(\pi-\alpha)=2\pi-D(\alpha),\notag\\
+ D'&=2c+2\gamma C_d G_d'\psi,\qquad
+ D=2c\alpha+2\gamma G_d+O(d^3).\label{eq:D}
+\end{align}
+The error is uniform by the mass estimate. The odd continuation with
+increment $2\pi$ per $\pi$ is smooth, $D'\le C/d$, and the reversed
+endpoint is $(\theta+D(\alpha),\pi-\alpha)$.
+
+\subsection{Transport and smoothness at tangencies}\label{sec:transport}
+In this subsection $X$ denotes the geodesic vector field. Write
+$Y=[X,V]$. With angle $\lambda$ from the radial direction, $V=\partial_\lambda$ and
+\[
+ X=\cos\lambda\,\partial_{r_*}+\frac{\sin\lambda}{r}\partial_\theta
+ -\frac{dr}{dr_*}\frac{\sin\lambda}{r}\partial_\lambda,\qquad
+ Y=-\partial_\lambda X
+\]
+where the derivative on the right acts on the coefficients.
+Thus $Y$ is horizontal differentiation along the negative quarter-turn
+of the direction. Substitution gives $[V,Y]=X$, $[X,Y]=-KV$ and zero
+divergence of all three fields for $r\dd r_*\dd\theta\dd\lambda$.
+The identities extend across the center in smooth frames. In particular
+a variation commuting with $X$ and initially $V$ is $-bY+\dot b V$ with
+$b$ as above. The flow preserves volume. Contract the volume form with
+$X$ at entry to obtain on the core
+\begin{equation}\label{eq:entry}
+ d\Sigma=\sin\alpha\dd\theta\dd\alpha\dd t ,
+\end{equation}
+where $d\Sigma$ is area times ordinary angle and $t$ runs from entry to
+exit. These coordinates are one-to-one apart from boundary and glancing
+sets of measure zero by the finite transversal exits.
+
+Use the primitive given by the forward integral of $f$ to exit. It
+differs from the primitive zero at entry by the integral over a whole
+chord, even under velocity reversal. As $Y$ changes parity the difference
+does not contribute to $W$. The odd part $w$ of the forward primitive
+satisfies $Xw=-f$. It is smooth up to the boundary for smooth $f$.
+Indeed in flow coordinates it equals an antiderivative of $-f$ less
+the average of its two endpoint values. At a tangency extend the metric
+and the test function smoothly. The time of the nondegenerate minimum
+of the boundary defining function along nearby flow lines is smooth by
+strict convexity and the implicit function theorem. Taylor expansion at
+the minimum makes the increment an exact square in a new time coordinate
+by taking the positive square root of the smooth positive remainder.
+The two roots are opposite in this coordinate. The same argument applies
+to invariant extension of a smooth function on the full boundary bundle
+with equal endpoint values, using the average of a smooth local extension
+at the two roots. This average is independent of the extension.
+
+Here are details ensuring joint smooth extension of both averages. For
+the even smooth function $E(z,u)$ in the signed root $u$, restrict the
+other parameters $z$ to a ball with closure in the chart. Put
+$a_n(z)=\partial_u^{2n}E(z,0)/(2n)!$. On $s\ge0$ the function
+$E(z,\sqrt{s})$ has one-sided derivatives of order $n$ at zero equal
+to $n!a_n(z)$, also after any $z$ derivatives. Subtract the Taylor
+polynomial through $2N$ in $u$. Applying $j\le N$ copies of
+$(2u)^{-1}\partial_u$ after the parameter derivatives leaves
+$O(u^{2N+2-2j})$ by Taylor expansion of each differentiated term and
+evenness. The mean value theorem gives the continuous one-sided
+derivatives inductively. On $s<0$ use
+\[
+ \sum_{n\ge0} a_n(z)s^n\eta(s/\delta_n)
+\]
+with $\eta$ smooth, supported in $(-1,1)$ and one near zero.
+Set $\delta_0=1$. For $n\ge1$ choose $0<\delta_n<2^{-n}$ so the
+suprema of all derivatives through total order $n-1$ of the summand are
+at most $2^{-n}$. Each $s$ derivative of order $k$ leaves a scale
+factor $\delta_n^{n-k}$. Every differentiated series therefore converges
+uniformly by its geometric tail and termwise differentiation follows
+by integration along coordinate segments. The jets match at zero, so
+the pasted function is smooth by induction on derivatives. Substitution
+of the negative of the critical value for $s$ gives the desired extension
+in flow coordinates.
+
+\subsection{The equation on the core}\label{sec:core}
+For smooth complex $u$ vanishing on the whole bundle boundary the
+Pestov identity is
+\begin{equation}\label{eq:pestov}
+ \|VXu\|^2=\|XVu\|^2-\ip{KVu}{Vu}+\|Xu\|^2
+ \qquad\text{in } L^2(d\Sigma).
+\end{equation}
+To verify it write $VXu=XVu-Yu$. In
+$\Re\ip{XVu}{Yu}$ move $X$ to the right, commute it past $Y$, move $Y$
+to the left, use $[Y,V]=-X$ and move $V$ back. Since $Vu$ vanishes
+at the boundary this gives
+$2\Re\ip{XVu}{Yu}=\|Yu\|^2-\|Xu\|^2+\ip{KVu}{Vu}$.
+The first two terms on the right of \eqref{eq:pestov} have nonnegative
+sum, zero only for $Vu=0$. On each chord start a Jacobi solution just
+before entry in a larger simple disk, so it is positive throughout the
+chord. Its logarithmic derivative $a$ satisfies $\dot a+a^2=-K$.
+Completing the square along the chord replaces the difference of the
+integrals by $\int|XVu-aVu|^2\dd t$ since $Vu$ vanishes at both ends.
+Use \eqref{eq:entry}. Equality forces the first-order equation with
+zero initial value.
+
+Thus scalar $Xu$ must be zero. If $Xu$ has only fiber frequency $-1$,
+then $Vu=0$ by the same identity. Such a base function $u$ vanishes,
+since in the conformal coordinate
+$\exp(\int_1^r h(s)\dd s/s+i\theta)$ the missing coefficient of the
+directional derivative gives one Cauchy--Riemann equation. This
+coordinate is smooth through the origin by evenness and $h(0)=1$.
+Apply the maximum principle with zero boundary values. The same holds
+for frequency $+1$.
+
+Let $Tf$ be the incoming trace of $w$, half the full integral. Oddness
+determines the remaining trace. If $Tf=0$, \eqref{eq:pestov} gives
+$f=0$. We shall also use the fact that a smooth even invariant function
+with strictly negative boundary frequencies has zero fiber mean. Its
+nonnegative projection vanishes on the boundary. Applying $X$ gives
+only frequency $-1$ since $X$ shifts by one up or down and the original
+even function is invariant. The preceding argument annihilates this
+projection. All projections here preserve smoothness by rapid Fourier
+decay including base derivatives in smooth frames.
+
+On odd traces use the \emph{unweighted} incoming measure
+$d\theta\dd\alpha$ with $\pi$-antiperiodic continuation in $\alpha$.
+Let $S$ be pullback by the reversed endpoint from \eqref{eq:D}, and set
+\[
+ A=(I+S)/2,\qquad A'=I-A .
+\]
+The explicit reversal is a measure-preserving involution, so these
+are orthogonal projections and $ATf=Tf$. Write $H$ for the fiber
+Hilbert transform with multiplier $-i\sgn k$, and $J=iH$. For odd $w$
+\[
+ [H,X]w=(Yw)_0 .
+\]
+Only transitions from $k=\pm1$ to zero remain, with factor $ik$ on
+both sides. Hence $XHw=-Wf$. Integrating and using that $Hw$ is odd,
+so that its value at exit is minus its value at reversed entry, gives
+\begin{equation}\label{eq:T}
+ TWf=AH Tf .
+\end{equation}
+
+\begin{proposition}\label{prop:core}
+On the unit core $I+iW$ is invertible in complex $L^2$. Every smooth odd
+trace $q=Aq$ with strictly negative frequencies is orthogonal to all $Tf$.
+\end{proposition}
+\begin{proof}
+Such a $q$ vanishes at glancing by reversal and antiperiodicity.
+Then $p=q/\sin\alpha$ is smooth, even and equal at the two ends
+(the incidence sine changes sign at exit). It has strictly negative
+frequencies, since vanishing of the positive odd coefficients of $q$
+equates successive nonnegative even coefficients of $p$ and these
+decay. Its invariant extension $\tilde p$ has mean zero by the preceding
+argument. Equation \eqref{eq:entry} yields
+\[
+ 0=\int_{SM_{\rm core}} f\overline{\tilde p}\dd\Sigma
+ =2\int_{\rm in} Tf\,\bar q\dd\theta\dd\alpha .
+\]
+Now $Wf=if$ implies smoothness by the kernel computation below.
+By \eqref{eq:T}, $q=Tf$ satisfies $AHq=iq$. Equality in the projection
+norm gives $Hq=iq$, so $q$ has strictly negative frequencies.
+Orthogonality gives $Tf=0$, hence $f=0$. Compactness and the compact
+alternative in Appendix~\ref{app:analysis} finish the proof.
+\end{proof}
+
+\subsection{The kernel between exterior points}\label{sec:kernel}
+At an interior point $x$, in a normal frame, $(Yu)_0$ is the scalar
+curl of the moment $(vu)_0$. Geodesic polar coordinates centered at
+$x$ give for this moment of the forward primitive the vector kernel
+$v(x,y)/(2\pi b(x,y))$ against area at $y$, with $v$ pointing from
+$x$ to $y$. By transverse separation and $b(y,x)=b(x,y)$, the negative
+quarter-turn of $v$ divided by $b$ is the gradient at $x$ of the
+initial direction angle $\theta_y(x)$ at $y$ of the chord to $x$.
+Consequently the scalar kernel is $\Delta_x\theta_y/(2\pi)$, using
+local branches. There is no diagonal contribution in the curl. Indeed
+in normal polar coordinates $(t,\beta)$ at $y$ the gradient is angular
+of size $1/b$, locally integrable, with zero normal flux on each small
+circle. This justifies integration by parts against interior tests.
+Its divergence is $-\partial_\beta b/b^3$. Write $b=t a(w)$ in normal
+coordinates $w=t v_y$. The exponential Jacobian $a$ is smooth and
+positive, and twice integrating $\ddot b=-Kb$ gives
+\[
+ a(w)=1+|w|^2 j(w),\qquad
+ j(w)=-\int_0^1 (1-s)s K(\exp_y(sw))a(sw)\dd s .
+\]
+The divergence is $-\partial_\beta j(w)/a(w)^3$, smooth jointly up to
+both boundaries since $\partial_\beta$ is a linear rotation field in
+$w$. Thus the kernel is smooth, acts compactly on $L^2$ and maps
+$L^1$ continuously into smooth functions for every fixed disk.
+Geodesic convexity implies that cutting the disk simply restricts the
+kernel.
+
+For $r,s>1$ we need the kernel of $iW$ in mode $e^{im\theta}$.
+Return to \eqref{eq:chord} with $\Delta=\theta(y)-\theta(x)$ and
+$Q=\partial_\delta\Delta$. The derivatives of $\theta_y$ in $r,\Delta$
+are $h(r)p/(rLQ),u/(LQ)$ by the gradient formula. Multiply the Laplacian
+by $h(r)r$ and change $\Delta$ to $\delta$ including its Jacobian.
+The density in divergence form becomes
+\[
+ \partial_r(p/L)+\partial_\delta
+ \left(\frac{h(r)u/r-\Delta_r p}{LQ}\right).
+\]
+Here $\Delta_r$ keeps $\delta$ fixed. The radial flux acquires the
+Jacobian $Q$ and the second flux loses $\Delta_r$ times the old radial
+flux. At fixed $p$ the displacement derivatives in $r$ are
+$-h(r)p/(ru)$ and $-p/(ru)$ for true and Euclidean chords respectively.
+Hence $\Delta_r=(Q-h(r))p/(ru)$. Subtract the zero Euclidean
+divergence and use $u^2+p^2=r^2$ to get
+\[
+ \partial_\delta\left(\frac{(h(r)-Q)r}{uLQ}\right).
+\]
+The expression vanishes for direct chords and chords turning outside
+the core, including neighborhoods of grazing at $r,s$, since $Q=c=h(r)$.
+
+For a turn in the core with positive $p$ write
+\[
+ \alpha=\arccos p,\quad v_r=\sqrt{r^2-p^2},\quad \beta_r=\arccos(p/r)
+\]
+and likewise at $s$. Then $u=-v_r$, $L=v_r+v_s$,
+$\delta=\beta_r+\beta_s$, $\Delta=c\delta+D(\alpha)-2c\alpha$.
+The extra term is flat at entry into this branch, and the formulas
+continue with signs through diameters. In integrating $i$ times the
+derivative against $e^{im\Delta}$, integration by parts on the circle
+gives the positive factor $mQ$. The factors $h(s)$ from area and
+$h(r)$ in the denominator cancel. Combining the two signs of $p$ and
+using $(Q-c)d\delta=(D'-2c)d\alpha$ gives the kernel against $s\dd s$
+\begin{equation}\label{eq:direct}
+ G(r,s)=\frac m\pi\int_0^{\pi/2}
+ \frac{(D'-2c)\cos\big(\nu(\beta_r+\beta_s)+m(D-2c\alpha)\big)}
+ {v_r(v_r+v_s)}\dd\alpha,\qquad \nu=mc .
+\end{equation}
+This holds also for equal radii since the local term near the diagonal
+vanishes in the flat region.
+
+\section{Eliminating the core}\label{sec:glue}
+
+Prescribe an exterior function and solve $(I+iW)f=0$ on the core for
+the interior component by Proposition~\ref{prop:core}. Denote the
+resulting exterior value of $iWf$ in harmonic $m$ by $E_{d,m}$ applied
+to the prescribed function. Thus on the annulus the equation is
+$(I+E_d)f_{\rm ext}=0$ with $E_d$ diagonal in angle. A cut acts by
+zero extension and restriction, since it retains the entire core.
+We first take smooth exterior data supported away from the common
+circle. The core component is smooth up to that circle.
+
+For clarity, the physical radial kernel measure below is $s\dd s$.
+For $r^2=1+d^2 x^2$, $s^2=1+d^2 y^2$ we include $d^2$ in the kernel
+and use $y\dd y$. Our radial \emph{norm}, however, will generally be
+that of $L^2(x^2\dd x)$. The distinction matters near $x=0$.
+Section~\ref{sec:transfer} proves the required bounds.
+
+\subsection{Boundary equation and the two parts of the kernel}
+In mode $e^{im\theta}$ recall $\nu=mc$, $J=iH$ and the projections
+$A=(I+S)/2$, $A'=I-A$. Here
+\[
+ Sq(\alpha)=e^{imD(\alpha)}q(\pi-\alpha)
+ \quad(0<\alpha<\pi).
+\]
+For $r>1$ put
+\begin{equation}\label{eq:Fr}
+ p=\cos\alpha,\quad v_r=\sqrt{r^2-p^2},\quad
+ \beta_r=\arccos(p/r),\qquad F_r=\frac{e^{i\nu(\alpha-\beta_r)}}{v_r}.
+\end{equation}
+In unfolded flat coordinates the reversed incoming ray runs from the
+unit circle to radius $r$ through angle $c(\alpha-\beta_r)$ with length
+element $cr\dd r/v_r$. Hence the incoming tail has value
+$F=c\int F_r f_{\rm ext}(r) r\dd r$. The two added tails are $SF,F$.
+Writing $x_0=T f_{\rm core}$, the odd primitive has trace
+$q=x_0-A'F$. Its exterior contribution is invariant in the core.
+It is smooth there. In fact $A'F_r$ extends smoothly by antiperiodicity.
+Near zero it equals
+$-i e^{i\nu\alpha}\sin(\nu\beta_r)/v_r$ up to a smooth flat term
+from $D-2c\alpha$, giving the required negative conjugate reflection.
+Apply the smooth invariant extension argument of
+Section~\ref{sec:transport} to these projected tails.
+
+The commutator on the core gives $XHw=-(Yw)_0$. Taking endpoint
+differences and using $Wf=if$ there gives $AHq=ix_0$, or
+\begin{equation}\label{eq:trace}
+ (I+AJA)x_0=AJ A'F,\qquad Ax_0=x_0.
+\end{equation}
+On $\operatorname{ran} A$ the nullspace is
+$\operatorname{ran} A\cap H_-$ by the projection norm, where $H_\pm$
+denote the two strict frequency signs. Its vectors are smooth.
+Indeed on the antiperiodic circle, with $R$ reflection at zero,
+$S=-e^{imD}R$ and $RJR=-J$. Thus $(J+SJS)/2$ is a commutator of $J$
+with a smooth multiplier followed by a smooth multiplier, up to a
+constant. Its kernel is smooth since the multiplier difference cancels
+the simple pole of the odd Hilbert kernel (Appendix~\ref{app:analysis}).
+On $\operatorname{ran}A$ it equals $AJA$. The $-1$ eigenvectors
+are therefore smooth. Proposition~\ref{prop:core} shows that $x_0$
+is orthogonal to this kernel in $d\alpha$, so it is the solution of
+minimum norm. Equivalently $A P_+ q=0$ with $P_+=(I+J)/2$, together
+with this orthogonality.
+
+Write $X_s$ for the minimum solution with $F=F_s$. It is smooth by
+\eqref{eq:trace} and the smoothness of $A'F_s$, and vanishes at tangency
+by $A$ parity. Its smooth seminorms are locally bounded in $s>1$ for
+fixed disk and harmonic by \eqref{eq:trace} and the inverse bound proved
+below. In addition to \eqref{eq:direct} we obtain the kernel
+\begin{equation}\label{eq:added}
+ \frac1\pi\int_0^\pi\overline{F_r}(-i\partial_\alpha-\nu)X_s\dd\alpha.
+\end{equation}
+To check the factor and sign, the forward integral of the core component
+on an entering ray is $2x_0$ at entry and is zero on other rays.
+At fixed exterior direction $\chi=\theta_{\rm entry}/c+\pi/2+\alpha$,
+the negative quarter-turn derivative $Y$ differentiates $p$ by $1/c$,
+so acts on the trace by
+$-(\partial_\alpha-i\nu)/(c\sin\alpha)$. The exterior angle measure
+is $\sin\alpha\dd\alpha/v_r$ and the phase back to entry is
+$e^{-i\nu(\alpha-\beta_r)}$. Multiplying by $i$, the factors $2,c,2\pi$
+with the $c$ from $F$ give \eqref{eq:added}. The chord integral
+vanishes at grazing, so extension by zero gives no jump. The possible
+inverse square root in its derivative is integrable by the angle
+measure. For the direct part the calculation of \eqref{eq:direct} is
+needed since differentiating $SF$ alone would omit rays staying outside.
+
+\begin{lemma}\label{lem:cancel}
+Let $D_\nu F_r=(-i\partial_\alpha-\nu)F_r$ on the open incoming arc,
+extended antiperiodically after differentiation, without an endpoint
+mass. Put $a_r=\sqrt{r^2-1}$, $\beta_r^0=\arctan a_r$. Against $s\dd s$
+the kernel of $E_{d,m}$ is
+\begin{equation}\label{eq:cancel}
+ -\frac{\sin(\nu(\beta_r^0+\beta_s^0))}{\pi a_r(a_r+a_s)}
+ +\frac1\pi\ip{D_\nu F_r}{X_s+SF_s/2}_{L^2(0,\pi)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\Phi=\nu(\beta_r+\beta_s)+m(D-2c\alpha)$ write
+$m(D'-2c)=\Phi'-\nu\sin\alpha(1/v_r+1/v_s)$ in \eqref{eq:direct}.
+Integrate the $\Phi'\cos\Phi$ term by parts. The sine at the upper end
+vanishes since $\Phi(\pi/2)=m\pi$, and the lower end gives the first
+term of \eqref{eq:cancel}. Since
+\[
+ \partial_\alpha\frac1{v_r(v_r+v_s)}
+ =-\frac{\sin\alpha\cos\alpha}{v_r^3 v_s},
+\]
+the remaining integrand apart from $1/\pi$ is
+$\Re(\overline{D_\nu F_r}\,SF_s)$. Reflection about $\pi/2$ gives its
+complex conjugate before taking real parts, accounting for $1/2$.
+Integrate \eqref{eq:added} by parts using $X_s=0$ at tangency.
+\end{proof}
+
+\subsection{Compression to the opposite frequencies}\label{sec:opposite}
+Write $\sigma=\sgn m$ with the choice $+1$ at zero, and let $Q$ now
+denote orthogonal projection onto frequencies of sign $-\sigma$.
+On $\operatorname{ran}Q$ put $K=QSQ$. If $\|K\|\le r_0<1$ then
+\eqref{eq:trace} has minimum solution for every $F\in L^2$
+\begin{equation}\label{eq:Xsol}
+ \cX F=-\frac{\sigma}{2}(I+S)(I-\sigma K)^{-1}Q(I-S)F .
+\end{equation}
+Indeed for $\sigma=1$ the equation reads
+$A(I-Q)A x_0=-AQ A'F$. Here $QAQ=(I+K)/2$ on $Q$, of norm at most
+$(1+r_0)/2$, hence so is $AQA$ by the adjoint norm identity.
+Use $(I-AQA)^{-1}AQ=AQ(I-QAQ)^{-1}$ on the indicated spaces.
+For $\sigma=-1$ the equation reads $AQA x_0=AQ A'F$.
+Now $QAQ\ge (1-r_0)I/2$ on $Q$, so $QA$ maps onto $Q$, and
+$AQ(QAQ)^{-1}QA'F$ is the solution orthogonal to the kernel of $QA$
+on $A$. Both formulas give \eqref{eq:Xsol}. In particular the added
+kernel \eqref{eq:added} is
+\begin{equation}\label{eq:pair}
+ -\frac{\sigma}{2\pi}
+ \ip{Q(I+S)D_\nu F_r}{(I-\sigma K)^{-1}Q(I-S)F_s}.
+\end{equation}
+The same calculation works on the line for $S=-e^{2i\phi}R$ with
+$\phi$ real and odd under the same bound. For $\sigma=1$,
+$\operatorname{ran}A\cap H_-=\{0\}$, and for $\sigma=-1$,
+$\operatorname{ran}A'\cap H_+=\{0\}$ by $\|K\|<1$. All inverse bounds
+use only geometric series. The antilinear involution
+$u(t)\mapsto-\overline{u(-t)}$ commutes with $S,J,Q$, since reflection
+and conjugation both reverse frequency. The lifted real radial traces
+and their differentiated traces have this symmetry, on the line and
+the circle. Thus $E_d$ preserves real Fourier coefficients.
+
+For any $\rho>0$, $t=\tan\alpha/\rho$ on $(-\pi/2,\pi/2)$ gives
+the unitary transformation
+\begin{equation}\label{eq:V}
+ (V_\rho u)(t)=\frac{\sqrt{\rho}\,u(\arctan(\rho t))}
+ {\sqrt{1+\rho^2 t^2}} .
+\end{equation}
+By sine subtraction the odd Hilbert kernel
+$1/(\pi\sin(\alpha-\beta))$ becomes $1/(\pi(t-s))$. Principal values
+agree since excluded lengths have limiting ratio one. Thus the
+projections become the corresponding line Fourier projections, and
+$S$ becomes $-e^{imD(\arctan(\rho t))}R$.
+
+\subsection{A uniform bound for the compression}\label{sec:hankel}
+\begin{lemma}\label{lem:gap}
+There are $r_0<1$ and $d_0>0$ such that $\|QSQ\|\le r_0$ on the
+circle for all $m\in\Z$ and $0<d<d_0$. If $|m|d\to\infty$ as
+$d\to0$, this norm tends to zero. On the line for
+$\phi=m\gamma\arctan t$ and any positive dilation of this phase the
+bound is $\sqrt{3}/2$.
+\end{lemma}
+\begin{proof}
+When $|m|d$ stays bounded, replacing $D$ by $2c\alpha+2\gamma G_d$
+costs $O(|m|d^3)$ in multiplier norm by \eqref{eq:D}.
+For $m\ge0$ take $j$ nearest $m\gamma=2m/3$. The comparison multiplier is
+\[
+ e^{2i(m-j)\alpha}e^{2ijG_d}e^{2i(m\gamma-j)(G_d-\alpha)} .
+\]
+The first two factors preserve positive frequencies isometrically.
+Indeed $e^{2iG_d}=(z-b)/(1-bz)$ for $z=e^{2i\alpha}$ and
+$b=(1-d)/(1+d)$, which has a power series in the disk. The last
+factor has real part at least $1/2$, since
+$|G_d-\alpha|\le\pi/2$ on the signed arc and $|m\gamma-j|\le1/3$.
+Test against the image under the first two factors to bound the
+positive-frequency compression below by $1/2$. As $R$ exchanges signs,
+unitarity gives $\|QSQ\|\le\sqrt3/2$ for the comparison phase,
+hence $\sqrt3/2+o(1)$ after perturbation. Conjugate for $m<0$.
+Taking $\rho=d$ in \eqref{eq:V} and using pointwise multiplier
+convergence at fixed $m$ gives the line assertion by strong convergence
+and dilation.
+
+For arbitrarily large $m>0$ we prove
+\begin{equation}\label{eq:hankel}
+ \|QSQ\|\le C\left(d+\frac1{md}\right).
+\end{equation}
+Set $\delta=d^4$ and recall $\psi=e^{-w}$ with
+$w=d^6(\sin\alpha)^{-d^2}$. The first two derivatives of $\psi$ by
+$\alpha\partial_\alpha$ are $O(d^2)$ below $\delta$ and $O(d^8)$
+above it on $(0,\pi/2]$. Indeed they are sums of positive powers of
+$w$ times $e^{-w}$ with $O(d^2)$ coefficients, and $w=O(d^6)$ above
+$\delta$. There $d^8/\alpha^j\le C/(d+\alpha)^j$, $j=1,2$.
+
+Consider the coefficients at $-2n$, $n\ge1$, of $e^{imD}$. The phase
+$g=mD+2n\alpha$ is odd on the signed arc and $\ell=g'\ge c_0(m+n)$.
+Integration by parts in the cosine integral gives, up to a fixed factor,
+\[
+ \int_0^{\pi/2}\sin g\,\frac{\ell'}{\ell^2}\dd\alpha ,
+\]
+since $g$ is an integer multiple of $\pi$ at each endpoint.
+For $\alpha\ge\delta$, \eqref{eq:Gd} gives
+$|\ell'|\le C\ell/(d+\alpha)$, $|\ell''|\le C\ell/(d+\alpha)^2$.
+A second integration by parts costs at most $C/[d(m+n)^2]$ there,
+using $|(\ell'/\ell^3)'|$ for the integrand and $|\ell'|/\ell^3$
+at the two ends (in fact $\ell'(\pi/2)=0$).
+
+Below $\delta$ the first two logarithmic derivatives
+$(\alpha\partial_\alpha)^jG_d'$ are $O((\alpha/d)^2/d)$ by
+\eqref{eq:Gd}. Together with the bounds on $\psi$ and $\ell\ge c_0(m+n)$
+this gives
+\[
+ \alpha|\ell'|+\alpha^2|\ell''|\le \epsilon\ell,\qquad
+ \epsilon=Cd<1/4 .
+\]
+Hence $\alpha\ell$ is increasing and
+$g(\alpha)\le\alpha\ell(\alpha)/(1-\epsilon)$ by integrating the
+power bound for $\ell$ towards zero. On $\alpha\ell\le1$ the integrand
+is bounded by $2\epsilon$ using $|\sin g|\le g$, on a set of length
+at most $C/(m+n)$. If an interval remains let $a\ell(a)=1$.
+Integration by parts there gives boundary terms at most
+$C\epsilon/(m+n)$ by $|\ell'|/\ell^3\le\epsilon/(\alpha\ell^2)$.
+Using $\ell(\alpha)\ge\ell(a)(a/\alpha)^\epsilon$, the remaining bound is
+\[
+ C\epsilon\int_a^\delta\frac{\dd\alpha}{\alpha^2\ell(\alpha)^2}
+ \le \frac{C\epsilon}{a\ell(a)^2}\le\frac{C\epsilon}{m+n}.
+\]
+Thus the coefficients are bounded by
+$C[d/(m+n)+1/(d(m+n)^2)]$. Up to sign these are the Hankel entries
+with $n=i+j+1$, $i,j\ge0$. The matrix $1/(i+j+1)$ is bounded by
+Schur's test with weights $(i+1)^{-1/2}$, splitting at $i=j$.
+This proves \eqref{eq:hankel}, also for negative $m$ with $|m|$
+by conjugation. Taking subsequences with $|m|d$ bounded or tending
+to infinity proves the uniform assertion.
+\end{proof}
+
+We record a further consequence at scales $\rho/d\to0$:
+\begin{equation}\label{eq:slow}
+ \frac{D'(\rho t)}{D'(\rho)}\longrightarrow1
+ \quad\text{locally uniformly for }0<t<\infty,\qquad
+ \frac{D'(\rho t)}{D'(\rho)}\le t^{-1/4}\quad(0<t<1)
+\end{equation}
+for small $d$. Indeed $\alpha|D''|/D'$ is bounded by $Cd$ below
+$\delta$ and by $O((\alpha/d)^2+d^8)$ above it for $\alpha=o(d)$.
+Thus the logarithmic derivative tends to zero on compact intervals of
+$t$ and integration gives both claims, including domination down to zero.
+
+\subsection{The scaled traces}\label{sec:scaled}
+In \eqref{eq:cancel} take $\tan\alpha=dt$, $a_r=dx$ and include
+the kernel factor $d^2$. The two factors
+$\sqrt d V_d F_r$, $d\sqrt d V_d D_\nu F_r$ are respectively
+\begin{align}
+ F_{d,x}(t)&=\frac{\sgn(t)\exp(i\nu(\alpha-\sgn(t)\beta_r))}
+ {\sqrt{x^2+(1+d^2 x^2)t^2}},\label{eq:Fdx}\\
+ D_{d,x}(t)&=F_{d,x}(t)\left[-\frac{d\nu|\sin\alpha|}{v_r}
+ +\frac{it}{x^2+(1+d^2 x^2)t^2}\right].\label{eq:Ddx}
+\end{align}
+Here $\beta_r$ uses $|\alpha|$, $v_r=\sqrt{d^2x^2+\sin^2\alpha}$.
+The formulas follow by differentiation on the open arc without an
+endpoint mass. Use \eqref{eq:Xsol} on the scaled trace with
+$S=-e^{imD(\alpha)}R$. At a different radial scale $a_r=\rho x$
+replace $d$ by $\rho$ throughout these two formulas and the change of
+variables, keeping the actual $D$ determined by $d$.
+
+\section{A uniform contraction for linear phases}\label{sec:slope}
+
+When the traces in \eqref{eq:Fdx}--\eqref{eq:Ddx} concentrate on a
+short angular interval, the derivative of the scattering angle can
+have many different sizes. We need a strict contraction independent
+of the two slopes, one from scattering in the core and one from
+travel in the annulus.
+
+\subsection{The line operators}
+Fix $\sigma=\pm1$, $a,b\ge0$. On the line let $Q$ project to frequency
+sign $-\sigma$ and set
+\begin{align*}
+ S&=-e^{2i\sigma(a+b)t}R,\qquad v_x(t)=\sqrt{t^2+x^2},\\
+ F_x(t)&=\sgn(t)\,e^{i\sigma b(t-\sgn(t)v_x(t))}/v_x(t),\\
+ D F_x&=(-i\partial_t-\sigma b)F_x
+ =F_x\left[-\sigma b |t|/v_x(t)+it/v_x(t)^2\right].
+\end{align*}
+The derivative is taken separately on the open half-lines. Here
+$QSQ=0$ by the frequency shift. Multiply radial functions by $x$ to
+pass from $L^2(x^2\dd x)$ to $L^2(dx)$. Thus \eqref{eq:cancel} and
+\eqref{eq:pair} suggest the following kernel against $dy$ on positive
+compact windows, with inner products on the whole line:
+\begin{equation}\label{eq:slope}
+ \begin{split}
+ -\sigma\frac{\sin(b(x+y))}{\pi(x+y)}
+ +\frac{x}{2\pi}\ip{DF_x}{SF_y}
+ -\frac{\sigma x}{2\pi}\ip{Q(I+S)DF_x}{Q(I-S)F_y}.
+ \end{split}
+\end{equation}
+\begin{proposition}\label{prop:slope}
+The kernel \eqref{eq:slope} has norm at most $.995$ on $L^2(0,\infty)$
+for either sign and all finite nonnegative $a,b$. For $a\to\infty$
+at fixed finite $b$ its limit in norm between any two compact windows
+in $(0,\infty)$ is
+\begin{equation}\label{eq:inf}
+ -\sigma\frac{\sin(b(x+y))}{\pi(x+y)}
+ -\frac{\sigma x}{2\pi}\ip{DF_x}{QF_y},
+\end{equation}
+which has the same full half-line bound.
+\end{proposition}
+
+First take $a,b>0$. Dilating $x,y,t$ by $1/b$ with the unitary norm
+factors reduces to $b=1$ with $a$ replaced by $a/b$. Write $L=2a>0$
+in these new variables. For $\sigma=1$ the first two terms give
+\begin{equation}\label{eq:Gs}
+ G(x,y)=\frac{Lx}{\pi}\int_0^\infty
+ \frac{\cos(Lt+v_x(t)+v_y(t))}{v_x(t)(v_x(t)+v_y(t))}\dd t.
+\end{equation}
+This follows as in Lemma~\ref{lem:cancel}, since the derivative of the
+reciprocal denominator is $-t/(v_x^3v_y)$ and the endpoint at infinity
+vanishes. Write $C$ for the last term of \eqref{eq:slope} at $\sigma=1$.
+Changing the sign conjugates $F_x,S,Q$, and replaces $DF_x$ by minus
+its conjugate. The pairings are real by the reflection symmetry of
+Section~\ref{sec:opposite}. Thus the two operators are $G+C$ and
+$C-G$. On compact windows both are bounded by the $L^2$ trace bounds.
+
+\subsection{A mixed sine and cosine transform}\label{sec:mixed}
+Use the cosine transform on the output, with frequency $q$, and the
+sine transform on the input, with frequency $z$, both normalized by
+$\sqrt{2/\pi}$. Each frequency is called low below $1$, high above $1$.
+The mixed transform makes the low-low block vanish, and confines
+$C$ to the high-high block. We calculate first on smooth transformed
+tests compactly supported inside each open block.
+
+Write $G=H_0+R_0$ here, with
+\[
+ H_0=-\frac{\sin(x+y)}{\pi(x+y)},\qquad
+ R_0=\frac{x}{2\pi}\ip{DF_x}{SF_y},\qquad
+ Sw(t)=-e^{i(2+L)t}w(-t).
+\]
+In \eqref{eq:Gs} the amplitude $x/(v_x(v_x+v_y))$ decreases from
+$1/(x+y)$ and the phase derivative increases from $L$. One integration
+by parts bounds $|G|$ by $2/(\pi(x+y))$. Thus $G,H_0$ are bounded by
+the Carleman estimate in Appendix~\ref{app:analysis}. The physical
+functions of the indicated tests decrease rapidly and are bounded at
+zero. The bounds $\|F_y\|_2=O(y^{-1/2})$ and
+$\|xDF_x\|_2=O(x^{-1/2}+x^{1/2})$ allow integration in $L^2(dt)$
+and Plancherel in the pairings.
+
+In the Fourier transform in $t$ at frequency $1-p$ the transforms of
+$F_y,xDF_x$ are $2i A_y(p),-2i D_x(p)$ respectively, where
+\begin{equation}\label{eq:AD}
+ A_y(p)=\int_0^\infty
+ \frac{\sin(pt-\sqrt{t^2+y^2})}{\sqrt{t^2+y^2}}\dd t,\qquad
+ D_x(p)=p x A_x(p)-\cos x,\qquad p\in\R .
+\end{equation}
+The subtracted cosine comes from the jump. These identities hold in
+$L^2$ from the traces, or in tempered distributions. In the pairing,
+$R_0$ therefore has kernel
+$\pi^{-2}\int_\R D_x(p)A_y(-L-p)\dd p$.
+
+Let $B(p,z)$ be $2/\pi$ times the unnormalized sine transform of
+$A_y(p)$ in $y$. Then
+\begin{equation}\label{eq:B}
+ B(p,z)=
+ \begin{cases}
+ \sgn(p-1)/\sqrt{p^2+z^2-1}&z>1,\\
+ -2/\sqrt{p^2+z^2-1}&0<z<1,\quad\sqrt{1-z^2}<p<1,\\
+ 0&0<z<1\text{ otherwise}.
+ \end{cases}
+\end{equation}
+The corresponding cosine transform of $D_x$ is
+$p\partial_q B(p,q)-\delta_1(q)$. Above $1$ this is
+$-pq\sgn(p-1)/(p^2+q^2-1)^{3/2}$. Below $1$ it is
+$-2q\partial_p(p^2+q^2-1)_+^{-1/2}$ on $0<p<1$, zero elsewhere.
+Here the inverse square root is extended by zero on the negative
+axis and the distributional derivative precedes the cutoff at $1$.
+There is no mass from this upper cutoff.
+
+To prove \eqref{eq:B}, expand $\sin(pt-v)=\sin(pt)\cos v-\cos(pt)\sin v$,
+$v=\sqrt{t^2+y^2}$. For the first term take the sine transform in $y$
+and set $(t,y)=v(\cos\theta,\sin\theta)$ in the quadrant. For $p,z>0$
+the radial cosine integrals give $\pi/4$ times signed delta contributions
+from
+\[
+ p\cos\theta-z\sin\theta=\pm1\quad\text{with sign }+,\qquad
+ p\cos\theta+z\sin\theta=\pm1\quad\text{with sign }- .
+\]
+Each root for $p^2+z^2>1$ contributes $1/\sqrt{p^2+z^2-1}$.
+The signed count is $2$ if $p,z>1$, $-2$ if $p,z<1$ and
+$p^2+z^2>1$, and zero in the other open regions. Extend oddly in
+$p$. This distribution calculation uses one-dimensional cosine
+inversion on tests before angular integration. The delta integrals
+can first be taken along straight lines in frequency space. The
+root singularities are locally integrable, with no mass on the
+critical circle.
+
+For the second term the plane Fourier transform of $\sin v/v$ is
+$2\pi(1-|\xi|^2)_+^{-1/2}$. Indeed $\sin v/v$ is the normalized
+spherical average of a plane wave in three dimensions by polar
+integration around the wave vector. Projecting the sphere onto its
+equatorial disk gives the density. The cosine transform in $t$ at $p$
+thus vanishes outside $|p|<1$ and inside equals, for $c_p=\sqrt{1-p^2}$,
+\[
+ \int_0^{c_p}\frac{\cos(ky)}{\sqrt{c_p^2-k^2}}\dd k .
+\]
+Its sine transform in $y$ is
+$(\pi/2)\ind_{z>c_p}/\sqrt{z^2-c_p^2}$ on that support.
+Indeed insert $e^{-\eta y}$ and take the imaginary part of
+$\pi/(2\sqrt{(\eta-iz)^2+c_p^2})$, using $k=c_p\sin\theta$ and
+the tangent substitution for the Laplace integral. Factorization at
+$z=\pm c_p$ gives a jointly integrable inverse square root bound on
+compact $z$ intervals away from zero as $\eta\downarrow0$.
+Combining terms gives \eqref{eq:B}. After separate testing in $q,z$,
+the factors multiplied are ordinary $L^2$ functions of $p$. In the
+low-high pairing the derivative distribution meets a smooth high
+factor near its support.
+
+For $p>1$ the transforms of $A_x(-p),D_x(-p)$ are respectively minus
+and plus those at $p$ on these tests by \eqref{eq:B} and differentiation.
+The negative frequency $1-p$ is reflected by $S$ to $1+p+L$ with
+a minus sign. Consequently $Q(I+S)$ on the differentiated trace gives
+$-2i$ times the first difference below and $Q(I-S)$ on the incident
+trace gives $2i$ times the second. The coefficient in \eqref{eq:slope}
+and Plancherel give
+\begin{equation}\label{eq:C}
+ C(x,y)=\frac1{\pi^2}\int_1^\infty
+ [D_x(p)-D_x(p+L)][A_y(p)-A_y(p+L)]\dd p
+\end{equation}
+in these pairings. Only the high-high block remains.
+
+For the passage to physical tests we give details at the threshold.
+For $p>1$,
+\[
+ A_x(p)=\int_0^{\pi/2} e^{-px\cos\theta}\cos(x\sin\theta)\dd\theta .
+\]
+Close $e^{ipt-i\sqrt{t^2+x^2}}/\sqrt{t^2+x^2}$ in the upper half-plane,
+with the root asymptotic to $t$ and slit from $-ix$ to $ix$.
+The jump at $iu$ on the upper slit is
+$2\cos(\sqrt{x^2-u^2})/\sqrt{x^2-u^2}$. The large arc vanishes since
+$p>1$ with amplitude $O(1/|t|)$, the slit endpoints are integrable
+and the origin is bounded on either side. Changing the root sign in
+the exponential similarly gives $A_x(-p)=-A_x(p)$. Both $A_x(p)$
+and $D_x(p)$ are in $L^2(dx)$ for each $p>1$. They are bounded near
+zero. At infinity put $u=x\cos\theta$ and subtract $\cos x/(px)$
+from the integral for $A_x(p)$. Up to $u=x/2$, the reciprocal root
+differs from $1/x$ by $O(u^2/x^3)$ and the cosine from $\cos x$ by
+$O(u^2/x)$. The rest is exponentially small. Thus $A_x(p)=O_p(1/x)$
+and $D_x(p)=O_p(1/x)$.
+
+It follows that \eqref{eq:B} and its derivative determine the full
+unitary transforms for $p>1$, since there can be no extra distribution
+at the threshold. In particular the delta from differentiation
+cancels the cosine term. Up to fixed factors the high kernels are
+\[
+ (p^2+q^2-1)^{-1/2},\qquad pq(p^2+q^2-1)^{-3/2}.
+\]
+They act boundedly on $L^2(1,\infty)$ by Schur's test with weight
+$q^{-1/2}$, since $p^2+q^2-1\ge(p^2+q^2)/2$ and the corresponding
+homogeneous integrals converge at both ends. Translation by $L$ in
+$p>1$ costs at most one. Thus \eqref{eq:C} bounds the original $C$
+also on smooth physical tests compactly supported away from zero.
+One can pair first on compact $p$ intervals and then use these bounds
+and Plancherel. Smooth cutoffs avoiding frequency thresholds approximate
+the transforms of physical tests in $L^2$, justifying the block
+calculation for $C$ and, by the direct bound, for $G$.
+
+\subsection{The four frequency blocks}\label{sec:four}
+The kernel $H_0$ is half the difference of the low sine and low cosine
+projections, by integrating the addition formula from zero to one.
+In mixed coordinates its kernel is
+\[
+ \frac{z(\ind_{z<1}-\ind_{q<1})}{\pi(z^2-q^2)} .
+\]
+Indeed the Abel-regularized cosine-sine integral uses sines at $z+q$
+and $z-q$, with the latter principal value multiplied by a difference
+vanishing on equal blocks. For $R_0$ the factor in front of the integral
+of the transforms in \eqref{eq:B} and its differentiated version is
+$1/(2\pi)$. Both $H_0,R_0$ vanish in the low-low block, the latter
+because the two low $p$ supports are disjoint.
+
+For the high-output low-input block write $q=\sqrt{1+h^2}>1$,
+$z=\sqrt{1-l^2}<1$, using the same names in the transposed block.
+Put
+\[
+ k_h(p)=\frac p{(p^2+h^2)^{3/2}},\qquad f_h(p)=\frac1{\sqrt{p^2+h^2}} .
+\]
+Then
+\begin{align}
+ \pi G_{HL}(q,z)&=q\int_l^1\frac{k_h(p+L)}{\sqrt{p^2-l^2}}\dd p
+ -\frac z{h^2+l^2},\label{eq:HL}\\
+ \pi G_{LH}(z,q)&=z\int_l^1\frac{k_h(p+L)}{\sqrt{p^2-l^2}}\dd p
+ + f_h(1+L)-\frac q{h^2+l^2}.\label{eq:LH}
+\end{align}
+For the first use $-p-L$ in \eqref{eq:B}. For the second integrate the
+low derivative by parts up to $1$, retaining its ordinary upper
+endpoint. At $L=0$ the integral is $z/[q(h^2+l^2)]$ by
+$t=\sqrt{p^2-l^2}$.
+
+For high-high let $q=\sqrt{1+h^2}$, $z=\sqrt{1+v^2}$. Splitting the
+$p$ integral at zero and folding by parity gives $2\pi G/q$ as the
+integral of $k_h(p)$ times the following factor:
+\[
+ \begin{cases}
+ f_v(p-L)-f_v(p+L) &0<p<1,\\
+ f_v(p-L)+f_v(p+L) &1<p<1+L,\\
+ f_v(p+L)-f_v(p-L) &p>1+L.
+ \end{cases}
+\]
+By \eqref{eq:C},
+\[
+ \frac{2\pi C}{q}=-\int_1^\infty
+ [k_h(p)-k_h(p+L)][f_v(p)-f_v(p+L)]\dd p .
+\]
+Hence in $2\pi(G\mp C)/q$ the first interval is unchanged. After
+shifting the terms with $k_h(p+L)$, the remaining factors are
+\begin{equation}\label{eq:blocks}
+ \begin{array}{c|cc}
+  &1<p<1+L&p>1+L\\ \hline
+ G-C & f_v(p-L)+f_v(p)&2[f_v(p)-f_v(p-L)]\\
+ G+C & f_v(p-L)+2f_v(p+L)-f_v(p)&2[f_v(p+L)-f_v(p)] .
+ \end{array}
+\end{equation}
+The cancellation between these intervals will be used before taking
+absolute values.
+
+\subsection{Schur bounds and limits of the parameters}
+We give the full estimates in Appendix~\ref{app:schur}. They are
+included because the strict inequality must hold even as $L$ goes
+to zero or infinity. The weights on high and low frequencies are
+$\sqrt q/h$ and $\omega/l$ respectively, where $\omega$ is the
+binary64 value of $.98$. For both $G-C$ and $G+C$ the absolute
+weighted row and column integrals divided by the weight are bounded
+by $1.035001$ and $.956001$. Their product is less than
+$.989464<.995^2$. This proves the asserted contraction for $a,b>0$.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:slope}]
+For finite nonnegative limits of $a,b$, on each pair of positive compact
+windows the trace kernels converge in Hilbert--Schmidt norm by
+domination by a constant near zero and $C/(1+|t|)$ at infinity.
+The phase multipliers converge strongly, the sine term uniformly.
+The window bounds give the full bound by density. For $a\to\infty$
+with $b$ fixed, $S$ tends weakly to zero by Fourier oscillation and
+$QS$ strongly to zero by translation of Fourier tails. Compact trace
+factors on both sides then give norm convergence on the windows to
+\eqref{eq:inf}. Density again gives the bound on the half-line.
+\end{proof}
+
+\section{The limiting annulus and circular boundaries}\label{sec:model}
+
+\subsection{Traces in the limit}\label{sec:modeltraces}
+In $L^2(x^2\dd x)$ work on the positive half-line or compress by zero
+extension and restriction to $(0,B)$, $B>0$. The following operator
+will be the limit at fixed angular harmonic $m$. On the trace line put
+\[
+ \mu=m\gamma,\quad \phi=\mu\arctan t,\quad
+ S=-e^{2i\phi}R,\quad A=(I+S)/2,\quad A'=I-A .
+\]
+For the incident function
+\[
+ F(t)=\sgn(t)\int_0^\infty \frac{f(y)y}{\sqrt{y^2+t^2}}\dd y
+\]
+use $X=\cX F$ from \eqref{eq:Xsol}. Recall that $\sigma=1$ for
+$m\ge0$ and $\sigma=-1$ otherwise, and $Q$ projects to the frequencies
+of sign $-\sigma$. Lemma~\ref{lem:gap} applies. To keep track of the trace
+equation \eqref{eq:trace} write
+\begin{equation}\label{eq:Z}
+ Z=AF+X,\quad q=Z-F,\quad h=P_+q,\quad r=h-Rh,\quad P_\pm=(I\pm J)/2 .
+\end{equation}
+Thus $Z\in\operatorname{ran} A$, $h\in\operatorname{ran} A'$ and
+$q\perp\operatorname{ran}A\cap H_-$ by minimality. For $m<0$,
+$h=0$, and for $m\ge0$, $\operatorname{ran} A\cap H_-=\{0\}$, by
+Section~\ref{sec:opposite}. Let $D_0=(I+R)/2$ and separate
+$iU=D_0Z$, $V=(I-D_0)Z$. These operations are complex linear. For
+real radial functions $U,V$ are real by reflection symmetry.
+Define
+\begin{align}
+ \cP v(x)&=\int_0^\infty\frac{t v(t)}{(t^2+x^2)^{3/2}}\dd t,\notag\\
+ E_m f&=\frac2\pi\cP U
+ =\frac1\pi\cP\big[\sin(2\phi)F-i(X(t)+X(-t))\big].\label{eq:model}
+\end{align}
+In fact $X=e^{i\phi}Y$ with $Y$ odd and $D_0AF=i\sin(2\phi)F/2$.
+Equivalently the kernel against $y\dd y$ is
+\begin{equation}\label{eq:modelpair}
+ \frac1\pi\ip{DF_x}{X_y+SF_y/2},\qquad
+ F_x=\frac{\sgn(t)}{\sqrt{x^2+t^2}},\quad
+ DF_x=\frac{it F_x}{x^2+t^2},\quad X_y=\cX F_y .
+\end{equation}
+This follows by adding the two halves of the line pairing. After
+multiplication by $x$ to change radial norm, the incident and
+differentiated traces agree with those of \eqref{eq:slope} at $b=0$.
+Here the phase is nonlinear, so the correction retains
+$(I-\sigma QSQ)^{-1}$ on $\operatorname{ran}Q$ as in
+\eqref{eq:Xsol} and \eqref{eq:pair}. For the linear phase this
+inverse is the identity.
+
+Use logarithmic isometries $x^{3/2}f(x)$ and $\sqrt t\,v(t)$, in
+$d\log x$ and $d\log t$ for $t>0$. Up to reversal the convolution
+kernels of $f\mapsto F|_{t>0}$ and $v\mapsto\cP v$ are
+\begin{equation}\label{eq:log}
+ \frac{e^{w/2}}{\sqrt{1+e^{2w}}},\qquad
+ \frac{e^{3w/2}}{(1+e^{2w})^{3/2}} .
+\end{equation}
+Their $L^1$ norms are $C_0=\Gamma(1/4)^2/(2\sqrt\pi)$ and
+$C_1=\Gamma(3/4)^2/\sqrt\pi$, with $C_0 C_1=\pi$
+(Appendix~\ref{app:analysis}). Both are square integrable and have
+finite first absolute moments. For $F$ on both signs the norm bound
+acquires $\sqrt2$. Thus \eqref{eq:model} is uniformly bounded in $m$.
+For fixed $m$ every finite compression is compact. Both terms factor
+through $\cP$ preceded by multiplication by $\sin\phi$, since $Y$
+is odd. This output factor on $0<x<B$ is Hilbert--Schmidt by
+$|\sin\phi|\le C_m\min(t,1)$. For $t<1$ integrate the squared
+convolution kernel in $\log x$ first. For $t>\max(B,1)$ use its
+positive-power decay in $x/t$. The intervening bounded interval
+causes no difficulty.
+
+\subsection{Localization in logarithmic radius}\label{sec:local}
+A window will mean a bounded interval in logarithmic coordinates or
+the projection onto that interval. For the trace use either or both
+signs as indicated. Fix a smooth $\chi$ supported in $[-1,1]$ with
+$\|\chi\|_2=1$ and let
+$\chi_v(w)=T^{-1/2}\chi((w-v)/T)$ for $T>1$ and
+$w=\log x,\log y$ or $\log|t|$. Each bounded factor $D$ in
+\eqref{eq:model}, including the whole operator, satisfies uniformly
+in $m$
+\begin{equation}\label{eq:loc}
+ \left(\int_\R\|[\chi_v,D]u\|^2\dd v\right)^{1/2}
+ \le C_D\|u\|/T .
+\end{equation}
+Here the cutoffs act in the corresponding domain and range variables.
+Multiplication and reflection commute with them. For convolution
+integrate the norm in the shift, using the $L^2(dv)$ bound
+$|w-w'|\|\chi'\|_2/T$ for the cutoff difference. This also works
+under an absolute convolution majorant. For the two signs of the
+Hilbert transform the logarithmic kernels are up to signs
+$1/(2\pi\sinh(w/2))$ and $1/(2\pi\cosh(w/2))$, both with finite
+first absolute moments. Subtraction removes the diagonal singularity
+first on smooth compact tests. For products use boundedness of each
+factor. For the inverse in \eqref{eq:Xsol} extend it to the full
+trace space as $(I-\sigma QSQ)^{-1}$. Its commutator is that of
+$\sigma QSQ$ between two copies of the bounded inverse. This proves
+\eqref{eq:loc}, also with radial restrictions.
+
+For $u$ supported on $x<B$, $\int\|\chi_v u\|^2\dd v=\|u\|^2$ by
+Fubini. Hence the compressed norm is at most $C/T$ plus the supremum
+over $v\le\log B+T$ of the norms on inputs in $[v-T,v+T]$ in log
+radius. For such inputs the output outside $[v-T',v+T']$, $T'>T$,
+costs at most $C/(T'-T)$ in norm. Indeed use a cutoff one on the
+input interval and zero outside the larger one, of Lipschitz constant
+$O(1/(T'-T))$. The same commutator argument without integration
+in $v$ gives the claim. We can therefore work between two windows
+of fixed widths and remove the radial compression within them.
+When the trace maps on the two sides are compact and converge in norm,
+uniformly bounded weak operator convergence of the intervening maps
+suffices for norm convergence between windows, by finite rank
+approximation.
+
+\subsection{Escaping angular harmonics}\label{sec:fast}
+\begin{proposition}\label{prop:modeltail}
+On every fixed $(0,B)$,
+\[
+ \limsup_{|m|\to\infty}\|E_m\|\le .995,\qquad
+ E_m\longrightarrow \cD,\quad E_m^*\longrightarrow\cD^*
+ \quad\text{strongly},
+ \qquad \cD f=\frac1{2\pi}\cP H_o F .
+\]
+Here $H_o$ is the line Hilbert transform applied to the odd extension
+from the positive half, restricted back to that half. The operator
+$\cD$ is compressed in the same way as $E_m$ and has norm at most $1/2$
+even before compression.
+\end{proposition}
+
+\begin{proof}
+Translate the windows by $-v$, dilating radial and trace variables by
+$\tau=e^v$. The kernels \eqref{eq:log} stay fixed while $\phi$ becomes
+$\sigma|\mu|\arctan(\tau t)$. Fix $T,B$ so $\tau$ is bounded above.
+Along a subsequence take constant sign and $|\mu|\tau\to a$ in
+$[0,\infty]$. For finite $a$ the phase tends to $\sigma a t$.
+The maps of \eqref{eq:Xsol} converge strongly by dominated convergence
+and the uniform geometric series. The incident and output factors
+between the windows and the trace line are compact by \eqref{eq:log}.
+Thus the norm limit on the windows is \eqref{eq:slope} with $b=0$
+up to the isometries. Its bound is $.995$.
+
+For $a=\infty$, $S\to0$ weakly and $QS\to0$ strongly. Indeed on
+a compact smooth trace test the phase derivative has sign $\sigma$
+and magnitude at least $c_0|\mu|\tau$, with second derivative bounded
+by $C|\mu|\tau$. Integration by parts gives weak vanishing and bounds
+the Fourier transform on the opposite half-line by
+$C/(|\mu|\tau+|\xi|)$, whose squared integral tends to zero.
+Extend by density. This argument also applies with any diverging speed
+in place of $|\mu|\tau$, even depending on the test, on compact sets
+away from zero. Uniform $o(1)$ multiplier errors are harmless.
+
+Now $QSQ\to0$ strongly, so the inverse in \eqref{eq:Xsol} tends
+strongly to the identity, and $\cX$ tends weakly to
+$-\sigma Q/2=(J-\sigma I)/4$. The sine multiplier in
+\eqref{eq:model} vanishes weakly. Since $F$ is odd, $JF$ is even
+with the same norm as $F$ on either half. Hence the limit is $\cD$
+with norm at most $C_0C_1/(2\pi)=1/2$, and compactness on both
+sides gives norm convergence on the windows.
+
+Take nearly maximizing centers, then send $T'$ and next $T$ to
+infinity using \eqref{eq:loc}. This proves the limsup claim. At
+$\tau=1$ we always have the second case. First take compact input
+windows, enlarge the output by the single-cutoff estimate for either
+operator or adjoint, and use density and uniform bounds. This gives
+the two strong limits.
+\end{proof}
+
+\subsection{Invertibility on every constant cut}\label{sec:constant}
+\begin{proposition}\label{prop:constant}
+For $0<B<\infty$ the compression of $I+E_m$ to $(0,B)$ is invertible
+for each $m$. The direct sum $I+E$ is invertible there.
+\end{proposition}
+
+\begin{proof}
+Recall \eqref{eq:Z}, $iU=D_0 Z$ and $V=(I-D_0)Z$. Since $D_0F=0$
+and $RP_+R=P_-$, we have
+\begin{equation}\label{eq:q}
+ q=2P_-D_0 Z+r .
+\end{equation}
+Take the equation $f=-(2/\pi)\cP U$ on $(0,B)$. For the null
+equation let $G=0$. For the inverse column in
+Section~\ref{sec:column} use the odd $L^2(\R)$ trace
+$G(t)=\sgn(t)/\sqrt{t^2+y^2}$, $1\le y<B$. In both cases $F$ now
+denotes the trace of $f$ plus $G$, and $Z,q,U$ are formed from this
+total trace. Thus $F$ is still odd. This treats the column without
+putting a point mass in the radial Hilbert space. For $\ell(t)=\sqrt{B^2+t^2}$ and $s>0$, substitution gives
+\[
+ F(s)-G(s)=-\frac2\pi\int_0^\infty
+ \frac{s-t\ell(s)/\ell(t)}{s^2-t^2} U(t)\dd t .
+\]
+Indeed integrate $xt/(\sqrt{s^2+x^2}(t^2+x^2)^{3/2})$ from $0$ to
+$B$ by differentiating $\sqrt{s^2+x^2}/\sqrt{t^2+x^2}$.
+The quotient is $B^2/[\ell(t)(s\ell(t)+t\ell(s))]$, between zero
+and $1/(s+t)$. The Carleman bound and \eqref{eq:log} extend the
+calculation from compact tests to $L^2$ traces. With $H_e$ defined
+using even extension, on the positive half-line
+\begin{equation}\label{eq:even}
+ H_e U+F-G=\ell H_o(U/\ell),\qquad r=V-F-H_e U .
+\end{equation}
+Split the quotient into principal values for the first identity,
+extending locally by the $L^2$ bounds on both sides. The second
+identity is twice the odd part of $P_+q$.
+
+Define the trace function $\mathcal W$ and weight $d_0$ by
+\begin{equation}\label{eq:Wtrace}
+ d_0(t)=|t|/\ell(t),\qquad \mathcal W=d_0(Z-r-G).
+ \qquad \mathcal W,\ \mathcal W/t\in H_- .
+\end{equation}
+Indeed $\mathcal W/t$ has odd part $i\sgn(t)U/\ell$ and even part
+$H(\sgn(t)U/\ell)$ by \eqref{eq:even}, giving negative support.
+Multiplication by $t$ preserves that support distributionally, and
+$\mathcal W$ is in $L^2$. Also $D_0Z\perp\operatorname{ran}A\cap H_-$
+by \eqref{eq:q}, since $q$ is orthogonal and either $h=0$ or the
+intersection is zero.
+
+Now set $G=0$. The weight $d_0$ commutes with $S,R$. Pair
+$\mathcal W$ with $h$, using $Z\in\operatorname{ran}A$ and
+$h\in\operatorname{ran}A'$, to obtain
+\[
+ 0=\ip{h}{d_0r}=2\|\sqrt{d_0}(I-D_0)h\|^2 .
+\]
+Hence $h=0$, being even and one-sided. Thus
+$\mathcal W=d_0Z\in\operatorname{ran}A\cap H_-$ and
+$0=\ip{D_0Z}{d_0 Z}=\|\sqrt{d_0}D_0Z\|^2$. This gives $U=0$,
+then $f=0$ by \eqref{eq:model}. Compactness gives invertibility
+for each $m$. Proposition~\ref{prop:modeltail} gives a uniformly
+convergent Neumann series for the inverse on the tail of the direct sum.
+\end{proof}
+
+\section{Returning to smooth disks}\label{sec:transfer}
+
+Use the metric \eqref{eq:metric} with the cutoff $\psi$ of \eqref{eq:rho},
+$c=1/3$ and
+$\gamma=2/3$. We work before imposing any angular cut. The distinction
+between convergence at a fixed frequency and control of all remaining
+frequencies is important here.
+\begin{proposition}\label{prop:transfer}
+For fixed $1<B<\infty$, in $L^2((0,B),x^2\dd x)$,
+\begin{equation}\label{eq:transfer}
+ \lim_{d\to0}\|E_{d,m}-E_m\|=0\quad(m\text{ fixed}),\qquad
+ \limsup_{\substack{d\to0\\|m|\to\infty}}\|E_{d,m}\|\le .995 .
+\end{equation}
+Consequently $E_d\to E$ strongly in the direct sum and in norm on
+every fixed finite set of harmonics, with compact limit there.
+\end{proposition}
+
+\subsection{Fixed harmonics}\label{sec:fixed}
+In \eqref{eq:direct} multiply by $d^2$ and take $\tan\alpha=dt$.
+Then $m(D'-2c)d\alpha=2m\gamma C_d\psi(\arctan(dt))\dd t/(1+t^2)$
+and $v_r/d=\sqrt{x^2+t^2/(1+d^2t^2)}\ge x$, with the analogous
+bound at $s$. Thus for fixed $x,y>0$ the direct term converges by
+domination to
+\[
+ \frac1\pi\int_0^\infty\frac{(2\phi)'\cos(2\phi)}{v_x(v_x+v_y)}\dd t
+ =\frac1\pi\int_0^\infty\frac{\sin(2\phi)t}{v_x^3 v_y}\dd t ,
+ \qquad v_x=\sqrt{x^2+t^2},\quad \phi=m\gamma\arctan t .
+\]
+Integration by parts gives the direct part of \eqref{eq:model}.
+After conjugation by $x$ to use Lebesgue measure the kernel is bounded
+by
+\[
+ C_m d x\int_0^{\pi/2}\frac{\dd\alpha}{d^2 x^2+\sin^2\alpha}
+ \le C'_m .
+\]
+Thus the direct convergence is Hilbert--Schmidt.
+
+Integrate \eqref{eq:added} by parts as in Lemma~\ref{lem:cancel}
+and use \eqref{eq:Fdx}--\eqref{eq:Ddx}. The maps in \eqref{eq:Xsol}
+and their adjoints converge strongly by dominated convergence and
+Lemma~\ref{lem:gap}. The same holds for the incident map integrating
+$F_{d,y}$ against $f(y)y\dd y$. Its logarithmic kernel is bounded in
+absolute value by the first kernel in \eqref{eq:log} and converges
+pointwise. Restricting either variable to a bounded log interval gives
+Hilbert--Schmidt convergence, and density and the $L^1$ convolution
+bound suffice. In particular for fixed $y>0$, $F_{d,y}$ and its
+response converge in $L^2(dt)$, as does $D_{d,x}$ for fixed $x$.
+This gives the pointwise limit of the correction in \eqref{eq:modelpair}.
+
+For norm convergence write the trace response as $X=e^{i\chi}Y$,
+$\chi=mD(\arctan(dt))/2$, with $Y$ odd. In the $it$ term of
+\eqref{eq:Ddx} the two half-lines give the factor
+$\sin(\chi-\nu(\alpha-\beta_r))$ for $t>0$. This is bounded by
+$C_m\min(1,t+x)$ by $D'\le C/d$ and $\beta_r\le C_B v_r$.
+The output kernel in logarithmic coordinates is then bounded by
+\[
+ C_m\min(1,t+x)\frac{(xt)^{3/2}}{(x^2+t^2)^{3/2}} .
+\]
+For the other term use $C_m x$ times the transposed incident majorant.
+Both bounds are square integrable in $d\log x\dd\log t$ for $x<B$.
+For the first use the gain $O(x)$ near zero when $t<x$ and
+$O(\min(1,t))$ when $t\ge x$, integrating in $x$ first in the latter
+case. Pointwise convergence now gives Hilbert--Schmidt convergence
+of the output factor on odd $Y$. We may project onto odd functions
+after multiplication by $e^{-i\chi}$ since these multipliers and
+their adjoints converge strongly. Composition with the preceding
+maps, whose adjoints converge strongly, proves norm convergence of
+the correction by finite rank approximation.
+
+\subsection{Escaping modes with bounded \texorpdfstring{$|m|d$}{|m|d}}\label{sec:bounded}
+Let $|m|\to\infty$, $d\to0$, $|m|d\le H<\infty$. In the logarithmic
+isometries the incident and $it$ derivative terms in
+\eqref{eq:Fdx}--\eqref{eq:Ddx} have the two respective convolution
+majorants of \eqref{eq:log}. The extra term is bounded by $d|\nu|x$
+times the transposed incident majorant, with $d|\nu|x\le HB$.
+The sine term in \eqref{eq:cancel} is bounded in log coordinates by
+$\sqrt{xy}/(\pi(x+y))$. These majorants are integrable with finite
+first absolute moments in the log difference. Thus \eqref{eq:loc}
+holds with constants depending on $B,H$. We need only windows of
+fixed widths $T,T'$ centered at $v\le\log B+T$. We may remove the
+radial restrictions there by continuing the flat annulus to larger
+radii, since $d|\nu|x$ remains bounded on these enlarged windows for
+fixed widths.
+
+Write $\tau=e^v$, $\rho=d\tau$. Translating the windows replaces
+$d$ by $\rho$ in the two trace factors and explicit sine term, with
+measure factor $\rho^2$ and actual scattering $D$ evaluated at
+$\arctan(\rho t)$. Take a subsequence with fixed sign and
+$|\nu|\rho\to b<\infty$. The incident and differentiated maps converge
+in Hilbert--Schmidt norm from or to their windows by the preceding
+square integrable bounds. Their limits are the line factors of
+Section~\ref{sec:slope} since $\beta_r/\rho\to\sqrt{x^2+t^2}$ for
+$t>0$. The sine kernel converges uniformly there, after conjugation by
+$x$, to the first term of \eqref{eq:slope}.
+
+If $|m|\tau$ stays bounded, $b=0$. Since
+$G_d(\arctan(\rho t))=\arctan(\tau t)$, \eqref{eq:D} gives
+$mD(\arctan(\rho t))\to2\sigma a t$ on a subsequence with
+$a=\gamma\lim |m|\tau$. Now $QSQ=0$ in the limit. Strong inverse
+convergence and compact factors on the two sides of \eqref{eq:Xsol}
+give \eqref{eq:slope} on the windows. If $|m|\tau\to\infty$ the
+reflection multiplier differs by $o(1)$ uniformly from
+\[
+ \exp\big(2im[c\arctan(\rho t)+\gamma\arctan(\tau t)]\big).
+\]
+The integration by parts in Section~\ref{sec:fast} applies on compact
+trace intervals with speed $|m|\tau$ since $\tau$ stays bounded.
+We get \eqref{eq:inf} in the limit of \eqref{eq:cancel}. Both norms
+are bounded by $.995$ by Proposition~\ref{prop:slope}. Localization
+proves the second assertion in \eqref{eq:transfer} in this regime.
+
+\subsection{Suppression of the core correction at large frequencies}\label{sec:suppress}
+For $|m|d\to\infty$ the multiplier $d|\nu|x$ in the differentiated
+trace need not stay bounded. We first estimate the effect of projecting
+to the opposite frequencies. Recall $F_r$ from \eqref{eq:Fr} and write
+$\rho=a_r=\sqrt{r^2-1}$, $\beta_r^0=\arctan\rho$.
+
+\begin{lemma}\label{lem:opposite}
+For $\rho\in(0,dB)$, $m>0$, $L=m\rho\ge1$, uniformly for
+small $d$, in the incoming antiperiodic trace norm,
+\begin{equation}\label{eq:opp}
+ \sqrt\rho\|Q(I-S)F_r\|\le C,\qquad
+ \rho^{3/2}\|Q(I+S)D_\nu F_r\|\le C\frac{1+\log L}{\sqrt L}.
+\end{equation}
+The constants may depend on $B,\gamma$. For $m<0$ use $|m|$ and
+reverse $Q$. The first bound holds also below $L=1$, and there the
+second left side is $O(1)$.
+\end{lemma}
+\begin{proof}
+The first estimate follows by integration of $1/v_r^2$ and the
+small-$L$ bound by direct integration of the differentiated formula.
+Conjugation handles negative $m$.
+
+\paragraph{The unreflected part.}
+For $k$ positive odd and $p=k+\nu$, the unnormalized coefficient
+of $F_r$ at $-k$ is $2i A(p)$ with
+\[
+ A(p)=\int_0^{u_0}\frac{e^{-pu}\cos(\nu\beta(iu))}
+                        {\sqrt{r^2-\cosh^2 u}}\dd u,\qquad
+ u_0=\operatorname{arsinh}\rho,\quad
+ \beta(iu)=\arccos(\cosh u/r).
+\]
+Indeed integrate $e^{ip\alpha-i\nu\beta_r}/v_r$ along the edges
+of the half-strip $0<\Re\alpha<\pi$, $\Im\alpha>0$. The branch of
+$\beta=\arccos(\cos\alpha/r)$ has $0<\Re\beta<\pi$, $\Im\beta>0$
+inside since cosine maps this half-strip onto the lower half-plane.
+The top edge vanishes in the limit as
+$\Im\beta=\Im\alpha-\log r+o(1)$ and the denominator grows
+exponentially. Below $u_0$ on the two sides the angles are
+$\beta(iu),\pi-\beta(iu)$, with $v_r$ positive on both. As
+$e^{ik\pi}=-1$ we get the sum of the exponentials. Above $u_0$
+the angles are $iv,\pi+iv$ for the same $v>0$ and opposite square
+root signs give cancellation. The inverse square roots are integrable
+at the branch points. Integration by parts on the open incoming
+interval therefore gives
+$2i[\cos(\nu\beta_r^0)/\rho-p A(p)]$ for $D_\nu F_r$.
+
+For $u\le u_0/2$ the reciprocal root differs from $1/\rho$ by
+at most $Cu^2/\rho^3$ and $|\beta(iu)-\beta_r^0|\le Cu^2/\rho$.
+On the rest the reciprocal root has bounded integral by comparison
+with $1/\sqrt{u_0^2-u^2}$. Since $p\rho\ge c$ and $u_0\asymp\rho$,
+\[
+ \left|\frac{\cos(\nu\beta_r^0)}{\rho}-p A(p)\right|
+ \le\frac{C(1+\nu\rho)}{p^2\rho^3}
+        +C(p+1/\rho)e^{-c_1 p\rho}
+ \le\frac{C}{p\rho^2}.
+\]
+Squaring and summing in $k$ proves the estimate for this part.
+
+\paragraph{The reflected part.}
+For the $-k$ coefficient of $S D_\nu F_r$ the phase is
+$g=mD-\nu(\alpha-\beta_r)+k\alpha$, with $\ell=g'\ge \nu+k=p$.
+On $0<\alpha\le\pi/2$ we have
+$|\ell'|\le C\ell/\alpha$, $|\ell''|\le C\ell/\alpha^2$ by the
+bounds for $D'$ in Section~\ref{sec:hankel} and differentiation of
+$\sin\alpha/v_r$. The amplitude $A$ satisfies
+\[
+ |A^{(j)}|\le C(m+1/\rho)\alpha^{1-j}/(\rho+\alpha)^2,\qquad j=0,1,2 .
+\]
+Up to signs it is the sum of $\nu\sin\alpha/v_r^2$ and
+$i\sin\alpha\cos\alpha/v_r^3$, with $v_r\asymp\rho+\alpha$.
+Use $\pi-\alpha$ on the other half.
+
+The two end intervals of length $1/p$ cost
+$O((m+1/\rho)/(\rho^2p^2))$ directly. Small $d$ ensures $p$ is
+large enough. Integrate by parts twice on the remaining interval.
+The artificial endpoint terms have the same bound since they cost
+at most constants times $|A|/\ell$ and
+$(|A'|+|A|/\alpha)/\ell^2$ there, with reflection at the other end.
+There is no boundary term at $\pi/2$. The remainder costs at most
+\[
+ \frac{C(m+1/\rho)}{p^2}\int_{1/p}^{\pi/2}
+              \frac{\dd\alpha}{\alpha(\rho+\alpha)^2}
+ \le\frac{C(m+1/\rho)(1+\log(1+p\rho))}{p^2\rho^2}.
+\]
+Scaling $k$ by $m$ gives a sum of squared bounds at most
+$C(1+\log L)^2/(m\rho^4)$. This proves \eqref{eq:opp}.
+\end{proof}
+
+In physical radius $\rho=\sqrt{r^2-1}$, $r\dd r=\rho\dd\rho$.
+Use $\rho^{3/2}f$ and logarithmic measure as in
+Section~\ref{sec:modeltraces}. The incident map integrating
+$F_r f(r)r\dd r$ is uniformly bounded to $L^2(d\alpha)$ by the
+incident majorant of Section~\ref{sec:bounded}, independent of $m$.
+Including the output factor $\rho^{3/2}$, the differentiated map
+in \eqref{eq:pair} on $|m|\rho>M\ge1$ has Hilbert--Schmidt norm
+at most $C(1+\log M)/\sqrt M$ by integrating \eqref{eq:opp} in
+$d\log\rho$. On $|m|\rho\le1$ the convolution estimate applies since
+$|\nu|\rho$ is bounded. The inverse on $Q$ is uniformly bounded by
+Lemma~\ref{lem:gap}. Consequently the correction has uniformly small
+output tail as $M\to\infty$. If $|m|d\to\infty$, replacing the inverse
+in \eqref{eq:pair} by the identity costs $o(1)$ in operator norm on
+the entire annulus by \eqref{eq:hankel}. The direct term still has
+to be controlled.
+
+\subsection{The direct term at arbitrarily large frequencies}\label{sec:directhigh}
+By conjugation and sign take $m>0$, $md\to\infty$. Put
+$u=\sqrt{r^2-1}$, $v=\sqrt{s^2-1}$ in $(0,dB)$, so
+$v_r=\sqrt{u^2+\sin^2\alpha}$ and similarly for $v_s$. Recall
+$\eps=d^2$ and $\psi=\exp(-d^6(\sin\alpha)^{-\eps})$. For
+$0<\alpha<\pi/2$ set
+\begin{equation}\label{eq:z}
+ g=D'-2c=2\gamma C_d G_d'\psi,\quad z=m\int_0^\alpha g,\quad
+ R=\frac{\alpha m g(\alpha)}z,\quad p=\eps d^6(\sin\alpha)^{-\eps}.
+\end{equation}
+In this subsection $R$ is a scalar and $p=-\eps\log\psi$.
+Multiplying \eqref{eq:direct} by $\pi u(u+v)$ gives the real part of
+\begin{equation}\label{eq:osc}
+ \int e^{iz+ih(z)} A(z)\dd z,\qquad
+ h=\nu(\beta_r+\beta_s),\quad A=\frac{u(u+v)}{v_r(v_r+v_s)} ,
+\end{equation}
+where the angle is recovered from $z$. Use smooth cutoffs in
+$\alpha/d$ separating $\alpha\le2d$ and $\alpha\ge d$.
+
+\paragraph{Uniform tails.}
+The outer portion of the real part is $O_B(1/(md))$ by two integrations
+by parts in $\alpha$. Indeed
+$\ell=mg+\nu\sin\alpha(1/v_r+1/v_s)\ge c_B m$ there.
+Including the cutoff, $mg A/\ell$ is $O(1)$ with first two derivatives
+$O(1/\alpha)$ and $O(1/\alpha^2)$, by the corresponding relative
+derivative estimates on the positive factors. The first real boundary
+term at $\pi/2$ vanishes since $h+z=m\pi$. For the complex integral
+the boundary amplitude is $O_B(d^3)$ since $g=O(d)$ and
+$A=O_B(d^2)$ there. The second integration yields the asserted
+real bound or $O_B(d^3+1/(md))$ in the complex case.
+
+For $\alpha\le2d$,
+\begin{equation}\label{eq:R}
+ R\asymp 1+p,\qquad
+ |(\alpha\partial_\alpha)^j\log g|\le C(1+p)\quad(j=1,2),\qquad
+ \frac R{1+p}\to1\quad\text{if }\alpha/d\to0.
+\end{equation}
+Indeed, writing $w=\log(\alpha/s)$,
+\[
+ R^{-1}=\int_0^\infty e^{-w}\frac{g(\alpha e^{-w})}{g(\alpha)}\dd w .
+\]
+The ratio of the $G_d'$ factors is bounded above and below by fixed
+positive constants. The logarithmic slope of $\psi$ at $s$ is
+$p(s)s\cot s$, between $p(\alpha)/2$ and $p(\alpha)e^{\eps w}$,
+since $\sin s/\sin\alpha\ge s/\alpha$. This bounds the integral
+above by $C/(1+p)$ and below by $c_0/(1+p)$ on restricting to
+$0<w<1/(1+p)$. Differentiation gives the two log derivative estimates.
+For the last assertion substitute $w=y/(1+p)$. On fixed $y$ intervals
+the ratio of $G_d'$ tends uniformly to one and integration of the
+slope bounds with $s\cot s\to1$ gives $e^{-y}$ for the combined
+integrand including $e^{-w}$. Use $Ce^{-y/2}$ for domination.
+
+Let $\mathcal L=z\partial_z=R^{-1}\alpha\partial_\alpha$. Then
+$\mathcal L\log R=(1+\alpha g'/g)/R-1$, so \eqref{eq:R} bounds
+the first two $\mathcal L$ derivatives of $\log R,\log g$.
+It also bounds those of $\log A,\log h'$ uniformly in $u,v$, since
+$h'=c\sin\alpha(1/v_r+1/v_s)/g$ with derivative in $z$.
+The inner cutoff has bounded first two $\mathcal L$ derivatives.
+Thus the tail with a smooth cutoff zero up to $Z\ge1$ and one from
+$2Z$ onwards is $O(1/Z)$ for this inner integral. Integrate twice
+by parts in $z$ with total phase derivative $1+h'\ge1$.
+The second derivative of the amplitude divided once by $1+h'$,
+and the derivative of the reciprocal times the first derivative
+of that quotient, are bounded by $C/z^2$. The endpoint terms vanish.
+The part $z<\delta_0$ costs at most $\delta_0$ since $0\le A\le1$.
+This bounds \eqref{eq:osc} uniformly even for disparate $u,v$ and
+gives the logarithmic kernel bound $C_B\sqrt{uv}/(u+v)$, with finite
+first absolute moment.
+
+\paragraph{A moving pair of windows.}
+Set $u=\rho x$, $v=\rho y$ with $x,y$ in fixed compact subintervals
+of $(0,\infty)$, $\rho\le C d$, and $m\rho\to\infty$. Write
+$\alpha_0=\alpha(1)$, $R_0=R(\alpha_0)$, $p_0=p(\alpha_0)$ for the
+inverse of \eqref{eq:z} and the corresponding values. Then
+$\alpha_0/d\to0$ since for fixed $\delta>0$ the integral of $g$
+on $(0,\delta d)$ stays bounded below as $d\to0$. Take subsequences
+with extended nonnegative limits of
+\[
+ p_0,\qquad T=\alpha_0/\rho,\qquad b_0=\frac{\nu\alpha_0^2}{\rho R_0}.
+\]
+Uniformly on compact positive $z$ intervals, $\alpha(z)/d\to0$.
+Since $\mathcal L\log\alpha=1/R$ is bounded, $\alpha(z)/\alpha_0$
+is bounded above and away from zero. Thus $p(\alpha(z))/p_0\to1$
+uniformly and \eqref{eq:R} gives $R(\alpha(z))/R_0\to1$.
+Integration in $\log z$ shows that if $p_0\to p_*<\infty$ then
+$\alpha(z)/\alpha_0\to z^{1/r_*}$ for $r_*=1+p_*$. If $p_0\to\infty$
+the ratio tends to one.
+
+For $T\to\infty$ the amplitude tends to zero. Otherwise write
+$T_*$ for its finite limit. If $b_0\to\infty$, the integral on compact
+$z$ intervals with smooth cutoff tends to zero by parts. Indeed
+\[
+ \mathcal L h=\frac{\nu\alpha\sin\alpha}{R}(1/v_r+1/v_s)
+\]
+implies $h'\to\infty$ uniformly there, with bounded logarithmic
+derivative. In the remaining cases put $b_*=\lim b_0$ and remove
+$e^{ih(1)}$, a product of two single-variable phases. Integrating
+$\mathcal L h$ gives the following limits, including $b_*=0$.
+
+\begin{itemize}
+\item If $p_*<\infty$, then $T_*=0$ since $m\rho\to\infty$ and
+$b_0=c m\rho T^2/R_0$ stays bounded. Thus $A\to1$ and
+\[
+ h(z)-h(1)\to\frac{b_* r_*}{2}(1/x+1/y)(z^{2/r_*}-1).
+\]
+\item If $p_0\to\infty$, put $w_x=\sqrt{x^2+T_*^2}$ and similarly
+for $y$. Then $A\to x(x+y)/(w_x(w_x+w_y))\in[0,1]$ and
+$h(z)-h(1)\to b_*(1/w_x+1/w_y)\log z$.
+\end{itemize}
+
+The uniform tails allow passage to oscillatory integrals defined
+by smooth cutoff. Up to factors of modulus at most one these are
+\[
+ \int_0^\infty e^{iz+iC z^k}\dd z\quad(0<k\le2,\ C\ge0),
+ \qquad \int_0^\infty e^{iz} z^{iC}\dd z\quad(C\ge0).
+\]
+Each has modulus at most one. Insert $e^{-\eta z}$, $\eta>0$,
+and rotate through $\pi/2$ with the branch of the logarithm real
+on the positive axis. On the new axis the linear exponential gives
+$e^{-t}$. The other factor has modulus $e^{-C t^k\sin(k\pi/2)}$ or
+$e^{-C\pi/2}$. The outer arc vanishes by the two linear damping terms,
+and the integrand is bounded at the inner arc. The limit
+$\eta\downarrow0$ agrees with smooth cutoff by the same two
+integrations by parts as for \eqref{eq:osc}, since the first two
+$\mathcal L$ derivatives of $e^{-\eta z}$ are bounded uniformly.
+
+After conjugation to $L^2(dx)$ the direct kernel between windows
+is therefore, up to $o(1)$ in Hilbert--Schmidt norm,
+\[
+ \Re\big[e^{i\nu\beta_r(\alpha_0)}K(x,y)e^{i\nu\beta_s(\alpha_0)}\big],
+ \qquad |K(x,y)|\le \frac1{\pi(x+y)} .
+\]
+The real part acts on the kernel. Use dominated convergence on compact
+rectangles, taking $K=0$ for $T\to\infty$. The Carleman bound gives
+$\|K\|\le1$. For bounded $T$ the phase derivative in $x$ is
+\[
+ \frac{\nu\rho^2 x\cos\alpha_0}{(1+\rho^2 x^2)v_r(\alpha_0)} .
+\]
+It is bounded below by $c_0m\rho$ on the window and the second
+derivative is $O(m\rho)$. The squares of the two phase multipliers
+therefore converge weakly to zero. In the real part the two modulated
+compact operators have products with the other's adjoint tending
+to zero in norm on both sides, by finite rank approximation.
+The norm of their sum has limsup at most the larger norm. Indeed
+in the square of the norm the cross terms tend to zero and the two
+positive diagonal terms have product tending to zero, so squaring
+their sum bounds it by the larger norm of the diagonal terms times
+the sum, up to $o(1)$. Including the factor $1/2$ gives a limsup of
+$1/2$ for the real kernel. The correction tends to zero on these
+windows by Lemma~\ref{lem:opposite}.
+
+\subsection{All scales together}\label{sec:assembly}
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:transfer}]
+Let $|m|d\to\infty$. The direct term satisfies \eqref{eq:loc} by
+the global logarithmic bound of Section~\ref{sec:directhigh}. In
+\eqref{eq:pair} replace the inverse by the identity and discard
+outputs $|m|u>M$ where $u=\sqrt{r^2-1}$. The error is
+$O((1+\log M)/\sqrt M)+o(1)$ in norm by Section~\ref{sec:suppress}.
+On the retained range the extra derivative term has the transposed
+incident majorant times $CM$ besides the usual output majorant.
+Thus \eqref{eq:loc} applies at fixed $M$. On the two windows
+restricted to the disk we may restore the full operator with the
+same error. Bound this operator on the complete windows by continuing
+the flat annulus to a larger fixed $B$, since the formulas for
+smaller radii do not change. Constants for convergence there may
+depend on the fixed widths, without entering the two truncation
+errors on the original disk.
+
+Take $\rho=d\tau$ as in Section~\ref{sec:bounded}. When
+$|m|\rho\to\infty$ the window bound is $1/2$ in the limit by the
+preceding calculation. Otherwise take a subsequence with fixed sign
+and $b=\lim|\nu|\rho<\infty$. Then $\rho/d\to0$. Pass further to
+\[
+ a=\lim |m|\rho(D'(\rho)/2-c)\in[0,\infty].
+\]
+For finite $a$, \eqref{eq:slow} gives
+$mD(\arctan(\rho t))\to2\sigma(a+b)t$ on compact intervals by
+integration with the bound down to zero. For infinite $a$, on
+compact trace intervals away from zero the derivative has magnitude
+comparable to $|m|\rho D'(\rho)\to\infty$ and the second derivative
+is bounded by a constant times that speed, again by
+Section~\ref{sec:hankel}. Apply the fast phase estimate in
+Section~\ref{sec:fast}. The incident and derivative kernels converge
+as in Section~\ref{sec:bounded} since only bounded $|m|\rho$ is
+needed. The norm limits are therefore \eqref{eq:slope} or
+\eqref{eq:inf}, both bounded by $.995$.
+
+This exhausts the subsequential limits. Enlarge the windows as in
+Section~\ref{sec:local} at fixed $M$ and then let $M\to\infty$,
+removing twice the error above. This proves \eqref{eq:transfer}.
+For every $r_0\in(.995,1)$ there are $d_0>0,m_0$ such that
+$\|E_{d,m}\|\le r_0$ for $d<d_0$, $|m|>m_0$, since otherwise we
+could take $d<1/n$ and $|m|>n$ along a contradicting sequence.
+The remaining assertions follow from fixed-mode convergence,
+compactness in Section~\ref{sec:modeltraces} and density of finite
+Fourier sums.
+\end{proof}
+
+\section{The inverse on a long annulus}\label{sec:resolvent}
+
+We next let the outer radius $B$ in the scaled variable grow in the
+model. We need the
+inverse on the entire interval $(0,B)$, but will change the boundary
+only on $[1,B]$. In a suitable set of angular frequencies, the inverse
+seen on this outer band grows like $B^{1/3}$ in one direction of the
+frequency index and is smaller in the other. This asymmetry will
+allow us to choose two different depths of cut.
+
+Put $A_{m,B}=I+E_m$ on $(0,B)$ in $L^2(x^2\dd x)$. Its inverse
+exists by Proposition~\ref{prop:constant}. Radial kernels of corrections
+to the identity still use $y\dd y$. Fix
+\begin{equation}\label{eq:mass}
+ \begin{gathered}
+ a=4/3,\quad \delta=a-1=1/3,\quad \epsilon=1/10000,\\
+ \cH=L^2([1,\infty),x^{4+2\epsilon}\dd\log x),\qquad
+ M f=\int_1^\infty f(y)y\dd y .
+ \end{gathered}
+\end{equation}
+The mass $M$ is bounded since $y^{-\epsilon}$ is square integrable
+in log measure. Write $\cH_B$ for the restriction to $[1,B]$ and
+$V_{m,B}$ for the compression of $A_{m,B}^{-1}$ to this interval,
+extended by zero to $\cH$. In particular the cutoff at $1$ affects
+the source and observation only.
+
+\begin{proposition}\label{prop:resolvent}
+There are real functions $f_j\in\cH$ for integers $j\ge0$ with
+$\|f_j\|_{\cH}\le C(j+1)^{-1/10}$ such that, writing $\mu=2m/3$,
+\begin{equation}\label{eq:limit}
+ B^{-\delta}V_{m,B}\longrightarrow
+ \begin{cases}
+ f_j M &\mu=-a-2j,\\
+ 0 &\mu=2/3+2j
+ \end{cases}
+\end{equation}
+in operator norm on $\cH$, uniformly in $j$ on each branch.
+For each fixed $j$, $f_j$ has a strictly positive Abel integral
+and a common leading tail, as specified in \eqref{eq:abel} and
+\eqref{eq:common} below.
+\end{proposition}
+
+\subsection{A column of the inverse}\label{sec:column}
+Keep $\phi=\mu\arctan t$, $S=-e^{2i\phi}R$, $A=(I+S)/2$ and
+$A'=I-A$ from Section~\ref{sec:modeltraces}. Set
+$\ell=\sqrt{B^2+t^2}$, $d_0=|t|/\ell$. For $1\le y<B$ use incident
+trace
+\[
+ G(t)=\frac{\sgn t}{\sqrt{t^2+y^2}}.
+\]
+A unit source at $y$ against $y\dd y$ here means using this $G\in L^2$
+for $E_m(\cdot,y)$ and adding the actual $L^2(x^2\dd x)$ correction
+$-A_{m,B}^{-1}E_m(\cdot,y)$ to the source. This gives the kernel of
+$A_{m,B}^{-1}-I$ by integrating against functions supported on $[1,B]$,
+since $G$ is continuous in $L^2$ on the closed range of $y$ and all
+maps are bounded for fixed $m,B$.
+
+With $F$ the trace including this correction, take $Z=V+iU$,
+$h=P_+(Z-F)$ and $r=h-Rh$ as in \eqref{eq:Z}. The real column has
+real $V,U$ by the antilinear symmetry in Section~\ref{sec:opposite},
+with $V$ odd and $U$ even. Recall $D_0=(I+R)/2$. Equations
+\eqref{eq:q}--\eqref{eq:Wtrace} give
+\begin{equation}\label{eq:column}
+ \begin{gathered}
+ \mathcal W=d_0(Z-r-G)\in H_-,\quad \mathcal W/t\in H_-,
+ \qquad D_0 Z\perp\operatorname{ran}A\cap H_-,\\
+ (A_{m,B}^{-1}-I)(x,y)=-\frac2\pi\int_0^\infty
+                  \frac{t U(t)}{(x^2+t^2)^{3/2}}\dd t .
+ \end{gathered}
+\end{equation}
+Indeed only the radial integral for $F-G$ uses the correction alone.
+The odd part of $Z-F$ is $H_eU+r$ and
+$F-G=\ell H_o(U/\ell)-H_e U$ on $t>0$. These are precisely the
+identities used for the support assertions. Minimality gives the
+orthogonality since $Z-F=2P_-D_0Z+r$ and $h$ and the intersection
+cannot both be nonzero. In particular $h=0$ in the negative modes.
+
+\subsection{The positive branch}\label{sec:positive}
+Suppose $\mu=2j+2/3$. Pair $\mathcal W$ with $h$, recalling that
+$d_0$ commutes with $S,R$, $Z\in\operatorname{ran}A$ and
+$h\in\operatorname{ran}A'$. Since $G+r$ is odd this gives
+\[
+ \int_\R d_0\bar r(G+r)\dd t=0,\qquad
+ \|\sqrt{d_0}(G+r)\|_2\le\|\sqrt{d_0}G\|_2
+ \le C\sqrt{\log(2B)/B}.
+\]
+Use orthogonal decomposition and integrate separately up to $1$,
+from $1$ to $B$ and beyond $B$. The function
+\[
+ T=\left(\frac{1-it}{1+it}\right)^j (1+it)^{-2/3}\mathcal W
+   =e^{-i\phi}(1+t^2)^{-1/3}\mathcal W
+\]
+belongs to $H_-$ since the multiplier is bounded holomorphic in the
+lower half-plane, with branch positive on the negative imaginary
+axis (Appendix~\ref{app:analysis}). As $e^{-i\phi}Z$ is real and odd,
+$\Im T=(1+t^2)^{-1/3}\sin\phi\,d_0(G+r)$ is even, and
+$\Re T=H_e\Im T$ on the positive half-line.
+
+The transform $H_e$ is bounded there with weight
+$(1+t^2)^{2/3}/t\asymp t^{-1}+t^{1/3}$. Indeed for $L^2(t^p\dd t)$
+its kernel in $v=\log(s/t)$ after the log isometry is
+\[
+ \frac2\pi\frac{e^{(1-p)v/2}}{1-e^{2v}} .
+\]
+For $-3<p<1$ it has integrable tails and equals $-1/(\pi v)$ plus
+a bounded term near zero. The truncated principal value has bounded
+sine integral multiplier by integration by parts on the oscillatory
+tail. Symmetric cuts in $s$ and logarithmic cuts have the same
+principal value by the limiting ratio of excluded lengths. Use
+smooth approximation in both weighted and unweighted norms.
+It follows, using $d_0/t\le1/B$ on the positive half-line, that
+\[
+ \|\mathcal W/\sqrt t\|_2\le C\|d_0(G+r)/\sqrt t\|_2
+ \le C\sqrt{\log(2B)}/B .
+\]
+This also bounds $d_0 U/\sqrt t$ since $d_0U=\Im\mathcal W$.
+The dual kernel $x^2t\sqrt t/[d_0(x^2+t^2)^{3/2}]$ in
+\eqref{eq:column} has squared norm $(B^2+x^2)/4$ by integration.
+Hence $x^2$ times the correction kernel is bounded by
+$C\sqrt{\log(2B)}$ for $1\le x,y<B$, uniformly in $j$.
+In unweighted log coordinates on the band an additional factor
+$x^\epsilon y^{-\epsilon}$ gives Hilbert--Schmidt norm at most
+$C B^\epsilon\log(2B)$. Division by $B^\delta$ proves the positive
+branch of \eqref{eq:limit}.
+
+\subsection{A polynomial for the negative branch}\label{sec:negative}
+Let $\mu=-n$ with $n=a+2j$ and let $L(t)=(1+it)^n$, holomorphic
+and nonvanishing on the lower half-plane. Define
+\[
+ J_y(t)=\frac2\pi\int_y^B
+ \frac{v(1+v)^n}{(v^2+t^2)\sqrt{v^2-y^2}\sqrt{B^2-v^2}}\dd v .
+\]
+We claim
+\begin{equation}\label{eq:polynomial}
+ Z(t)=\sgn(t)\ell(t)\frac{J_y(t)+P(t^2)}{L(t)},
+\end{equation}
+where $P$ has degree at most $j-1$ (zero if $j=0$) and $J_y+P$
+is orthogonal to all polynomials in $t^2$ of degree at most $j-1$
+in the measure
+\begin{equation}\label{eq:measure}
+ \frac{\ell(t)\sin^2(n\arctan t)t}{(1+t^2)^n}\dd t,\qquad t>0 .
+\end{equation}
+
+Replacing $(1+v)^n$ by one in the integral gives
+$1/(\ell\sqrt{y^2+t^2})$ by
+$v^2=y^2+(B^2-y^2)\sin^2 u$ and the tangent substitution.
+Hence $J_y/L-1/(\ell\sqrt{y^2+t^2})$ extends holomorphically below
+the line. Indeed subtracting $L(t)$ from $(1+v)^n$ under the integral
+cancels the pole at $t=-iv$, uniformly on compact sets for
+$y\le v\le B$. This difference is bounded on bounded parts of the
+closed lower half-plane and $O(|t|^{-2})$ at infinity by the integral.
+It and its product by $t$ belong to $H_-$.
+
+Subtract that difference from $\mathcal W/t$ and multiply by $L$.
+Since $h=0$, the result on the line is
+$\sgn(t)L(t)Z(t)/\ell(t)-J_y(t)$, even by the $A$ relation.
+Its holomorphic extension below the line has locally $L^2$ boundary
+values and extends to an entire even function by $t\mapsto-t$,
+since the traces agree (Appendix~\ref{app:analysis}). Its squared
+integral on the disk of radius $R\ge1$ is at most $C R^{2n+1}$ by
+the horizontal Hardy bound. Orthogonality of Taylor monomials on
+disks makes it a polynomial. Since $t$ times this polynomial divided
+by $L$ lies in $L^2$ on the line, its degree in $t$ is strictly below
+$n-3/2$. This is the degree asserted in \eqref{eq:polynomial}.
+For $0\le k<j$, $t^{2k+1}/L$ lies in $\operatorname{ran}A\cap H_-$
+by parity and analytic decay. Pairing its even part with $D_0Z$
+gives \eqref{eq:measure} and the orthogonality. The measure has
+finite moments for these pairings and is positive almost everywhere,
+so the projection is unique.
+
+\subsection{Uniform bounds before and after projection}\label{sec:trial}
+Use the norm and weights
+\[
+ \|U\|_*^2=\int_0^\infty \frac{Bt}{\ell(t)}|U(t)|^2\dd t,\qquad
+ w_s(t)=\max(1,\min(t,B))^s,\quad 0\le s<1/6 .
+\]
+The output in \eqref{eq:column} in $L^2([1,B],x^{4+2s}\dd\log x)$
+is bounded by $C_s\|w_s U\|_*$. Indeed in log variables its kernel
+apart from the numerical factor is
+\[
+ \frac{x^2t}{(x^2+t^2)^{3/2}}\sqrt{\frac{\ell(t)}B}
+ \frac{x^s}{w_s(t)} .
+\]
+For $t\le x$ use $C(t/x)^{1-s}$, and for $t>x$ use $C(x/t)^{3/2}$
+since $\ell(t)/B\le1+t/x$. Both majorants are integrable in the
+log ratio. The square integrable majorant at $s=0$ bounds point
+evaluation after multiplication by $x^2$ by $C\|U\|_*$.
+
+By \eqref{eq:polynomial} on the positive half-line
+\[
+ U=-\ell\sin(n\arctan t)(J_y+P)/(1+t^2)^{n/2}
+\]
+with $P$ minimizing the star norm by \eqref{eq:measure}. In $J_y$
+one can replace $1/(v^2+t^2)$ by
+$Q(t^2)/[Q(-v^2)(v^2+t^2)]$ for a polynomial of degree at most $j$
+with nonzero denominator. The difference is an allowed polynomial
+since its numerator vanishes at $-v^2$. Choose, for each $v$,
+\[
+ k=\min(j+1,\lfloor v\rfloor+1),\qquad
+ Q(t^2)=\frac1k\sum_{b=0}^{k-1}(-1)^b(1+t^2)^b
+                 \Re(1+it)^{2(j-b)} .
+\]
+The real part denotes the polynomial formed from the even terms.
+At $-v^2$ this gives
+\[
+ Q(-v^2)\ge\frac{(1+v)^{2j}}{2k}\sum_{b=0}^{k-1}
+ \left(\frac{v-1}{v+1}\right)^b\ge c_0(1+v)^{2j}.
+\]
+For $v\le2$ keep the first term. Above $2$ the powers through
+$b\le v$ are bounded below by a fixed positive constant by taking
+logarithms. On the real axis use the geometric sum with ratio
+$-e^{-2i\arctan t}$ to obtain
+\[
+ |Q(t^2)|\le(1+t^2)^j\min(1,\sqrt{1+t^2}/k).
+\]
+The polynomial corrections integrate since their coefficients are
+bounded on the compact $v$ interval for fixed $j,y,B$ and both
+endpoint singularities are integrable.
+
+For the trial value $U_0$ before minimization we have
+\begin{equation}\label{eq:trial}
+ \|w_s U_0\|_*\le C_{s,\eta}B^\delta\min(j+1,B)^{-\eta},
+ \qquad 0\le s\le1/12,\quad 0\le\eta<\delta-s .
+\end{equation}
+For each $v$ first take the $L^2(dt)$ norm of
+\[
+ \sqrt{Bt\ell(t)}\,w_s(t)(1+t^2)^{-a/2}
+ \frac{\min(1,\sqrt{1+t^2}/k)}{v^2+t^2}.
+\]
+Up to $B$ it is bounded by $CBv^{-2}k^{-\eta}$ since
+$\min(1,z)\le z^\eta$ and $a-s-\eta>1$. Above $B$ use
+$C\sqrt B\,t^{1+s-a}/t^2$, of norm at most $CB^{-a+s}$, also at
+most $CBv^{-2}k^{-\eta}$ since $k\le2B$, $v\le B$. Multiply by
+the remaining integrand and integrate the norms. The substitution
+for $v$ in Section~\ref{sec:negative} leaves the bound
+\[
+ CB\int_0^{\pi/2}v^{a-2}\min(j+1,v)^{-\eta}\dd u .
+\]
+Since $v\ge B\sin u$, $\min(j+1,v)\ge\min(j+1,B)\sin u$ and
+$a-2-\eta>-1$, this proves \eqref{eq:trial}. At $s=0$ it applies
+also to $U$.
+
+For $s=\epsilon,2\epsilon$ we claim
+\begin{equation}\label{eq:min}
+ \|w_s U\|_*\le C B^\delta\min(j+1,B)^{-1/10}.
+\end{equation}
+Use \eqref{eq:trial} with $\eta=1/5$. The difference $U-U_0$ belongs
+to the space of functions
+\[
+ p(t)=\ell(t)\sin(n\alpha)(1+t^2)^{-a/2}r(\alpha),\qquad
+ \alpha=\arctan t,\quad r(\alpha)=(1+t^2)^{-j}Q_0(t^2),\quad
+ \deg Q_0\le j-1 .
+\]
+For $j=0$ the space vanishes. Otherwise $r$ is an even $\pi$-periodic
+trigonometric polynomial of degree at most $2j$, vanishing at $\pi/2$.
+Its supremum is attained in $[0,\pi/2]$. Bounding its Fourier
+coefficients by the supremum gives
+$\|r'\|_\infty\le C(j+1)^2\|r\|_\infty$. Hence on an interval
+of length $b=c_0/(j+1)^2$ in this quadrant its modulus is at least
+half its supremum. The angular density in the star norm squared,
+apart from $|r|^2$, is
+\[
+ B\ell\sin^2(n\alpha)\sin\alpha\,\cos^{2a-3}\alpha .
+\]
+On the middle half of the interval $\sin\alpha\ge c_1 b$ and
+$\cos^{2a-3}\alpha\ge1$. The integral there of $\sin^2(n\alpha)$
+is at least $c_2 b^3$, integrating the squared distance to the nearest
+zero of sine and using $n\ge1$ and $c_0$ small. Thus
+$B\|r\|_\infty\le C(j+1)^4\|p\|_*$. For $t\ge1$ the derivative bound
+gives $|r(\arctan t)|\le C(j+1)^2\|r\|_\infty/t$. As
+$\ell(t)\le B(1+t)$, integration at zero and infinity gives
+\[
+ \|w_{1/12}p\|_*\le CB(j+1)^2\|r\|_\infty
+                 \le C(j+1)^6\|p\|_*,
+\]
+the squared integrand having power at most $t^{1/6-2a}$ at infinity.
+Hölder's inequality and the trivial bound yield
+$\|w_s p\|_*\le C\min((j+1)^{72s},B^s)\|p\|_*$.
+Since $\|U-U_0\|_*\le2\|U_0\|_*$ and $72(2\epsilon)<1/10$,
+this proves \eqref{eq:min}.
+
+\subsection{The limiting columns}\label{sec:columns}
+For fixed $j$ let $P_j$ be monic of degree $j$ and satisfy
+\[
+ \int_0^\infty P_j(t^2)t^{2k}
+ \frac{\sin^2(n\arctan t)t}{(1+t^2)^n}\dd t=0,\qquad 0\le k<j.
+\]
+The Gram system is positive definite, with even the squared top
+degree giving $O(t^{1-2a})$ at infinity. We have $P_0=1$, and the
+$j$ zeros are distinct and positive. Otherwise multiplying by the
+polynomial with roots just the sign changes in $(0,\infty)$ gives
+a constant-sign nonzero integrand with multiplier of degree below
+$j$, a contradiction. Define
+\begin{align}
+ C_a&=\frac2\pi\int_0^{\pi/2}(\sin u)^{a-2}\dd u,\qquad
+ H_j(z)=\frac{(-1)^j P_j(z^2)}{(1+iz)^n},\notag\\
+ f_j(x)&=-\frac{2C_a}\pi\int_0^\infty
+              \frac{t\Im H_j(t)}{(x^2+t^2)^{3/2}}\dd t .\label{eq:fj}
+\end{align}
+
+For fixed $j$ and $y\ge1$, the correction in \eqref{eq:column}
+divided by $B^\delta$ converges in $\cH$ to $f_j|_{[1,\infty)}$.
+Indeed now use $Q(t^2)=t^{2j}$ in $J_y$. This trial expression
+divided by $B^{a-2}$ tends pointwise to $(-1)^j C_a t^{2j}$ and
+is bounded by $C_j t^{2j}$. In the $u$ coordinates for $v$ the
+remaining factor is
+\[
+ B^{2-a}(1+v)^n v^{-2j}/(v^2+t^2)
+ \le C_j(\sin u)^{a-2}
+\]
+with limit $(\sin u)^{a-2}$ away from zero. Divide $\ell$ by $B$
+in the moment equations. Since $\ell/B\le1+t$, the worst integrand
+with $k=j-1$ at infinity is $O(t^{-2a})$. Dominated convergence
+and invertibility of the limiting Gram matrix give convergence of
+the polynomial correction coefficients at this scale. Therefore
+$Z(t)/B^\delta\to C_a H_j(t)$ on $t>0$, with bound
+$C_{j,y}(1+t)(1+t^2)^{-a/2}$ for sufficiently large $B$.
+This suffices for pointwise convergence of the output at each $x>0$.
+The point evaluation estimate gives convergence in $\cH$ on compact
+intervals. The uniform norm bound with $2\epsilon$ in place of
+$\epsilon$ from \eqref{eq:min} bounds the $\cH$ tail above $R$
+by $CR^{-\epsilon}$, proving full convergence.
+
+For the integral operators, the column bounds acquire the square
+integrable factor $y^{-\epsilon}$ in log source coordinates.
+Dominated convergence gives Hilbert--Schmidt convergence for fixed
+$j$. Estimate \eqref{eq:min} gives
+$\|f_j\|_{\cH}\le C(j+1)^{-1/10}$ and uniformity by separating large
+$j,B$ from a finite set of $j$. The identity part is negligible
+after division by $B^\delta$. Together with Section~\ref{sec:positive}
+this proves \eqref{eq:limit}.
+
+\subsection{Positivity of an Abel integral}\label{sec:abel}
+For $v>0$ we have
+\begin{equation}\label{eq:abel}
+ \int_v^\infty\frac{x f_j(x)}{\sqrt{x^2-v^2}}\dd x
+ =-\frac{2C_a}\pi\int_0^\infty\frac{t\Im H_j(t)}{v^2+t^2}\dd t
+ =C_a H_j(-iv)>0 .
+\end{equation}
+For the first equality use $x^2-v^2=u^2$ and absolute convergence
+since $\Im H_j(t)=O_j(t)$ near zero and $H_j(t)=O_j(t^{-a})$ at
+infinity. For the second integrate $z H_j(z)/(z^2+v^2)$ clockwise
+in the lower half-plane. The semicircle vanishes by
+$H_j=O_j(|z|^{-a})$ and the residue is $H_j(-iv)/2$.
+Use $H_j(-t)=\overline{H_j(t)}$ and the signs of the roots of $P_j$.
+
+Finally for each fixed $j$,
+\begin{equation}\label{eq:common}
+ x^{a+1}f_j(x)\longrightarrow c_a
+ =\frac{2C_a}\pi\sin(a\pi/2)
+    \int_0^\infty\frac{u^{1-a}}{(1+u^2)^{3/2}}\dd u>0 .
+\end{equation}
+Substitute $t=xu$ in \eqref{eq:fj} and use $|H_j(t)|\le C_j t^{-a}$
+and $t^a H_j(t)\to e^{-ia\pi/2}$ by monicity and $n=a+2j$.
+This also gives $|f_j(x)|\le C_j x^{-a-1}$ for $x\ge1$.
+No uniformity in $j$ is needed here. This completes
+Proposition~\ref{prop:resolvent}.
+
+\section{Oscillating boundaries and a change of sign}\label{sec:sign}
+
+We return to finite $B>1$ and the radial norm in $x^2\dd x$.
+Write $E$ for the direct sum on $(0,B)$ and $\cD$ for the common
+high-frequency limit in Proposition~\ref{prop:modeltail}. Let $P_b$
+multiply by $\ind_{\{0<x<b\}}$. A boundary chosen from a finite
+list of radii will oscillate rapidly in the angular variable.
+The inverse associated with $\cD$ on each such radius determines
+the effect of this oscillation.
+
+\subsection{A real sign for the compressed equation}\label{sec:real}
+For invertible $I+K$ on a real Hilbert space with $K$ compact,
+approximate $K$ by a real finite rank operator within half the
+reciprocal inverse norm. Define the sign by the sign of the resulting
+determinant on any finite-dimensional subspace containing the range
+of the approximation. Enlarging the subspace appends an identity
+block in a triangular matrix. Any two such approximations give the
+same sign by the invertible segment between them on the sum of their
+ranges. The Neumann series gives local constancy. Taking sufficiently
+close approximations of two factors on the sum of their ranges gives
+multiplicativity. Transporting approximations gives invariance under
+bounded similarity.
+
+For bounded maps $U,V$ between two spaces, one of them compact,
+$I+UV$ and $I+VU$ are simultaneously invertible with equal signs
+when invertible. Indeed the inverse of the second is
+$I-V(I+UV)^{-1}U$ if the first is invertible. Approximate the compact
+map by finite rank and eliminate the off-diagonal blocks of the
+matrix with identity diagonal and entries $U,-V$ on the corresponding
+finite-dimensional spaces. This also permits restriction to a closed
+subspace containing the perturbation range and passage to equivalent
+norms. In particular an invertible norm-continuous path of identity
+plus compact has constant sign.
+
+Fix a positive integer $L$ and restrict to angular frequencies
+\begin{equation}\label{eq:sector}
+ m=-2-3Lk,\quad k\in\Z,\qquad
+ e^{-2i\theta}\sum_k u_k(x)e^{-iku},\quad u=3L\theta .
+\end{equation}
+This representation is isometric for normalized angular measure.
+Real sequences of radial coefficients correspond to
+$f(-\theta)=\overline{f(\theta)}$. The radial operators preserve this
+real structure, as does multiplication by a real even function of $u$.
+Invertibility on the real space is equivalent to complex invertibility
+by separation into real and imaginary coefficient parts.
+
+Choose a finite angular projection $P$ onto $|k|\le k_0$ such that,
+with $H_0=I-P$,
+$\|EH_0\|\le r<1$ and $\|\cD\|\le r$, by
+Proposition~\ref{prop:modeltail}. For $Q$ multiplication by
+$\ind_{\{x<X(u)\}}$ with $X$ real even, $1\le X\le B$, factor
+\[
+ I+QE=(I+QEH_0)\big[I+(I+QEH_0)^{-1}QEP\big].
+\]
+The first factor is invertible by a geometric series and $EP$ is
+compact. The sign of the second factor and its invertibility can
+equivalently be computed on $\operatorname{ran}P$ using
+\begin{equation}\label{eq:low}
+ I+EP(I+QEH_0)^{-1}Q\big|_{\operatorname{ran}P}
+\end{equation}
+since $E$ commutes with $P$. If profiles converge almost everywhere,
+their multipliers converge strongly by dominated convergence on the
+product space. The compact perturbation in the second factor on the
+full space converges in norm by strong convergence on the left of
+the fixed compact operator $EP$. Thus a piecewise profile with an
+invertible factor can be approximated, at its continuity points of
+full measure, by smooth even profiles of the same sign via smooth
+periodic convolution preserving the bounds.
+
+\subsection{The radial operator for a cut at one radius}\label{sec:radial}
+On the full half-line $\cD=-K$ with positive homogeneous kernel
+of degree $-2$ against $y\dd y$,
+\begin{equation}\label{eq:K}
+ K(x,y)=\frac1{\pi^2}\int_0^\infty
+ \frac{t\operatorname{arsinh}(y/t)}
+ {(x^2+t^2)^{3/2}\sqrt{t^2+y^2}}\dd t .
+\end{equation}
+Indeed $H_o[1/\sqrt{t^2+y^2}]=-(2/\pi)\operatorname{arsinh}(y/t)/
+\sqrt{t^2+y^2}$ on $t>0$. In the odd Hilbert integral the substitution
+$u=\sqrt{s^2+y^2}$ gives the principal value of $1/(t^2+y^2-u^2)$
+from $y$ to infinity, with the two exclusion lengths having limiting
+ratio one. Integrating \eqref{eq:K} first in $x\dd x$ gives column mass
+\[
+ \frac1{\pi^2}\int_0^\infty
+       \frac{\operatorname{arsinh}(y/t)}{\sqrt{t^2+y^2}}\dd t
+ =\frac1{\pi^2}\int_0^\infty\frac{u}{\sinh u}\dd u=\frac14
+\]
+by $t=y/\sinh u$, expansion in odd exponentials and
+$\sum_{j\ge0}(2j+1)^{-2}=\pi^2/8$ from Parseval for a square wave.
+
+For $b\ge1$ write
+\[
+ Q_b=(I+P_b\cD)^{-1}P_b,\qquad
+ G_b=(I+\cD)-(I+\cD)Q_b(I+\cD) .
+\]
+The former is independent of an outer truncation at $B\ge b$ after
+zero extension. Elimination gives $G_b$ supported on $x,y\ge b$,
+with $o=(b,\infty)$ and $i=(0,b)$:
+\begin{equation}\label{eq:Gb}
+ G_b=I_{>b}-K_{oo}-K_{oi}(I-K_{ii})^{-1}K_{io} .
+\end{equation}
+The inverse exists in the original Hilbert space by $\|\cD\|\le1/2$
+and in $L^1(x\dd x)$ by the column mass. The series agree on the
+intersection by taking subsequences of the same partial sums.
+
+The $G_b$ are uniformly bounded on $\cH$ in \eqref{eq:mass}.
+On the full half-line $K$ in $x^2 f$ coordinates is a log convolution
+with positive kernel $K(x,1)x^2$ at $\log x$, of mass $1/4$.
+For $|s|\le1/10$,
+\[
+ \int_0^\infty x^{1+s}K(x,1)\dd x
+ =\frac1{\pi^2}
+ \left(\int_0^\infty\frac{z^{1+s}}{(1+z^2)^{3/2}}\dd z\right)
+ \left(\int_0^\infty\frac{t^s\operatorname{arsinh}(1/t)}
+                                {\sqrt{1+t^2}}\dd t\right).
+\]
+The first integral is at most $1/(2+s)+1/(1-s)<2$ and the second
+at most $\log(3)/(1+s)+1/(1+s)^2+1/(1-s)<4$ by using $\log(3/t)$
+below one and $1/t$ above. Thus in the full weighted log space with
+$s=\epsilon$ the norm is at most $8/\pi^2<1$. The same series
+argument gives uniform bounds in \eqref{eq:Gb}. On $(0,B)$ the
+operator $(I+\cD)(Q_B-Q_b)(I+\cD)$ is exactly the truncation
+$G_{b,B}$ of $G_b$ to $[b,B]$, since only radii below $b$ occur
+in the intermediate term.
+
+\begin{lemma}\label{lem:b}
+For the limiting columns of Proposition~\ref{prop:resolvent} set
+$b_j(b)=M G_b f_j$ on $\cH$. Then
+\begin{equation}\label{eq:bmass}
+ b_j(b)>0,\qquad \sup_{b\ge1}|b_j(b)|\le C(j+1)^{-1/10},
+ \qquad b^\delta b_j(b)\to\kappa>0
+\end{equation}
+as $b\to\infty$ for each fixed $j$, with the same $\kappa$.
+\end{lemma}
+\begin{proof}
+The uniform bound follows from boundedness. Apply full mass to
+$I-K$ acting on the exterior function extended inside by
+$(I-K_{ii})^{-1}K_{io}$. The interior result is zero and the column
+mass of $K$ is $1/4$. Hence
+\[
+ b_j(b)=\int_b^\infty f_j(y)y w_b(y)\dd y,\qquad
+ w_b(y)=\frac34\left[1+\int_0^b w_0(x)K(x,y)x\dd x\right].
+\]
+Here $w_0$ is the adjoint interior inverse on $L^\infty$ applied to
+one, so $1\le w_0\le4/3$, $3/4\le w_b\le1$. Also $y w_b(y)$ is
+strictly increasing since $y\operatorname{arsinh}(y/t)/\sqrt{t^2+y^2}$
+increases for every $t>0$. The weight is locally smooth up to $b$
+from the right. Differentiation of the inverse hyperbolic sine shows
+that the differentiated integrals locally have majorants given by
+constant multiples of the positive kernel at comparable $y$.
+Dilation gives $w_b(y)=w_1(y/b)$.
+
+To use \eqref{eq:abel}, set for $v>b$
+\[
+ J(v)=\int_b^v\frac{y w_b(y)}{\sqrt{v^2-y^2}}\dd y
+ =\int_{\arcsin(b/v)}^{\pi/2}v\sin t\,w_b(v\sin t)\dd t .
+\]
+The second expression shows $J(b)=0$ by continuity and $J'>0$
+locally integrable up to $b$. For almost every $y>b$,
+\[
+ \frac2\pi\int_b^y \frac{J'(v)}{\sqrt{y^2-v^2}}\dd v=w_b(y).
+\]
+Indeed $J(\sqrt s)$ is half the convolution of $w_b(\sqrt{\cdot})$
+extended by zero below $b^2$ with $\ind_{\{s>0\}}/\sqrt s$.
+Convolving again with that kernel gives $\pi/2$ times the ordinary
+primitive by the beta integral. Differentiate using the continuous
+zero extension of $J$ and local absolute continuity. Since $w_b$ is
+bounded the same identity against $|f_j(y)|y\dd y$ justifies Fubini.
+Now integrate \eqref{eq:abel} against $(2/\pi)J'(v)\dd v$ to obtain
+strict positivity. Finally \eqref{eq:common} and dominated convergence
+with $y=bz$ give $\kappa=c_a\int_1^\infty z^{-a}w_1(z)\dd z$.
+\end{proof}
+
+\subsection{Averaging a finite list of cuts}\label{sec:average}
+Choose smooth even nonnegative functions $p_b(u)$ summing to one
+for a finite list of cut radii in $[1,B]$ including $B$.
+On a second circle with angle $v\in[-\pi,\pi]$ assign the successive
+intervals of $|v|/\pi$ in $[0,1]$ lengths $p_b(u)$ in a fixed order,
+and let $X(u,v)$ be the corresponding radius. For an integer $N$
+use $X_N(u)=X(u,Nu)$ and let $Q_N$ multiply by
+$\ind_{\{x<X_N(u)\}}$. The average below uses the radial inverses
+$Q_b=(I+P_b\cD)^{-1}P_b$ of Section~\ref{sec:radial}. Put
+\[
+ Q_p=\sum_b p_b Q_b,\quad M_p=I+Q_p(E-\cD),\qquad
+ E_0=EH_0,\quad M_p^0=I+Q_p(E_0-\cD).
+\]
+Here and through the comparison of signs $E_0$ denotes the direct
+sum with the finitely many modes in $P$ set to zero.
+
+\begin{lemma}\label{lem:average}
+The operator $M_p^0$ is invertible. If
+\begin{equation}\label{eq:lowp}
+ I+EP(M_p^0)^{-1}Q_p\big|_{\operatorname{ran}P}
+\end{equation}
+is invertible, then for all sufficiently large integers $N$ so is
+\eqref{eq:low} with $Q_N$, and the signs agree.
+\end{lemma}
+\begin{proof}
+Adjoin the second circle with normalized measure to the radial and
+angular space of \eqref{eq:sector}. Write $\Pi$ for averaging in $v$
+and $\iota$ for extension independent of $v$. On this larger space
+use $Q=\ind_{\{x<X(u,v)\}}$ and
+\[
+ T=\cD+\iota(E_0-\cD)\Pi .
+\]
+The block at fast frequency zero is $E_0$ and all others are $\cD$,
+so $\|T\|\le r$ by orthogonality. Thus $I+QT$ is invertible.
+Factor off $I+Q\cD$ pointwise in both angles. Since
+$\Pi(I+Q\cD)^{-1}Q\iota=Q_p$, the product inverse formula with
+$\Pi$ gives invertibility of $M_p^0$. Averaging the driven solution
+gives
+\begin{equation}\label{eq:average}
+ \Pi(I+QT)^{-1}Q\iota=(M_p^0)^{-1}Q_p .
+\end{equation}
+
+We claim $(I+Q_N E_0)^{-1}Q_N$ converges weakly to \eqref{eq:average}.
+The norms are uniformly bounded. On a finite two-angle Fourier sum
+with radial coefficients evaluate at $v=Nu$. This preserves the
+norm for large $N$ since the frequencies $k+Nh$ are distinct on
+any fixed finite set of pairs. Applying $E_0$ after evaluation
+differs in norm by $o(1)$ from evaluating after $T$, by the strong
+limit in Proposition~\ref{prop:modeltail} for $h\ne0$ and exact
+agreement for $h=0$.
+
+Multiplication by $Q$ on each such test can be approximated by finite
+two-angle sums with radial coefficients both in the double space and
+in the limsup of evaluated norms. Indeed $Q$ is a finite combination
+of radial indicators and angular indicators bounded by cumulative
+probability graphs, whose boundaries have area zero. For such bounded
+Riemann integrable indicators and products with continuous functions,
+integration along $v=Nu$ tends to the double average. This holds first
+for trigonometric polynomials by frequency separation, then for
+continuous functions by uniform approximation, then by continuous
+majorants and minorants of the indicators. Approximate the indicators
+in $L^2$ by trigonometric polynomials and use the same averaging
+for the squared errors. Only finitely many radial pairings occur.
+For any fixed product of the operators successive approximations on
+the finite test sums now give the limit in pairings, since the
+multipliers are contractions and the block operators have norm at
+most $r$. Apply this term by term in the geometric series with
+uniform geometric tail. Density proves weak convergence on fixed
+tests.
+
+Finally suppose $U_n\to U$ weakly as operators, uniformly bounded,
+and $K$ is compact with $I+KU$ invertible. Then $KU_n\to KU$
+strongly and $KU_n K\to KUK$ in norm by compactness and finite rank
+approximation. If $I+KU_n$ has no uniform lower bound for large $n$,
+unit approximate null vectors have a strongly convergent subsequence,
+since they are within $o(1)$ of the image of a bounded sequence
+under $K$. The limit is a unit null vector by strong convergence,
+a contradiction. A lower bound gives invertibility for identity
+plus compact by Appendix~\ref{app:analysis}. The same argument
+applies to all segments from $U$ to $U_n$, hence the signs agree
+eventually. Apply this to \eqref{eq:low} with compact $EP$ and
+the bounded maps restricted and projected to $\operatorname{ran}P$.
+The argument preserves the real structure since the angular multiplier
+respects joint reflection.
+\end{proof}
+
+\subsection{Comparison with the uncut annulus}\label{sec:relative}
+On the full sector of \eqref{eq:sector} put $A_B=I+E$,
+$Q_B=(I+\cD)^{-1}$ on $(0,B)$. For the single radius $B$ the
+operators $M_*=Q_B A_B$ and $M_*^0=Q_B(I+E_0)$ are invertible.
+We have
+\begin{equation}\label{eq:relative}
+ (I+\cD)M_p M_*^{-1}(I+\cD)^{-1}
+ =I+\sum_{b<B}p_b G_{b,B}(A_B^{-1}-Q_B).
+\end{equation}
+Indeed $Q_p-Q_B=\sum_{b<B}p_b(Q_b-Q_B)$,
+$(E-\cD)A_B^{-1}=I-(I+\cD)A_B^{-1}$, and
+$(I+\cD)(Q_B-Q_b)(I+\cD)=G_{b,B}$. The same identity holds with
+$E_0$ in place of $E$ throughout.
+
+We verify compactness of the perturbations in \eqref{eq:relative}.
+Let $P_o$ be multiplication by $\ind_{\{1\le x\le B\}}$.
+For fixed $m$, $P_o E_m$ is compact and $P_o\cD$ is Hilbert--Schmidt
+by its square integrable log convolution kernel. This last property
+also follows from the two convolution factors in \eqref{eq:log},
+one square integrable and one integrable with a bounded intervening
+Hilbert transform. Moreover
+\[
+ \|P_o(E_m-\cD)\|\to0\quad (|m|\to\infty).
+\]
+Indeed we have norm convergence on fixed log windows by
+Section~\ref{sec:fast}. For inputs below $e^{-R}$, use a Lipschitz
+cutoff one on the observation interval and zero on that distant input
+to obtain $O(1/R)$ by Section~\ref{sec:local}. This also gives
+compactness of $P_o(E-\cD)$ on the direct sum, unchanged by replacing
+$E$ with $E_0$ since only finitely many compact blocks are removed.
+Likewise $P_oQ_B(E-\cD)$ is compact. In fact $P_o(Q_B-I)$ is a fixed
+compact radial operator in each mode. Use radial finite rank
+approximation and the adjoint strong limit of $E_m$ to $\cD$.
+Thus
+\[
+ P_o(A_B^{-1}-Q_B)=-P_o Q_B(E-\cD)A_B^{-1}
+\]
+is compact as required. Since \eqref{eq:Gb} has exterior support,
+the sign of \eqref{eq:relative} can be computed on $1\le x\le B$,
+where all the radial norms used here are equivalent.
+
+Replace $p_b$ for $b<B$ by $t p_b$ and put the remaining probability
+at $B$, $0\le t\le1$. Lemma~\ref{lem:average} gives an invertible
+path for $M_p^0(M_*^0)^{-1}$, norm continuous and identity plus
+compact by \eqref{eq:relative} for $E_0$. Its sign is positive.
+Factor
+\[
+ M_p=M_p^0[I+(M_p^0)^{-1}Q_p EP]
+\]
+and use the same factorization at $*$. Multiplicativity, invariance
+under conjugation and the product interchange of Section~\ref{sec:real}
+show that, whenever \eqref{eq:relative} is invertible, its sign is
+the ratio of the signs in \eqref{eq:lowp} for $p$ and $*$.
+Their invertibility follows by the same factorization. At $*$ the
+factor is exactly that for the constant cut $B$. Thus a negative
+sign of \eqref{eq:relative} yields opposite signs in \eqref{eq:low}
+for actual single-angle profiles by Lemma~\ref{lem:average}.
+We have only used signs of compact perturbations of the identity.
+
+\subsection{Choosing two depths}\label{sec:depth}
+Choose $1<C<B$. For smooth even real nonnegative functions $p,q$,
+$p$ strictly positive, let
+\begin{equation}\label{eq:prob}
+ p_1=B^{-\delta}q,\qquad p_C=B^{-\delta}C^\delta p,\qquad
+ p_B=1-p_1-p_C .
+\end{equation}
+For fixed $C$ and large $B$ these are probabilities. Compress
+\eqref{eq:relative} to the band $[1,B]$ and add the identity on
+$x>B$ in $\cH$. The compression of $Q_B$ to this band is uniformly
+bounded in the weighted space by Section~\ref{sec:radial}. More
+explicitly extend the source by zero below $1$, sum the geometric
+series on $(0,B)$ in the full weighted space and restrict back.
+The terms agree with those of the original inverse series and the
+limits coincide by uniqueness of the local $L^2$ limit on finite
+annuli.
+
+On $\cH$-valued sequences define $\cR$ by
+$(\cR f)_k=f_{Lk}^{\vphantom{1}} M(f_k^{\rm in})$ for $k\ge0$,
+zero for $k<0$, where $f_k^{\rm in}$ denotes the input coefficient
+and $f_{Lk}$ the function \eqref{eq:fj}. This operator is compact by
+Proposition~\ref{prop:resolvent}. Indeed in \eqref{eq:sector}
+$\mu=-a-2Lk$ for $k\ge0$ and $\mu=2(L|k|-1)+2/3$ for $k<0$.
+Thus \eqref{eq:limit} is uniform on the entire sector. It follows
+that as $B\to\infty$ the extended \eqref{eq:relative} tends in norm to
+\begin{equation}\label{eq:relativeinf}
+ I+(qG_1+C^\delta pG_C)\cR .
+\end{equation}
+The truncations of fixed $G_b$ converge strongly with uniform bounds,
+sufficient on the left of compact $\cR$. The perturbations are
+extended by zero, so signs agree for large $B$ if the limit is
+invertible.
+
+Interchange the componentwise mass restricted to $k\ge0$ and the
+compact map inserting the scalar coefficients into the corresponding
+profiles. Since mass is the same in every component, it can be applied
+after angular multiplication. Thus \eqref{eq:relativeinf} has exactly
+the invertibility and sign of
+\begin{equation}\label{eq:toeplitz}
+ I+T_q\diag(b_{Lk}(1))+T_p\diag(C^\delta b_{Lk}(C)),
+ \qquad k\ge0 ,
+\end{equation}
+where $T_v$ is multiplication by $v$ compressed to the powers
+$e^{-iku}$, $k\ge0$. These matrices are real for even real $v$.
+
+Put $r=17/20$, $z=e^{-iu}$ and choose $0<c_0<(1-r)^4$. Use
+\[
+ p(u)=\frac{|1-rz|^4/c_0-1}{\kappa}.
+\]
+This is strictly positive, so $T_p$ is bounded, positive and boundedly
+invertible by its quadratic form bounds. Write
+\[
+ A_{L,C}=I+T_p\diag(C^\delta b_{Lk}(C)).
+\]
+The diagonal operator is nonnegative compact for each $C$ by
+Lemma~\ref{lem:b}. Conjugating by $T_p^{1/2}$ gives identity plus
+a nonnegative self-adjoint compact operator. The inverses are
+uniformly bounded in $L,C$ and the sign is positive by multiplying
+the compact term by a scalar from zero to one.
+
+For fixed $L$ as $C\to\infty$, these inverses converge strongly to
+the inverse of
+\[
+ A=I+\kappa T_p=c_0^{-1}T_{|1-rz|^4}.
+\]
+Indeed $A_{L,C}$ converges on finite sequences by \eqref{eq:bmass}.
+Apply the uniformly bounded inverses on the dense image under $A$
+of those sequences. Factoring $A_{L,C}$ out of \eqref{eq:toeplitz}
+leaves a compact perturbation converging in norm for fixed $L$ to
+$I+A^{-1}T_q\diag(b_{Lk}(1))$. By the uniform decay in
+\eqref{eq:bmass}, as $L\to\infty$ this tends in norm to
+\begin{equation}\label{eq:rankone}
+ I+b_0(1) A^{-1}T_q e_0 e_0^* ,
+\end{equation}
+where $e_0$ is the constant unit vector.
+
+Multiplication by $P(z)=(1-rz)^2$ on nonnegative powers is invertible
+by the absolutely convergent series for $1/P$. Its adjoint times
+itself is $T_{|P|^2}$, and the adjoint of inverse multiplication
+fixes $e_0$ by the constant coefficient. Hence $A^{-1}e_0=c_0/P$ and
+\[
+ \ip{e_0}{A^{-1}T_q e_0}
+ =c_0\int q(u)\Re\frac1{(1-re^{-iu})^2}\frac{\dd u}{2\pi}.
+\]
+At $\cos u=r$ the real part is $(1-2r^2)/(1-r^2)<0$. Take a nonzero
+smooth even nonnegative $q$ supported in small neighborhoods of these
+two angles. Since $b_0(1)>0$, scale $q$ so that
+$1+b_0(1)\ip{e_0}{A^{-1}T_q e_0}<0$. This is the determinant for
+\eqref{eq:rankone}. It fixes the order of choices. Take a sufficiently
+large finite $L$, then $C$ sufficiently large for that $L$, then
+$B>C$ sufficiently large. The sign in \eqref{eq:toeplitz} is negative
+and so is that in \eqref{eq:relative}.
+
+\subsection{A smooth surface with an exceptional eigenvalue}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $p,q,L,C,B$ as just chosen, with the sector \eqref{eq:sector}.
+At this $B$ take $r_{\rm tail}\in(.995,1)$ and choose $k_0$ in
+Section~\ref{sec:real} large enough that
+$\|EH_0\|,\|E_dH_0\|\le r_{\rm tail}$ for all sufficiently small
+$d$. Also $\|\cD\|\le r_{\rm tail}$. This is possible by Propositions~\ref{prop:modeltail}
+and \ref{prop:transfer}. The comparison with the uncut annulus holds
+for this $P$. Take $N$ sufficiently large for the opposite signs in
+Lemma~\ref{lem:average}, also with $N/\pi$ larger than all derivative
+bounds of the cumulative probabilities. The profile $X_N$ has only
+finitely many discontinuities. On each linear piece of
+$|Nu\bmod 2\pi|/\pi$ with representative in $[-\pi,\pi]$ each
+cumulative graph intersects at most once. Smooth even periodic
+convolution as in Section~\ref{sec:real} gives a fixed smooth profile
+$1\le X(u)\le B$ of sign opposite to the constant $B$.
+
+Let $Q_X$ multiply by $\ind_{\{x<X(3L\theta)\}}$, preserving the
+sector and its real structure. Set
+\[
+ K_d(X)=(I+Q_X E_d H_0)^{-1}Q_X E_d P,\qquad
+ K(X)=(I+Q_X E H_0)^{-1}Q_X E P .
+\]
+For fixed small $d$, $E_dP$ is compact. Indeed the full smooth kernel
+acts from $L^1$ to smooth functions, and the inverse on the core
+is identity plus a smoothing correction since its difference from
+identity is $-iW_{\rm core}(I+iW_{\rm core})^{-1}$ in $L^2$.
+The radial norm in $x^2\dd x$ controls $L^1(x\dd x)$ on $(0,B)$ by
+Cauchy--Schwarz, and uniform output bounds control the weighted norm.
+More explicitly the exterior-to-exterior and cross kernels act
+compactly between the weighted exterior and ordinary core spaces
+by uniform approximation by separated continuous kernels on compact
+sets, partitioning the source into small cells and freezing the kernel
+there. Composition with the core inverse preserves compactness. This
+identifies the weighted action from the dense exterior tests of
+Section~\ref{sec:glue}. On each cut the compression is the actual
+action by Section~\ref{sec:kernel}.
+
+By Proposition~\ref{prop:transfer} the right factors $Q_X E_d P$
+converge in norm to the compact $Q_X E P$, and the left inverses
+converge strongly with uniform bounds by their geometric series.
+Thus $K_d(X)\to K(X)$ in norm, also for $X=B$. The two signs of
+$I+K_d$ are opposite for the same sufficiently small positive $d$.
+Choose $d$ also small enough for Proposition~\ref{prop:simple}
+uniformly on $X_s=(1-s)B+sX$, $0\le s\le1$, composed with $3L\theta$.
+For this fixed $d$, $Q_{X_s}$ varies strongly by dominated convergence
+since each radial boundary graph has product measure zero. The same
+compactness argument gives norm continuity of $K_d(X_s)$.
+Local constancy of sign at invertible points forces a singular
+$I+K_d(X_s)$, with nonzero null vector by compactness. The identity
+\[
+ I+Q_{X_s}E_d=(I+Q_{X_s}E_d H_0)(I+K_d(X_s))
+\]
+gives the same vector in the kernel on the left. It vanishes outside
+the cut, and the equation in the invariant sector holds as a full
+function identity.
+
+The exterior vector is integrable in $x\dd x\dd\theta$. Extend by
+zero and solve for the core component as in Section~\ref{sec:glue}.
+Smoothness of the output for fixed $d$ gives a smooth representative
+restricted to the cut for the exterior vector and an $L^2$ core
+component. Thus the pair gives a genuine nonzero complex $L^2$
+function $f$ for the original metric, with volume
+$c d^2 x\dd x\dd\theta$ on the annulus. Geodesic convexity restricts
+the full action to this simple surface. Together the two equations
+give $(I+iW)f=0$, hence $Wf=if$. As in Section~\ref{sec:transport},
+returning to the primitive zero at entry adds an even full-chord
+term up to sign, killed by averaging after $Y$. This equality on
+smooth scalars extends by the smooth kernel. Consequently
+$(I+W^2)f=0$ with the stated convention.
+\end{proof}
+
+\appendix
+\section{Analytic conventions and auxiliary facts}\label{app:analysis}
+
+We collect the elementary facts used in passing between traces, kernels
+and operator limits. In particular the normalizations of the line,
+circle and half-line transforms must agree.
+
+\subsection{Calculus and integration}\label{app:calculus}
+We use ordinary classical real and complex analysis, with Lebesgue
+measure unless indicated. Smoothness at the boundary means local
+smooth extension. Horizontal variations of a unit vector use parallel
+transport. For the elementary calculus below see
+\cite[3.3.8, 4.2.4, 4.3.2, 5.3.1, 5.3.3, 7.4.11 and 7.4.14]{lebl1}
+and \cite[8.3.7, 8.5.1, 8.5.6 and 10.7.2]{lebl2}.
+We use power series for elementary functions, with termwise
+differentiation on smaller disks by geometric majorants and integration
+of uniformly convergent series. In particular $e^{it}$ has speed one
+and the angle in the right half-plane is $\arctan(\Im z/\Re z)$,
+with $\arctan$ the primitive of $1/(1+x^2)$ vanishing at zero.
+Calculus identities and integrations by parts apply componentwise on
+compact subintervals with limits at omitted ends under the indicated
+bounds. Smooth inverse and implicit maps follow by iterating the
+chain rule on the derivative formulas. We use sequential compactness
+for bounded closed finite-dimensional sets, also for nonnegative
+parameters compactified by $\arctan$. Boundedness, attainment of
+extrema and uniform continuity for continuous functions on compact
+sets follow by subsequences, and a nonvanishing continuous real
+function on an interval has constant sign.
+
+For a smooth vector field in a coordinate ball, the equation
+$u(t)=x+\int_0^t F(u(s))\dd s$ gives a smooth local flow.
+From a smaller closed ball take a common time so the right side stays
+in the coordinate ball and $|t|\sup\|F'\|<1$. Iteration converges
+uniformly by geometric differences, with uniqueness by the same
+Lipschitz estimate on segments. Changes in $x$ give differences
+$O(|\Delta x|)$ by subtraction. Subtract also the solution of the
+linearized integral equation with initial change $\Delta x$.
+Taylor's bound leaves $O(|\Delta x|^2)$ uniformly by absorption with
+the same contraction. The linearized solution is continuous jointly
+by iteration. Applying this differentiability argument to the enlarged
+smooth system for solution and derivative gives every order, with
+time derivatives given by the equation. Concatenation covers compact
+trajectory segments. Multilinear differentiation of the flow Jacobian
+gives the divergence formula in Section~\ref{sec:transport}. Integration
+by parts in a chart follows along coordinate lines, flattening a
+smooth boundary by the implicit graph or taking radial limits on
+the disk. Frame seams cancel by periodicity and shrinking center
+circles have vanishing flux for bounded smooth fields.
+
+Use Borel representatives modulo null sets. The measures are
+$\sigma$-finite by compact exhaustion away from endpoints with
+locally bounded positive densities, or countable sums thereof.
+We use monotone and dominated convergence, Tonelli, Fubini, Hölder
+and completeness of $L^p$ as in
+\cite[3.11, 3.31, 5.28, 5.32, 7.9 and 7.24]{axler}.
+Nonnegative integrals and sums may be interchanged, signed or
+complex ones under absolute domination, working componentwise when
+necessary. For smooth invertible substitutions with nonzero Jacobian
+the change of variables formula first holds for continuous functions
+on images of compact boxes within charts. Riemann and Lebesgue
+integrals there agree by upper and lower step sums, Jordan boundaries
+being null by box coverings. The two finite measures on each such
+box or image thus agree on continuous functions, hence on closed
+sets by distance cutoffs. Sets with arbitrarily small measure between
+closed inner and open outer approximations for the sum measure form
+a $\sigma$-algebra. They contain closed sets by decreasing open
+thickenings, and are closed under complements and countable unions
+by summable outer errors and finite inner approximation of the union.
+This extends equality to Borel sets, then to nonnegative or absolutely
+integrable functions by simple approximation. Partition open charts
+by countably many boxes up to null seams. Singular endpoints use
+exhaustion of monotone branches.
+
+This approximation on boxes gives density of compactly supported
+continuous tests in $L^1,L^2$ on open sets by truncation, simple
+approximation and continuous cutoffs. Smooth tests suffice by
+convolution with shrinking smooth nonnegative mollifiers of mass
+one and uniform continuity. On tori convolution with products of
+$n^{-1}|\sum_{k=0}^{n-1}e^{ikt}|^2$ gives uniform trigonometric
+approximation of continuous functions. These kernels are nonnegative
+with normalized integral one and tend uniformly to zero away from
+zero by the geometric sum. This also gives the approximations in
+Section~\ref{sec:average}.
+
+\subsection{Norm estimates and compactness}\label{app:operators}
+The norm of an $L^2$ vector equals the supremum of its absolute
+unit pairings by Cauchy--Schwarz and testing against the normalized
+vector. Hence the norm of an integral is bounded by the integral
+of the norms. One can first integrate finite sums and approximate
+measurable vector families by simple families in integrated norm,
+using completeness and a countable dense set from the box
+approximations. In particular convolution in log coordinates by
+an integrable kernel has norm at most its absolute mass by translation
+invariance, also with auxiliary parameters and interval restrictions
+by zero extension. The same holds for pointwise absolute majorants.
+
+In Schur's test take a positive weight $w$. If the absolute row
+and column integrals against $w$ are bounded by $R w$ and $S w$,
+the norm is at most $\sqrt{RS}$. Indeed apply Cauchy--Schwarz with
+squared factors $|K(x,y)|w(y)/w(x)$ and
+$|K(x,y)|w(x)|f(y)|^2/w(y)$ and integrate in $x$. The Carleman
+kernel $1/(\pi(x+y))$ has bound one by $w(x)=x^{-1/2}$ and
+$y=xt^2$. A square integrable kernel has norm at most its $L^2$
+norm by Cauchy--Schwarz and is compact by approximation by finite
+sums of product functions using rectangular steps. We call this
+the Hilbert--Schmidt bound. Norm limits preserve compactness since
+the images of the unit ball have finite nets at all scales and
+the range is complete. Nesting infinite subsets within shrinking
+net balls gives a Cauchy subsequence.
+
+Bounded Hilbert maps here have adjoints by expanding continuous
+functionals on an orthonormal basis obtained by Gram--Schmidt from
+a countable dense set. Testing on finite sums with conjugated
+coefficient values bounds the squared coefficient sum by the squared
+functional norm, so completeness gives the representing vector.
+The pairing gives $\|T^*\|=\|T\|$ and $\|T^*T\|=\|T\|^2$.
+Projecting onto the span of a finite net gives finite rank
+approximation of compact operators. Uniformly bounded strong convergence
+therefore implies norm convergence after composition on the right with
+a fixed compact map. Uniformly bounded weak operator convergence
+gives norm convergence between two compact factors. For finite rank
+the assertions use only finitely many vectors or pairings.
+
+If $\|T\|<1$, telescoping the geometric series gives $(I-T)^{-1}$.
+Factoring off an invertible operator proves openness of invertibility
+and continuity of inversion. For compact $K$, injectivity of $I+K$
+gives a positive lower bound by taking a convergent subsequence of
+the images under $K$ of any unit approximate null vectors. Approximate
+$K$ to less than half the lower bound by finite rank. Identity plus
+this approximation remains bounded below, hence is invertible by
+splitting off its finite-dimensional perturbation range, with inverse
+norm at most the reciprocal new lower bound. Perturb back by a
+geometric series. This proves the compact alternative used above.
+
+A bounded self-adjoint $T$ with strictly positive lower quadratic
+bound has $I-sT$ contractive for small $s>0$ by squaring the norm.
+Thus $T$ is invertible, and its positive square root is
+given by the absolutely convergent binomial series for
+$(I-(I-sT))^{1/2}/\sqrt s$, self-adjoint and invertible by squaring.
+Its distance from $I/\sqrt s$ is at most
+$(1-\sqrt{1-\|I-sT\|})/\sqrt s$, proving positivity. The binomial
+series on the unit disk follow from the coefficient recurrence of
+the differential equation for $(1-z)^a$. These constructions preserve
+the real structure for real symmetric maps.
+
+\subsection{Fourier and Hardy conventions}\label{app:fourier}
+Use the circle expansion of \cite[11.31]{axler} with normalized
+angle, except for explicitly unnormalized arc pairings. Parseval
+follows by taking norms of partial sums. Oddness under velocity
+reversal is $\pi$-antiperiodicity in angle, hence exactly the odd
+integer frequencies by translation. There the Hilbert multiplier
+$-i\sgn k$ has principal value kernel $1/(\pi\sin(\alpha-\beta))$
+on a length-$\pi$ arc. For positive odd $k$ the integral of
+$\sin(kt)/\sin t$ on a symmetric such arc is $\pi$ by the finite
+exponential sum and the cosine principal value vanishes. Use
+conjugation for negative $k$. For smooth functions use uniform
+derivative convergence by integration by parts on coefficients,
+then extend the multiplier boundedly in $L^2$.
+
+On the line use $\widehat f(\xi)=\int e^{-i\xi t}f(t)\dd t$.
+With $\xi=2\pi s$, \cite[11.87(a)]{axler} gives unitarity from
+$L^2(dt)$ to $L^2(d\xi/(2\pi))$. The inverse is the adjoint with
+positive exponential and $d\xi/(2\pi)$, first by Fubini on rapidly
+decreasing smooth tests, then in norm. Rapid decrease of transformed
+derivatives follows by parts and moments. Iterate for two dimensions
+by product tests and density. Odd and even extension give unitary
+sine and cosine transforms with factor $\sqrt{2/\pi}$.
+
+The line transform $H$ with multiplier $-i\sgn\xi$ is principal
+value convolution by $1/(\pi t)$. Truncate symmetrically away from
+zero and infinity. The integral of $\sin t/t$ on the positive axis
+is $\pi/2$ by inserting $e^{-at}$ for $a>0$, differentiating in $a$
+to get $-1/(1+a^2)$ and letting $a\downarrow0$, with uniform
+$O(1/T)$ tails by parts. This gives uniformly bounded multipliers
+and their pointwise limit. On smooth tests subtract the central
+value locally to get the principal value. Fourier transforms of
+integrable functions vanish at infinity by smooth compact
+approximation in $L^1$ and integration by parts.
+
+Distribution identities are tested on smooth compact or rapidly
+decreasing functions. A derivative acts by moving the derivative
+with a minus sign, and the Fourier transform uses the same negative
+exponential on the test in the bilinear pairing. Thus multiplication
+by $t$ transforms to $i\partial_\xi$, differentiation to $i\xi$,
+and reflection reflects frequencies by differentiation or integration
+by parts on tests. Differentiation preserves vanishing on open sets.
+Inverting a frequency point mass by the test inversion formula gives
+the cosine integral delta identity. Smooth factors and locally
+integrable functions allow ordinary substitutions in the pairings.
+The Abel integral $\int_0^\infty e^{-\eta t}\sin(at)\dd t
+=a/(\eta^2+a^2)$ tends distributionally to $\pv(1/a)$ by oddness
+and subtraction of the test value at zero.
+
+Let $H_-,H_+$ denote negative and positive Fourier support in $L^2$,
+ignoring the singleton at zero. Negative support gives a holomorphic
+extension to $t-is$, $s>0$, by inverse transform with factor
+$e^{s\xi}$. Cauchy--Schwarz gives local convergence of all derivatives,
+and Plancherel gives uniform horizontal $L^2$ bounds and $L^2$ trace
+convergence. Conversely for a holomorphic function with these
+bounds and trace, the Cauchy--Riemann equations give
+$\partial_s\wh f_s=\xi\wh f_s$ tested on bounded frequency intervals.
+Use compact tests in $s$ and rapidly decreasing inverse transforms
+in $t$, integrating first with a large $t$ cutoff whose derivative
+error tends to zero by Cauchy--Schwarz. Multiplication by $e^{-s\xi}$
+gives a distribution constant in $s$, since tests of integral zero
+are derivatives of compact tests. The trace determines it. On compact
+positive frequency intervals away from zero exponential growth
+forces vanishing by the uniform bound. In particular multiplication
+by a bounded holomorphic factor continuous on the closed lower
+half-plane preserves $H_-$ by dominated convergence.
+
+If two locally square integrable holomorphic pieces have the same
+trace with local $L^2$ convergence across the line, integration by
+parts from both sides gives the distributional Cauchy--Riemann
+equation. Smooth local mollifications therefore satisfy it pointwise
+and converge in local $L^2$ by smooth approximation. The squared
+value at a disk center is at most the area mean square by integrating
+the orthogonal power series on smaller circles
+\cite[3.3.1]{complex}. Hence the mollifications converge uniformly
+on compact subsets. The circle formula for coefficients gives a
+holomorphic representative of the limit.
+
+\subsection{Contours and constants}\label{app:constants}
+We use the power series, maximum modulus and residue theorems of
+\cite[3.3.1, 3.3.7 and 5.3.2]{complex}. Contours are positively
+oriented unless specified. Take bounded domains cut away from branch
+loci and endpoints before the indicated limits. The circles, closed
+strips and sectors used here have boundary cycles of winding number
+one inside and zero outside by total change of argument, with opposite
+orientations at a cut. At a simple denominator zero the residue
+is the numerator divided by the derivative of the denominator by
+local series. Powers use the real logarithm on positive arguments
+continued with the specified argument. Differentiating modulus and
+angle gives the logarithmic derivative $1/z$ on each branch.
+
+For $\Gamma(u)=\int_0^\infty t^{u-1}e^{-t}\dd t$, $u>0$, multiplying
+two such integrals and substituting sum and proportion gives
+\[
+ \int_0^1 t^{u-1}(1-t)^{v-1}\dd t
+ =\Gamma(u)\Gamma(v)/\Gamma(u+v)\qquad(u,v>0).
+\]
+By parts $\Gamma(u+1)=u\Gamma(u)$, and squaring the Gaussian integral
+in polar coordinates gives $\Gamma(1/2)=\sqrt\pi$.
+Using $t/(1-t)=z^4$ in the beta integral gives
+$\Gamma(1/4)\Gamma(3/4)=\pi\sqrt2$. Indeed average with the
+reciprocal substitution to obtain
+$2\int_0^\infty(1+z^2)/(1+z^4)\dd z$, evaluated by $u=z-1/z$
+using $1+z^4=(z^2+\sqrt2z+1)(z^2-\sqrt2z+1)$.
+With the substitution $t^2/(1+t^2)$ we obtain
+\begin{align*}
+ C_0&=\int_0^\infty\frac{t^{-1/2}}{\sqrt{1+t^2}}\dd t
+      =\frac{\Gamma(1/4)^2}{2\sqrt\pi},&
+ C_1&=\int_0^\infty\frac{t^{1/2}}{(1+t^2)^{3/2}}\dd t
+      =\frac{\Gamma(3/4)^2}{\sqrt\pi},\\
+ C_0 C_1&=\pi,&
+ \int_0^\infty(1+h^2)^{-3/4}\dd h&=C_0/\sqrt2 .
+\end{align*}
+For decimal bounds use $3.1415926<\pi<3.1415927$ from
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$ by angle addition and the
+first quadrant, with alternating series through degree 13 and next
+term error. The odd series for twice the inverse hyperbolic tangent
+at $1/3$ with geometric tail after degree 19 gives
+$\log2<.693147181$. Bounds on exponentials follow from positive
+series or Taylor's remainder.
+
+\section{The Schur estimate for the linear phases}\label{app:schur}
+
+We prove the bounds used in Proposition~\ref{prop:slope}. All kernels
+here are in the mixed transform of Section~\ref{sec:mixed}, for
+$L>0$. First use the weights
+\[
+ w(q)=\sqrt q/h\quad(q=\sqrt{1+h^2}>1),\qquad
+ w(z)=1/l\quad(z=\sqrt{1-l^2}<1).
+\]
+Thus $w(q)dq=dh/\sqrt q$. We will multiply the low weight by
+$\omega$ at the end of the cross estimates.
+
+\subsection{Crossing the threshold}\label{app:cross}
+In $HL$ the output is high and the input low, and in $LH$ the
+roles are reversed. Recall from Section~\ref{sec:four} that
+$k_h(p)=p/(p^2+h^2)^{3/2}$ and $f_h(p)=1/\sqrt{p^2+h^2}$.
+Put $c_*=2/(3\sqrt3)<.385$ and $A=\min(h/\sqrt2,1)$.
+By unimodality $k_h(p+L)\le k_h(p)$ except possibly for $p<h/\sqrt2$,
+and $k_h\le c_*/h^2$. The values at $L=0$ in
+\eqref{eq:HL}--\eqref{eq:LH} therefore give
+\[
+ -\frac{z}{h^2+l^2}\le\pi G_{HL}(q,z)\le B_*,\qquad
+ -\frac{q}{h^2+l^2}\le\pi G_{LH}(z,q)\le zB_*/q,\qquad
+ B_*=\frac{c_*q}{h^2}\operatorname{arcosh}(A/l)
+\]
+where the hyperbolic arccosine is taken to be zero for $l>A$.
+
+\paragraph{Fixed low frequency.}
+Divide the absolute weighted integral in $q$ by $w(z)$.
+The two negative envelopes cost at most $z/2$ and $.5+.418l$,
+respectively. For the latter use
+\[
+ \int_0^\infty \frac{(1+h^2)^{1/4}-1}{h^2}\dd h
+ =\frac12\int_0^\infty (1+h^2)^{-3/4}\dd h<.418\pi
+\]
+by parts and the beta estimates in Appendix~\ref{app:analysis} and
+\eqref{eq:betadec} below. Put $Y=\arccos l$.
+For the positive $HL$ envelope use $\sqrt q\le1+\sqrt h$, express
+$\operatorname{arcosh}(A/l)$ as $\int_l^A dp/\sqrt{p^2-l^2}$ on its
+support and integrate first over $h\ge\sqrt2 p$. With $p=l\sec\theta$
+the cost is at most
+\[
+ \frac{c_*}{\pi\sqrt2}\left(Y+2\cdot2^{1/4}
+       \int_0^Y\sqrt{\frac l{\cos\theta}}\dd\theta\right)
+ \le\frac{c_*Y}{\pi\sqrt2}
+       \left(1+\frac{4\cdot2^{1/4}\sqrt l}{1+\sqrt l}\right).
+\]
+The last step uses the lower chord of the concave cosine.
+Use $Y\le\pi/2$ for $l\le1/2$ and $Y\le\pi/3$ otherwise.
+The sum with $z/2$ is below $.91$. For the positive $LH$ envelope
+replace $1/\sqrt q$ by one. The same first integral gives at most
+$c_* zY/(\pi\sqrt2)\le .137(1-l^2)$ by $\arcsin z\le\pi z/2$.
+The total is below $.919$.
+
+\paragraph{Fixed high frequency.}
+Divide instead by $w(q)$ and put $r=1/h$.
+For $HL$ the negative envelope costs $\arctan r/(\pi\sqrt q)$ by
+$dl=-z\,dz/l$. Setting $l=At$ bounds the positive contribution by
+\[
+ \frac{c_*\sqrt q A}{\pi h}
+ \int_0^1\frac{\operatorname{arcosh}(1/t)}{\sqrt{1-t^2}}\dd t
+ \le \frac{2.18c_*\sqrt q A}{\pi h}.
+\]
+Use $\operatorname{arcosh}(1/t)\le\log(2/t)$ and
+$\int_0^{\pi/2}\log(2/\sin\theta)\dd\theta=\pi\log2<2.18$
+by adding the reflected integral and using sine doubling.
+For $h\le1$ we can add only the excess over the negative magnitude.
+Since $1/(1+A^2 t^2/h^2)\ge2/3$, this excess is at most
+\[
+ \frac A{\pi h\sqrt q}\int_0^1
+ [C_*\operatorname{arcosh}(1/t)-2/3]_+\dd t,\qquad
+ C_*=\frac{c_*q}{\sqrt{1-A^2}} .
+\]
+By parts the integral equals
+$C_*\arcsin(\operatorname{sech}(2/(3C_*)))\le 2C_*e^{-2/(3C_*)}$.
+For $h\le.5$, $C_*\le.461$ and the excess is below $.05$.
+For $.5\le h\le1$, $C_*\le.77$ and the excess is below $.147$ while
+the first cost is at most $\arctan(2)/\pi<.353$. For $h\ge1$ the
+crude sum is below $.56$, since $\sqrt q A/h\le3^{1/4}/\sqrt2$
+and $\arctan r\le\pi/4$. The cross contribution to a high row is thus
+\begin{equation*}\tag{19}\label{eq:19}
+ \le \min\left(.56,\frac{\arctan r}{\pi\sqrt q}
+                   +\frac{2.18c_*\sqrt q A}{\pi h}\right).
+\end{equation*}
+For $LH$ the negative cost is exactly $.5/\sqrt q$ by $z=\sin\theta$
+and the tangent substitution. Its excess is bounded by the previous
+positive-part integral with $C_*=c_*$ since dividing the negative
+term by $z$ only increases it. The cross contribution to a high column
+is therefore
+\begin{equation*}\tag{20}\label{eq:20}
+ \le .531/\sqrt q .
+\end{equation*}
+Now multiply the low weight by the binary64 value $\omega$ of $.98$.
+The low rows and columns are bounded by $.919/.97999$ and $.91/.97999$,
+respectively, since low-low vanishes. Include $\omega$ times
+\eqref{eq:19}, \eqref{eq:20} in the following high row and column
+estimates.
+
+\subsection{Dimensionless integrals for the high block}\label{app:dimension}
+For a fixed high row put $H=h$, and for a fixed high column put
+$H=v$. The fixed frequency is $\sqrt{1+H^2}$. Divide the other
+parameter ($v$ or $h$, respectively) and $p$ in \eqref{eq:blocks}
+by $H$. In this appendix use the local notation
+\begin{align*}
+ r&=1/H,\quad s=L/H,\quad Q=(1+r^2)^{1/4},\quad
+ k(p)=\frac p{(1+p^2)^{3/2}},\quad f(p)=\frac1{\sqrt{1+p^2}},\\
+ F(p)&=F_r(p)=\int_0^\infty (r^2+v^2)^{-1/4} f_v(p)\dd v,\qquad
+ T(p)=T_r(p)=\int_0^\infty (r^2+h^2)^{1/4} k_h(p)\dd h .
+\end{align*}
+Using $w(q)dq=dh/\sqrt q$, the factor $q$ in the high-high formulas
+and the degrees $-1,-2$ of $f_v,k_h$, the absolute high-high row and
+column bounds for either sign take the form
+\begin{equation}\label{eq:RC}
+ \frac{Q}{2\pi}\big(R_0+\max(R_1,R_2)\big),\qquad
+ \frac{1}{2\pi Q}\big(C_0+\max(C_1,C_2)\big).
+\end{equation}
+Write $d_p=|p-s|$, $e=p+s$. The integrals below use $dp$, with
+reversed ranges counted as empty:
+\begin{align*}
+ R_0&=\int_0^r k(p)[F(d_p)-F(e)]+\int_r^{r+s} k(p)[F(d_p)+F(p)],\\
+ C_0&=\int_0^r T(p)[f(d_p)-f(e)]+\int_r^{r+s} T(p)[f(d_p)+f(p)],\\
+ R_2&=2\int_{r+s}^\infty k(p)[F(p)-F(e)],\qquad
+ C_2=2\int_{r+s}^\infty T(p)[f(p)-f(e)] .
+\end{align*}
+These suffice for $G+C$ since the magnitude of its middle factor
+in \eqref{eq:blocks} is at most $f_v(p-L)+f_v(p)$.
+
+For $G-C$ the first two pieces are nonnegative. Shift the last
+interval in \eqref{eq:blocks} by $L$ \emph{before} taking absolute
+values. In scaled coordinates, with $h=1$ for the row estimate or
+$v=1$ for the column estimate, the last interval subtracts
+\[
+ V=2k_h(e)[f_v(p)-f_v(e)]\quad (p>r),\qquad e=p+s .
+\]
+On $r<p<r+s$ retain $U=k_h(p)f_v(p)$ from the middle interval
+and bound the other summand $k_h(p)f_v(p-s)$ separately. Take
+$U=0$ for $p\ge r+s$. Thus $|U-V|\le U+(V-2U)_+$ deducts twice
+the overlapping contribution from the cost of the last piece.
+Using $f_v(p)-f_v(e)\le(s/e)f_v(p)$ gives
+\begin{align*}
+ R_1={}&2\int_r^s\left[\frac{s}{(1+e^2)^{3/2}}-k(p)\right]_+ F(p)
+ +2\int_{r+s}^\infty \frac{s F(p)}{(1+e^2)^{3/2}},\\
+ C_1={}&2\int_r^s\frac{(s-p)f(p)}e
+ \left[T(e)-\frac2{3\sqrt e}\left(\frac pe\right)^{3/4}\right]
+ +2\int_{r+s}^\infty \frac{s f(p)T(e)}e .
+\end{align*}
+Indeed in $r<p<r+s$ the positive part vanishes for $p\ge s$. For
+$p<s$ the column positive part
+\[
+ \left[\frac{s}{(h^2+e^2)^{3/2}}-\frac p{(h^2+p^2)^{3/2}}\right]_+
+ \le (s-p) k_h(e)/e
+\]
+vanishes when $h/e\le\sqrt{p/s}$. To see this put $l=p/s\in(0,1)$
+and use $(l+(l/(1+l))^2)/(1+l)\le l\le l^{2/3}$.
+In this omitted range bound the weight below by $\sqrt h$, set
+$t=h/e$ and $u=t/\sqrt{1+t^2}$. The omitted mass in $T(e)$ is at
+least $e^{-1/2}\int_0^{\sqrt{p/e}}\sqrt u\dd u$, as subtracted in
+$C_1$. Thus all cancellations in \eqref{eq:RC} occur within the
+same kernel.
+
+\subsection{Scalar bounds and unbounded parameter ranges}
+For $p>0$ we use
+\begin{align}
+ F(p)&\le\min\left(\frac{3.709}{\sqrt p},
+                 \frac{2+\operatorname{arsinh}(r/p)}{\sqrt r}\right),
+ &T(p)&\le\min\left(\frac{\sqrt{r+p}}p,
+                  \frac{.848}{\sqrt p}+\frac{r^{3/2}}{p^2}\right).
+ \label{eq:FT}
+\end{align}
+The first $F$ bound sets $r=0$, the second splits at $v=r$.
+For $T$ bound $(r^2+h^2)^{1/4}$ by $\sqrt{r+h}$ and use concavity
+under the probability $p k_h(p)\dd h$ of mean $p$. For the second
+bound add to the $r=0$ integral the integral of
+$(r^2+h^2)^{1/4}-\sqrt h$ times $1/p^2$. The integral of this
+difference is at most $r^{3/2}$ by scaling and bounding at unit scale
+by $1+h^2/4-\sqrt h$ up to one and $h^{-3/2}/4$ thereafter.
+For $p\ge r$ we also have $T(p)\le\sqrt{2/p}$. For $0<u<v$,
+\begin{equation}\label{eq:Fdiff}
+ F(u)-F(v)\le\min\left(3.709(u^{-1/2}-v^{-1/2}),
+                       \frac{\log(v/u)}{\sqrt r}\right)
+\end{equation}
+by replacing the weight in the positive difference by the inverse
+square root of the integration variable or of $r$.
+
+For precision, the two constants at $r=0$ are
+$\Gamma(1/4)^2/(2\sqrt\pi)$ and $\Gamma(3/4)^2/\sqrt\pi$, with
+product $\pi$ by Appendix~\ref{app:analysis}. For the latter,
+expand $4\int_0^1 t^2(1+t^4)^{-3/2}\dd t$ in $(1-t^4)/2$ and
+integrate by parts. This gives
+\begin{equation}\label{eq:betadec}
+ .84721<\frac{\Gamma(3/4)^2}{\sqrt\pi}
+ =\sqrt2\sum_{n\ge0}a_n<.84722,\qquad
+ a_0=1/3,\quad \frac{a_n}{a_{n-1}}=\frac{n+1/2}{2(n+3/4)}
+ \quad(n\ge1),
+\end{equation}
+using the first 21 terms and the last retained term as tail bound.
+These inequalities give the constants in \eqref{eq:FT} and the beta
+bound in the cross estimate.
+
+\paragraph{Large $r$.}
+Let $r\ge128$ and $s>0$. We use
+\begin{equation}\label{eq:large}
+ \int_0^\infty k(p)\log\frac{p+s}{|p-s|}\dd p
+ =\int_0^\infty \frac{f(|p-s|)-f(p+s)}p\dd p
+ =\frac{2\operatorname{arsinh}s}{\sqrt{1+s^2}}\le1.4 .
+\end{equation}
+Integrate the first by parts, canceling the logarithmic boundary
+terms at $s$ in principal value. For the second integral use the
+whole-line principal value of $f(p-s)/p$, then $p-s=\sinh u$ and
+$t=e^u$. The inequality follows from
+$\cosh u\ge1+u^2/2+u^4/24$ by minimizing the polynomial divided by
+$u>0$. Thus the part of $R_0$ below $r$ is at most $1.4/\sqrt r$.
+The rest costs at most $3.709(5+2/3)/r^{3/2}$ since $k(p)\le p^{-2}$
+and $\int_1^\infty t^{-2}|t-l|^{-1/2}\dd t\le5$ for $l\ge0$ by
+splitting at distance one. Each of $R_1,R_2$ is at most
+$4\cdot3.709/(3r^{3/2})$. Including \eqref{eq:19} gives a row bound
+below $.82$.
+
+For the first part of $C_0$ use $T(p)\le\sqrt r/p+1/(2\sqrt r)$
+and $\int_0^r f(|p-s|)\dd p\le2\operatorname{arsinh} r$. Its bound is
+$\sqrt r[1.4+\operatorname{arsinh}(r)/r]$. The remaining part costs
+at most
+\[
+ \frac{\sqrt2}{\sqrt r}\left[2\operatorname{arsinh}(r/2)+4+2\right].
+\]
+Indeed by integration of superlevel sets the integral of
+$f(p-s)/\sqrt p$ over $p\ge r$ is bounded by
+$\int_0^\infty f(t/2)\dd t/\sqrt{r+t}$, since an interval of a given
+length has largest weight starting at $r$. Split the last integral
+at $r$. The term with $f(p)$ costs at most $2/\sqrt r$ before the
+$\sqrt2$ factor. Each of $C_1,C_2$ is at most $4\sqrt2/\sqrt r$
+using $T(e)\le\sqrt{2/p}$. With \eqref{eq:20} this gives a column
+bound below $.82$.
+
+\paragraph{Small $s$.}
+For $r\le128$, $0<s\le2^{-20}$, we have
+\begin{align*}
+ R_0&\le3.709(4+2\sqrt2+2)\sqrt s,& R_1,R_2&\le20s,\\
+ C_0&\le4s\cdot128\cdot16+4\sqrt{2s},&
+ C_1&\le4\sqrt{2s},\qquad C_2\le11s .
+\end{align*}
+For $R_0$ integrate the inverse square root difference on the whole
+positive line and then the two inverse square roots on an interval
+of length $s$. For $R_1$ use $s/(1+p^2)^{3/2}$ for the positive
+part and $F(p)\le3.709/\sqrt p$, splitting at $1$. For $R_2$ use
+$3.709s/(2p^{3/2})$ for the difference. The first part of $C_0$
+uses $f(d_p)-f(e)\le4ps$ and the first $T$ bound. The other column
+estimates use $T(p)\le\sqrt{2/p}$ for $p\ge r$ and $-f'\le f$,
+integrating $s/(p+s)^{3/2}$ for $C_1$. With the cross contributions
+both bounds are below $.7$.
+
+\paragraph{Large $s$.}
+Take $r\le128$, $s\ge2^{20}$ and $P=2^{26}$. Put
+\[
+ M_P=\int_r^P k(p)F(p)\dd p,\qquad N_P=\int_r^P T(p)f(p)\dd p .
+\]
+Then
+\begin{equation}\label{eq:far}
+ R_0+\max(R_1,R_2)\le M_P+.0055,\qquad
+ C_0+\max(C_1,C_2)\le N_P+.13 .
+\end{equation}
+In $R_0$ the terms with $F(d_p)$ are bounded in total by
+$3.709[\sqrt{2/s}+16/s^{3/2}]$, splitting at $s/2$ and $2s$ and
+using $k(p)\le p^{-2}$ in the latter two ranges.
+For $R_1$ use
+$2\cdot3.709\int_0^\infty s p^{-1/2}(p+s)^{-3}\dd p\le18/s^{3/2}$,
+and for $R_2$ use $4\cdot3.709/(3s^{3/2})$. For $p<r$ in $C_0$,
+\begin{equation}\label{eq:fdiff}
+ f(d_p)-f(e)=\frac{4ps f(d_p)f(e)}{\sqrt{1+d_p^2}+\sqrt{1+e^2}}
+\end{equation}
+gives at most $32\cdot128\cdot16/s^2$. For the remaining term with
+$f(d_p)$ use $\sqrt2\int_0^\infty f(|p-s|)\dd p/\sqrt p$, bounded
+using the same three ranges by
+$\sqrt2[2\sqrt2+2\sqrt2\operatorname{arsinh}(s)+4/\sqrt2]/\sqrt s$.
+Splitting at $s$ bounds $C_1$ by
+$2\sqrt2[\operatorname{arsinh}(s)+2/3]/\sqrt s$, and $C_2$ costs
+at most $4\sqrt2/\sqrt s$. The discarded tails of $M_P,N_P$
+are at most $2\cdot3.709/(3P^{3/2})$ and $2\sqrt2/\sqrt P$.
+These bounds give \eqref{eq:far}.
+
+\subsection{The finite inequalities}\label{app:certificate}
+The accompanying file \texttt{slope\_check.cpp} verifies the remaining
+bounds for $0\le r\le128$, $2^{-20}\le s\le2^{20}$ and the two
+integrals in \eqref{eq:far}. It uses upper sums on entire cells.
+Here we describe the reduction and the arithmetic so that the
+finite step can be checked separately.
+
+\paragraph{Rectangles.}
+Use $[a,b]\times[s,t]$ with these temporary names for endpoints.
+The actual slope is $Ds$, $1\le D\le Y=t/s$. Rescale the integration
+variable by $p_{\rm actual}=Dp$. Then $r'=r/D$ is between
+$\alpha=a/Y$ and $b$. Both $F_r(Dp)$ and $T_r(Dp)$ acquire the factor
+$D^{-1/2}$ with subscript changed to $r'$. For the row,
+$k(Dp)\le D k(p)$ and the positive part in $R_1$ costs at most $D$
+times its unscaled value. Indeed the denominator at $e=p+s$ grows
+proportionally faster than the one at $p$. Thus use $Y^{3/2}$ for the
+row. For the column $f(Dp)\le f(p)$, and \eqref{eq:fdiff} bounds
+$f(Dd_p)-f(De)$ by $D^2$ times the unscaled difference. Use $\sqrt Y$
+for the column with an additional $Y^2$ on the first part of $C_0$
+and on $C_2$. In \eqref{eq:RC} bound $Q$ using $b$ for the row and
+$a$ for the column.
+
+For $R_0$ use the difference on $[0,\alpha]$ and the sum on
+$[\alpha,b+s]$. The sum dominates both possibilities where the two
+ranges can overlap. For $C_0$ use $[0,b]$ for the first term and
+$[\alpha,b+s]$ for the second, allowing overcounting. The remaining
+intervals are $[\alpha,s]$ and $[\alpha+s,P]$, omitting empty ones.
+All main ranges fit below $P$. Beyond $P$ the row tails in $R_1,R_2$
+are at most $4\cdot3.709/(3P^{3/2})<2\cdot10^{-10}$ and the
+column tails in $C_1,C_2$ are at most $4\sqrt2/\sqrt P<.0007$.
+The routine \texttt{far\_s} uses 4096 equal intervals of $r$ for
+\eqref{eq:far}, starting the $p$ integrals at each left endpoint.
+
+\paragraph{Cells.}
+Split a cell $[x,y]$ of width $w$ at $s$ if necessary. For the
+integration variable $p\in[x,y]$ use a lower bound $d_{\min}$ on
+$|p-s|$ and an enclosure $[u,v]$ of $p+s$. The local variable
+\texttt{p} in \texttt{cell} stores $d_{\min}$. The functions \texttt{kU,kL}
+bound $k$ by separate numerator and denominator extrema. The function
+\texttt{TU} uses \eqref{eq:FT} at the smallest argument and largest
+$r'$, and \texttt{FU} uses the two $F$ bounds at smallest $r'$.
+The integrals in \texttt{FI,FI0} use a pointwise upper bound times
+$w$, or $2\cdot3.709\sqrt w$ at a singular endpoint. For the second
+part of $C_0$, $\sqrt{2/p}$ bounds $T(p)$ on its true support and
+may be extended as an envelope on the enlarged interval. At zero
+its integral costs at most $2.829\sqrt w$. For the first part
+\eqref{eq:fdiff} absorbs the possible $1/p$ in $T$. In $C_1$ the
+subtracted quantity is bounded below by
+$(2/3)(x/v)^{3/4}/\sqrt v$. For the differences of $F$ use
+\eqref{eq:Fdiff}. Only the tightness depends on the grading of cells,
+since the actual endpoints and outward bounds on widths enter each sum.
+
+\paragraph{Arithmetic.}
+Use IEEE binary64 with correctly rounded basic operations and square
+root in round-to-nearest, without reassociation or multiply-add
+contraction. On nonnegative quantities \texttt{up,dn} use adjacent
+bit patterns to enclose exact operations from the indicated side.
+The lower function clips at zero. Shared control endpoints, powers
+of two and exact dyadic split midpoints require no directed rounding.
+For $\log$ use \texttt{frexp} and the inverse hyperbolic tangent series
+through degree 19 on $[0,1/3]$, with remainder below $10^{-10}$
+and $\log 2<.693147181$. For the arctangent use twice the degree-five
+alternating upper bound at the half-angle tangent. In \eqref{eq:19}
+we have $2.18 c_*/\pi<.2672$, and $\sqrt q A/h$ is below $.931$
+and at most $\sqrt b(1+b^2)^{1/4}$ for $r\le b$. Also
+$1/\sqrt q\le\sqrt b/(1+b^2)^{1/4}$. These give the cross bounds
+used in the code. Decimal bounds, including $3.14159$ below $\pi$,
+have slack exceeding their rounding errors. Multiplication by the
+chosen binary weight $\omega$, slightly below $.98$, uses one
+outward rounding.
+
+\paragraph{Reproduction.}
+The following is the full verification, with assertions enabled and
+no command-line arguments. The line break in the compilation command
+is escaped for the shell.
+\begin{verbatim}
+clang++ -std=c++20 -O3 -ffp-contract=off -fno-fast-math \
+  slope_check.cpp -o slope_check
+./slope_check
+\end{verbatim}
+The computation first bounds the large-$s$ rows and columns by $.742$
+and $.734$. It then checks all 40 dyadic slope bands, starting each
+with $[0,1/8]$ and successive dyadic intervals up to $128$ in $r$.
+Each rectangle passes both tests or is bisected with both children
+required to pass. Failure at depth 23 terminates the check. The
+complete run accepts $11555$ rectangles with maximum depth $17$,
+ending with \texttt{passed 11555 boxes}. Comparisons use the internal
+upper bounds, independently of printed precision. The binary
+thresholds $1.035$ and $.956$ are below $1.035001$ and $.956001$.
+Together with the analytic ranges and the low-frequency estimates,
+this proves the two bounds used in Section~\ref{sec:slope}.
+
+\begin{thebibliography}{99}
+
+\bibitem{axler}
+S. Axler,
+\emph{Measure, Integration \& Real Analysis},
+Springer, 2020. Author's edition of December 14, 2026,
+\url{https://measure.axler.net/MIRA.pdf}.
+
+\bibitem{gm}
+C. Guillarmou and F. Monard,
+Reconstruction formulas for X-ray transforms in negative curvature,
+\emph{Ann. Inst. Fourier} \textbf{67} (2017), 1353--1392.
+\href{https://arxiv.org/abs/1511.05516}{arXiv:1511.05516}.
+
+\bibitem{krishnan}
+V. P. Krishnan,
+A generalization of inversion formulas of Pestov and Uhlmann,
+\href{https://arxiv.org/abs/0712.1296v1}{arXiv:0712.1296v1}, 2007.
+
+\bibitem{lebl1}
+J. Lebl, \emph{Basic Analysis I. Introduction to Real Analysis,
+Volume I}, version 6.3, 2026.
+\url{https://www.jirka.org/ra/realanal.pdf}.
+
+\bibitem{lebl2}
+J. Lebl, \emph{Basic Analysis II. Introduction to Real Analysis,
+Volume II}, version 6.3, 2026.
+\url{https://www.jirka.org/ra/realanal2.pdf}.
+
+\bibitem{complex}
+J. Lebl, \emph{Guide to Cultivating Complex Analysis.
+Working the Complex Field}, version 1.10, 2026.
+\url{https://www.jirka.org/ca/ca.pdf}.
+
+\bibitem{monard}
+F. Monard,
+Numerical implementation of geodesic X-ray transforms and their inversion,
+\emph{SIAM J. Imaging Sci.} \textbf{7} (2014), 1335--1357.
+\href{https://doi.org/10.1137/130938657}{doi:10.1137/130938657}.
+
+\bibitem{mp}
+F. Monard and G. P. Paternain,
+The geodesic X-ray transform with a $\mathrm{GL}(n,\C)$-connection,
+\href{https://arxiv.org/abs/1610.09571v2}{arXiv:1610.09571v2}, 2017.
+
+\bibitem{psu}
+G. P. Paternain, M. Salo and G. Uhlmann,
+\emph{Geometric Inverse Problems. With Emphasis on Two Dimensions},
+Cambridge University Press, 2023.
+\href{https://doi.org/10.1017/9781009039901}{doi:10.1017/9781009039901}.
+
+\bibitem{pu}
+L. Pestov and G. Uhlmann,
+On characterization of the range and inversion formulas for the
+geodesic X-ray transform,
+\emph{Int. Math. Res. Not.} 2004, no.~80, 4331--4347.
+\href{https://doi.org/10.1155/S1073792804142116}{doi:10.1155/S1073792804142116}.
+
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the mathematical argument, wrote and ran the
+verification code, drafted the manuscript and checked the reasoning.
+
+\end{document}
