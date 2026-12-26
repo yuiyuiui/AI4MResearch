@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-202 problems · 203 papers · 2 Lean 4 proofs
+204 problems · 205 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -83,6 +83,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Nonuniqueness in law for the stationary fractional stochastic Burgers equation](papers/nonuniqueness-stationary-fractional-burgers/) | [2026-12-26](papers/nonuniqueness-stationary-fractional-burgers/#public-record) | 6.3 Astra | — | Posted |
 | [An invariant measure for the one-dimensional stochastic compressible Navier–Stokes equations with pure power pressure](papers/stochastic-compressible-pure-power/) · AIM 1000 | [2026-12-26](papers/stochastic-compressible-pure-power/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/302) |
 | [Uniqueness of Glimm–Lax solutions for bounded measurable data](papers/glimm-lax-uniqueness-bounded-measurable-data/) · AIM 360 | [2026-12-25](papers/glimm-lax-uniqueness-bounded-measurable-data/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.07596v1](https://hexagonmath.org/2612.07596v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/issues/276) |
 | [A bounded critical Besov norm criterion for stochastic Navier–Stokes equations with transport noise](papers/stochastic-navier-stokes-critical-besov/) · AIM 477 | [2026-12-25](papers/stochastic-navier-stokes-critical-besov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/273) |
@@ -114,6 +115,7 @@ Titles open the files in this repository. First public dates link to version rec
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
 | [Global weak solutions of the periodic HIZ equation with a momentum bound](papers/periodic-hiz-equation-momentum-bound/) · AIM 1042 | [2026-12-26](papers/periodic-hiz-equation-momentum-bound/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/303) |
+| [Polynomial growth of the linearized Euler group for columnar vortices](papers/polynomial-growth-columnar-vortices/) | [2026-12-26](papers/polynomial-growth-columnar-vortices/#public-record) | 6.3 Astra | — | Posted |
 | [Bedrossian–Latocca Conjecture 1.10 for σ > 0 — Quasi-invariance under the two-dimensional Euler flow](papers/bedrossian-latocca-quasi-invariance-euler/) · AIM 399 | [2026-12-25](papers/bedrossian-latocca-quasi-invariance-euler/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/issues/274) |
 | [No nontrivial return to the identity for Euler flow on closed hyperbolic surfaces](papers/euler-return-hyperbolic-surfaces/) · AIM 146 | [2026-12-25](papers/euler-return-hyperbolic-surfaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/271) |
 | [Finite-energy uniqueness for Stokes flow coupled to a full von Kármán plate without rotational inertia](papers/finite-energy-uniqueness-stokes-von-karman-plate/) · AIM 751 | [2026-12-25](papers/finite-energy-uniqueness-stokes-von-karman-plate/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/issues/278) |

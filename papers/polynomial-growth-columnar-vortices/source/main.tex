@@ -1,0 +1,599 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial growth of the linearized Euler group for columnar vortices},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\renewcommand{\Re}{\operatorname{Re}}
+\numberwithin{equation}{section}
+
+\title{Polynomial growth of the linearized Euler group\\for columnar vortices}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the three-dimensional incompressible Euler equations linearized about
+a purely swirling vortex column with vorticity profile $W$, we bound the
+velocity group on the full divergence-free $L^2$ space by
+$C_W(1+|t|)^4$. This answers the polynomial growth question raised by
+Gallay for the profile class of Gallay and Smets, with
+$r^3 W'(r)\to0$ at infinity. The key estimate bounds the resolvent
+uniformly in the angular and axial frequencies. In the radial equation
+we choose a power of a complex variable to control the sign of the most
+singular term even when the local Richardson number crosses $1/4$.
+A small rotation of the resulting integral identity keeps the estimate
+uniform as the exponent tends to zero.
+\end{abstract}
+
+\section{Growth in the energy space}\label{sec:intro}
+
+How much can a velocity perturbation grow around a stable vortex column?
+For a class of circular flows in $\mathbb R^3$, Gallay and Smets
+\cite[Theorem 1.1]{energy} proved that the norm of the linearized Euler
+group grows more slowly than any fixed exponential. Their estimate has
+the form
+\[
+ \|G_W(t)\|_{X\to X}\le C_{\varepsilon,W} e^{\varepsilon |t|}
+ \qquad(\varepsilon>0,\ t\in\mathbb R).
+\]
+Here $W$ is the vorticity profile and $X$ is the space of finite-energy
+velocity perturbations. The dependence of $C_{\varepsilon,W}$ on small
+$\varepsilon$ is unspecified \cite[Remark 1.3]{energy}. Gallay asked
+whether the group norm admits a polynomial bound
+\cite[Section 4]{survey}. We prove such a bound with exponent four.
+
+\subsection{The vortex and its perturbations}
+
+In cylindrical coordinates $(r,\theta,z)$ consider the stationary
+velocity $V(r)e_\theta$, where $V=r\Omega$. We use hypotheses H1 and H2
+of \cite{energy} with the normalization in its Remark 1.4. Let
+$W\in C^2([0,\infty);[0,\infty))$ satisfy
+\begin{equation}\label{eq:profile}
+ \begin{gathered}
+ W(0)=2,\qquad W'(0)=0,\qquad W'(r)<0\quad(r>0),\\
+ \lim_{r\to\infty} r^3 W'(r)=0,\qquad
+ \int_0^\infty W(r)r\,dr<\infty .
+ \end{gathered}
+\end{equation}
+For $r>0$ put
+\[
+ \Omega(r)=\frac{1}{r^2}\int_0^r W(s)s\,ds,\qquad
+ \Phi=2\Omega W,\qquad J=\frac{\Phi}{(\Omega')^2}.
+\]
+We also assume
+\begin{equation}\label{eq:J}
+ J'(r)<0\quad(r>0),\qquad \lim_{r\to\infty}rJ'(r)=0 .
+\end{equation}
+The decay condition in H1 is written as $rW'(r)\to0$ in
+\cite[Section 3]{survey}. We use the formulation $r^3W'(r)\to0$
+of \cite{energy} throughout.
+
+We record some consequences for later use. The profile $W$ is strictly positive, since a zero would force negative
+values at larger radii. Its strict decrease gives $W<2\Omega\le2$ on
+the positive axis by averaging. Thus
+\begin{equation}\label{eq:Omega}
+ r\Omega'=W-2\Omega<0,\qquad |r\Omega'|\le2,\qquad
+ \sup_{r>0}r|W'(r)|<\infty ,
+\end{equation}
+where the last bound follows from continuity and \eqref{eq:profile}.
+The angular velocity decreases from $\Omega(0)=1$ to zero by finite
+circulation. At zero $W'(r)=O(r)$, so $W=2+O(r^2)$,
+$\Omega=1+O(r^2)$ and $\Omega'=O(r)$. Hence $J(0+)=+\infty$.
+By positivity and \eqref{eq:J}, $J$ has a finite nonnegative limit
+at infinity.
+
+On the real space
+\[
+ X=\{u\in L^2(\mathbb R^3;\mathbb R^3):
+        \operatorname{div}u=0\ \text{in distributions}\}
+\]
+we use the velocity norm with volume element $r\,dr\,d\theta\,dz$.
+Let $G_W(t)$ be the strongly continuous group of
+\cite[Theorem 1.1]{energy} for the linearized equations
+\begin{equation}\label{eq:euler}
+ \begin{aligned}
+ (\partial_t+\Omega\partial_\theta)u_r-2\Omega u_\theta&=-\partial_r P,\\
+ (\partial_t+\Omega\partial_\theta)u_\theta+W u_r&=-r^{-1}\partial_\theta P,\\
+ (\partial_t+\Omega\partial_\theta)u_z&=-\partial_z P,\\
+ r^{-1}\partial_r(ru_r)+r^{-1}\partial_\theta u_\theta+\partial_z u_z&=0 .
+ \end{aligned}
+\end{equation}
+The pressure enforces the last equation. The cylindrical frame is
+orthonormal, and testing away from the axis gives the displayed
+divergence by the chain rule. Conversely, one can cut off a smooth
+compactly supported scalar test $h$ at $r<\delta$, restoring it at
+$r>2\delta$ with cutoff derivative bounded by $C/\delta$. The term
+from this derivative is bounded by
+$C_h\|\mathbf 1_{\{r<2\delta\}}u\|_{L^2}$, since the part of the test
+support in the tube has volume $O_h(\delta^2)$. This tends to zero,
+as does the error involving $\nabla h$. Thus testing away from the
+axis suffices for the distributional constraint on $X$.
+
+\begin{theorem}\label{thm:main}
+For every profile satisfying \eqref{eq:profile} and \eqref{eq:J}
+there is a finite $C_W\ge1$ such that
+\[
+ \|G_W(t)u^0\|_X\le C_W(1+|t|)^4\|u^0\|_X
+ \qquad (u^0\in X,\ t\in\mathbb R).
+\]
+\end{theorem}
+
+The estimate requires no symmetry or additional regularity of the
+initial velocity. We make no claim of optimality for the exponent.
+Throughout the proof $C$ denotes a finite constant which may change
+from line to line and depends only on the profile unless otherwise
+specified.
+
+\subsection{The choice of a power}
+
+We estimate the resolvent on vertical lines at distance $a>0$ from
+the imaginary axis. For certain ranges of the frequencies and spectral
+parameter, Gallay and Smets \cite[Corollary 4.13]{energy} already give
+a bound of order $a^{-4}$ as $a\downarrow0$. Our aim is to obtain
+this order uniformly over all parameters.
+
+The difficulty lies in the modes of nonzero angular frequency $m$.
+At axial frequency $k$ the local Richardson number $(k/m)^2J(r)$ can
+cross $1/4$, the threshold in the square-root transformation of the
+radial equation. See \cite[Section 3.3]{spectral} for the homogeneous
+equation and \cite[(4.34)--(4.36)]{energy} for the forced equation.
+At such a crossing the most singular coefficient changes sign.
+Replacing the square root by a power $p$ between zero and one half
+changes the threshold to $p(1-p)$ and also changes the phase of the
+corresponding term. Lemma~\ref{lem:choice} relates the sign of the
+coefficient to this phase by choosing one exponent for the entire radial
+interval, separately at each mode and spectral parameter. A rotation
+of order at most $a$ compensates for the loss of phase in the leading
+term when $p$ is small. The Hilbert space theorem of Rozendaal and
+Veraar \cite{RV} transfers the fourth power from the resolvent bound
+to the growth estimate in time.
+
+\section{The radial resolvent equation}\label{sec:radial}
+
+We use the complexification $X_{\mathbb C}=X+iX$, with the sum of the
+squared real and imaginary norms as squared norm. Extending the group on
+each part separately preserves its norm and strong continuity. The same
+separation holds for the strong derivative at time zero, which defines
+the generator $L$ and its domain. We write $G_W(t)$ also for the extended
+group. A nonzero element of $X_{\mathbb C}$ is
+$(\partial_2 h,-\partial_1 h,0)$ for smooth compactly supported
+real $h$ with $\partial_1 h\not\equiv0$.
+
+\subsection{Fourier modes}
+
+We use the decomposition of Gallay and Smets
+\cite[Sections 2.2 and 2.4]{energy}. In the cylindrical components of
+velocity we take modes $e^{im\theta+ikz}$, $m\in\mathbb Z$, $k\in\mathbb R$,
+using $(2\pi)^{-1/2}$ in each variable for both analysis and synthesis,
+with negative signs in the forward transform. Write
+\[
+ D=\partial_r+\frac1r,\qquad d\mu=r\,dr .
+\]
+The mode space is
+\[
+ H_{m,k}=\left\{u\in L^2((0,\infty),d\mu)^3:
+ Du_r+i(m/r)u_\theta+ik u_z=0\right\},
+\]
+where the constraint holds in distributions on $(0,\infty)$. We use
+$\|\cdot\|_2$ for the scalar and vector norms with respect to $d\mu$.
+The operator $L_{m,k}$ of \cite[(2.7)--(2.9)]{energy} is bounded on this
+space for each fixed pair by \cite[Proposition 2.2]{energy}. By
+\cite[Proposition 2.5 and (2.14)]{energy}, for each real $a\ne0$ the
+inverses below exist and
+\begin{equation}\label{eq:lift}
+ \sup_{\Re s=a}\|(sI-L)^{-1}\|_{X_{\mathbb C}\to X_{\mathbb C}}
+ \le \sup_{\Re s=a,\,m,k}\|(sI-L_{m,k})^{-1}\|_{H_{m,k}\to H_{m,k}}
+ <\infty .
+\end{equation}
+This inequality allows us to work at fixed frequencies without taking
+pointwise values of the axial Fourier transform of general data.
+
+For the main estimate fix
+\begin{equation}\label{eq:range}
+ s=a+i\tau,\qquad 0<a\le1,\quad \tau\in\mathbb R,\quad m\ge1,\quad k\ge0 .
+\end{equation}
+The other signs and the axisymmetric case will be handled at the end.
+For now take a smooth $u\in H_{m,k}$ with compact support in $(0,\infty)$
+and set $f=(sI-L_{m,k})u$. The equations are
+\begin{equation}\label{eq:res}
+ \begin{aligned}
+ \gamma u_r-2\Omega u_\theta+P'&=f_r,\\
+ \gamma u_\theta+W u_r+i(m/r)P&=f_\theta,\\
+ \gamma u_z+ikP&=f_z,
+ \end{aligned}
+ \qquad \gamma=s+im\Omega .
+\end{equation}
+Here $P$ is the pressure of \cite[(2.8) and Section 3]{energy},
+defined by
+\[
+ -DP'+(m^2/r^2+k^2)P=2im(D\Omega)u_r-2D(\Omega u_\theta),
+ \qquad D\Omega=\Omega'+\Omega/r .
+\]
+The singular factors in the scalar equation come from division by
+$\gamma$. For the choice of a complex power it is convenient to write
+\begin{equation}\label{eq:Z}
+ \gamma=iZ,\qquad Z=m\Omega+\tau-ia=R e^{-i\phi},\qquad 0<\phi<\pi .
+\end{equation}
+In particular $R\ge a$, $\sin\phi=a/R$, and $\phi$ increases strictly
+with $r$ since $\cot\phi=(m\Omega+\tau)/a$.
+
+\subsection{Elimination of the pressure}
+
+We derive the equation of \cite[Lemma 4.2]{energy} with the forcing in
+a form suitable for testing against a complex power. Put $U=u_r$ and
+\[
+ Q=m^2+k^2r^2,\qquad A=r^2/Q .
+\]
+In the $(\theta,z)$ plane resolve both $u$ and $f$ along the direction of
+the pressure gradient and its orthogonal complement, using the unit vectors
+\[
+ n=\sqrt A(m/r,k),\qquad h=\sqrt A(k,-m/r).
+\]
+The constraint gives $u_n$, and the $h$ component of \eqref{eq:res}
+gives $u_h$. We obtain
+\begin{equation}\label{eq:components}
+ u_n=i\sqrt A\,DU,\qquad u_h=\frac{f_h-k\sqrt A WU}{\gamma}.
+\end{equation}
+The $n$ equation reads
+$\gamma u_n+(m/r)\sqrt A WU+iP/\sqrt A=f_n$. Hence
+\begin{equation}\label{eq:pressure}
+ P=-\gamma A DU+im(A/r)WU-i\sqrt A f_n,\qquad
+ u_\theta=i(m A/r)DU+k\sqrt A u_h .
+\end{equation}
+These formulas include $k=0$.
+
+In the radial equation the two terms in $DU$ outside
+$-\gamma(A DU)'$ combine to give
+\[
+ -(\gamma'+2im\Omega/r)A DU=-im(WA/r)DU .
+\]
+Together with $im(AWU/r)'$ from $P'$ this leaves $imr(W/Q)'U$,
+since $DU=U'+U/r$. The contribution of $u_h$ to $-2\Omega u_\theta$
+is $k^2 A\Phi U/\gamma-2\Omega k\sqrt A f_h/\gamma$.
+Division by $\gamma=iZ$ gives
+\begin{equation}\label{eq:scalar}
+ -(A DU)'+\left(1-\frac{B_0}{Z}-\frac{H}{Z^2}\right)U=F,\qquad
+ B_0=-mr\left(\frac WQ\right)',\quad H=k^2 A\Phi ,
+\end{equation}
+where
+\[
+ F=\frac{1}{\gamma}
+ \left(f_r+(i\sqrt A f_n)' +\frac{2\Omega k\sqrt A}{\gamma}f_h\right).
+\]
+In particular its \emph{bilinear} pairing with a compactly supported
+$C^1$ test $\psi$ is
+\begin{equation}\label{eq:forcing}
+ \mathcal F(\psi)=\int_0^\infty
+ \left[\left(\frac{f_r}{\gamma}+
+ \frac{2\Omega k\sqrt A}{\gamma^2}f_h\right)\psi
+ -i\sqrt A f_n D\left(\frac{\psi}{\gamma}\right)\right]\,d\mu .
+\end{equation}
+Indeed $(r\psi)'=rD\psi$, and division by $\gamma$ occurs before
+integration by parts on the test side. This calculation only requires
+local square integrability of $P,P'$ on the open interval, which follows
+from \eqref{eq:pressure} and \eqref{eq:res}. One can first use smooth
+tests and then mollify any compactly supported $C^1$ test. The errors
+in the test and its derivative tend uniformly to zero by uniform
+continuity, with supports in a fixed compact subinterval.
+
+\section{A uniform estimate near the imaginary axis}\label{sec:power}
+
+We first prove the estimate in the range \eqref{eq:range}. The key
+point is to choose an exponent that is constant in $r$, even when the
+coefficient of the most singular term changes sign.
+
+\subsection{An identity with a free exponent}
+
+Following the change of dependent variable in
+\cite[Section 3.3]{spectral}, write $U=qv$ with
+\[
+ q=Z^p=R^p e^{-ip\phi},\qquad 0\le p\le\tfrac12 .
+\]
+The branch in \eqref{eq:Z} gives $q'=p(Z'/Z)q$. On multiplying
+\eqref{eq:scalar} by $q$, the derivative term becomes
+\[
+ -q(A D(qv))'=-(Aq^2 Dv)'-q\big[(Aq')'-Aq'/r\big]v .
+\]
+Here $D(qv)=qDv+q'v$ and $Dv-v'=v/r$. The coefficient involving $q'$
+simplifies because
+\[
+ (AZ')'-AZ'/r=r(AZ'/r)'=mr\left(\frac{W-2\Omega}{Q}\right)'.
+\]
+Thus the coefficient $B_0$ is replaced by
+\begin{equation}\label{eq:B}
+ B_p=B_0+p\big[(AZ')'-AZ'/r\big]
+     =-mr\left(\frac{(1-p)W+2p\Omega}{Q}\right)' .
+\end{equation}
+Differentiating the factor $Z^{p-1}$ in $q'=pZ^{p-1}Z'$ contributes
+$p(1-p)A(Z')^2 Z^{2p-2}$. Write
+\begin{equation}\label{eq:C}
+ K=A(Z')^2,\qquad C_p=Kp(1-p)-H
+    =K\big[p(1-p)-\mathcal R(r)\big],\qquad
+ \mathcal R(r)=\frac{k^2}{m^2}J(r).
+\end{equation}
+In particular $K>0$, and $\mathcal R$ is the local Richardson number
+for this mode.
+
+Now test the multiplied equation against $\bar v$. Both $v$ and
+$q\bar v$ are $C^2$ and compactly supported away from the endpoints.
+After integration by parts we have
+\begin{equation}\label{eq:power}
+ \int_0^\infty\!
+ \left[ Z^{2p}\big(A|Dv|^2+|v|^2\big)
+       - B_p Z^{2p-1}|v|^2+C_p Z^{2p-2}|v|^2\right]d\mu
+ =\mathcal F(q\bar v).
+\end{equation}
+The factor $q$ occurs twice without conjugation. Its phase will be
+as important as its modulus.
+
+The following bounds hold uniformly for the parameters in
+\eqref{eq:range} and $0\le p\le1/2$. We have
+\begin{equation}\label{eq:bounds}
+ \sqrt A/r\le1,\qquad k\sqrt A\le1,\qquad
+ \sqrt A|Z'|\le |r\Omega'|\le2,\qquad H\le4 .
+\end{equation}
+In \eqref{eq:B} the numerator $S=(1-p)W+2p\Omega$ is positive and
+decreasing, $S\le2$ and $r|S'|\le\sup_{r>0}r|W'|+2$. Since $m/Q\le1$
+and $0\le rQ'/Q\le2$, the expression
+$B_p=(m/Q)(-rS'+S rQ'/Q)$ is nonnegative and bounded. Also $K\le4$.
+Fix $L_*\ge1$ depending only on $W$ such that
+\begin{equation}\label{eq:uniform}
+ 0\le B_p\le L_*,\qquad |C_p|\le L_* .
+\end{equation}
+
+\subsection{Matching the two changes of sign}
+
+At $p=1/2$ the sign of $C_p$ depends on whether $\mathcal R$ lies
+above or below $1/4$. A smaller power moves this threshold, but the
+imaginary part of $Z^{2p}$ degenerates as $p$ tends to zero. To keep
+control at that endpoint we rotate \eqref{eq:power} through a small
+angle. Set
+\[
+ c=\frac{1}{16L_*},\qquad d=ca,\qquad \sigma=1-2p,\qquad
+ Y^2=|U|^2+A|q Dv|^2,\quad Y\ge0 .
+\]
+Multiply \eqref{eq:power} by $e^{-i\sigma d}$ and take minus the
+imaginary part. With
+\[
+ S_0=\sin(2p\phi+\sigma d),\quad
+ S_1=\sin\big(\sigma(\phi-d)\big),\quad
+ S_2=\sin\big((1+\sigma)\phi-\sigma d\big),
+\]
+the integrand on the left becomes
+\begin{equation}\label{eq:rotated}
+ S_0 Y^2+\left(\frac{B_p}{R}S_1-\frac{C_p}{R^2}S_2\right)|U|^2 .
+\end{equation}
+By concavity of sine on $[0,\pi]$ and $2p+\sigma=1$,
+\begin{equation}\label{eq:angle}
+ S_0\ge 2p\sin\phi+\sigma\sin d
+ \ge 2p\,\frac aR+\frac{\sigma d}{2}
+ \ge \frac{c}{2}\,\frac a{1+R}.
+\end{equation}
+For $\phi\ge d$ the term with $B_p$ is nonnegative. In the same
+range the argument of $S_2$ runs from $d$ to at most $2\pi$, reaching
+$\pi$ at
+\[
+ \phi_*(p)=\frac{\pi+\sigma d}{1+\sigma},\qquad d<\phi_*(p)\le\pi .
+\]
+Since $\phi$ increases and $\mathcal R$ decreases for $k>0$, the
+signs of $S_2$ and $C_p$ change in opposite directions. It remains
+to make the changes occur at the same angle, allowing for the
+possibility that the angle is never attained.
+
+\begin{lemma}\label{lem:choice}
+For each choice of the parameters in \eqref{eq:range} there is
+$p\in[0,1/2]$, independent of $r$, such that
+\begin{equation}\label{eq:sign}
+ \begin{aligned}
+ C_p(r)&\le0 &&\text{if }\phi(r)<\phi_*(p),\\
+ C_p(r)&\ge0 &&\text{if }\phi(r)>\phi_*(p).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $k=0$ we can take $p=0$ since $C_0=0$ in \eqref{eq:C}.
+If $k>0$ and $\mathcal R(\infty)\ge1/4$, take $p=1/2$.
+Then $\phi_*=\pi$ and $C_p\le0$ everywhere.
+
+Suppose $k>0$ and $\mathcal R(\infty)<1/4$. Write
+$(\phi_0,\phi_\infty)\subset(0,\pi)$ for the range of $\phi$, with
+endpoints corresponding to $\Omega=1,0$, and use its inverse $r(\phi)$
+to define
+\[
+ b(\phi)=
+ \begin{cases}
+  1,&0\le\phi\le\phi_0,\\
+  \min\{1,\mathcal R(r(\phi))\},&\phi_0<\phi<\phi_\infty,\\
+  \mathcal R(\infty),&\phi_\infty\le\phi\le\pi .
+ \end{cases}
+\]
+This function is continuous and nonincreasing since $J(0+)=+\infty$.
+The continuous function
+\[
+ p\longmapsto p(1-p)-b(\phi_*(p))
+\]
+is nonpositive at $0$ and strictly positive at $1/2$. Choose any zero.
+For $\phi(r)<\phi_*(p)$ we have
+$\mathcal R(r)\ge b(\phi(r))\ge p(1-p)$. For $\phi(r)>\phi_*(p)$
+we have $b(\phi(r))\le p(1-p)\le1/4$, so the truncation at $1$ is
+inactive. This proves \eqref{eq:sign} by \eqref{eq:C}.
+\end{proof}
+
+With this choice $-C_p S_2\ge0$ whenever $\phi\ge d$, including
+$\phi=\phi_*$ where $S_2$ vanishes. Only the small angles introduced
+by the rotation remain. For $0<\phi<d$ we have
+\[
+ R=\frac a{\sin\phi}\ge\frac1c,\qquad C_p\le0 .
+\]
+Both $S_1$ and $S_2$ are at least $-\sigma d$, as their arguments
+lie between $-\sigma d$ and $d$. The parenthesis in
+\eqref{eq:rotated} is therefore bounded below by
+\[
+ -L_*(c+c^2)\sigma d\ \ge\ -\frac{\sigma d}{8}
+ \ \ge\ -\frac{S_0}{4}
+\]
+by \eqref{eq:uniform} and \eqref{eq:angle}. This includes $\sigma=0$.
+Consequently \eqref{eq:rotated} is bounded below by $S_0Y^2/2$ on
+the whole interval. We have proved
+\begin{equation}\label{eq:coercive}
+ \frac c4 E^2\le |\mathcal F(q\bar v)|,\qquad
+ E^2=\int_0^\infty\frac a{1+R}Y^2\,d\mu .
+\end{equation}
+In particular there is no loss depending on how close the chosen
+power is to either endpoint.
+
+\subsection{The forcing and the velocity norm}
+
+We return to \eqref{eq:forcing} with $\psi=q\bar v$, so that
+$|\psi|=|U|$. The terms involving $f_r$ and $f_h$ in the integrand
+are bounded together by $C|f|(R^{-1}+R^{-2})|U|$ by \eqref{eq:bounds}.
+For the $f_n$ term we differentiate $q/\gamma$ and use the same bounds
+to obtain
+\[
+ \sqrt A\,|D(\psi/\gamma)|
+ \le \frac{\sqrt A\,|qDv|}{R}
+      +(1+p)\frac{\sqrt A\,|Z'|}{R^2}|U|
+ \le \left(R^{-1}+3R^{-2}\right)Y .
+\]
+Thus Cauchy's inequality with the weight in \eqref{eq:coercive} gives
+\begin{align*}
+ |\mathcal F(q\bar v)|
+ &\le C\int_0^\infty |f|\left(R^{-1}+R^{-2}\right)Y\,d\mu\\
+ &\le C\sup_{R\ge a}\left[(R^{-1}+R^{-2})\sqrt{\frac{1+R}{a}}\right]
+        \|f\|_2 E
+ \le C a^{-5/2}\|f\|_2 E .
+\end{align*}
+For $R\le1$ we used $R^{-2}\le a^{-2}$, and for $R\ge1$ the
+factor $(R^{-1}+R^{-2})\sqrt{1+R}$ is bounded by $2\sqrt2$.
+It follows from \eqref{eq:coercive} that
+\begin{equation}\label{eq:E}
+ E\le C a^{-5/2}\|f\|_2 ,
+\end{equation}
+also when $E=0$.
+
+The weight in $E$ weakens as $R$ increases. For large $R=|\gamma|$
+we use instead the pressure estimate of Gallay and Smets in the form
+\cite[Lemma 4.6]{energy}
+\begin{equation}\label{eq:far}
+ \|\mathbf 1_{\{R\ge M\}}u\|_2
+ \le\frac{C_1}{M}(\|u\|_2+\|f\|_2),\qquad M>0,
+\end{equation}
+where $C_1$ depends only on the profile. Fix $M=\max\{1,2C_1\}$.
+On the complementary region \eqref{eq:E} yields
+\[
+ \|\mathbf 1_{\{R<M\}}Y\|_2
+ \le\left(\frac{1+M}{a}\right)^{1/2} E
+ \le C a^{-3}\|f\|_2 .
+\]
+One more power suffices to recover the velocity. Indeed
+$DU=qDv+p(Z'/Z)U$, so by \eqref{eq:components} and \eqref{eq:bounds}
+\[
+ |u_n|=\sqrt A\,|DU|\le Y+a^{-1}Y,\qquad
+ |u_h|=\frac{|f_h-k\sqrt A WU|}{R}\le a^{-1}(|f|+2Y).
+\]
+Together with $|U|\le Y$ this gives
+$\|\mathbf 1_{\{R<M\}}u\|_2\le C a^{-4}\|f\|_2$.
+Adding \eqref{eq:far} and absorbing $\|u\|_2/2$ proves
+\begin{equation}\label{eq:modal}
+ \|u\|_2\le C a^{-4}\|(sI-L_{m,k})u\|_2 .
+\end{equation}
+
+For fixed $s,m,k$ we approximate any $u\in H_{m,k}$ in norm by smooth
+solenoidal vectors $u_j$ of compact support in $(0,\infty)$
+\cite[Proposition 5.2]{energy}. The forcing error is at most
+$(|s|+\|L_{m,k}\|)\|u_j-u\|_2$, which tends to zero for these fixed
+parameters. Hence \eqref{eq:modal} holds on $H_{m,k}$ with the same
+uniform constant. Existence of the modal inverse in \eqref{eq:lift}
+now gives its norm bound in the range \eqref{eq:range}.
+
+\subsection{Passage to the group}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $m=0$, \cite[Lemma 4.5]{energy} gives the bound
+$C(a^{-1}+a^{-4})$ for the modal inverse when $a>0$, including $k=0$.
+We recall the isometries of \cite[Remark 4.1]{energy} to treat the
+remaining signs. Changing the sign of $u_\theta$ sends $L_{m,k}$
+to $-L_{-m,k}$. For a negative real part we may therefore negate the
+transformed equation, replacing $s$ by $-s$ and preserving both norms.
+Conjugation sends $(s,m,k)$ to $(\bar s,-m,-k)$, and changing the
+sign of $u_z$ reverses $k$ alone. These reductions and
+\eqref{eq:modal} give
+\[
+ \sup_{|\Re s|=a,\,m,k}\|(sI-L_{m,k})^{-1}\|_{H_{m,k}\to H_{m,k}}
+ \le C a^{-4},\qquad 0<a\le1 .
+\]
+Apply \eqref{eq:lift} on both lines. On $|\Re s|\ge1$ use the fixed
+bound in \cite[(1.17)]{energy}. We conclude that
+\begin{equation}\label{eq:full}
+ \|(sI-L)^{-1}\|_{X_{\mathbb C}\to X_{\mathbb C}}
+ \le K_0\big(1+|\Re s|^{-4}\big),\qquad \Re s\ne0 ,
+\end{equation}
+where $K_0\ge1$ depends only on $W$.
+
+We use the Hilbert space case of Rozendaal and Veraar
+\cite[Theorem 1.1]{RV}. If $-B$ generates a strongly continuous
+semigroup $T(t)$ on a complex Hilbert space, the open left half-plane
+lies in the resolvent set of $B$, and
+\[
+ \|(\lambda I+B)^{-1}\|\le K_0\big(1+(\Re\lambda)^{-\alpha}\big)
+ \quad(\Re\lambda>0)
+\]
+for $\alpha\ge0$, then $\|T(t)\|\le C K_0(1+t^\alpha)$ for $t\ge0$.
+
+For $\eta=\pm1$ take $T(t)=G_W(\eta t)$ and $B=-\eta L$.
+The generator domains coincide. In fact the quotient at $-h$ is
+$G_W(-h)$ applied to the quotient at $h$, so convergence in one
+direction implies convergence in the other by strong continuity and
+local boundedness. For $\Re\lambda>0$,
+\[
+ \lambda I+B=\eta\big((\eta\lambda)I-L\big).
+\]
+By \eqref{eq:full} this gives the required bound with $\alpha=4$
+and also the invertibility of $(-\lambda)I-B=-(\lambda I+B)$.
+Applying the theorem in both time directions and restricting to real
+velocities gives the claim, since $1+|t|^4\le(1+|t|)^4$.
+\end{proof}
+
+\paragraph{Disclosure.}
+An OpenAI language model developed the proof, drafted the manuscript
+and checked the argument and references.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{survey}
+T.~Gallay,
+\emph{Stability of vortices in ideal fluids: the legacy of Kelvin and
+Rayleigh},
+\href{https://arxiv.org/abs/1901.02815v1}{arXiv:1901.02815v1} (2019).
+
+\bibitem{energy}
+T.~Gallay and D.~Smets,
+\emph{On the linear stability of vortex columns in the energy space},
+\href{https://doi.org/10.1007/s00021-019-0453-2}{J. Math. Fluid Mech.
+\textbf{21} (2019), article 48}.
+\href{https://arxiv.org/abs/1811.07584v2}{arXiv:1811.07584v2}.
+
+\bibitem{spectral}
+T.~Gallay and D.~Smets,
+\emph{Spectral stability of inviscid columnar vortices},
+\href{https://doi.org/10.2140/apde.2020.13.1777}{Anal. PDE
+\textbf{13} (2020), 1777--1832}.
+\href{https://arxiv.org/abs/1805.05064v3}{arXiv:1805.05064v3}.
+
+\bibitem{RV}
+J.~Rozendaal and M.~Veraar,
+\emph{Sharp growth rates for semigroups using resolvent bounds},
+\href{https://doi.org/10.1007/s00028-018-0459-x}{J. Evol. Equ.
+\textbf{18} (2018), 1721--1744}.
+\href{https://arxiv.org/abs/1712.00692v2}{arXiv:1712.00692v2}.
+
+\end{thebibliography}
+\end{document}
