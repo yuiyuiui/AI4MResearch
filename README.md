@@ -114,7 +114,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Nonconvergence of axial rotation for thin straight rods in Stokes flow](papers/axial-rotation-thin-straight-rods/) | [2026-12-26](papers/axial-rotation-thin-straight-rods/#public-record) | 6.3 Astra | — | Posted |
+| [Nonconvergence of axial rotation for thin straight rods in Stokes flow](papers/axial-rotation-thin-straight-rods/) · AIM 1051 | [2026-12-26](papers/axial-rotation-thin-straight-rods/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/307) |
 | [Global weak solutions of the periodic HIZ equation with a momentum bound](papers/periodic-hiz-equation-momentum-bound/) · AIM 1042 | [2026-12-26](papers/periodic-hiz-equation-momentum-bound/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/303) |
 | [Polynomial growth of the linearized Euler group for columnar vortices](papers/polynomial-growth-columnar-vortices/) · AIM 1055 | [2026-12-26](papers/polynomial-growth-columnar-vortices/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/305) |
 | [Bedrossian–Latocca Conjecture 1.10 for σ > 0 — Quasi-invariance under the two-dimensional Euler flow](papers/bedrossian-latocca-quasi-invariance-euler/) · AIM 399 | [2026-12-25](papers/bedrossian-latocca-quasi-invariance-euler/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/issues/274) |
@@ -139,7 +139,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Nonexistence of classical solutions near a critical nonisentropic vortex sheet](papers/critical-nonisentropic-vortex-sheet/) | [2026-12-26](papers/critical-nonisentropic-vortex-sheet/#public-record) | 6.3 Astra | — | Posted |
+| [Nonexistence of classical solutions near a critical nonisentropic vortex sheet](papers/critical-nonisentropic-vortex-sheet/) · AIM 942 | [2026-12-26](papers/critical-nonisentropic-vortex-sheet/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/306) |
 | [Uniqueness of a self-similar hydraulic fracture profile with positive toughness](papers/hydraulic-fracture-profile-uniqueness/) · AIM 755 | [2026-12-26](papers/hydraulic-fracture-profile-uniqueness/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/299) |
 | [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |
 
