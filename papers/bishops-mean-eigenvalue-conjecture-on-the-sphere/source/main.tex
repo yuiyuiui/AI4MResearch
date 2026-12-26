@@ -1,0 +1,1060 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bishop's mean-eigenvalue conjecture for three regions on the sphere},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\title{Bishop's mean-eigenvalue conjecture for three regions on the sphere}
+\author{Kaiwen Jin\thanks{Email \texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Bishop's mean-eigenvalue conjecture for three regions on the sphere.
+The first Dirichlet eigenvalues of three pairwise disjoint domains on
+the unit two-sphere have sum at least $45/4$. Three equal spherical
+lunes attain this bound, so the minimum arithmetic mean is $15/4$.
+For the Bishop-Friedland-Hayman-Helffer-Hoffmann-Ostenhof-Terracini problem as formulated by Ognibene and Velichkov, this proves minimality for the sum on the two-sphere without asserting uniqueness.
+We project signed combinations of nonnegative test functions along meridians.
+At each longitude at most one of the resulting integrals is positive. This reduces the
+sum bound to one-dimensional energy inequalities with unequal weights.
+Part of the proof uses a finite computation in rational arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+A spectral partition problem asks how the shape of disjoint domains
+affects their first Dirichlet eigenvalues. On the round unit sphere
+$S^2\subset\mathbb R^3$, three meridians at longitudes $0$ and
+$\pm2\pi/3$ cut out three equal open lunes. Each has first eigenvalue
+$15/4$. Does this $Y$-partition minimize the sum of the three
+eigenvalues even when the competing domains may have different areas?
+
+Bishop posed this question in his work on harmonic
+measure~\cite[Conjecture~6]{Bishop}. Helffer, Hoffmann-Ostenhof and
+Terracini~\cite[Theorem~1.1]{HHT} proved that the $Y$-partition
+minimizes the \emph{largest} of the three eigenvalues in their class
+of partitions into regular domains. A lower bound
+on the largest leaves open how much the other two can decrease.
+The arithmetic mean problem is Conjecture~1.2 of~\cite{HHT}.
+Elliott and Ranner~\cite{ER} studied the sum numerically on the sphere.
+
+We prove Bishop's bound for the sum. On an arbitrary open domain
+$D\subset S^2$ we use the variational definition of the first
+Dirichlet eigenvalue,
+\[
+ \lambda_1(D)=\inf_{0\ne u\in H^1_0(D)}
+ \frac{\displaystyle\int_D|\nabla_{S^2}u|^2\,dS}
+      {\displaystyle\int_D|u|^2\,dS},
+\]
+where $dS$ is surface area and $H^1_0(D)$ is the closure of
+$C_c^\infty(D)$ in the norm whose square is the sum of the two
+integrals. Functions in this space are taken up to equality almost
+everywhere. Either real or complex scalars give the same infimum.
+
+\enlargethispage{\baselineskip}
+\begin{theorem}\label{thm:main}
+For every three pairwise disjoint nonempty connected open subsets
+$D_1,D_2,D_3$ of the round unit sphere $S^2$,
+\[
+ \lambda_1(D_1)+\lambda_1(D_2)+\lambda_1(D_3)\ \ge\ \frac{45}{4}.
+\]
+The three equal open lunes of angle $2\pi/3$ attain equality.
+\end{theorem}
+
+Thus the minimum arithmetic mean is $15/4$. The domains need not
+cover the sphere, and we impose no symmetry or boundary regularity.
+The more general question in Ognibene and Velichkov~\cite[Problem~1.5]{OV}
+asks for uniqueness and considers other powers of the eigenvalues
+and other dimensions. Our theorem concerns the value and attainment
+for the sum on $S^2$.
+
+\paragraph{Idea of the proof.}
+Start with three disjointly supported nonnegative test functions of
+unit $L^2$ norm. Choose an equator so that on each side their squared
+norms are equal to one another. We can then argue on a single hemisphere.
+We would like to use the sharp interval inequality in longitude. The
+difficulty is that a meridian may meet all three supports, so integrating
+the functions along meridians can destroy disjointness.
+
+Instead, for each function take a weighted integral along the meridian
+and subtract the two other integrals. At most one of the three
+differences is positive. Their positive parts therefore give profiles on
+the circle with disjoint positive sets. We can apply the interval
+inequality whenever each profile has a zero. The resulting bound depends on three angular
+lengths that may be quite unequal. We compensate by assigning different
+weights to the three squared norms. Since the norms agree, only the
+sum of the weights matters after integration.
+
+Section~\ref{sec:sphere} reduces the theorem to the resulting
+one-dimensional inequalities, including the case of a profile
+positive everywhere. Section~\ref{sec:spectral} treats the energy
+at fixed weighted integral. Section~\ref{sec:weights} chooses the
+weights, using an exact rational computation away from equal lengths.
+Appendix~\ref{app:code} gives the complete program.
+
+We use ordinary real calculus, with improper integrals taken by
+truncation at the indicated endpoints. A short note after
+Appendix~\ref{app:code} records the elementary calculus facts used.
+
+\section{From the sphere to a meridian}\label{sec:sphere}
+
+We write
+\[
+ a=\frac{15}{4},\qquad k=\left(\frac{\pi}{2\pi/3}\right)^2=\frac94,
+ \qquad b=\frac{3a}{2}=\frac{45}{8}.
+\]
+Thus $a$ is the proposed mean, $k$ is the first Dirichlet eigenvalue
+of an interval of length $2\pi/3$, and a bound of $b$ on each of two
+unit masses would already give the desired sum $3a$.
+
+\subsection{A choice of hemispheres}
+
+It suffices to prove that
+\begin{equation}\label{eq:sphere}
+ \sum_{i=1}^3\int_{S^2}|\nabla u_i|^2\,dS\ \ge\ 3a
+\end{equation}
+for three nonnegative smooth functions with disjoint compact supports
+and $\int_{S^2} u_i^2\,dS=1$ for each $i$. Indeed, nonzero test functions
+exist in every open domain, by rescaling the bump
+$\exp(-1/(1-|x|^2))$ on the unit disk in a chart and extending by zero.
+All derivatives vanish at the edge by exponential decay. The defining
+closure for $H^1_0$ gives convergence of the function and gradient norms
+separately under smooth approximation, so the infimum is unchanged on
+smooth compactly supported tests. For a real or complex such test $u$,
+\[
+ u_\epsilon=(|u|^2+\epsilon^2)^{1/2}-\epsilon
+\]
+is smooth with support in that of $u$. It differs from $|u|$ by at
+most $\epsilon$, and $|\nabla u_\epsilon|\le|\nabla u|$ by differentiation
+and Cauchy--Schwarz. Extend the three tests by zero, normalize, apply
+\eqref{eq:sphere} and let $\epsilon$ tend to zero. We can then take
+the three infima separately.
+
+On the hemisphere with pole $n$, choose orthonormal axes with third
+axis $n$. Write $s$ for the height and $\phi$ for the longitude,
+so a point has coordinates
+\[
+  (\sqrt w\cos\phi,\sqrt w\sin\phi,s),\qquad w=1-s^2,\quad 0\le s\le1.
+\]
+The coordinate vectors are orthogonal with squared lengths $1/w,w$.
+Hence the area element is $ds\,d\phi$ and the energy density is
+\begin{equation}\label{eq:density}
+ w |u_s|^2+w^{-1}|u_\phi|^2 .
+\end{equation}
+For smooth functions on the sphere each term is bounded by the maximum
+of $|\nabla u|^2$. Thus a polar strip contributes at most a constant
+times its height, also at fixed longitude. Truncating such a strip and
+then restoring it shows that the integrals of the two terms in $s$
+are continuous in $\phi$.
+
+We can choose $n$ so that the masses
+\[
+ m_i(n)=\int_{n\cdot x\ge0}u_i^2\,dS
+\]
+are all equal. Indeed, changing $n$ by at most $\eta\le1$ changes
+membership only in the strip $|n\cdot x|\le\eta$ of area $4\pi\eta$,
+by the same coordinates on both sides. The equator has area zero.
+Since $m_i(-n)=1-m_i(n)$, the map
+\[
+ n\longmapsto (m_1(n)-m_3(n),m_2(n)-m_3(n))
+\]
+is continuous and odd.
+
+For completeness, if the map never vanished we could divide by its norm.
+Its restriction to an equator would be a circle-valued loop with odd
+winding number. In fact, a continuous real argument on the parameter
+interval changes by an odd multiple of $\pi$ under a half-turn, and
+that multiple is constant by continuity. To construct the argument,
+use uniform continuity to subdivide the interval into finitely many
+pieces with images in semicircular charts and match the arguments by
+adding multiples of $2\pi$. The net change divided by $2\pi$ is an
+integer. For two uniformly close loops the quotient avoids $-1$ and
+has a periodic argument, so their integers agree. The integer therefore
+stays constant along a continuous contraction by uniform continuity.
+Contracting the equator through parallels to the pole gives a contradiction.
+
+The two hemispheres now have common masses $m$ and $1-m$ respectively.
+On each side of positive mass divide all three functions by the square
+root of that mass. It remains to prove the lower bound $3a$ for the
+sum of their energies on a hemisphere with all three masses one,
+with no boundary condition at the equator. Restoring the two factors
+$m$ and $1-m$ in the energy will give \eqref{eq:sphere}. A side of zero
+mass contributes nonnegative energy and needs no normalization.
+
+\subsection{Three functions of longitude}
+
+Keep the notation $u_i$ for the normalized restrictions to one hemisphere.
+On each meridian we use the real inner product and energy
+\begin{equation}\label{eq:height}
+ \langle f,d\rangle=\int_0^1 f d\,ds,\qquad
+ \|f\|^2=\langle f,f\rangle,\qquad
+ E(f)=\int_0^1 w |f'|^2\,ds.
+\end{equation}
+We call $f$ a radial function if it is real and continuous on $[0,1]$,
+continuously differentiable on $[0,1)$ and has finite $E(f)$. This
+includes the restrictions to meridians by \eqref{eq:density}.
+
+The height factor of the lune eigenfunction is proportional to $w^{3/4}$,
+as checked at the end of this section. For the angular energy the
+weight in \eqref{eq:density} is $1/w$. We therefore take the inner
+product against that height factor with this weight, normalized as
+\begin{equation}\label{eq:moment}
+ v=\frac{2}{\sqrt{\pi}}w^{-1/4},\qquad
+ g=wv,\qquad h(f)=\langle v,f\rangle .
+\end{equation}
+In fact, $s=\sin t$ and the power formulas for $\cos^2 t,\cos^4 t$ give
+\[
+ \|v\|^2=2,\qquad h(g)=\int_0^1 wv^2\,ds=1,\qquad
+ \|g\|^2=\frac34 .
+\]
+Although the $u_i$ have disjoint supports, their moments $h(u_i)$
+can all be positive at the same longitude. Instead put
+\begin{equation}\label{eq:signed}
+ f_i=u_i-\sum_{j\ne i}u_j,\qquad H_i(\phi)=h(f_i)_+,
+ \qquad t_\pm=\max(\pm t,0).
+\end{equation}
+At most one $H_i$ is positive, since this requires $h(u_i)$ to exceed
+the sum of the other two moments.
+
+Each signed moment $h(f_i)$ is continuously differentiable in $\phi$.
+The angular derivatives extend continuously to the parameter rectangle,
+with value zero at the pole, so the difference quotients converge
+uniformly and $v$ is integrable. On any interval where $H_i>0$,
+Cauchy--Schwarz and $\int_0^1 wv^2\,ds=1$ give
+\begin{equation}\label{eq:contract}
+ |H_i'|^2\le \int_0^1 w^{-1}|(f_i)_\phi|^2\,ds
+ = \sum_j\int_0^1 w^{-1}|(u_j)_\phi|^2\,ds .
+\end{equation}
+The equality uses disjointness of the supports, which also holds for
+the derivatives. For the same reason $E(f_i)=\sum_j E(u_j)$ on
+every meridian.
+
+Suppose first that each $H_i$ has a zero. Let $\ell_i$ be the length
+of $\{H_i>0\}$ in units of $2\pi/3$, so $\sum_i\ell_i\le3$.
+On each component of length $L$, including a circle cut at a single
+zero, the restriction $H$ of the profile vanishes at both endpoints.
+It satisfies
+\[
+  \int_0^L |H'|^2\,dt\ \ge\ \frac{\pi^2}{L^2}\int_0^L H^2\,dt.
+\]
+Indeed, expand the integral of
+$(H'-(\pi/L)\cot(\pi t/L)H)^2$ on truncated intervals and integrate
+the cross term by parts. Since $H=O(\min(t,L-t))$, the endpoint
+terms tend to zero, leaving the difference of the two sides.
+Using $L\le 2\pi\ell_i/3$ and \eqref{eq:contract} we obtain
+\begin{equation}\label{eq:angular}
+ \sum_j\int_0^{2\pi}\!\int_0^1 w^{-1}|(u_j)_\phi|^2\,ds\,d\phi
+ \ \ge\ \sum_{\ell_i>0}\frac{k}{\ell_i^2}\int_0^{2\pi} H_i^2\,d\phi .
+\end{equation}
+
+Here length can be defined as the supremum of finite sums of component
+lengths. First sum over the finitely many components of length at least
+$\epsilon>0$, which are disjoint across the three profiles. On all
+omitted components $H_i\le M\epsilon$ for a common Lipschitz bound
+$M$. The loss in the integral of $H_i^2$ is at most $2\pi M^2\epsilon^2$,
+so for each fixed $\ell_i>0$ the weighted loss is at most
+\[
+ \frac{k}{\ell_i^2}\,2\pi M^2\epsilon^2\longrightarrow 0 .
+\]
+No uniformity in $\ell_i$ is needed. A zero length means $H_i\equiv0$.
+We may increase the lengths to make their sum three, since this can
+only decrease the right side of \eqref{eq:angular}. Relabel the functions
+in order of the resulting lengths and write
+\begin{equation}\label{eq:lengths}
+ (\ell_1,\ell_2,\ell_3)=(x,y,z),\qquad
+ 0\le x\le y\le z,\qquad x+y+z=3.
+\end{equation}
+
+\subsection{The meridian inequalities}
+
+The angular estimate gives only one nonzero term at a time, yet we must
+bound the masses of all three functions. In \eqref{eq:signed} the
+positive part of $f_i$ is $u_i$, and its negative part is the sum
+of the other two. This suggests assigning different coefficients to
+the two parts.
+
+For $\ell\ge0$ and $U,V>0$, call $(\ell,U,V)$ admissible if every
+radial $f$ with $h(f)\ge0$ satisfies
+\begin{equation}\label{eq:admit}
+ E(f)+\frac{k}{\ell^2}h(f)^2
+ \ \ge\ U\|f_+\|^2+V\|f_-\|^2 .
+\end{equation}
+At $\ell=0$ test only functions with $h(f)=0$ and omit the quotient.
+Admissibility persists on decreasing $\ell$. In particular, any
+admissible triple implies the inequality for zero moment, which also
+holds with $U,V$ exchanged by negating $f$.
+
+\begin{proposition}\label{prop:radial}
+For the moment and energy in \eqref{eq:height}--\eqref{eq:moment}
+the following hold.
+\begin{enumerate}
+\item If a radial function $f$ satisfies $h(f)=0$, then
+$E(f)\ge b\|f\|^2$.
+\item For every triple of lengths in \eqref{eq:lengths} there are
+$A\ge B\ge C>0$ with $A+B+C=3a$ and $B\le b$ such that
+\begin{equation}\label{eq:three}
+ (x,A,B),\qquad (y,B,A),\qquad (z,C,A)
+\end{equation}
+are admissible.
+\end{enumerate}
+\end{proposition}
+
+We prove the first assertion in Section~\ref{sec:spectral} and the
+second in Section~\ref{sec:weights}. We first show how the two give
+the sharp sum, including at longitudes where all three profiles vanish.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Proposition~\ref{prop:radial}]
+When each $H_i$ has a zero, take the lengths \eqref{eq:lengths} and
+write $(A_1,A_2,A_3)=(A,B,C)$ as in the proposition. We claim on
+each meridian that
+\begin{equation}\label{eq:point}
+ \sum_i E(u_i)+\sum_{\ell_i>0}\frac{k}{\ell_i^2}H_i^2
+ \ \ge\ \sum_i A_i\|u_i\|^2 .
+\end{equation}
+If $H_i>0$, apply the corresponding comparison in \eqref{eq:three}
+to $f_i$. Its positive part receives $A_i$, and the coefficient on
+its negative part is the larger of the two other weights. The squared
+norm of that part is the sum of the two squared norms by disjointness.
+
+If all $H_i$ vanish, the nonnegative numbers $h(u_i)$ satisfy the
+triangle inequalities. Hence there are unit vectors $\xi_i$ in the
+plane with $\sum_i h(u_i)\xi_i=0$. Indeed, varying the angle between
+two vectors gives all resultant lengths between the absolute difference
+and the sum of their lengths. With only two nonzero lengths the
+corresponding directions can be taken opposite, and unused directions
+are arbitrary. Resolve $\sum_i u_i\xi_i$ along $\xi_1$ and its
+perpendicular, giving two radial functions $F_1,F_2$ of zero moment.
+By disjointness,
+\[
+ E(F_1)+E(F_2)=\sum_i E(u_i),\qquad
+ \|F_1\|^2+\|F_2\|^2=\sum_i\|u_i\|^2 .
+\]
+Apply $(x,A,B)$ to $F_1$ and the first assertion of the proposition
+to $F_2$. This gives
+\[
+ \sum_i E(u_i)\ \ge\
+ B\|F_1\|^2+(A-B)\|(F_1)_+\|^2+b\|F_2\|^2 .
+\]
+Since $F_1=u_1$ on the support of $u_1$ and $b\ge B\ge C$,
+this proves \eqref{eq:point}. The vectors have disappeared from the
+inequality, so no measurable choice is needed. Integrate
+\eqref{eq:point} in longitude and use \eqref{eq:angular}. Each mass
+is one, giving the lower bound $A+B+C=3a$.
+
+If instead some $H_i$ is everywhere positive, subtract
+$h(f_i)/h(1)>0$ from $f_i$ on each meridian. This preserves its
+radial energy, makes its moment zero and can only increase its
+negative part. The first assertion of the proposition gives
+\[
+ \sum_j E(u_j)=E(f_i)\ \ge\ b\sum_{j\ne i}\|u_j\|^2 .
+\]
+The radial energy alone thus gives $2b=3a$ after integration. This
+proves the hemisphere bound in all cases and hence the lower bound
+on the sphere.
+
+For attainment, take the open lune $0<\phi<2\pi/3$, now with signed
+height $-1<s<1$. Set
+\[
+ U(s,\phi)=w^{3/4}\sin(3\phi/2).
+\]
+Differentiating gives $g'=-(3/2)sv$ and $-(wg')'=ag-kv$ for
+$g=wv$ from \eqref{eq:moment}, also for negative heights. Since
+$-U_{\phi\phi}=kU$, we have
+\[
+ -\partial_s(w U_s)-w^{-1}U_{\phi\phi}=aU .
+\]
+Both terms of the energy density are $O(w^{1/2})$ at the poles.
+Integration by parts on truncated height intervals gives energy equal
+to $a$ times the squared norm on the lune. The angular endpoint
+terms vanish and $U w U_s=O(w^{3/2})$ at the poles.
+
+To approximate this nonzero function by smooth compactly supported
+tests, multiply by smooth factors cutting off within $\epsilon$ of
+each endpoint of both coordinates and equal to one beyond $2\epsilon$.
+Their derivatives are bounded by a constant times $1/\epsilon$ by
+rescaling an integrated bump. For the height cutoff the squared
+gradient error from differentiating the factor is
+\[
+ O\left(\epsilon^{-2}\int_0^{2\epsilon}t^{5/2}\,dt\right)
+ = O(\epsilon^{3/2}),
+\]
+since $w\le2(1-|s|)$. For the angular cutoff, linear vanishing
+of the sine gives the bound
+\[
+ O\left(\epsilon^{-2}\int_0^{2\epsilon}t^2\,dt
+              \int_{-1}^1 w^{1/2}\,ds\right)=O(\epsilon).
+\]
+The remaining mass and gradient errors tend to zero by bounded
+densities on shrinking strips. Each of the three rotated lunes
+therefore has infimum at most $a$, and the sum bound forces all
+three infima to equal $a$.
+\end{proof}
+
+\section{The energy at fixed moment}\label{sec:spectral}
+
+The radial energy vanishes on constants. Prescribing $h(f)$ allows
+us to control this one mode by the others. We will need both the
+bound for $h(f)=0$ and the cost of prescribing a nonzero moment.
+
+\subsection{Even Legendre polynomials}
+
+We keep $s\in[0,1]$, $w=1-s^2$ and the height inner product
+\eqref{eq:height}. Put
+\[
+ P_j(s)=\frac{1}{2^j j!}\left(\frac{d}{ds}\right)^j(s^2-1)^j,\qquad
+ e_n=\sqrt{4n+1}\,P_{2n},\qquad \mu_n=2n(2n+1),\quad n\ge0.
+\]
+The even degrees are convenient because $e_n'(0)=0$, so integration
+by parts imposes no condition on the test function at the equator.
+
+On $[-1,1]$, integrating by parts $j$ times shows that $P_j$ is
+orthogonal to polynomials of lower degree, since $(s^2-1)^j$ vanishes
+to order $j$ at both ends. Its leading coefficient is
+$c_j=(2j)!/(2^j(j!)^2)$ and $P_j(1)=1$ by differentiating the
+factors at $1$. The same integration by parts gives
+\[
+ \int_{-1}^1 P_j^2\,ds
+ = c_j 2^{-j}\int_{-1}^1 w^j\,ds=\frac{2}{2j+1}.
+\]
+Indeed, the last integral of $w^j$ starts at $2$ for $j=0$ and
+has consecutive ratio $2j/(2j+1)$ by integrating $(s w^j)'$.
+The operator $Lp=-(wp')'$ on polynomials is symmetric by integration
+by parts and preserves degree spaces, with diagonal $j(j+1)$
+in monomials. Orthogonality thus gives $LP_j=j(j+1)P_j$.
+For $j>0$,
+\[
+ \frac{d}{ds}\left(P_j^2+\frac{w(P_j')^2}{j(j+1)}\right)
+ =\frac{2s(P_j')^2}{j(j+1)}\ge0\qquad (0\le s\le1).
+\]
+Comparison with the value at $1$ gives $|P_j|\le1$ on $[0,1]$,
+also true for $P_0$. By parity the $e_n$ are orthonormal on $[0,1]$.
+
+For continuous $f$, write $f_n=\langle e_n,f\rangle$. The partial
+sums $\sum_{n=0}^N f_n e_n$ converge in $L^2(0,1)$ to $f$. To see
+this, approximate $F(t)=f(\sqrt t)$ on $[0,1]$ by
+\[
+ \sum_{j=0}^m F(j/m)\binom{m}{j}t^j(1-t)^{m-j}.
+\]
+The weights sum to one and give $j/m$ mean $t$ and variance
+$t(1-t)/m$, by the binomial identity and its first two derivatives.
+The total weight outside distance $\delta$ from $t$ is at most
+$1/(4m\delta^2)$, giving uniform convergence by uniform continuity.
+Substitute $t=s^2$ and use the nonzero leading coefficients of the
+even polynomials. The orthogonal projection minimizes squared error
+in its span, by expansion of the square. This proves the assertion.
+It holds also for $v$ from \eqref{eq:moment} by first replacing it
+on $[1-\eta,1]$ by $v(1-\eta)$, with squared error at most
+$\int_{1-\eta}^1 v^2\,ds\to0$. Inner products are therefore sums
+of coefficient products by Cauchy--Schwarz.
+
+For radial $f$ we have
+\begin{equation}\label{eq:energy}
+ E(f)\ \ge\ \sum_{n\ge0}\mu_n f_n^2 .
+\end{equation}
+Indeed $\int_0^1 wf'e_n'\,ds=\mu_n f_n$ by integration by parts,
+using boundedness of $f$, $w(1)=0$ and $e_n'(0)=0$.
+Subtract the finite projection in $E$. Its energy is exactly the
+corresponding finite sum, and the energy of the remainder is
+nonnegative. Let the number of terms increase.
+
+\subsection{The coefficients of the moment}
+
+Set $v_n=\langle v,e_n\rangle$ and $S=v_0^2$, so $v_0=h(1)>0$.
+We will use
+\begin{equation}\label{eq:coeff}
+ v_n\ge0,\qquad \frac{v_1}{v_0}=\frac{1}{\sqrt{20}},\qquad
+ \frac{v_2}{v_0}=\frac18 .
+\end{equation}
+For the sign, extend $v$ evenly and integrate Rodrigues' formula
+against it on $[-1,1]$ by parts $2n$ times. The derivatives of $v$
+of order $j$ are $O((1-|s|)^{-1/4-j})$ at the endpoints, so the
+boundary products are $O((1-|s|)^{3/4})$. The remaining integrand
+is proportional to $w^{2n}v^{(2n)}$, of order $O((1-|s|)^{-1/4})$.
+It is even and nonnegative. Indeed, on $s>0$ differentiation
+preserves nonnegative sums of terms $s^m w^{-\beta}$ with $m$
+a nonnegative integer and $\beta>0$.
+For the ratios, integrating $(s^{2j-1} w^{3/4})'$ gives
+\[
+ \frac{\int_0^1 s^{2j} v\,ds}{\int_0^1 s^{2j-2}v\,ds}
+   =\frac{2j-1}{2j+1/2},\qquad j=1,2 .
+\]
+Now use $P_2=(3s^2-1)/2$ and $P_4=(35s^4-30s^2+3)/8$.
+
+The identity $Lg=ag-kv$ from the lune calculation gives
+$g_n=k v_n/(a-\mu_n)$ by integration by parts, since $g'(0)=0$
+and $wg'\to0$ at $1$. Introduce the scalar function
+\begin{equation}\label{eq:W}
+ W(q)=\frac{S}{q}-\sum_{n\ge1}\frac{v_n^2}{\mu_n-q},
+ \qquad 0<q<\mu_1=6 .
+\end{equation}
+The values of $h(g)$ and $\|g\|^2$ now give two identities at the
+proposed mean,
+\begin{equation}\label{eq:cal}
+ kW(a)=1,\qquad
+ k^2\left(\frac{S}{a^2}+\sum_{n\ge1}\frac{v_n^2}{(\mu_n-a)^2}\right)
+ =\frac34 .
+\end{equation}
+In the first identity, bound the sum from $n=2$ onwards by using
+$\mu_n\ge20$ and $\sum_{n\ge2}v_n^2=2-21S/20$ on one side, and
+retain only the term $n=2$ of that sum on the other. By \eqref{eq:coeff},
+\[
+ S\left(\frac1a-\frac1{20(6-a)}\right)-\frac{2-21S/20}{20-a}
+ \ \le\ \frac1k\ \le\
+ S\left(\frac1a-\frac1{20(6-a)}-\frac1{64(20-a)}\right).
+\]
+Solving these linear inequalities and bounding the remaining norm gives
+\begin{equation}\label{eq:tail}
+ s_0=\frac{73}{40}\le S\le\frac{37}{20},\qquad
+ \left\|\frac{v}{v_0}-1-\frac{e_1}{\sqrt{20}}\right\|
+ =\sqrt{\frac2S-\frac{21}{20}}\le t_0=\frac{43}{200}.
+\end{equation}
+
+\subsection{Removing the prescribed moment}
+
+For $0<q\le b$ we have the rational lower bound
+\begin{align}
+ kW(q)&\ge G(q)=1-\frac{q-a}{3}+k(q-a)^2 J(q),\label{eq:G}\\
+ J(q)&=\frac{0.129}{q}-\frac{0.0183}{6-q}-\frac{0.00032}{20-q}.
+ \notag
+\end{align}
+All terminating decimals in this paper are exact. To prove the bound,
+expand each reciprocal in \eqref{eq:W} around $a$ through its linear
+term. By \eqref{eq:cal} the constant and linear terms in $kW(q)$
+are $1$ and $-(q-a)/3$. The exact remainder divided by $k(q-a)^2$
+for $q\ne a$ is
+\[
+ \frac{S}{a^2q}
+ -\sum_{n\ge1}\frac{v_n^2}{(\mu_n-a)^2(\mu_n-q)} .
+\]
+The sums converge absolutely by $\sum v_n^2=2$. From \eqref{eq:tail},
+\[
+ \frac S{a^2}\ge0.129,\qquad
+ \frac S{20(6-a)^2}\le0.0183,\qquad
+ \frac{2-21S/20}{(20-a)^2}\le0.00032 .
+\]
+This gives \eqref{eq:G}, including equality at $a$.
+Since $W$ decreases term by term and $G(45/8)>0$, we have
+$W(q)>0$ throughout $0<q\le b$.
+
+Use real coefficient sequences $r$ with $\sum_n(1+\mu_n)r_n^2<\infty$.
+Write
+\[
+ h(r)=\sum_n v_n r_n,\qquad Q_q(r)=\sum_n(\mu_n-q)r_n^2
+\]
+and denote the associated bilinear form by $Q_q(r,d)$. We also use
+these expressions for the coefficients of functions. If $h(r)=0$,
+then
+\[
+ S r_0^2\le
+ \left(\sum_{n\ge1}\frac{v_n^2}{\mu_n-q}\right)
+ \left(\sum_{n\ge1}(\mu_n-q)r_n^2\right).
+\]
+The first factor is less than $S/q$ by positivity of $W(q)$.
+Thus $Q_q(r)\ge0$ on $h(r)=0$. For radial functions
+\begin{equation}\label{eq:Q}
+ E(f)-q\|f\|^2\ \ge\ Q_q(f)
+\end{equation}
+by \eqref{eq:energy}, proving part 1 of Proposition~\ref{prop:radial}
+upon taking $q=b$ and $h(f)=0$.
+
+For the case of prescribed moment set
+\[
+ p_q=\sum_{n\ge0}\frac{v_n}{(q-\mu_n)W(q)}\, e_n .
+\]
+The coefficients have finite weighted norm by $\sum_n v_n^2=2$.
+The series converges absolutely and uniformly by $|P_{2n}|\le1$
+and Cauchy--Schwarz, since $\sum_{n\ge1}(4n+1)/(\mu_n-q)^2<\infty$.
+Thus $p_q$ is continuous and $p_a=g$ by the coefficients and
+continuity. We have $h(p_q)=1$ and $Q_q(p_q,r)=-h(r)/W(q)$,
+which give the identity on coefficient sequences
+\begin{equation}\label{eq:split}
+ Q_q(f)=Q_q(f-h(f)p_q)-\frac{h(f)^2}{W(q)} .
+\end{equation}
+In particular, no derivative of $p_q$ is needed.
+
+The sign of $p_q$ will allow us to estimate the negative part of
+a function even after removing its moment. We have
+\begin{equation}\label{eq:positive}
+ p_q(s)\ge0\qquad (0<q\le a,\ 0\le s\le1).
+\end{equation}
+Indeed, every nonconstant coefficient of $W(q)p_q$ is nonpositive
+by \eqref{eq:coeff}, and $P_{2n}(s)\le P_{2n}(1)=1$. The minimum
+is therefore at $1$. Its value
+\[
+ \frac{v_0}{q}-\sum_{n\ge1}\frac{\sqrt{4n+1}\,v_n}{\mu_n-q}
+\]
+decreases with $q$ and is zero at $a$ because $g(1)=0$.
+
+\section{Choosing the three weights}\label{sec:weights}
+
+We prove part 2 of Proposition~\ref{prop:radial}. Recall that we need
+\[
+ (x,A,B),\quad (y,B,A),\quad (z,C,A)
+\]
+admissible in the sense of \eqref{eq:admit}, with $A\ge B\ge C>0$,
+$B\le b$ and $A+B+C=3a$. For $x>0$ the largest angular
+coefficient is $k/x^2$, so it can allow a large weight $A$ on the
+positive part. The same $A$ must then be allowed on the negative part
+for both other lengths.
+
+\subsection{Three sufficient conditions}
+
+Once $(x,A,B)$ is admissible, its zero-moment inequality gives the
+one with weights $B,A$ by negation and then $C,A$ by $C\le B$.
+We first explain how to use such inequalities for the remainder in
+\eqref{eq:split}. If
+\[
+ E(f)\ge U\|f_+\|^2+V\|f_-\|^2\qquad (h(f)=0)
+\]
+holds for radial functions, then
+\begin{equation}\label{eq:extension}
+ \sum_n\mu_n r_n^2\ge U\|r_+\|^2+V\|r_-\|^2
+\end{equation}
+for any continuous $r$ with finite weighted coefficient norm and
+$h(r)=0$. In fact, from each finite projection subtract its moment
+divided by $v_0$ as a constant. These corrected polynomials have
+zero moment and their energies equal the finite coefficient sums,
+since $\mu_0=0$. The corrections tend to zero by Cauchy--Schwarz
+on the coefficients. The polynomials converge in $L^2$ to $r$, and
+both parts converge there by the scalar Lipschitz property. Passing
+to the limit gives \eqref{eq:extension}.
+
+We give three tests for $(\ell,U,V)$, always with $U,V>0$.
+A condition written as $k/\ell^2\ge c$ is understood as automatic
+at $\ell=0$, where only the zero-moment inequality is required.
+
+\medskip
+\noindent\textbf{1. The larger weight on the positive part.}
+If $V\le U\le b$, it suffices to have
+\begin{equation}\label{eq:test1}
+ G(U)\ge \ell^2 .
+\end{equation}
+Indeed \eqref{eq:Q} and \eqref{eq:split} give
+$E(f)-U\|f\|^2\ge-h(f)^2/W(U)$ by nonnegativity at zero moment.
+For $\ell>0$ we have $1/W(U)\le k/\ell^2$ by \eqref{eq:G}.
+
+\medskip
+\noindent\textbf{2. A positive-part weight at most $a$.}
+Suppose $U\le a$, $V\ge U$ and the zero-moment inequality holds
+with weights $U,V$. It suffices to have
+\begin{equation}\label{eq:test2}
+ k/\ell^2\ge 1/W(U) ,
+\end{equation}
+in particular if $G(U)\ge\ell^2$. Put $r=f-h(f)p_U$ for
+$h(f)\ge0$. It is continuous with finite weighted coefficient norm
+and $h(r)=0$. By \eqref{eq:positive}, $f_-\le r_-$, so
+\[
+ Q_U(r)\ \ge\ (V-U)\|r_-\|^2\ \ge\ (V-U)\|f_-\|^2
+\]
+by \eqref{eq:extension}. Now use \eqref{eq:Q} and \eqref{eq:split}.
+
+\medskip
+\noindent\textbf{3. Both weights at least $a$.}
+For $a\le U\le A\le b$ with $A>a$ and $G(A)>0$, put
+\[
+ D(A)=\frac{k/G(A)-k-\tfrac34(A-a)}{(A-a)^2}.
+\]
+Then $(\ell,U,A)$ is admissible if
+\begin{equation}\label{eq:test3}
+ \ell^2\left[k+\tfrac34(U-a)+D(A)(U-a)^2\right]\le k .
+\end{equation}
+Here we remove the moment with $g=p_a$, whose sign is known.
+Write $\eta=h(f)\ge0$ and $r=f-\eta g$. Thus $h(r)=0$ and
+$f_-\le r_-$. Using \eqref{eq:split} at $a$, we get
+\begin{align*}
+ E(f)-U\|f_+\|^2-A\|f_-\|^2
+ &\ge Q_a(f)-(U-a)\|f\|^2-(A-U)\|f_-\|^2\\
+ &\ge -\left[k+\tfrac34(U-a)\right]\eta^2
+       +Q_A(r)-2(U-a)\eta\langle g,r\rangle .
+\end{align*}
+Indeed $Q_a(f)=Q_a(r)-k\eta^2$, $\|g\|^2=3/4$ and
+$\|f_-\|^2\le\|r\|^2$.
+
+To estimate the cross term, for any zero-moment coefficient vector
+$r$ and any real $t$ use \eqref{eq:split} at $A$ to obtain
+\begin{align*}
+ Q_A(r+tg)
+ &= Q_A(r)-2(A-a)t\langle g,r\rangle
+          -\left[k+\tfrac34(A-a)\right]t^2\\
+ &\ge -t^2/W(A)\ \ge\ -k t^2/G(A).
+\end{align*}
+Here the inner product for sequences is the sum of coefficient
+products, and $Q_a(g,r)=-k h(r)=0$. In particular, taking
+$t=\eta(U-a)/(A-a)$ gives
+\begin{equation}\label{eq:cross}
+ Q_A(r)-2(U-a)\eta\langle g,r\rangle
+ \ \ge\ -D(A)(U-a)^2\eta^2 .
+\end{equation}
+This proves the third test, also at $\ell=0$ where $\eta=0$.
+
+We need a sharper form of \eqref{eq:test2} near $\ell=1$.
+The estimate \eqref{eq:cross} used no sign condition on $U-a$.
+For $0<U\le a$ work entirely with coefficients and write
+$f=r+\eta g$ with $\eta=h(f)$. Then
+\[
+ Q_U(f)=-\left[k+\tfrac34(U-a)\right]\eta^2+
+ Q_a(r)+(a-U)\|r\|^2-2(U-a)\eta\langle g,r\rangle .
+\]
+Since $Q_a(r)\ge Q_A(r)$, we may apply \eqref{eq:cross} and let
+$A\downarrow a$. The explicit formula \eqref{eq:G} gives
+$G(a)=1$ and $D(a+)=k(1/9-kJ(a))<0.12$. Taking $f=p_U$,
+for which $\eta=1$ and $Q_U(p_U)=-1/W(U)$, proves
+\begin{equation}\label{eq:long}
+ \frac1{W(U)}\le k+\tfrac34(U-a)+0.12(U-a)^2
+ \qquad(0<U\le a).
+\end{equation}
+
+\subsection{Lengths close to one}
+
+Let $x\ge9/10$. By \eqref{eq:lengths} all lengths are in
+$[9/10,6/5]$. Choose $A,B,C$ in order by the linear formula
+\[
+ U(\ell)=a+6(1-\ell),\qquad \ell=x,y,z .
+\]
+They are positive, have sum $3a$ and satisfy $A\le87/20<b$.
+The slope matches the linear term in the tests above, since
+\begin{equation}\label{eq:near}
+ \frac{k}{\ell^2}-k-\frac34(U(\ell)-a)
+   =(U(\ell)-a)^2\frac{2\ell+1}{16\ell^2}.
+\end{equation}
+For $x=1$ all lengths equal one and \eqref{eq:test1} applies.
+Otherwise $A>a$. For every $\ell\le1$, use test 3 with the fixed
+upper weight $87/20$ on the negative part. This suffices since
+every required negative-part weight is at most $87/20$. Directly
+from \eqref{eq:G}, $G(87/20)>0$ and $D(87/20)<0.17$. The fraction
+on the right of \eqref{eq:near} is decreasing and is at least
+$3/16$ for $\ell\le1$, proving \eqref{eq:test3}.
+For $1<\ell\le6/5$ it is at least $85/576>0.12$. Thus
+\eqref{eq:long} gives \eqref{eq:test2}. The required zero-moment
+inequality follows from part 1 of Proposition~\ref{prop:radial},
+since both weights are at most $b$. This proves \eqref{eq:three}
+in this range.
+
+\subsection{A second test for the shortest length}\label{sec:short}
+
+For smaller $x$ we may need $A>b$, outside the range of test 1.
+We take advantage of the smaller weight $B$ on the negative part.
+We give a sufficient condition for $(x,A,B)$ with $x\ge0$ and
+$0<B\le A$, using the bounds from \eqref{eq:tail}. Recall that $s_0$
+is a lower bound for $v_0^2$, and $t_0$ bounds the norm of the
+component of $v/v_0$ in the modes $n\ge2$.
+
+\paragraph{The first two modes.}
+For a radial $f$ with $h(f)\ge0$, write
+\begin{equation}\label{eq:Y}
+ \begin{split}
+ f&=X_0 i(2/5-s^2)+c+Y-\delta,\\
+ c&=h(f)/v_0\ge0,\qquad \delta=\langle v/v_0,Y\rangle ,
+ \end{split}
+\end{equation}
+where $X_0\ge0$, $i$ is a real sign in $\{1,-1\}$, and $Y$ is the
+part of $f$ orthogonal to $1,e_1$. The magnitude and sign match the
+$e_1$ coefficient. The polynomial $2/5-s^2$ has zero moment by the
+ratio used in \eqref{eq:coeff}, which fixes the remaining constant
+as in \eqref{eq:Y}. Its $e_1$ coefficient has square $4/45$.
+Hence \eqref{eq:tail} and \eqref{eq:energy}, with $\mu_1=6$ and
+$\mu_2=20$, give
+\begin{equation}\label{eq:high}
+ |\delta|\le t_0\|Y\|,\qquad
+ E(f)\ge \frac8{15}X_0^2+20\|Y\|^2 .
+\end{equation}
+
+\paragraph{A quadratic upper bound.}
+For each sign choose a number $r\in(0,1)$. We allow the zero of the
+comparison polynomial to move to $r$, putting
+\[
+ p=i(r^2-s^2),\qquad d=i(r^2-2/5).
+\]
+Set $F(t)=A t_+^2+B t_-^2$ and
+\[
+ T_p=F'(p)/2,\qquad m=\int_0^1 T_p\,ds,\qquad M=\int_0^1 F(p)\,ds .
+\]
+The function $F(t)-At^2=(B-A)t_-^2$ is concave, since its derivative
+is nonincreasing. Its tangent inequality at $X_0p$ gives
+\begin{equation}\label{eq:tangent}
+ \int_0^1 F(f)\,ds
+ \le X_0^2 M+2X_0\langle T_p,f-X_0p\rangle+A\|f-X_0p\|^2 .
+\end{equation}
+To compute the coefficients, set $(P,Q)=(A,B)$ when $i=1$ and
+$(P,Q)=(B,A)$ when $i=-1$. Then
+\[
+ T_p=i\big[Q(r^2-s^2)+(P-Q)(r^2-s^2)_+\big].
+\]
+Writing $j$ and $U_*$ for the integral and squared norm of
+$(r^2-s^2)_+$, respectively, we find
+\begin{align*}
+ j&=2r^3/3,\qquad U_*=8r^5/15,\qquad h_0=r^2-1/3,\\
+ m&=i[Qh_0+(P-Q)j],\qquad
+ M=Q(4/45+h_0^2)+(P-Q)U_* .
+\end{align*}
+Since $\int_0^1 s^2(r^2-s^2)_+\,ds=2r^5/15$, the projections of
+$(r^2-s^2)_+$ on $1,e_1$ have coefficients $j$ and
+$(\sqrt5/2)(2r^5/5-j)$. Thus its component orthogonal to both
+has norm $e_*$ given by
+\begin{equation}\label{eq:estar}
+ e_*^2=U_*-j^2-\tfrac54(2r^5/5-j)^2 .
+\end{equation}
+It follows that $|\langle T_p,Y\rangle|\le(A-B)e\|Y\|$ for any
+$e\ge e_*$.
+
+\paragraph{Eliminating the higher modes.}
+Set
+\[
+ X=m-Ad,\qquad R=(A-B)e+|X|t_0,\qquad T=20-A(1+t_0^2).
+\]
+We require $T>0$. Substitute $f-X_0p=c-X_0d+Y-\delta$ in
+\eqref{eq:tangent}. The terms independent of $Y,\delta$ are
+\[
+ X_0^2(M-2dm+Ad^2)+2X_0cX+Ac^2 .
+\]
+The remaining terms are
+\[
+ 2X_0\langle T_p,Y\rangle-2(X_0 X+Ac)\delta+A(\|Y\|^2+\delta^2).
+\]
+After subtracting $20\|Y\|^2$ from these terms, \eqref{eq:high}
+bounds the result by
+\[
+ 2(X_0 R+Ac t_0)\|Y\|-T\|Y\|^2\ \le\ (X_0 R+Ac t_0)^2/T .
+\]
+Define
+\begin{equation}\label{eq:LHN}
+ \begin{split}
+ L&=8/15-M+2dm-Ad^2-R^2/T,\\
+ H&=ks_0-x^2(A+A^2t_0^2/T),\\
+ N&=\max(0,X)+At_0 R/T .
+ \end{split}
+\end{equation}
+For $x>0$ the difference between the two sides of \eqref{eq:admit}
+with $(\ell,U,V)=(x,A,B)$ is therefore at least
+\[
+ L X_0^2+H(c/x)^2-2N X_0 c .
+\]
+Here $h(f)^2=S c^2\ge s_0 c^2$, and $X_0,c\ge0$.
+By completing the square it suffices to check
+\begin{equation}\label{eq:side}
+ T>0,\qquad L\ge0,\qquad H\ge0,\qquad LH\ge x^2 N^2 .
+\end{equation}
+If a diagonal entry vanishes, the last condition forces $xN=0$.
+At $x=0$ we have $c=0$ and the lower bound is just $LX_0^2$.
+We require \eqref{eq:side} for both signs, allowing different $r$.
+
+\subsection{A finite cover of the remaining lengths}\label{sec:cover}
+
+It remains to treat $x<9/10$ under \eqref{eq:lengths}. The computation
+in Appendix~\ref{app:code} is part of the proof. It checks rational
+inequalities for entire squares in the $(x,y)$ plane. We give the
+reduction to these checks.
+
+Start with $[0,2]^2$, which contains every required pair since
+$2y\le3$. A closed square with lower corner $(u,v')$ and side $w'$
+may be discarded if any of
+\[
+ u\ge9/10,\qquad u>v'+w',\qquad u+2v'>3
+\]
+holds, by $x<9/10$, $x\le y$ and $y\le z=3-x-y$. Otherwise use the
+upper bounds
+\begin{equation}\label{eq:box}
+ \bar x=u+w',\qquad \bar y=\min(v'+w',3-u-v'),\qquad
+ \bar z=3-u-v'.
+\end{equation}
+Indeed $y\le z\le3-u-v'$. The upper bounds need not have sum three.
+A choice of weights proving the three comparisons at these bounds
+works on the whole square wherever \eqref{eq:lengths} holds, by
+decreasing each length independently.
+
+The function \texttt{accept} uses \eqref{eq:box} as its arguments.
+Here are the checks on any successful return. The search for candidate
+weights in \texttt{proposal} need not meet any accuracy requirement.
+Only the inequalities checked on the resulting weights matter.
+\begin{enumerate}
+\item The weights satisfy
+\[
+ 0<C\le a,\quad G(C)\ge\bar z^2,\quad C\le B\le b,\quad
+ B\le A=3a-C-B .
+\]
+\item For the first comparison, either $A\le b$ and
+$G(A)\ge\bar x^2$, giving test 1, or \texttt{side} verifies
+\eqref{eq:side} at $\bar x$ for both signs. In the latter case
+\texttt{root} supplies the upper bound
+\[
+ e=\frac{1+\left\lfloor\sqrt{\lfloor10^{12}e_*^2\rfloor}
+                      \right\rfloor}{10^6}
+\]
+in \eqref{eq:estar}, since flooring a nonnegative number before
+taking its square root does not change the integer part of the root.
+\item Thus $(\bar x,A,B)$ is admissible. Its zero-moment inequality
+gives the one for $C,A$, so test 2 gives $(\bar z,C,A)$. If $B\le a$
+the code checks $G(B)\ge\bar y^2$, and test 2 works also for
+$(\bar y,B,A)$ by the zero-moment inequality for $B,A$. If $B>a$,
+it checks $A\le b$, $G(A)>0$ and \eqref{eq:test3} with $U=B$ and
+$\ell=\bar y$, giving the second comparison by test 3.
+\end{enumerate}
+
+Bisect both coordinates of each square still unresolved. The initial
+square has depth zero, and any unresolved square at depth ten raises
+an error. The program terminates normally, with numbers of accepted
+squares at depths zero through ten given by
+\[
+ (0,0,1,1,17,54,132,136,271,438,102).
+\]
+Every required point lies in an accepted square, including points on
+the ordering and zero-length boundaries. This proves \eqref{eq:three}
+for the remaining lengths, completing Proposition~\ref{prop:radial}
+and the proof of Theorem~\ref{thm:main}.
+
+\appendix
+\section{Rational verification}\label{app:code}
+
+The following complete Python~3 program uses exact fractions, integer
+floor division and integer square root. It can be run by copying the
+verbatim block from the source into a file and running it with Python~3
+with \texttt{math.isqrt}. The constants \texttt{s,t} are $s_0,t_0$
+from \eqref{eq:tail}. In \texttt{side}, \texttt{J,U,h} denote
+$j,U_*,h_0$, and \texttt{i} is the sign in \eqref{eq:Y}.
+The functions \texttt{G,D} use \eqref{eq:G} and test 3.
+
+{\small
+\begin{verbatim}
+from fractions import Fraction as F
+from math import isqrt
+
+a, k, b = F(15,4), F(9,4), F(45,8)
+s, t = F(73,40), F(43,200)
+
+def G(u):
+    j = (F(129,1000)/u - F(183,10000)/(6-u)
+         - F(32,100000)/(20-u))
+    return 1 - (u-a)/3 + k*(u-a)**2*j
+
+def D(u):
+    return (k/G(u) - k - F(3,4)*(u-a))/(u-a)**2
+
+def root(u):
+    n = 10**12 * u.numerator // u.denominator
+    return F(1 + isqrt(n), 10**6)
+
+def side(x,A,B,i,r):
+    J, U = 2*r**3/3, 8*r**5/15
+    h, d = r*r-F(1,3), i*(r*r-F(2,5))
+    e = root(U-J*J-F(5,4)*(2*r**5/5-J)**2)
+    P, Q = (A,B) if i == 1 else (B,A)
+    m = i*(Q*h+(P-Q)*J)
+    M = Q*(F(4,45)+h*h)+(P-Q)*U
+    X = m-A*d
+    R = (A-B)*e+abs(X)*t
+    T = 20-A*(1+t*t)
+    if T <= 0:
+        return False
+    L = F(8,15)-M+2*d*m-A*d*d-R*R/T
+    H = k*s-x*x*(A+A*A*t*t/T)
+    N = max(0,X)+A*t*R/T
+    return L >= 0 and H >= 0 and L*H >= x*x*N*N
+
+def proposal(l):
+    lo, hi = 0, 5626
+    while hi > lo+1:
+        m = (hi+lo)//2
+        if G(F(m,1000)) >= l*l:
+            lo = m
+        else:
+            hi = m
+    return F(lo,1000)
+
+def accept(x,y,z):
+    C = min(a,proposal(z))
+    if not (0 < C <= a and G(C) >= z*z):
+        return False
+    cap = min((3*a-C)/2,proposal(y))
+    for B in [cap,min(a,cap)] + [
+            a+(cap-a)*F(j,10) for j in range(9,0,-1)]:
+        A = 3*a-C-B
+        if not (C <= B <= b and B <= A):
+            continue
+        if B <= a:
+            if G(B) < y*y:
+                continue
+        elif not (A <= b and G(A) > 0 and
+                  y*y*(k+F(3,4)*(B-a)+D(A)*(B-a)**2) <= k):
+            continue
+        if A <= b and G(A) >= x*x:
+            return True
+        if side(x,A,B,-1,F(63,100)) and any(
+                side(x,A,B,1,F(j,100)) for j in (63,74,82,86)):
+            return True
+    return False
+
+count = [0]*11
+def box(u,v,w,n):
+    if u >= F(9,10) or u > v+w or u+2*v > 3:
+        return
+    if accept(u+w,min(v+w,3-u-v),3-u-v):
+        count[n] += 1
+        return
+    if n == 10:
+        raise ArithmeticError((u,v,w))
+    w = w/2
+    for i in (0,w):
+        for j in (0,w):
+            box(u+i,v+j,w,n+1)
+
+box(F(0),F(0),F(2),0)
+print(count)
+\end{verbatim}
+}
+
+\paragraph{Note on calculus.}
+The elementary facts needed here follow from completeness of the reals.
+Nested bisection gives the intermediate value property and, on closed
+bounded rectangles, boundedness, attainment of extrema and uniform
+continuity for continuous functions, by taking a convergent subsequence
+in any putative counterexample. At an interior differentiable extremum
+the two one-sided difference quotients force derivative zero. Subtracting
+the endpoint chord gives the mean value theorem. Upper and lower sums
+differ by at most volume times maximum oscillation on the cells, giving
+both integration orders on rectangles. Telescoping along partitions
+and applying the mean value theorem gives integration of a continuous
+derivative, hence the product and substitution rules by differentiation.
+Cauchy--Schwarz follows by minimizing a squared norm on a line and
+passing to limits for sums and integrals.
+
+\begin{thebibliography}{9}
+\bibitem{Bishop}
+C.~J. Bishop,
+\href{https://doi.org/10.1007/978-1-4612-2898-1_7}{Some questions concerning harmonic measure},
+in \emph{Partial Differential Equations with Minimal Smoothness and
+Applications}, The IMA Volumes in Mathematics and its Applications
+\textbf{42}, Springer, New York, 1992, 89--97.
+
+\bibitem{ER}
+C.~M. Elliott and T. Ranner,
+\href{https://doi.org/10.4171/IFB/346}{A computational approach to an
+optimal partition problem on surfaces},
+\emph{Interfaces Free Bound.} \textbf{17} (2015), 353--379.
+
+\bibitem{HHT}
+B. Helffer, T. Hoffmann-Ostenhof and S. Terracini,
+\href{https://arxiv.org/abs/0903.3326}{On spectral minimal partitions:
+the case of the sphere}, in \emph{Around the Research of Vladimir
+Maz'ya III}, International Mathematical Series \textbf{13}, 2010,
+153--178. Theorem and conjecture numbers refer to
+\href{https://arxiv.org/abs/0903.3326v1}{arXiv:0903.3326v1}.
+
+\bibitem{OV}
+R. Ognibene and B. Velichkov,
+\emph{Structure of the free interfaces near triple junction
+singularities in harmonic maps and optimal partition problems},
+\href{https://arxiv.org/abs/2412.00781v5}{arXiv:2412.00781v5}, 2026.
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the proof, wrote the verification program, drafted the manuscript and checked the mathematical argument.
+
+\end{document}
