@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-190 problems · 191 papers · 2 Lean 4 proofs
+191 problems · 192 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -141,6 +141,7 @@ Titles open the files in this repository. First public dates link to version rec
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
 | [Holomorphic convexity of transport twistor spaces of Anosov surfaces](papers/anosov-transport-twistor-convexity/) · AIM 387 | [2026-12-26](papers/anosov-transport-twistor-convexity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/285) |
+| [A continuous path to the ball for the first Dirichlet eigenvalue and torsional rigidity](papers/continuous-path-to-the-ball-dirichlet-eigenvalue-and-torsion/) | [2026-12-26](papers/continuous-path-to-the-ball-dirichlet-eigenvalue-and-torsion/#public-record) | 6.3 Astra | — | Posted |
 | [The sharp magnetic Berezin–Li–Yau inequality for varying fields in the plane](papers/sharp-magnetic-berezin-li-yau/) · AIM 424 | [2026-12-26](papers/sharp-magnetic-berezin-li-yau/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/291) |
 | [Stein interiors of transport twistor spaces over simple surfaces](papers/stein-interiors-of-transport-twistor-spaces/) · AIM 795 | [2026-12-26](papers/stein-interiors-of-transport-twistor-spaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/287) |
 | [A counterexample to Sunada's no-gap conjecture for maximal abelian covers of closed hyperbolic surfaces](papers/sunada-no-gap-hyperbolic-surfaces/) · AIM 096 | [2026-12-26](papers/sunada-no-gap-hyperbolic-surfaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/289) |
