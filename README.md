@@ -130,7 +130,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | Posted |
+| [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |
 
 ## Geometry and spectral theory
 
