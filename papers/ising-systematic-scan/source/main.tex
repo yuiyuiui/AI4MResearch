@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Systematic updates vs. random updates in the ferromagnetic Ising model},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Systematic updates vs. random updates\\ in the ferromagnetic Ising model}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a negative answer to Question 3(i) of Levin and Peres on systematic updates vs. random updates in the ferromagnetic Ising model. On the complete bipartite graph $K_{m,m}$ with $m$ odd, take zero field and coupling $\log 2$ on every edge. Updating one side and then the other in each sweep takes a factor of order $n=2m$ more single-site updates to mix than choosing sites independently and uniformly. We use worst-case total variation distance at threshold $1/4$. If the first side starts a sweep with a positive majority and ends it with a negative majority, the two sides have opposite majorities at the start or the midpoint. We use this observation to bound both mixing times from below and obtain matching upper bounds by estimating hitting times for the spin sums.
+\end{abstract}
+
+\section{The comparison}
+
+In heat-bath dynamics for the Ising model, one resamples a spin from its conditional distribution given the other spins. One can choose a fresh vertex uniformly at random for every update, or visit all vertices in a fixed order and repeat. How much can the second choice cost in single-site updates?
+
+Let $G$ be a finite graph with $n\ge1$ vertices. We consider the zero-field ferromagnetic Ising law on $\{-1,1\}^{V(G)}$,
+\[
+ \pi(\sigma)=\frac{1}{Z}\exp\biggl(\sum_{uv\in E(G)}J_{uv}\sigma_u\sigma_v\biggr),
+\]
+with finite $J_{uv}\ge0$, each edge counted once, and normalizing constant $Z$. Write $K_v$ for the heat-bath update at $v$. The two kernels are
+\[
+ P=\frac{1}{n}\sum_v K_v,\qquad
+ P_\alpha=K_{\alpha(1)}\cdots K_{\alpha(n)},
+\]
+where $\alpha$ is a permutation and the updates act in the indicated order on a row distribution. One step of $P_\alpha$ is a sweep of $n$ updates. For a kernel $Q$ with stationary law $\pi$, write
+\[
+ t_{\mathrm{mix}}(Q)=\min\left\{t\in\mathbb N:
+ \max_{\sigma}\|Q^t(\sigma,\cdot)-\pi\|_{\mathrm{TV}}\le\tfrac14\right\},
+ \qquad
+ \|\mu-\pi\|_{\mathrm{TV}}=\max_A|\mu(A)-\pi(A)|,
+\]
+where $A$ ranges over all events.
+
+Levin and Peres~\cite[Chapter 26, Question 3(i)]{LP} ask whether there is an absolute constant $C$ such that
+\begin{equation}\label{eq:question}
+ n\,t_{\mathrm{mix}}(P_\alpha)\le C\,t_{\mathrm{mix}}(P)
+\end{equation}
+for all graphs and all orders. Diaconis~\cite[Example 4]{Diaconis} attributes to Peres the conjecture that random updates give no speedup over systematic scan for Ising and Potts models.
+
+For monotone systems, Peres and Winkler~\cite[Section 3]{PW} use censoring from the top state to compare update schedules. Their bound for systematic scan in terms of random scan depends on the size and maximum degree of the graph. On finite product spaces, the comparisons of Gaitonde and Mossel~\cite[arXiv v2, Theorems 1.1 and 1.2]{GM} include a logarithmic factor depending on the smallest positive stationary mass. A particularly relevant example is the two islands model of He et al.~\cite[Section 3.2]{He}. For uniform independent sets on a complete bipartite graph, Guo, Kara and Zhang~\cite[Example 6]{GKZ} describe a linear slowdown when scanning first one side and then the other. In that example a transition between the two sides must pass through the empty set. Every configuration has positive mass in the Ising model considered here.
+
+\begin{theorem}\label{thm:main}
+Let $m\ge1$ be odd. On $K_{m,m}$ take zero field and coupling $\log 2$ on every edge. Let $\alpha$ visit all vertices of one side followed by all vertices of the other, with any fixed order within each side. Then, for $n=2m$,
+\[
+ \frac{n}{7440}\ \le\ \frac{n\,t_{\mathrm{mix}}(P_\alpha)}{t_{\mathrm{mix}}(P)}
+ \ \le\ 160n.
+\]
+\end{theorem}
+
+Thus~\eqref{eq:question} fails even with a common coupling independent of $m$. The degrees grow with $m$. The reverse comparison in Question 3(ii) is a separate problem.
+
+Suppose the spin sum on the first side starts a sweep positive and ends it negative. Then the two sums have opposite signs at the start or halfway through. In stationarity, the probability of this positive-to-negative crossing is at most the stationary probability of opposite signs. The same bound holds for one random update. For upper bounds we start from all minus. Under random scan we follow a path to all plus that alternately increases the two sums. Under systematic scan it suffices to reach all plus on one side and then update the other side.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\subsection{Changes of sign}
+
+Write $L,R$ for the sides, in scan order, and put $S=P_\alpha$. Let
+\[
+ x=\sum_{v\in L}\sigma_v,\qquad y=\sum_{v\in R}\sigma_v,\qquad
+ D=\{-m,-m+2,\ldots,m\}.
+\]
+Both sums belong to $D$. Since every edge joins the two sides and all such edges are present, the sum of the spin products over the edges is $xy$. Thus each configuration has mass $2^{xy}/Z$. There are
+$b(a)=\binom{m}{(m+a)/2}$ assignments on a side with sum $a\in D$, so the stationary law of the pair is
+\begin{equation}\label{eq:rho}
+ \rho(x,y)=\frac{w(x,y)}{Z},\qquad
+ w(x,y)=b(x)b(y)2^{xy},\qquad Z=\sum_{x,y\in D} w(x,y).
+\end{equation}
+We shall measure time in terms of the mass near the change of sign. Set
+\[
+ B=b(1),\qquad T=\frac{Z}{B^2},\qquad\text{so that}\qquad \rho(1,1)=\frac{2}{T}.
+\]
+In particular $T\ge 2$. Complementation gives $b(-a)=b(a)$. Counting a subset with one additional distinguished vertex gives
+$\binom{m}{k}(m-k)=\binom{m}{k+1}(k+1)$, whence
+\begin{equation}\label{eq:bin}
+ \frac{b(a+2)}{b(a)}=\frac{m-a}{m+a+2}\le 1
+ \qquad(a\in D,\ 1\le a\le m-2).
+\end{equation}
+Consequently $b(a)\le B\le 2^m$ throughout $D$.
+
+Given sum $a$ on the opposite side, an updated spin is plus with probability
+\begin{equation}\label{eq:p}
+ p(a)=\frac{2^a}{2^a+2^{-a}}=\frac{1}{1+2^{-2a}}.
+\end{equation}
+This increases with $a$ and satisfies $p(-a)=1-p(a)$. Each $K_v$ satisfies detailed balance. For a pair agreeing off $v$, the stationary probability of the transition is the mass of the common exterior times the two conditional spin probabilities. Otherwise the transition is impossible in either direction. Hence $P$ is reversible, and $\pi$ is preserved at every point in a sweep.
+
+Both mixing times are finite. Each spin value has positive conditional probability, so $S$ has strictly positive entries, as does $P^n$ by considering the event of the prescribed order. For either matrix $H$, put $\eta=\min_{\sigma,\xi}H(\sigma,\xi)/\pi(\xi)\in(0,1]$. If $\eta=1$ all rows equal $\pi$. Otherwise we can sample from $\pi$ with probability $\eta$ and use the residual kernel with probability $1-\eta$. This kernel preserves $\pi$ by subtraction, so after $j$ such steps the distance is at most $(1-\eta)^j\le (1+j\eta)^{-1}$, using $(1-\eta)^{-j}\ge(1+\eta)^j\ge1+j\eta$. At time zero, starting from a state of mass at most $1/2$ and testing its singleton gives distance at least $1/2$.
+
+As $m$ is odd, neither sum vanishes. Spin reversal gives $\pi(x>0)=1/2$. The probability of opposite signs is small. Indeed, writing the positive sums as $2i+1$ and $2j+1$ gives $(2i+1)(2j+1)\ge 1+2i+2j$, so
+\begin{equation}\label{eq:discord}
+ \delta:=\pi(xy<0)
+ =\frac{2}{Z}\sum_{\substack{a,d\in D\\a,d>0}}b(a)b(d)2^{-ad}
+ \le \frac{1}{T}\left(\sum_{j=0}^{(m-1)/2}4^{-j}\right)^2
+ \le \frac{16}{9T}\le\frac{2}{T}.
+\end{equation}
+Here the geometric sum multiplied by $1-1/4$ is at most one.
+Start a sweep in stationarity. Let $x'$ be the left sum just after the left side has been updated. It remains $x'$ until the end of the sweep. Since $y$ stays fixed during the first half,
+\[
+ \{x>0,\ x'<0\}
+ \ \subseteq\ \{x>0,\ y<0\}\ \cup\ \{x'<0,\ y>0\}.
+\]
+The two events on the right each have probability $\delta/2$, the first by spin reversal at the start and the second by spin reversal at the midpoint. The bound $\delta$ on the crossing probability also holds in one step of $P$. Condition on the chosen vertex. A right update cannot change $x$, and a left update gives the same inclusion with $x'$ the new sum. The laws before and after this update are both $\pi$ even given the chosen vertex.
+
+For either kernel let $t$ be its mixing time. From every initial state the left sum is negative at time $t$ with probability at least $1/2-1/4=1/4$. In stationarity the probability of starting with positive left sum and ending with negative left sum is therefore at least $1/8$. It is at most $t\delta$, the upper bound on the expected number of positive-to-negative crossings observed at successive steps. By~\eqref{eq:discord},
+\begin{equation}\label{eq:lower}
+ t_{\mathrm{mix}}(P)\ge T/16,\qquad t_{\mathrm{mix}}(S)\ge T/16.
+\end{equation}
+
+\subsection{A bound on hitting times}
+
+To prove the upper bounds we shall follow paths between extreme magnetizations. For a reversible chain, one such path suffices.
+
+\begin{lemma}\label{lem:path}
+Let $Q$ be a finite reversible Markov kernel with positive stationary law $\nu$. Give each edge $e=\{u,v\}$ of positive transition probability the weight
+$c(e)=\nu(u)Q(u,v)=\nu(v)Q(v,u)$.
+Let $\tau$ be the first visit to $z$, counting time zero. For any path $\gamma$ of positive edges from $a$ to $z$ and every integer $t\ge1$,
+\[
+ \Pr_a(\tau>t)\le \frac{1}{t}\sum_{e\in\gamma}\frac{1}{c(e)},
+\]
+where repeated edges count with multiplicity.
+\end{lemma}
+
+\begin{proof}
+Put $h_t(u)=\sum_{j=0}^{t-1}\Pr_u(\tau>j)$ for $t\ge0$.
+Then $h_t(z)=0$ and $h_t(u)\ge t\Pr_u(\tau>t)$. At $u\ne z$, conditioning on the first step gives
+\[
+ h_t(u)\le h_{t+1}(u)=1+(Qh_t)(u).
+\]
+If $h_t(u)>h_t(v)$ on an edge $e$, the set $A=\{r:h_t(r)\ge h_t(u)\}$ contains $u$ and excludes both $v$ and $z$. Summing over $A$, the terms with both endpoints in $A$ cancel by reversibility. Thus
+\[
+\begin{aligned}
+ 1\ge\nu(A)&\ge \sum_{r\in A}\nu(r)(h_t-Qh_t)(r)\\
+ &=\sum_{r\in A,\,s\notin A}\nu(r)Q(r,s)\bigl(h_t(r)-h_t(s)\bigr)\\
+ &\ge c(e)\bigl(h_t(u)-h_t(v)\bigr).
+\end{aligned}
+\]
+All terms crossing the cut have the same sign. Reversing the endpoints if needed gives $|h_t(u)-h_t(v)|\le 1/c(e)$, also valid for a tie. Telescoping along $\gamma$ bounds $h_t(a)$ by the stated sum of reciprocals.
+\end{proof}
+
+\subsection{Random scan}
+
+Under $P$ the two sums form a Markov chain $U$ on $D^2$. For instance, there are $(m-x)/2$ minus spins on the left among the $2m$ sites. The two probabilities of changing the left sum are
+\[
+\begin{aligned}
+ U((x,y),(x+2,y))&=\frac{m-x}{4m}p(y),\\
+ U((x,y),(x-2,y))&=\frac{m+x}{4m}(1-p(y)).
+\end{aligned}
+\]
+The right sum has the same formulas with the coordinates exchanged. Moves out of range have probability zero, and the remaining probability is a hold. These probabilities depend only on the two sums. Summing detailed balance for $P$ over all configurations realizing each pair gives detailed balance for $U$ with law $\rho$, since the total flow between two classes equals the mass of the first times the transition probability to the second. The edge weights are invariant under exchange of the two sides and under simultaneous sign reversal, by~\eqref{eq:rho} and~\eqref{eq:p}.
+
+We go from $(-m,-m)$ to $(m,m)$ by alternating which sum increases. For $a=-m,-m+2,\ldots,m-2$ take the two steps
+\begin{equation}\label{eq:path}
+ (a,a)\ \longrightarrow\ (a+2,a)\ \longrightarrow\ (a+2,a+2).
+\end{equation}
+Every step has positive probability. For $a=-1$ the first edge has weight
+\[
+ \rho(-1,-1)\frac{m+1}{4m}p(-1)
+ =\frac{2}{T}\frac{m+1}{4m}\frac15\ge\frac{1}{10T}.
+\]
+Reversing the path, flipping signs and exchanging sides interchanges the two central edges, so together they contribute at most $20T$ to the sum in Lemma~\ref{lem:path}.
+
+Away from the middle, selecting a minus spin becomes harder as we approach the all-plus state. The stationary mass increases rapidly enough to compensate. Number the edges from $(1,1)$ to $(m,m)$ by $k=0,\ldots,m-2$, an empty range if $m=1$. An edge increases a coordinate $a$ to $a+2$ while the other coordinate $d$ satisfies $d\ge a$. We have $1\le a\le m-2$ and $a\le k+1$, since the two moves in~\eqref{eq:path} with $a=1+2j$ have indices $2j$ and $2j+1$.
+By~\eqref{eq:bin}, the ratio of the new stationary mass to the old one is
+\[
+ 2^{2d}\frac{m-a}{m+a+2}\ge \frac{4^a}{a+2}\ge\frac43 .
+\]
+Indeed $(a+2)(m-a)-(m+a+2)=(a+1)(m-a-2)\ge0$, and $4^a/(a+2)$ increases from $4/3$ since its successive ratio is $4(a+2)/(a+3)>1$. Thus the mass at the start of edge $k$ is at least $2(4/3)^k/T$. Its transition probability is at least
+\[
+ \frac{m-a}{4m}\,\frac12\ge\frac{1}{4(a+2)}\ge\frac{1}{4(k+3)},
+\]
+using $p(d)\ge1/2$ and $(a+2)(m-a)-2m=a(m-a-2)\ge0$.
+The reciprocal edge weight is consequently at most $2T(k+3)(3/4)^k$.
+
+For $r=3/4$ we have $\sum_{k=0}^N r^k\le4$ and, by subtraction,
+\[
+ (1-r)\sum_{k=0}^N kr^k=\sum_{k=1}^N r^k-Nr^{N+1}\le3.
+\]
+The sum of reciprocal weights on this part of the path is at most $2T(12+3\cdot4)=48T$. The part from $(-m,-m)$ to $(-1,-1)$ has the same sum by the reversal, sign change and exchange used above. With the middle edges this gives $116T$. By Lemma~\ref{lem:path}, from $(-m,-m)$ the probability of failing to visit $(m,m)$ by step $t\ge1$ is at most $116T/t$.
+
+To return to the full configurations, run three copies from all minus, an arbitrary state and stationarity. At each step use a fresh common uniform site and a fresh common uniform number in $[0,1]$, chosen independently. Set the spin to plus if the number is below $p$ of the opposite sum. Equivalently, partition the unit interval at the finitely many possible values of $p$ and choose a subinterval with probability equal to its length. Since $p$ is increasing, the copy started at all minus remains coordinatewise below both others. When its sums reach $(m,m)$, every spin in all three copies must be plus. They agree thereafter. For any event, the indicators in the latter two copies can therefore differ at time $t$ only if the first copy has missed $(m,m)$ through $t$. Taking expectations and maximizing over events gives a worst-case total variation bound of $116T/t$. Hence
+\begin{equation}\label{eq:random}
+ t_{\mathrm{mix}}(P)\le \lceil464T\rceil\le465T.
+\end{equation}
+
+\subsection{Systematic scan}
+
+For the matching upper bound on the number of sweeps, record only the sum $Y_j$ on the side just updated after $j$ half-sweeps, with $Y_0$ the initial right sum. Given opposite sum $a$, all spins on the new side are replaced independently with plus probability $p(a)$. The opposite sum stays fixed throughout this update. A specified spin configuration on that side with sum $d$ has probability proportional to $2^{ad}$, so the chain on $D$ has the same transition kernel in both directions,
+\[
+ V(a,d)=\frac{b(d)2^{ad}}{\sum_{u\in D}b(u)2^{au}}.
+\]
+Its stationary edge weights are precisely the joint probabilities in~\eqref{eq:rho}. Indeed, for the marginal $\nu(a)=\sum_{u\in D}\rho(a,u)$,
+\[
+ \nu(a)V(a,d)=\rho(a,d)=\nu(d)V(d,a).
+\]
+This gives reversibility of $V$ and stationarity of $\nu$ by summation.
+
+We can now use the path $-m,-1,1,m$, omitting consecutive repetitions when $m=1$. The central edge has weight $1/(2T)$. Each outer edge, when present, has weight $B2^m/Z\ge1/T$ because $B\le2^m$. Lemma~\ref{lem:path} bounds the probability of missing $m$ through $j\ge1$ half-sweeps from $-m$ by $4T/j$.
+
+Use the three coupled starts from the random scan argument, now with the prescribed order and a fresh common uniform number for each spin. Again the all-minus start remains below both other copies. When its updated side has sum $m$, the copies agree on that side. One more half-sweep makes them agree everywhere, since each remaining spin is overwritten using identical probabilities and the same random number. Thus it suffices to hit $m$ by half-sweep $2s-1$ for agreement by the end of sweep $s$. The same indicator argument bounds the worst-case distance by $4T/(2s-1)$, giving
+\[
+ t_{\mathrm{mix}}(S)\le \left\lceil\frac{16T+1}{2}\right\rceil\le10T
+ \qquad(T\ge2).
+\]
+
+Combining this with~\eqref{eq:lower} and~\eqref{eq:random}, we have
+\[
+ \frac{T}{16}\le t_{\mathrm{mix}}(P)\le465T
+ \quad\text{in single updates},\qquad
+ \frac{T}{16}\le t_{\mathrm{mix}}(S)\le10T
+ \quad\text{in sweeps}.
+\]
+Charging $n$ updates per sweep proves Theorem~\ref{thm:main}. For any finite $C$, an odd $m$ with $2m>7440\max\{C,0\}$ violates the proposed comparison.\hfill$\square$
+
+\begin{thebibliography}{9}
+
+\bibitem{Diaconis}
+P.~Diaconis.
+\newblock Some things we've learned (about Markov chain Monte Carlo).
+\newblock \emph{Bernoulli} \textbf{19} (2013), 1294--1305.
+
+\bibitem{GM}
+J.~Gaitonde and E.~Mossel.
+\newblock Comparison theorems for the mixing times of systematic and random scan dynamics.
+\newblock In \emph{Proceedings of the 2026 Annual ACM-SIAM Symposium on Discrete Algorithms}, 2575--2587, 2026.
+\newblock \href{https://arxiv.org/abs/2410.11136v2}{arXiv:2410.11136v2}.
+
+\bibitem{GKZ}
+H.~Guo, K.~Kara and C.~Zhang.
+\newblock Layerwise systematic scan: Deep Boltzmann machines and beyond.
+\newblock In \emph{Proceedings of the 21st International Conference on Artificial Intelligence and Statistics}, PMLR \textbf{84} (2018), 178--187.
+
+\bibitem{He}
+B.~He, C.~De Sa, I.~Mitliagkas and C.~R\'e.
+\newblock Scan order in Gibbs sampling: Models in which it matters and bounds on how much.
+\newblock \emph{Advances in Neural Information Processing Systems} \textbf{29} (2016).
+\newblock \href{https://arxiv.org/abs/1606.03432}{arXiv:1606.03432}.
+
+\bibitem{LP}
+D.~A.~Levin and Y.~Peres, with contributions by E.~L.~Wilmer.
+\newblock \emph{Markov Chains and Mixing Times}, 2nd ed.
+\newblock American Mathematical Society, Providence, RI, 2017.
+
+\bibitem{PW}
+Y.~Peres and P.~Winkler.
+\newblock Can extra updates delay mixing?
+\newblock \href{https://arxiv.org/abs/1112.0603}{arXiv:1112.0603}, 2011.
+
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI models developed the proof, ran numerical checks, drafted the manuscript and reviewed the argument and exposition.
+
+\end{document}
