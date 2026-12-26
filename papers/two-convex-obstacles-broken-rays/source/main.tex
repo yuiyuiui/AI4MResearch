@@ -1,0 +1,503 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,63,100}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Injectivity of the broken ray transform with two smooth convex obstacles},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Injectivity of the broken ray transform\\with two smooth convex obstacles}
+\author{Kaiwen Jin\thanks{\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a smooth function in a bounded smooth strictly convex planar
+domain with two disjoint smooth convex obstacles is determined by its integrals
+along finite nongrazing broken rays from the outer boundary back to that
+boundary, provided at least one obstacle is strictly convex. Straight rays
+are included. Strict convexity here excludes boundary segments and allows
+curvature to vanish to infinite order. For zero data the main difficulty
+is to bound the integral from an interior point to the exit after many reflections
+near the common normal. We pair successive flights and compare the sum
+of their integrals with an Abel integral up to a bounded additive error.
+Rays that retrace their paths give the required bound. We then integrate
+a reflected energy identity over families of complete rays with bounded
+reflection counts. Integrating first in angle lets us remove this restriction.
+\end{abstract}
+
+\section{Introduction}
+
+In reflection tomography a ray may reach the outer boundary only after
+several reflections at inaccessible obstacles. The data give the integral
+of a function over the entire path. Even when the obstacles and the reflection
+points are known, the integrals over the separate segments are unknown.
+
+For a single strictly convex obstacle, Ilmavirta and Salo
+\cite[Theorem 1 and p.~4 of the preprint]{is} used a Pestov identity with boundary
+terms to prove injectivity. The theorem requires a uniform bound on
+exit time and a restriction on the number of nearly tangential reflections.
+With two smooth convex obstacles, the segment joining a closest pair of
+points already gives a periodic ray. The multiple-obstacle result of
+Eskin involves geometric restrictions on the reflectors, including corners,
+as discussed in \cite[pp.~20--21]{thesis} and \cite[Section 2]{jr}.
+
+There is also an obstruction to uniqueness. If both obstacles have parallel
+flat pieces facing one another, the resulting strip can support nonzero
+functions invisible to all measured rays
+\cite[Proposition 27(2)]{reflection}, \cite[Figure 5]{thesis}.
+This led to the question of injectivity for two smooth convex obstacles
+when at least one is strictly convex \cite[pp.~20--21]{thesis},
+\cite[Section 2, problem (i)]{jr}. We answer this question in the
+affirmative for smooth functions.
+
+Let $\Omega\subset\mathbb R^2$ be a bounded smooth strictly convex domain.
+Let $K_1,K_2\Subset\Omega$ be disjoint compact convex bodies with smooth
+boundaries. Put
+\[
+ M=\overline\Omega\setminus(K_1^\circ\cup K_2^\circ).
+\]
+A measured broken ray is a finite piecewise straight unit-speed path in
+$M$ with endpoints on $\partial\Omega$ and no other contact with
+$\partial\Omega$. Its velocity can change only at obstacle contacts.
+There the incoming and outgoing velocities $v_-,v_+$ and the outward
+unit normal $n$ of the obstacle satisfy
+\[
+ v_+=v_--2(v_-\cdot n)n .
+\]
+We include rays without reflections and exclude all grazing contacts.
+For a smooth scalar $f$ up to the boundary, set
+$Bf(\gamma)=\int_\gamma f\,ds$.
+
+\begin{theorem}\label{main}
+Suppose at least one of $K_1,K_2$ is strictly convex. If
+$f\in C^\infty(M)$ and $Bf(\gamma)=0$ for every measured broken ray,
+then $f=0$ on $M$.
+\end{theorem}
+
+Strict convexity means that the boundary contains no nontrivial line
+segment. In particular both curvatures may vanish to infinite order at
+the closest points. The conclusion is uniqueness, with no stability
+estimate asserted.
+
+\subsection*{Idea of the proof}
+
+For zero data the integral from an interior point to the exit can equally
+be computed by taking the negative integral from the entrance to that
+point. This choice is useful when only one of the two paths is long.
+Section~\ref{geometry} shows that both paths can be long only near the
+periodic ray and proves the angular regularity needed away from its axis.
+
+Near the periodic ray the distinction between a bounded error and a
+small relative error matters. Pairing consecutive flights gives an
+approximation to the integral along a long path whose errors have
+bounded sum. The resulting integral has a square root kernel. For rays
+leaving a wall normally, the data bound this integral because the
+measured ray retraces its path. The kernels for other departures are
+positive averages of translates of the normal kernel. This yields
+the uniform bound in Section~\ref{passage}.
+
+In Section~\ref{energy} we keep the sign of the energy identity on each
+complete ray. We first integrate over rays with a bounded number of
+reflections, chosen by how they turn or cross the axis of the periodic
+ray. For almost every position near that orbit but off its axis, the
+retained directions close to horizontal form a bounded number of intervals
+up to sets of measure zero. The uniform bound on the exit integral controls
+the endpoint terms in angular integration by parts. We can thus remove the
+restriction without assuming a global bound on the angular variation
+of the exit integral.
+
+\section{Reflected trajectories and the exit integral}\label{geometry}
+
+Suppose the data in Theorem~\ref{main} vanish. We take $f$ real, since the two components of a complex function can be treated separately. Write $r=(x,y)$, $v=(\cos\theta,\sin\theta)$ and $\mathcal S=M^\circ\times S^1$. We use the measure $dr\,d\theta$ with angular mass $2\pi$, and the vector fields
+\[
+ X=v\cdot\nabla_r,\qquad H=Jv\cdot\nabla_r,\qquad V=\partial_\theta,
+ \qquad J(x,y)=(-y,x).
+\]
+Call a state \emph{regular} if the ray exits in both directions in finite time without grazing. We denote the set of these states by $\mathcal R$. Derivatives of flight integrals will first be taken only on open regular branches. The constants in our estimates may depend on the fixed geometry, on $f$ and on explicitly fixed cutoffs. For the fixed walls the passage estimates are uniform as the starting height, vertical speed and minimum curvature along the passage tend to zero. The notation $A\asymp B$ means two inequalities $cB\le A\le CB$ with $c,C>0$, and $O(A)$ denotes a term bounded in absolute value by $CA$.
+
+We use compactness, Taylor's formula, the fundamental theorem of calculus, the chain rule and the implicit function theorem in the forms of \cite[Theorems 7.4.11, 7.4.14, 4.3.2 and 5.3.1]{lebl1} and \cite[Theorems 8.3.7 and 8.5.6]{lebl2}. On compact sets the bounds and uniform continuity of continuous functions follow by subsequences. Thus on compact intervals step sums identify their Riemann and Lebesgue integrals. We use the endpoint formula on open intervals by exhaustion when the derivative is integrable and the primitive extends continuously. Smooth implicit formulas follow by differentiating the first derivative formula repeatedly, since inversion is smooth on invertible matrices. For a segment with moving distinct endpoints we parametrize on $[0,1]$. Local smooth extensions, Taylor's formula of order zero and uniform continuity of the derivatives give uniform convergence of difference quotients.
+
+We use Borel length and its products, with monotone and dominated convergence, monotone classes and Fubini's theorem as in \cite[Theorems 4.6, 4.24, 5.17 and 5.18]{hunter}. For nonnegative functions, truncate on bounded boxes and pass to increasing limits in each variable. We sum signed integrals on disjoint pieces under absolute integrability and set null exceptions to zero for dominated convergence.
+
+Monotone nonsingular $C^1$ substitutions use the absolute derivative. On compact intervals endpoint integration proves the rule on the interval algebra. Equality of the two finite measures persists under increasing unions and decreasing intersections by countable additivity, hence on all Borel sets by the monotone class theorem. Dyadic approximation from below and exhaustion give the nonnegative case, then subtraction gives the integrable case. In particular orthonormal changes preserve area by iterated integration, since elimination factors them into shears, interchanges and scalings with total absolute determinant one.
+
+\subsection{The common normal and long trajectories}\label{normal}
+
+Take a pair realizing the positive distance $d$ of the compact obstacles. Use a rigid motion to put this pair at $(0,0),(d,0)$ with $K_1$ on the left. Differentiating squared distance toward arbitrary points of each convex body gives $x\le0$ on $K_1$ and $x\ge d$ on $K_2$. The strictly convex body's supporting line touches it in just one point. Equality in the distance lower bound requires equal heights and both supporting lines, so the pair is unique. Write $D=\operatorname{diam}\overline\Omega$.
+
+Follow trajectories also through tangencies for geometric arguments, moving straight through any grazing contact and counting only velocity-changing impacts. This convention never adds a measurement. At a transverse reflection the trajectory leaves into the open exterior supporting half-plane, and cannot hit the same body next. Consecutive impacts alternate, with flight times in $[d,D]$. An outer contact from the interior is transverse by the supporting line property. A tangent passage along a body counts as a single transparent event even on a flat face. These rules give deterministic continuations with only finitely many contacts on bounded time intervals, since each straight leg can touch each body in at most one connected set and changes of body cost distance at least $d$.
+
+Call the path between first and last impacts the chain, allowing an infinite end. At an intermediate impact let $n$ be the outward unit normal of that obstacle and $\mu=-v_-\cdot n=v_+\cdot n>0$ for incoming and outgoing velocities. In
+\[
+ v_+-v_-=2\mu n
+\]
+the horizontal change has magnitude at least $2d/D$ toward the other obstacle. Hence $\mu,|n_x|\ge d/D$, and $n_x$ points into the gap. At a point $q$ of the obstacle with closest point $o$ from the chosen pair, $n\cdot(q-o)\ge0$. At an intermediate impact $n_x(q_x-o_x)\le0$, so $yn_y\ge0$. On the strictly convex body $n\cdot(q-o)>0$ for $q\ne o$. For fixed $b>0$, $|n_y|$ at intermediate impacts on the strictly convex body with $|y|\ge b$ is bounded below by a positive constant if the set is nonempty. Indeed restrict to the compact boundary portion with the stated horizontal normal sign and bound, and use continuity and strict support.
+
+\begin{lemma}\label{height}
+Along the chain, $|y|$ is convex as a function of time. For each $b>0$ there is a bound $N_b$ on the number of its vertices with $|y|\ge b$, independent of the trajectory. The only doubly infinite trajectory runs along the segment joining the closest points.
+\end{lemma}
+
+\begin{proof}
+Off the axis the slope of $|y|$ jumps by $2\mu\,\operatorname{sign}(y)n_y\ge0$ at intermediate impacts. At zeros the left slope is nonpositive and the right one nonnegative.
+The slopes are in $[-1,1]$. Each intermediate impact on the strictly convex body at $|y|\ge b$ uses at least a fixed positive part of this total increase. The sublevel $|y|<b$ is an interval, so alternation bounds the number of all vertices with $|y|\ge b$ by a constant $N_b$, including any endpoints. These arguments apply to finite subchains as well. On a doubly infinite chain bounded convexity forces $|y|$ constant (a nonzero secant slope forces unbounded growth in one direction), necessarily zero. The only such trajectory is the horizontal normal orbit between the two closest points.
+\end{proof}
+
+Near the closest points the facing boundaries have equations
+\[
+ x=-a_1(y),\qquad x=d+a_2(y)
+\]
+for smooth convex $a_i$ with $a_i(0)=a_i'(0)=0$, by the horizontal normals and convexity of the bodies. These are the rightmost and leftmost ends of the corresponding horizontal sections there. For $b$ sufficiently small, all intermediate impacts with $|y|<b$ lie on these graphs, as their normal horizontal signs expose exactly those section endpoints. Thus for any fixed small $b_0,\eta>0$ the set
+\[
+ U=\{(r,v)\in\mathcal S:\ |y|<b_0,\ -a_1(y)<x<d+a_2(y),\ |v_y|<\eta\}
+\]
+contains every regular state with sufficiently many impacts in each time direction. To see this, choose $b<b_0$ with $2b/d<\eta$. If both counts exceed $N_b+2$, the two neighboring vertices are intermediate and lie at $|y|<b$ by the interval property. Their flight has $|v_y|\le 2b/d$. The free segment stays in the gap between the graphs, since moving across a section endpoint would hit the obstacle. For regular states outside $U$, one side therefore has a bounded number of impacts. The same reasoning gives a bound depending on the fixed position alone for all directions at any $y\ne0$.
+
+\subsection{Finite exits and grazing contacts}\label{finite}
+
+A finite half-path to the outer boundary, even with transparent grazings, has a continuous exit integral on a neighborhood of its interior initial state. Here is a sequential verification. On a fixed time interval up to slightly beyond the given exit, extend each path straight after exit. For a converging sequence of initial states, pass to subsequences with a fixed number and order of transverse impacts on the interval and convergent impact times and positions, using separation and compactness. Consecutive impacts remain separated. Limit segments avoid obstacle interiors, and limits at transverse contacts satisfy specular reflection by continuity of the normals. Any disappearing reflection has zero velocity change in the limit. In fact a transverse hit cannot be skipped, since the undeflected continuation would enter an interior. Other contacts are transparent. Thus the limit polygon agrees with the prescribed continuation, including at a flat grazing face. The outer boundary is crossed transversely, so the approximating exits occur and converge to the given one (the limit runs outside after it, and is interior to $\Omega$ before it). This proves the assertion for the full sequence by subselection and continuity of $f$. On paths with all contacts transverse the itinerary is locally fixed, with smooth collision and exit times by the implicit function theorem, since the normal velocities are nonzero. The integrals on such branches are smooth.
+
+\begin{lemma}\label{grazing}
+For each fixed $r\in M^\circ$, at most countably many directions give a grazing contact in either time direction.
+\end{lemma}
+
+\begin{proof}
+Fix a sequence of transverse collisions before the first forward grazing.
+Vary the initial direction angle. Along each free flight let $j$ denote the transverse displacement, the scalar product of the variation at fixed time with $Jv$, and let $\omega$ denote the variation of the direction angle. Then $j'=\omega$, $\omega'=0$ in flight, starting at $j=0,\omega=1$. At a transverse hit recall that $\mu=-v_-\cdot n=v_+\cdot n>0$ with $n$ pointing out of the obstacle. Put $\tau=Jn$, write the contact displacement as $\sigma\tau$ and write $\partial_\tau n=\kappa\tau$ with $\kappa\ge0$ (the outward normal derivative of a convex curve, as follows in tangent graph coordinates from convexity). Varying arrival times adds only a longitudinal component. Thus $j_-=-\mu\sigma$, $j_+=\mu\sigma$. Reflection of the angle about the tangent gives $\omega_+=2\kappa\sigma-\omega_-$. After multiplication by $(-1)^k$ on leg $k$ following $k$ impacts, displacement is continuous and angular variation jumps up by $2\kappa/\mu$ times that signed displacement. Starting on the first leg these signed quantities are positive at every positive flight time, with the signed angular variation at least one.
+
+In particular the varying final line at a grazing moves strictly transversely in one direction throughout the compact set of tangent points of that body. More explicitly, take an oriented affine line equation $\ell_\theta(q)=0$ with normal $\pm Jv$ chosen positive toward the body at tangency. At each contact $q$ the angular derivative of $\ell_\theta(q)$ is $\mp j$ there, by differentiating the moving line at the corresponding flight time. The entire supporting face is ahead of the start of this leg, which is outside this body. By compactness the sign is strict and uniform on a neighborhood of the face for nearby angles. Elsewhere on the body the original line equation has a positive minimum outside that neighborhood. Hence for one angular perturbation sign the whole body is strictly on one side and for the other sign the line cuts its interior, since some body point still has positive value. The tangency is isolated for this number of previous collisions and body. The angular circle has a countable base, so isolated members of each such set are countable. Take the countable union and use reversal for backward grazings.
+\end{proof}
+
+\subsection{Integration over complete rays}\label{volume}
+
+The regular states form an open set by transversality. Across a transverse boundary section with arclength $s$, point $q$ and velocity $v$ use the positive measure
+\[
+ d\lambda=|v\cdot n|\,ds\,d\theta .
+\]
+At the outer boundary use either sign of the normal. For fixed $v$ the offset $q\cdot Jv$ has absolute derivative $|v\cdot n|$ in $s$. Thus transverse boundary-to-boundary flight preserves this measure locally by offset substitution. Reflection preserves it at fixed $s$ by angle reversal about the tangent and preservation of absolute incidence. In coordinates consisting of offset and distance along $v$, planar area is the product of their differentials in absolute value. On a free leg distance along $v$ differs from elapsed time by a translation depending only on the offset and direction. Hence the phase measure is $d\lambda\,dt$ along that leg. These substitutions apply first in transverse charts, then on Borel pieces by a countable cover made disjoint in order. For trajectories from outer entrance up to a finite sequence of transverse hits the images of open legs, indexed by the number of completed impacts, do not overlap, by deterministic backward travel to that entrance. Countable charts suffice by Euclidean countable bases. In particular for any integrable function $A$ on $\mathcal R$,
+\[
+ \int_{\mathcal R} A\,dr\,d\theta
+ =\int_{\text{regular entrances}} \int_0^{T} A(r(t),v(t))\,dt\,d\lambda,
+\]
+where $T$ is the duration of the measured ray. This follows by addition on positive functions and subtraction for integrable ones. Endpoints carry zero time measure.
+
+Grazings form a null set by the countability just proved and the iterated formula. The sets here are Borel. On the open sets with prescribed transverse hits, hitting an obstacle interior on the next extended straight flight before outer exit is an open condition, and touching a closed obstacle within that chord is relatively closed by compactness. Tangency to the first encountered body is selected by comparing first contact distances, measurable by testing closed subsegments. Infinite transverse itineraries in one direction are countable intersections of prefix conditions. For outer entrances leading to infinitely many transverse impacts the disjoint-leg volume computation gives finite total volume at most $2\pi |M|$, whereas each such entrance has infinite path length. Their entrance measure must therefore vanish. Their interior images are null by the same formula on each finite leg. Reverse time for the other direction. States trapped both ways without grazing lie on the single normal orbit, of measure zero. Thus $\mathcal R$ has full measure and is dense in $\mathcal S$.
+
+On $\mathcal R$ define
+\[
+ u(r,v)=\int_{\rm future} f\,dt=-\int_{\rm past} f\,dt.
+\]
+Both integrals here use positive length. On any state with two finite exits allowing transparent grazings the two expressions agree by continuity and density. The same argument permits use of the zero data on any finite path with transparent grazings by taking an interior point on a free leg. If exactly one exit is finite, use that expression alone. Thus $u$ is continuous off the doubly trapped orbit by the finite exit result. Values on that orbit may be set to zero for volume integrals. On regular flights $Xu=-f$. Its two traces at a specular impact agree after reflection, and both outer traces are zero along regular rays, with smooth one-sided dependence up to transverse contacts by the local flight formulas.
+
+\subsection{Angular variation at a fixed point}\label{angular}
+
+The two exit formulas allow us to use the shorter itinerary when differentiating at a fixed point. We shall need two different bounds. One applies to any given number of reflections. The other, proved in Section~\ref{passage}, will bound the value of $u$ even for arbitrarily many reflections.
+
+\begin{lemma}\label{var}
+For $r\in M^\circ$ let $E_N(r)$ consist of regular directions with at most $N$ impacts on at least one side of $r$. Then
+\[
+ \int_{E_N(r)}|Vu(r,v)|\,d\theta\le C_N
+\]
+uniformly in $r$. At each fixed position with $y\ne0$, the continuous extension of $u$ is absolutely continuous in angle.
+\end{lemma}
+
+\begin{proof}
+For the forward formula separate out each finite word of at most $N$ obstacles ending with outer exit. The vertices $q_j$ after the fixed initial point are smooth functions of angle on open branches (the forward formula alone suffices). For each $j$ this map is injective for the given word, even across components. Indeed, given the same endpoint $q_j$, the initial polygon up to it minimizes total length over all choices of the intermediate vertices in their respective closed convex bodies. The lower bound from the supporting linear forms of the Euclidean norms has at each intermediate vertex gradient $v_--v_+=-2\mu n$, whose pairing with any permitted displacement is nonnegative. If any intermediate point changes, the sum of these pairings is positive unless the displacement there is tangential. Even in the latter case, take the first changed point. Equality in the norm bound on the leg reaching it requires displacement parallel to its incident velocity, transverse to the tangent, so equality is impossible. Thus the minimizing polygon is unique. With no intermediate vertices the initial direction is read directly from the endpoint.
+
+It follows that $\int |dq_j/d\theta|\,d\theta$ on this word is at most the perimeter of the corresponding boundary. Cut that boundary at one point, which has at most one preimage. In the resulting arclength coordinate the continuous injection is monotone on each remaining open interval by the intermediate value property, which follows by bisection. Integrate its absolute derivative on compact subintervals and exhaust each interval. The images of these countably many intervals are disjoint, giving the bound.
+
+For a segment $[P,Q]$ the integral is $|Q-P|\int_0^1 f((1-s)P+sQ)\,ds$. Its angular derivative is bounded by $(\sup|f|+D\sup|\nabla f|)(|\dot P|+|\dot Q|)$, by linear parametrization and $|Q-P|\le D=\operatorname{diam}\overline\Omega$. Summing over vertices and the finite list of words bounds the forward derivative. Apply reversal to the backward formula.
+
+For fixed $y\ne0$ this gives angular integrability on regular directions by Section~\ref{normal}. In fact at this position $u$ has an integral representation by its angular derivative on the whole circle. Outside the countable grazing set some side is finite and transverse, hence provides a smooth angular formula on a neighborhood. The same derivative bound holds on the union of these neighborhoods. Indeed, on each nongrazing direction with a possibly infinite opposite side choose the bounded finite side supplied by the same chain count. The two formulas agree wherever both are finite. Thus the derivative extended by zero on the countable exceptional set is integrable. On any angular interval subtract from $u$ the indefinite integral of this derivative, which is continuous by dominated convergence. The difference is constant on each open smooth component by the fundamental theorem of calculus. The union of neighborhoods has countably many components, with at most countably many remaining points. A continuous function with countable range on an interval is constant by the intermediate value property. This proves the representation. It gives ordinary integration by parts against a smooth angular factor, either by applying the argument to the product or by the iterated integral formula. For almost every $r$ the regular directions have full angular measure by Section~\ref{volume}, so the derivative can then be integrated using only regular directions.
+\end{proof}
+
+\section{A uniform bound near the trapped ray}\label{passage}
+
+\begin{proposition}\label{bound}
+Under the zero data hypothesis, there is a constant $C$ such that
+\[
+ |u((x,y),v)|\le C\qquad ((x,y)\in M^\circ,\ y\ne0,\ v\in S^1).
+\]
+\end{proposition}
+
+The issue is the portion of the path close to the common normal. A normal departure from either wall has a useful property. The reverse path, on reaching the starting point, reflects back along the same path. Once escape is known, the integral from such a start to the outer boundary must therefore vanish. We shall compare other departures with these special ones. The comparison will involve the integral of $f$ over the fixed horizontal interval between the two supporting lines.
+
+\subsection{Two successive flights}\label{pair}
+
+We first consider regular states. Recall the neighborhood $U$ of the normal orbit from Section~\ref{normal}. Outside $U$ the bound follows from a bounded number of flights on one side. Make $U$ smaller as necessary, which only changes this finite bound. For $y>0$ inside $U$, choose the direction in time for which height is nondecreasing on the current segment. At small height and small vertical speed both neighboring impacts are on the facing graphs and transverse. Indeed a line heading across the gap meets the opposite graph before travelling horizontal distance $2d$, if the initial height and slope are small enough. The line-minus-graph equation is strictly monotone in horizontal distance since the graph slopes times the line slope are small. It moves away from the starting-side graph by the same estimate. The whole local gap is interior to $\Omega$ by compact inclusion and convexity. The same applies in reverse. On the negative side use the reflected coordinate $-y$ throughout, including in the definitions of the functions of height. Below we treat the positive side in these coordinates.
+
+Put
+\[
+ h=a_1+a_2,\quad F=h',\quad \alpha_i=\arctan a_i',\qquad
+ g(y)=\int_0^d f(x,y)\,dx.
+\]
+Here $F$ is nondecreasing, $F(0)=0$ and $F(y)>0$ for small $y>0$ by strict convexity on one side. For horizontal travel toward the other wall the elevation angle is measured from the horizontal in the travel direction, positive upwards. At a hit on wall $i$ at height $y$, write the outgoing elevation as $p+\alpha_i(y)$. The incoming elevation in its own horizontal direction was $p-\alpha_i(y)$ by reflection. Hence at the first hit after the chosen state $p\ge0$. The integral on the incomplete first leg is uniformly bounded. We also consider starts on a wall at any small height $t>0$ with $p=0$, the outward normal direction.
+
+Consider a pair of successive flights from $i$ via $j\ne i$ back to $i$, using heights $y,z,Y$ and initial and final angles relative to the normal $p,P$. With $\beta=p+\alpha_i(y)$ and $\gamma=\beta+2\alpha_j(z)$, reflection and the two line equations read
+\[
+\begin{split}
+ z-y&=(d+a_i(y)+a_j(z))\tan\beta,\\
+ Y-z&=(d+a_j(z)+a_i(Y))\tan\gamma,\\
+ P-p&=\alpha_i(y)+2\alpha_j(z)+\alpha_i(Y).
+\end{split} \tag{1}
+\]
+Use pairs as long as their starting height is below $b$ and their starting $p$ is below $\rho$, positive constants chosen sufficiently small. The two-step map is smooth near $(0,0)$ by transversality, fixes that point and represents actual collisions there. Thus the pairs including their endpoints stay in any prescribed small graph and small angle neighborhood by choosing $b,\rho$ small. Heights and centered angles are nondecreasing, with the height increasing over a pair, even if the first leg is horizontal. Write $(y_k,p_k)$ for the pair starts and final point, with $(y_0,p_0)=(t,p)$, and put
+\[
+ s=p+F(y),\qquad \Delta=Y-y.
+\]
+Uniformly in each pair,
+\[
+ \Delta\asymp s,\qquad cF(y)\le P-p\le C F(Y),\qquad
+ F(Y)\le C s,\qquad P\asymp s. \tag{2}
+\]
+Indeed the lower bounds use $\tan\beta\ge\beta$, monotonicity and $\alpha_i\asymp a_i'$ at small slopes, with the comparison understood as inequalities also at zero. For the upper bound, $z-y\le C(p+a_i'(y))$ and $a_j'(z)\le a_j'(y)+C(z-y)$ by bounded second derivative. Thus $\gamma\le C s$ and $\Delta\le C s$, which also gives the remaining bounds.
+
+The iteration ends after finitely many pairs since $F(t)>0$. If it ends at height at least $b$, convexity of $|y|$ keeps all subsequent chain vertices at height at least $b$, so Lemma~\ref{height} bounds their number by $N_b$. If instead the final $p$ reaches $\rho$, upward speed after that vertex is at least $\sin\rho$, so the remaining chain length is bounded by $D/\sin\rho$ with $D$ the outer diameter (the final outer leg costs at most $D$). These conclusions also exclude infinite onward travel. By shrinking $U$ we ensure $t<b$ and $p_0<\rho$ after the incomplete leg.
+
+\subsection{Normal departures and the horizontal integral}\label{reward}
+
+At a normal start $p_0=0$ the outgoing half-path retraces under reversal and reflection there. The full path is finite, so its integral is zero, including possible transparent terminal grazings by the finite-exit argument. The half integral itself is zero. We record also that $g(0)=0$. As $t\downarrow0$, every fixed number of flights converges to horizontal normal flights by (1), so the number of flights tends to infinity. At any fixed small $\epsilon>0$ the number of flights with either endpoint outside $|y|<\epsilon$ or with an outer endpoint is uniformly bounded by Lemma~\ref{height} (count the initial and last vertices separately). The other graph-to-graph flights have integral tending uniformly to $g(0)$ as $\epsilon\downarrow0$, by smoothness and convergence of both endpoints. Dividing the zero integral by the number of flights, first letting $t\downarrow0$ for fixed $\epsilon$, then $\epsilon\downarrow0$, proves the assertion.
+
+For each pair recall $\Delta=Y-y\asymp s=p+F(y)$ from (2). The integral along the two flights differs from $2g(y)$ by at most
+\[
+ C\big(\Delta+h(Y)+s^2\big).
+\]
+Indeed the horizontal core $[0,d]$ on each leg has heights between $y$ and $Y$ and length factor $\sec\beta=1+O(s^2)$ or $\sec\gamma=1+O(s^2)$. The two end portions per flight have total horizontal length at most $h(Y)$. These errors are summable with a uniform bound, since $\sum s\le C\sum\Delta\le C$, $h(Y)\le Y F(Y)$ and $F(Y)\le C s$.
+
+In the case $F'(0)>0$, $F(y)\ge c y$ at small height. Thus $|g(y)|\le C y\le C F(y)$, and (2) gives a uniform bound on the whole sum. This proves the required bound in that case.
+
+\subsection{The comparison when both curvatures vanish}\label{flat}
+
+Suppose $F'(0)=0$. We will prove that for all the above starts
+\[
+ \sum_{k=0}^{m-1} 2g(y_k)
+ =
+ \frac1d\int_t^b \frac{g(\zeta)\,d\zeta}{\sqrt{p_0^2+2(h(\zeta)-h(t))/d}} + O(1), \tag{3}
+\]
+where $(y_m,p_m)$ is the stopping point. The additive bound, independent of $t,p_0$ and the number of pairs, is essential.
+The estimate must allow infinite order contact with the supporting lines. We will bound the relative error in the travel integral of each pair by a quantity summable over all pairs.
+
+Here are the derivative bounds used to control the error. Set $q=3/5$. For all small $B>0$,
+\[
+ \sup_{[0,B]} F' + B\sup_{[0,B]} (|a_1'''|+|a_2'''|)\le C F(B)^q. \tag{4}
+\]
+Indeed $F$ extends smoothly across zero and $F'\ge0$ on both sides, so $F''(0)=0$. If $F'''(0)\ne0$, $F(B)\asymp B^3$ and the left side is $O(B^2)$ since each $a_i''(0)=a_i'''(0)=0$ by nonnegativity of $a_i''$, whence $a_i'''(\zeta)=O(\zeta)$.
+
+Otherwise $F^{(4)}(0)=0$ by the sign change of $F$ across zero, and $F(\zeta)\le C \zeta^5$ for $\zeta>0$. For $0<\zeta\le B$ take $l=c F(\zeta)^{1/5}\le \zeta$ with fixed small $c>0$. The degree-four Taylor polynomial of $F$ about $\zeta$ at the five points $\zeta-jl/4$, $0\le j\le4$, is bounded by $C F(\zeta)$, by monotonicity and the bounded fifth derivative. A fixed invertible evaluation matrix on $-j/4$ (a degree-four polynomial with five zeros vanishes) bounds $l^k|F^{(k)}(\zeta)|$ by $C F(\zeta)$ for $k=1,2$. Apply the same evaluation to $a_i'$ using $0\le a_i'\le F$ and bounded sixth derivatives of the walls to bound $|a_i'''(\zeta)|\le C F(\zeta)^{3/5}$. This gives (4), also for infinite order flatness.
+
+Return to the pair (1) with elevations $\beta,\gamma$ and $\Delta=Y-y\asymp s=p+F(y)$. Put $L=\sup_{[y,Y]}F'$, $M_2=\sup_{[y,Y]}(|a_1'''|+|a_2'''|)$, $A=F(Y)$ and $\bar F=(h(Y)-h(y))/\Delta$. We have
+\[
+\begin{split}
+ |\Delta-d(p+P)|&\le C s (L+A+s^2),\\
+ |P-p-2\bar F|&\le C (LA+M_2 s^2+A^3).
+\end{split} \tag{5}
+\]
+For the first inequality replace each width by $d$ and each tangent by its angle at cost $C s(h(Y)+s^2)$. Then $\beta+\gamma-(p+P)=\alpha_i(y)-\alpha_i(Y)$, of magnitude at most $L\Delta$ since $0\le a_i''\le F'$.
+
+For the second, the two distances in (1) differ by at most $C A$ since the angles differ by $2\alpha_j(z)$ and the widths differ by at most $A\Delta$. Thus $|z-(y+Y)/2|\le C A$. Replace the arctangents by slopes at cost $C A^3$, and replace $2a_j'(z)$ by $a_j'(y)+a_j'(Y)$. The latter replacement costs $C(LA+M_2\Delta^2)$ by Taylor expansion at the midpoint. The resulting $F(y)+F(Y)$ differs from $2\bar F$ by $C M_2\Delta^2$ at most, by the same expansion and integration.
+
+\subsection{Summing the errors in the centered angle}\label{accum}
+
+Define
+\[
+ R(\zeta)=\sqrt{p_0^2+2(h(\zeta)-h(t))/d},\qquad \zeta\ge t
+\]
+within the graph neighborhood. Let $e_k=p_k^2-R(y_k)^2$. From (5),
+\[
+ |e_{k+1}-e_k|
+ \le C s\{(L+A+s^2)A+M_2 s^2\}. \tag{6}
+\]
+Indeed,
+\[
+ e_{k+1}-e_k=(p+P)(P-p-2\bar F)+2\bar F(p+P-\Delta/d).
+\]
+Apply (5) and use $\bar F\le A$, $p+P\asymp s$ and $A\le1$.
+
+In the first $n\ge1$ pairs write $B=y_n$, $r_*=p_n>0$. From (2), $s\le C r_*$ on these pairs, $F(B)\le C r_*$ by its last pair, and
+\[
+ \sum_{k<n} sA
+ \le C r_*\left(\sum_{k<n} F(y_k)+F(B)-F(t)\right)
+ \le C r_*^2.
+\]
+Here $A=F(y_{k+1})$ and the initial sum is bounded by $\sum(P-p)/c$. Also $\sum_{k<n} s\le C B$. By (4), on $[0,B]$ we have $\sup F'+B\sup(|a_1'''|+|a_2'''|)\le C F(B)^q$ with $q=3/5$. Since $e_0=0$, summing (6) gives
+\[
+ |e_n|\le C p_n^2\{F(y_n)^q+p_n^2\}. \tag{7}
+\]
+In particular the terms with $M_2$ cost at most $C r_*^2 B\sup_{[0,B]}(|a_1'''|+|a_2'''|)$. Constants are fixed on a preliminary small graph neighborhood. Shrink $b,\rho$ to make the relative bound in (7) at most $1/2$, also at the last pair endpoint, using continuity of the two-step map. Then $R(y_n)\asymp p_n$ and
+$|R(y_n)-p_n|\le C p_n(F(y_n)^q+p_n^2)$, also true at $n=0$ by equality.
+
+The following bound gives summability of the relative errors.
+\[
+ \sum_{k<m}\big(F(y_{k+1})^q+p_{k+1}^2\big)\le C. \tag{8}
+\]
+In fact $\sum P\le C\sum s\le C$. Put $\nu=(1-q)/q=2/3<1$. We have
+\[
+ \sum_{k<m}\frac{F(y_k)}{p_{k+1}^{\nu}}
+ \le C\sum_{k<m}\int_{p_k}^{p_{k+1}} r^{-\nu}\,dr\le C.
+\]
+The possible initial zero is integrable. With $a=F(y_k)/P^\nu$ we have $F(y_k)^q=a^q P^{1-q}\le a+P$ by comparing $a$ with $P$. This bounds the sum for starting heights. Shifting the indices adds at most the bounded last term. The square sum follows from boundedness and summability of $P$.
+
+\subsection{The travel integral}\label{travel}
+
+Recall $R(\zeta)^2=p_0^2+2(h(\zeta)-h(t))/d$. On a pair let $L=\sup_{[y,Y]} F'$ and put $R_0=R(y)$, $R_1=R(Y)>0$ and $\zeta=y+\xi\Delta$, $0\le\xi\le1$. Set $B_\xi=(1-\xi)R_0^2+\xi R_1^2$. Taylor expansion about $\zeta$ at both endpoints gives
+\[
+ 0\le B_\xi-R(\zeta)^2\le (L/d)\Delta^2\xi(1-\xi)
+ \le C L B_\xi.
+\]
+The sign uses convexity, and the last bound uses $\Delta\asymp P\asymp R_1$ and $B_\xi\ge\xi R_1^2$. Shrink the neighborhood so that $C L\le1/2$. Taking inverse square roots for $\xi>0$ gives a relative $O(L)$ error, including when $R_0=0$. Direct integration of $B_\xi^{-1/2}$ gives $2/(R_0+R_1)$. Consequently
+\[
+ \frac1d\int_y^Y \frac{d\zeta}{R(\zeta)}
+ =\frac{2\Delta}{d(R_0+R_1)}(1+O(L))
+ =2+O\big(F(Y)^q+P^2\big).
+\]
+For the last equality, (7) and monotonicity give
+$|R_0+R_1-(p+P)|\le C(p+P)(F(Y)^q+P^2)$. Also, by (5), (4) and (2),
+\[
+ \left|\frac{\Delta}{d(p+P)}-1\right|
+ \le C\big(L+F(Y)+s^2\big)\le C\big(F(Y)^q+P^2\big).
+\]
+The integral is uniformly bounded on each pair. Replacing $g(\zeta)$ by $g(y)$ there costs $O(\Delta)$ since $g$ has bounded derivative. Summation by (8) proves (3) with upper endpoint $y_m$.
+
+If $y_m<b$, then $p_m\ge\rho$ and $R(\zeta)\ge R(y_m)\ge\rho/\sqrt2$ on the added piece. If $y_m\ge b$, then $t\le b/2$ gives a positive lower bound on $R(b)$ using $h(b)-h(b/2)>0$. In the remaining case $b/2<t<b$, $R(\zeta)^2\ge 2F(b/2)(\zeta-t)/d$ for $\zeta\ge t$. Each correction is uniformly bounded. This proves (3).
+
+\subsection{Comparison with normal departures}\label{abel}
+
+At $p_0=0$ the left side of (3) is uniformly bounded by the physical comparison, the zero normal half integral and the bounded terminal part. To obtain the bound for every $p_0>0$, set $W=2h/d$ and $S=W(b)$. For $z>0$ put $G(z)=g(W^{-1}(z))/W'(W^{-1}(z))$ on $(0,S]$, which is well defined since $W'>0$ at positive heights. For each $0<a<S$ the normal estimate says
+\[
+ \left|\int_a^S \frac{G(z)}{\sqrt{z-a}}\,dz\right|\le C
+\]
+by one-dimensional substitution with $a=W(t)$. For $p>0,\ w>0$ the identity
+\[
+ \frac1{\sqrt{p^2+w}}
+ =\int_0^w \frac{p}{\pi\sqrt r(p^2+r)}\frac{dr}{\sqrt{w-r}}
+\]
+follows on setting $r=w\sin^2\phi$ and then $s=\tan\phi$, giving $(2p/\pi)\int_0^\infty ds/(p^2+(p^2+w)s^2)$. The first kernel $p/(\pi\sqrt r(p^2+r))$ has mass one on $(0,\infty)$ by $r=p^2 s^2$.
+
+Take $w=z-a$ and integrate against $G(z)$ from $a$ to $S$. For fixed $a>0$ the function $G$ is bounded there, so applying the identity first to $|G|$ gives absolute integrability. Interchanging yields an average with mass at most one of the normal integrals starting at $a+r$. In detail,
+\[
+ \int_a^S\frac{G(z)\,dz}{\sqrt{p^2+z-a}}
+ =\int_0^{S-a}\frac{p\,dr}{\pi\sqrt r(p^2+r)}
+      \int_{a+r}^S\frac{G(z)\,dz}{\sqrt{z-a-r}}.
+\]
+It follows that the shifted integral is bounded uniformly in $p,a$, without a bound on $G$ down to zero. This controls (3) for $p=p_0>0$.
+
+The estimates in both curvature cases, on both sides of the axis, show that one exit expression at every regular state off $y=0$ is bounded by a fixed constant. Thus
+\[
+ |u|\le C \quad\hbox{on }\mathcal R\cap\{y\ne0\}.
+\]
+The same bound holds at all directions at positions with $y\ne0$ by continuity and density. No differentiability at the trapped orbit has been used.
+This proves Proposition~\ref{bound}.\hfill$\square$
+
+\section{An energy identity on families of complete rays}\label{energy}
+
+\subsection{The sign on each ray}
+
+We use the reflected energy argument of \cite[Sections 3--5]{is} along a single trajectory. Recall that $Xu=-f$ with matching traces at reflections and zero traces on the outer boundary. With $J$ denoting rotation through $\pi/2$, we have $X=v\cdot\nabla_r$, $H=Jv\cdot\nabla_r$ and $V=\partial_\theta$.
+
+On a regular flight put $w=Vu$ and $Z=Hu$. Differentiating $v$ in angle gives $VX=XV+H$, while $XH=HX$ since the coefficients are constant in position. Applying these identities to $Xu=-f$ with $Vf=0$ gives $Xw=-Z$ and $XZ=-Hf$. Hence $X(wZ)=-Z^2-wHf$. At the outer endpoints $w=0$ since the regular outer traces vanish on open sets of directions.
+
+At a reflection write $v_\pm=\lambda\tau\pm\mu n$ with $\tau=Jn$ and recall $\partial_\tau n=\kappa\tau$ for the outward obstacle normal. Differentiating equality of the two traces in the incoming angle gives $w_-=-w_+$. Differentiating along the boundary with incoming angle fixed gives
+\[
+ \lambda Xu_- -\mu Z_- =\lambda Xu_+ +\mu Z_+ +2\kappa w_+ .
+\]
+Indeed $\tau\cdot Jv_\pm=\pm\mu$ and the reflected direction angle changes by twice the tangent angle change. These are ordinary derivatives of smooth local trace formulas, using extensions at the endpoint from the adjacent flight. The $Xu$ terms agree because $f$ is scalar. Thus $w_+ Z_+-w_- Z_-=-2\kappa w_+^2/\mu$. Summing the free-flight identity between endpoints,
+\[
+ \int_{\rm ray}wHf\,dt
+ =-\int_{\rm ray} Z^2\,dt-\sum_{\rm hits}\frac{2\kappa}{\mu}w_+^2\le0. \tag{9}
+\]
+No integration of an unbounded derivative over the full phase space is involved here.
+
+\subsection{Which rays to retain}\label{cutoff}
+
+For $\epsilon>0$ let $\mathcal R_\epsilon$ consist of the regular states on the following complete measured rays. Keep rays having fewer than two impacts. For each remaining ray recall that its chain runs from its first to its last obstacle impact. Keep this ray if either
+\begin{enumerate}
+\item its chain has minimum $|y|$ at least $\epsilon$, or
+\item the chain meets the axis $y=0$ with absolute vertical speed at least $\epsilon$ on a meeting leg.
+\end{enumerate}
+
+This is a Borel condition in the finite words, constant along the ray. The first condition bounds the number of impacts by Lemma~\ref{height}. In the second case the crossing speed is unambiguous. A chain cannot contain a horizontal axial leg, since between obstacles this would be the normal orbit forever. An interior axial collision is at a closest point and preserves $v_y$, and an axial endpoint has only one chain leg. Convexity of $|y|$ gives a length bound $2D/\epsilon$ on the chain by its slopes on the two sides of the zero. Since each leg of the chain has length at least $d$, there are at most $1+2D/(d\epsilon)$ impacts in this case. Every regular ray is kept eventually as $\epsilon\downarrow0$. By Lemma~\ref{var} with the bounded count for this cutoff and the boundedness of $Hf$, the integrand $wHf$ on $\mathcal R_\epsilon$ is absolutely integrable. Using the complete-ray formula in Section~\ref{volume}, we deduce from (9) that
+\[
+ \int_{\mathcal R_\epsilon} wHf\,dr\,d\theta\le0. \tag{10}
+\]
+
+\subsection{Ordering the angles}\label{ordering}
+
+We prove a bound independent of $\epsilon$ for the absolute value of the signed angular integral at almost every fixed position. Outside $U$ we even have a uniform bound for the angular integral of the absolute value, by the bounded one-sided count there. Fix a position of positive height in the gap part of $U$ and consider its small-elevation sectors in $U$ where regular directions have full measure, as holds for almost every such position. By time reversal if necessary point the ray downwards. Split into the two possible horizontal senses of that downward ray and the two choices of reversal, ignoring horizontal directions as a null set. In each sector use downward inclination $\beta>0$ from the horizontal as parameter.
+
+The neighboring collisions on either side are transverse in the local graphs. Toward the past $|y|$ is increasing along the chain from this position, by convexity. Going forward while descending above zero, either the flight crosses the axis, or its next impact at positive height $z$ on wall $j$ changes downward inclination to $\beta-2\alpha_j(z)$. Here $\alpha_j(z)=\arctan a_j'(z)$ is the elevation of the outward normal into the gap. If the new inclination is nonpositive the chain has minimum height $z$, counting a horizontal leg as a turn at its start. If still positive the process repeats. During descent all heights remain in the small interval and downward inclinations never increase. At any such vertex the next small-angle flight exists to the opposite graph by the same local transversality, with the same conclusion just after a turn by choosing the original sector and heights small enough. A crossing before the next collision is also on a chain leg, by that local existence. For a finite ray the procedure must end. Equality at height zero is counted as crossing. These local decisions give the global minimum or crossing by convexity of $|y|$.
+
+We compare two rays in the same sector, starting at the same position. For the first step the equation for a positive arrival height is
+\[
+ z+a_j(z)\tan\beta=y-\ell\tan\beta
+\]
+where $\ell$ is horizontal distance in the travel direction to the target supporting line $x=0$ or $x=d$ (signed so the full distance is $\ell+a_j(z)>0$). For subsequent steps the right side is $y-(d+a_i(y))\tan\beta$, with $y$ now the departure height. The left side increases strictly with $z$ and the subsequent right side increases strictly with $y$ by small slopes. A larger inclination decreases arrival height because the full horizontal distance is positive. In particular if crossing occurs, increasing inclination or decreasing the subsequent departure height gives crossing as well, by the comparison at $z=0$.
+
+At the bounce a lower $z$ subtracts no more from the inclination. Thus, comparing two rays while both descend, the one with greater initial inclination has lower successive arrival heights and greater downward inclinations until a decision. If the smaller inclination crosses, the larger crosses no later, at least as fast since speeds on the smaller ray have only decreased. If the larger turns, the smaller turns no later and at no lower height by the height comparison and monotone descent. This proves the assertions also when one decision precedes the other.
+
+In each sector, among regular directions the first retention condition therefore gives an initial interval and the second a terminal interval, intersected with the regular directions. The reflected coordinate gives the identical conclusion at negative heights.
+
+Consequently only a bounded number of angular intervals, up to null sets, are used inside $U$ at each such position. On each interval $I$ Lemma~\ref{var} and $VHf=-Xf$ yield
+\[
+ \int_I wHf\,d\theta=[uHf]_{\partial I}+\int_I u Xf\,d\theta ,
+\]
+where the bracket is the oriented endpoint difference. Its absolute value including the integral is bounded by $(2+|I|)\sup |u|\,\sup|\nabla f|$ by Proposition~\ref{bound}. The number of intervals is independent of position and cutoff. This proves the desired signed bound without requiring the full angular variation to be uniformly bounded near the orbit.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At almost every fixed position off the axis the angular derivative is integrable and the regular directions have full measure. Apply dominated convergence first at that position along $\epsilon=1/n$ with majorant $|w|\sup|\nabla f|$, and integrate by parts on the full circle. The limit of the signed angular integral is $\int_{S^1}u Xf\,d\theta$. The uniform bound for the signed integrals, with the finite area of $M$, allows dominated convergence again in position. From (10) we get
+\[
+ 0\ge\int_{\mathcal R}u Xf\,dr\,d\theta .
+\]
+This integral is absolutely convergent by boundedness almost everywhere. Disintegrate on regular rays. On each flight $X(uf)=-f^2+uXf$ and the product is continuous across reflections with zero outer traces. Thus its integral of the derivative over a whole ray is zero. The disintegration for both integrable terms gives
+\[
+ 0\ge\int_{\mathcal R} f^2\,dr\,d\theta=2\pi\int_{M^\circ} f^2\,dr .
+\]
+Any nonzero interior value would give a strictly positive integral on a disk by continuity. The interior is dense in $M$ by its smooth separated boundaries. Hence $f=0$ on $M$, also for complex $f$ by taking real and imaginary parts separately.
+\end{proof}
+
+\subsection*{Disclosure}
+OpenAI Codex developed the argument, drafted the manuscript and checked
+the proof in natural language.
+
+\begin{thebibliography}{9}
+
+\bibitem{hunter}
+J.~K. Hunter, \emph{Measure Theory}, lecture notes, University of California,
+Davis, 2011.
+\href{https://www.math.ucdavis.edu/~hunter/measure_theory/measure_notes.pdf}{Author's notes}.
+
+\bibitem{reflection}
+J.~Ilmavirta, \emph{A reflection approach to the broken ray transform},
+\href{https://arxiv.org/abs/1306.0341}{arXiv:1306.0341}.
+
+\bibitem{thesis}
+J.~Ilmavirta, \emph{On the Broken Ray Transform}, Ph.D. thesis, University of
+Jyv\"askyl\"a, Department of Mathematics and Statistics, Report 140, 2014.
+\href{https://users.jyu.fi/~jojapeil/thesis/brt_290814.pdf}{Dissertation}.
+
+\bibitem{is}
+J.~Ilmavirta and M.~Salo, \emph{Broken ray transform on a Riemann surface
+with a convex obstacle}, Comm. Anal. Geom. \textbf{24} (2016), 379--408.
+\href{https://arxiv.org/abs/1403.5131}{arXiv:1403.5131}.
+
+\bibitem{jr}
+S.~R. Jathar and J.~Railo, \emph{Survey on broken ray transforms},
+\href{https://arxiv.org/abs/2410.04908}{arXiv:2410.04908}, 2024.
+
+\bibitem{lebl1}
+J.~Lebl, \emph{Basic Analysis I. Introduction to Real Analysis}, vol.~I,
+version 6.3, 2026. \href{https://www.jirka.org/ra/realanal.pdf}{Author's text}.
+
+\bibitem{lebl2}
+J.~Lebl, \emph{Basic Analysis II. Introduction to Real Analysis}, vol.~II,
+version 6.3, 2026. \href{https://www.jirka.org/ra/realanal2.pdf}{Author's text}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,920 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Injectivity of the geodesic ray transform with attenuation of finite angular degree},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\pd}{\partial}
+\newcommand{\bd}{\bar\partial}
+\allowdisplaybreaks[1]
+\title{Injectivity of the geodesic ray transform with attenuation of finite angular degree}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the attenuated geodesic ray transform on a simple
+Riemannian surface determines a smooth scalar source for every
+known smooth complex attenuation of finite angular degree. This
+answers a question of Paternain, Salo and Uhlmann and extends
+injectivity from the first angular harmonics and the mean to
+arbitrary trigonometric polynomials in the direction. We first
+show that vanishing data force the angular Fourier coefficients
+of the transport solution to decay faster than exponentially.
+A weighted estimate then controls the positive and negative
+frequencies separately. Applying the estimate at several angular
+weights separates the contributions of the different harmonics
+at the lowest frequencies, where cancellations could otherwise
+prevent recovery.
+\end{abstract}
+
+\section{Introduction}
+
+Consider a scalar source on a surface. A measurement along an oriented
+geodesic integrates the source against an exponential weight. The
+attenuation coefficient determines how fast this weight changes along
+the geodesic. We ask whether the measurements determine the source
+when the attenuation is known and can depend on both position and
+direction.
+
+Let $(M,g)$ be a smooth compact oriented simple Riemannian surface.
+Thus the boundary is strictly convex and any two points are joined
+by a unique geodesic depending smoothly on its endpoints. Write $SM$
+for the unit tangent bundle. For $a\in C^\infty(SM;\mathbb C)$ and
+$f\in C^\infty(M;\mathbb C)$ the data on a maximal unit-speed
+geodesic $\gamma\colon[0,\ell]\to M$ from boundary to boundary are
+\begin{equation}\label{data}
+ I_a f(\gamma)=\int_0^\ell
+  \exp\!\left(\int_0^t a(\gamma(s),\dot\gamma(s))\,ds\right)
+  f(\gamma(t))\,dt .
+\end{equation}
+We take all such geodesics with both orientations. Smoothness throughout
+includes the boundary.
+
+Salo and Uhlmann \cite[Theorem 1.1]{SU} proved injectivity for a
+smooth complex attenuation depending only on position. Injectivity
+also holds when $a$ contains the first angular harmonics in addition
+to its mean \cite[Theorem 12.2.7]{PSU}. Paternain, Salo and Uhlmann
+asked whether one can allow harmonics of arbitrarily high finite
+degree \cite[\S 12.4 and \S 15.1, Open problem 4]{PSU}. The degree
+condition concerns $a$ itself. There is no corresponding assumption
+on the exponential weight in \eqref{data}. For the obstruction to
+allowing arbitrary smooth angular dependence of $a$, see the discussion
+of Boman's example in \cite[\S 12.4]{PSU}.
+
+\begin{theorem}
+Let $(M,g)$\label{thm} be a smooth compact oriented simple Riemannian surface.
+Suppose $a\in C^\infty(SM;\mathbb C)$ has finite angular degree, so
+that in an oriented orthonormal frame
+\[
+ a(x,\theta)=\sum_{j=-N}^{N} a_j(x)e^{ij\theta}
+\]
+for one integer $N\ge0$ valid at every $x\in M$. If
+$f\in C^\infty(M;\mathbb C)$ satisfies $I_a f=0$ on every oriented
+maximal unit-speed geodesic, then $f=0$ on $M$.
+\end{theorem}
+
+A rotation of the frame changes the coefficients by phases and
+preserves the degree bound. The theorem answers the question for
+all finite degrees, with no size restriction or relation between the
+positive and negative coefficients. The proof gives uniqueness for a
+known attenuation. We make no stability claim.
+
+\subsection*{Idea of the proof}
+Vanishing data give a solution of a transport equation with zero
+values at both ends of every geodesic. The geodesic derivative moves
+each angular Fourier mode up or down by one. When the attenuation
+has degree at most one, the integrating factors in the proof of
+\cite[Theorem 12.2.7]{PSU} preserve one side of the Fourier series.
+At higher degrees multiplication by the attenuation can move a
+coefficient several places past its neighbors. Even if a primitive
+along the flow has angular indices bounded above by a positive
+integer, its exponential can have arbitrarily high indices.
+
+We first exploit the rapid decay of the exponential series. In
+Section~\ref{sec:tail} a function constant along geodesics shifts the
+range of indices to which we apply the Pestov identity. This gives
+decay of order $\exp(-c|k|\log(2+|k|))$ for the transported solution
+and its first spatial derivatives in $L^2$, where $k$ is angular
+frequency. We can therefore truncate the equations even in the
+presence of large increasing weights.
+
+We use the equations at nonzero modes to estimate each half of the
+Fourier series. The two derivatives in each row act on coefficients
+two indices apart. Weighting the rows reduces the effect of the
+derivative at the higher index but amplifies the terms coming from
+lower indices. Section~\ref{sec:scales} balances these terms using
+weights that depend on the attenuation and vary across the surface,
+including near zeros of its coefficients.
+
+The main difficulty in the resulting estimate occurs at the first
+two indices of each half. There the derivative terms give a loss
+that need not be small compared with the positive term from the
+spatial weight. In Section~\ref{sec:estimate} we vary the angular
+weights by a geometric factor. Polynomial interpolation then
+separates the contributions of the different harmonics of $a$ and
+gives control of the missing terms. The two halves have a common
+spatial exponential, which allows us to couple them at the lowest
+indices. Section~\ref{sec:close} removes the cutoff and recovers $f$.
+
+\section{The transport equation and its angular tail}\label{sec:tail}
+Suppose the data vanish. Enlarge the given degree bound if necessary so
+that $N\ge2$, and put $m=N-1$. By simplicity, the surface is nontrapping,
+has no conjugate points and is simply connected
+\cite[Theorem 3.8.2]{PSU}. Use oriented global isothermal coordinates
+on the closed unit disk $\overline\Omega$, writing $g=e^{2\lambda}|dx|^2$ and
+$v=e^{-\lambda}(\cos\theta,\sin\theta)$
+\cite[Theorem 3.4.16 and Remark 3.4.17]{PSU}. A reflection corrects
+orientation if necessary.
+
+\subsection{Zero trace and Fourier conventions}\label{sec:trace}
+Let $X$ be the generator of the unit geodesic flow and $V=\partial_\theta$.
+Solve
+\begin{equation}\label{transport}
+ (X+a)u=-f
+\end{equation}
+with zero terminal value on each geodesic. Multiplication by the
+exponential in \eqref{data} and integration give the initial value
+$I_af$. This is the rank-one convention of \cite[Definition 5.3.3]{PSU}.
+Since $a$ and the pullback of $f$ are smooth, the zero data and
+\cite[Theorem 5.3.6]{PSU} give $u\in C^\infty(SM)$, with zero trace on
+the entire boundary, including tangencies by continuity.
+
+Use $\pd=(\partial_1-i\partial_2)/2$ and
+$\bd=(\partial_1+i\partial_2)/2$. Write $u=\sum_{k\in\mathbb Z}u_k e^{ik\theta}$
+with coefficients obtained using $e^{-ik\theta}d\theta/(2\pi)$.
+Let $\Pi_E$ denote projection onto indices in $E$, with inequalities in
+subscripts denoting the corresponding sets. All such projections preserve
+smoothness and the zero trace. Indeed, any number of integrations by parts
+in $\theta$ bounds the coefficients of every spatial derivative by arbitrary
+inverse powers of $1+|k|$. The modes are orthogonal for Liouville measure
+$e^{2\lambda}dx\,d\theta$ \cite[(3.5.1) and Lemma 6.1.3]{PSU}.
+Adding the two operators in \cite[Definition 6.1.4]{PSU} gives
+$X=\eta_++\eta_-$. Their action on each mode is given by
+\cite[Lemma 6.1.8]{PSU},
+\begin{equation}\label{modes}
+\begin{aligned}
+ \eta_+(h e^{ik\theta})&=e^{-\lambda}(\pd h-k(\pd\lambda)h)e^{i(k+1)\theta},\\
+ \eta_-(h e^{ik\theta})&=e^{-\lambda}(\bd h+k(\bd\lambda)h)e^{i(k-1)\theta}.
+\end{aligned}
+\end{equation}
+Write $\|\cdot\|_{SM}$ for the corresponding $L^2$ norm.
+On the disk $\|\cdot\|$ uses $dx$ and $\|h\|_{H^1}^2=\|h\|^2+\|\nabla h\|^2$.
+
+We will use both the equation for $u$ and the one for $\bar u$.
+For $-m-2\le j\le m$, set
+\[
+ b_j^+=e^\lambda a_{j+1},\qquad
+ b_j^-=e^\lambda\overline{a_{-j-1}} .
+\]
+For the two lists, use $u^+_k=u_k$ and $u^-_k=\overline{u_{-k}}$
+for all integers $k$. The second list corresponds to $\bar u$.
+Write $\tau\in\{+,-\}$ for either list and $-\tau$ for the other.
+Use the corresponding subscript or superscript on the weights and
+operators when needed. For $k\ge0$ the output mode $k+1$ of
+\eqref{transport} or its conjugate, multiplied by $e^\lambda$, is
+\begin{equation}\label{system}
+ (\pd-k\pd\lambda)u_k^\tau+
+ (\bd+(k+2)\bd\lambda)u_{k+2}^\tau
+ +\sum_{j=-m-2}^m b_j^\tau u_{k-j}^\tau=0 .
+\end{equation}
+All these rows are homogeneous because $f$ is a scalar on the base.
+The equation at mode zero will be needed only at the very end.
+
+\subsection{An estimate for positive modes}\label{sec:pestov}
+For smooth $w$ of zero trace supported in indices $k\ge1$,
+\begin{equation}\label{pestov}
+ \|w\|_{SM}\le C\|V\Pi_{\ge2}Xw\|_{SM}.
+\end{equation}
+Indeed, writing $K_g$ for the Gaussian curvature, take a smooth real
+$r_0$ with $Xr_0+r_0^2+K_g=0$. By the Pestov identity and the Riccati
+identity \cite[Propositions 4.3.2, 4.6.1 and Lemma 4.6.3]{PSU},
+\[
+ \|(X-r_0)Vw\|_{SM}^2
+ =\|XVw\|_{SM}^2-(K_g Vw,Vw)_{SM}
+ =\|VXw\|_{SM}^2-\|Xw\|_{SM}^2 .
+\]
+Here $Vw$ vanishes on the boundary, and the identities apply to complex
+functions by adding the two real identities. In the last difference the
+coefficient of the squared norm at index $k$ is $k^2-1$ and $Xw$ has
+no negative indices. This gives the required upper bound.
+For the lower bound let $L_*$ bound the ray lengths, finite by
+\cite[Lemma 3.2.3]{PSU} and compactness. Integrating
+$(X-r_0)y=g_0$ from zero initial value gives
+$|y(t)|\le e^{L_*\|r_0\|_\infty}\int_0^t|g_0(s)|\,ds$ on a ray.
+Squaring and integrating in time costs at most
+$L_*^2 e^{2L_*\|r_0\|_\infty}$ times the squared ray norm of $g_0$.
+Apply Santal\'o's formula \cite[Proposition 3.5.14]{PSU} to the two
+continuous squares with the same nonnegative incoming flux measure,
+taking $y=Vw$. Finally $\|w\|_{SM}\le\|Vw\|_{SM}$ by its mode support.
+
+\subsection{Shifting the estimate}\label{sec:shift}
+A smooth solution already has rapid angular decay. In the last step of
+the proof, however, the weights at the cutoff grow faster than any
+exponential in its index. We need the following stronger estimate.
+
+\begin{proposition}\label{decayprop}
+There is a constant $C$ such that for $\sigma=1/(16m)$ and every $k\in\mathbb Z$,
+\begin{equation}\label{tail}
+ \|u_k\|_{H^1}\le C\exp\big(-\sigma |k|\log(2+|k|)\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first construct smooth $h$ with $Xh=a$ and no indices above $m$.
+By \cite[Lemma 6.5.6]{PSU}, $\eta_-$ maps smooth mode $j+1$ onto
+smooth mode $j$, and complex conjugation in \eqref{modes} gives the
+corresponding statement for $\eta_+$. Starting with $j=N$ and going
+down to $2$, solve for a term of index $j-1$ whose raising derivative
+is the current $j$th mode and a term of index $1-j$ whose lowering
+derivative is the current $-j$th mode. Subtract $X$ of both from
+the residual. The other contributions have indices $\pm(j-2)$.
+The remaining modes $-1,0,1$ admit a smooth primitive with only
+nonpositive modes by \cite[Theorem 8.2.1 and Propositions 10.1.2,
+12.2.5]{PSU}. In fact the theorem supplies the surjectivity of the scalar
+adjoint required for the two odd modes, and the last proposition handles
+the scalar mode. Adding the removed terms gives $h$.
+
+Put $q=e^{-i\theta}$. Since $-Xq/q$ has indices $\pm1$ by \eqref{modes},
+the same existence result gives $Xb=-Xq/q$ with $b$ supported in
+nonpositive modes. Thus $B=q e^b$ is smooth, nonvanishing and invariant,
+and $B^s$ has indices at most $-s$ for all integers $s$. These support
+statements follow by absolute convergence for smooth products and uniform
+convergence of the exponential series, also after one angular derivative.
+
+Set $U=e^h u$, so that $XU=-e^h f$. For integers $s\ge1$ apply
+\eqref{pestov} to $w=\Pi_{\ge1}(B^s U)$. Since $X$ raises the top index
+by at most one, $\Pi_{\ge2}Xw=-\Pi_{\ge2}(B^s e^h f)$.
+Only $\Pi_{\ge s+2}e^h$ contributes to the latter product because $f$
+is scalar. Moreover
+$\Pi_{\ge s+1}U=\Pi_{\ge s+1}(B^{-s} w)$, since the discarded factor
+has top index at most zero before multiplication by $B^{-s}$.
+
+For either sign of $h$, the norm of $\Pi_{\ge l}e^{\pm h}$ in
+$\sup |\,\cdot\,|+\sup |V\,\cdot\,|$ is bounded for $l\ge1$ by
+\[
+ C \sum_{d\ge\lceil l/m\rceil} \frac{(1+d)^3 C_0^d}{d!}.
+\]
+Indeed $h^d$ has no index above $md$ and each Fourier coefficient is bounded
+by $\|h\|_\infty^d$. At most $md$ positive indices contribute, and
+differentiation costs at most $md$. The series is bounded by
+$\exp(-c l\log(2+l))$ for large $l$ and any $c<1/m$ by the ratio
+test on the tail and $\log d!\ge d\log d-d$ from integration.
+The two factors $B^{\pm s}$ and their first angular derivatives cost
+at most $C_1^{s+1}$ by compactness and the product rule. It follows that
+$\|\Pi_{\ge s+1}U\|_{SM}\le C e^{-(s/(2m))\log(2+s)}$ after increasing
+$C$. In $u=e^{-h}U$ a term of index at least $l$ uses index at least
+$\lceil l/2\rceil$ in one of the factors. Split $e^{-h}$ there, using
+the preceding supremum bound on the high part and a uniform supremum
+bound on the rest. Orthogonal projection then gives
+$\|u_l\|\le C e^{-(l/(8m))\log(2+l)}$, since the measures on base
+coefficients differ by the bounded positive density $2\pi e^{2\lambda}$.
+Conjugating \eqref{transport}, with attenuation $\bar a$ and source
+$\bar f$, gives the bound for negative indices as well.
+
+To recover a spatial derivative write $\mathcal U_k=u_k e^{ik\theta}$ and
+$d_k=\|\eta_+ \mathcal U_k\|_{SM}$ for $k\ge0$. The zero-trace
+Guillemin--Kazhdan identity \cite[Lemma 6.5.1]{PSU} gives
+$\|\eta_-\mathcal U_k\|_{SM}^2=d_k^2+(k/2)(K_g\mathcal U_k,\mathcal U_k)_{SM}$.
+The $k+1$ equation consequently yields
+\[
+ d_k\le d_{k+2}+ C\sqrt{k+2}\,\|u_{k+2}\|
+               + C\sum_{|i-(k+1)|\le N}\|u_i\|.
+\]
+The last sum uses the fixed bounded coefficients of $a$. Smoothness
+gives $d_{k+2s}\to0$, so sum the inequality. For large $k$ the tail,
+including fixed index shifts and polynomial factors, is bounded by a
+constant times $\exp(-k\log(2+k)/(12m))$. Indeed the summands obey
+that bound with $k$ replaced by the running index, and successive
+majorants have ratio at most $1/2$ eventually. By \eqref{modes},
+$\|\pd u_k\|\le C(d_k+k\|u_k\|)$. For any smooth complex zero-trace
+$z$ on the disk,
+\begin{equation}\label{grad}
+ \|\nabla z\|=2\|\pd z\|=2\|\bd z\|.
+\end{equation}
+The mixed integral $\int \partial_1 z\,\overline{\partial_2 z}$ is real
+by integration by parts in each variable, proving \eqref{grad}.
+Conjugation deals with negative indices as before, proving \eqref{tail}.
+\end{proof}
+
+\section{Weights for the two half systems}\label{sec:scales}
+Fix either list $b_j^\tau$ from \eqref{system} and suppress $\tau$.
+Only $1\le j\le m$ enter the construction
+below. We choose the angular weights for each list separately, with a common
+spatial factor.
+All bounds hold for both lists. Constants may depend on the fixed
+surface, lists and degree, and on any fixed upper bound for the index
+distances in a comparison. They are uniform in position and in the
+indicated range of indices as $T\to\infty$.
+
+\subsection{Balancing the shifts}\label{sec:balance}
+In row $k$ of the system indexed as in \eqref{system}, the term
+$b_j u_{k-j}$ with $j>0$ shifts an input forward by $j$ places.
+The derivative of $u_{k+2}$ shifts it back by two places. To see
+how to weight these terms, let $T$ be a large spatial frequency and
+imagine that consecutive angular weights have ratio $L^{-1/2}$.
+The two costs are then $|b_j| L^{-j/2}$ and $TL$. Keeping the first
+at most the second requires $|b_j|\le T L^{1+j/2}$.
+We let $L$ depend on position and index. Its definition includes
+derivatives of $b_j$ so that we can also estimate the errors from
+differentiating the weights.
+
+Put
+\[
+ J=m+4,\quad \epsilon=\frac1{100(J+2)^2},\quad
+ \alpha_j=1+j/2,\quad K=\lfloor T/\sqrt{\log T}\rfloor .
+\]
+Here $K$ is the angular cutoff. It will give $K=o(T)$ while
+$T=o(K\log K)$, so that the estimate \eqref{tail} can absorb
+an exponential in $T$. Use real $1\le n\le T$, eventually $n=k+1$ for integer $k$ between
+zero and $K$ or within a fixed distance above $K$. With $D^p$ the
+array of order $p$ spatial derivatives and $|\cdot|$ its Euclidean
+norm, set
+\begin{equation}\label{Ldef}
+ L_{\rm b}=T^{-\epsilon}\sqrt{n/T},\qquad
+ \ell_{j,p}=\left(\frac{n^p |D^p b_j|}{T^{p+1}}\right)^{1/(\alpha_j+p)}
+ \quad(1\le j\le m,\ 0\le p\le J).
+\end{equation}
+Let $L$ be the $\ell^s$ norm of these quantities, choosing a fixed
+even integer $s$ so large that all $s/(\alpha_j+p)$ are even integers
+at least four. This is possible by common multiples. Thus $L$ is smooth
+even at zeros of the jets, by the positive first term. Write
+\[
+ Q=TL,\qquad r=n/Q,\qquad
+ E_{j,p}=\frac{r^p |D^p b_j|}{T L^{\alpha_j}}\quad(0\le p\le J+2),
+ \qquad E=\sum_{j=1}^m\sum_{p=1}^{J+2} E_{j,p}.
+\]
+For use near the boundary extend the finitely many smooth coefficients
+to a slightly larger closed disk $D_0$. Patch smooth local extensions
+on a finite cover by taking their weighted average with nonnegative
+smooth bumps supported in the corresponding neighborhoods and with
+positive sum near the disk. Translates and rescalings of
+$\exp(-1/(1-|x|^2))$ on the unit ball, extended by zero, suffice.
+
+We first work throughout $D_0$. The following bounds hold.
+\begin{equation}\label{size}
+ L_{\rm b}\le L\le C T^{-\epsilon},\qquad
+ r\le T^{2\epsilon}L,\qquad
+ E_{j,p}=(\ell_{j,p}/L)^{\alpha_j+p}\le1\quad (p\le J).
+\end{equation}
+Indeed $n\le T$, the jets are bounded, and the bound on $r$ follows
+by squaring the baseline bound. The last two orders $p=J+1,J+2$
+satisfy both $E_{j,p}\le C T^{-1/2}$ and
+$(L/r)E_{j,p}\le C T^{-1/2}$ by $r\le T^{2\epsilon}L$,
+$p>\alpha_j$ and $2\epsilon p<1/2$. Positive $L,Q,r$ are comparable
+at indices within bounded distance by their power formulas. We use
+$L_k,Q_k$ for the values of $L,Q$ at $n=k+1$, reserving the symbol $\ell_{j,p}$ in \eqref{Ldef} for jet contributions.
+
+\subsection{The cost of varying the scale}\label{sec:variation}
+Write $D$ for spatial differentiation in this section only.
+Power differentiation yields
+\begin{equation}\label{jets}
+ \begin{aligned}
+ |D\log L|&\le C E/r,\qquad
+ |D^2\log L|\le C E/r^2,\\
+ |\partial_n\log L|&\le C n^{-1}((L_{\rm b}/L)^2+E).
+ \end{aligned}
+\end{equation}
+In detail, in a derivative of $L^s$ divided by $L^s$, the jet of
+order $p$ contributes at most a constant times
+$E_{j,p}^{s/(\alpha_j+p)-1} E_{j,p+1}/r$.
+Two derivatives replace this by terms bounded by constants times
+$(E_{j,p+1}^2+E_{j,p+2})/r^2$. The square of the first logarithmic
+derivative obeys the same aggregate bound because $E$ is bounded.
+Differentiation in $n$ multiplies each summand by its power divided
+by $n$, and the $p=0$ power is zero. In particular $|D\log L|\le CT$.
+
+For $p\ge1$ through $J$,
+\begin{equation}\label{jetgain}
+ \frac{L}{r}E_{j,p}\le\frac{L}{r}E_{j,p}^{1/p}
+ =T^{-1/p}|D^p b_j|^{1/p}L^{1-\alpha_j/p}.
+\end{equation}
+This is $O(T^{-1/p})$ for $p\ge\alpha_j$. For $p<\alpha_j$ use
+$L\ge c((|b_j|+T^{-B})/T)^{1/\alpha_j}$ with $B=10(J+2)$,
+by \eqref{size} and $L\ge \ell_{j,0}$. Thus
+\begin{equation}\label{Gdef}
+ \frac{L}{r} E\le C T^{-2\epsilon} G_T,\qquad
+ G_T=1+\sum_{j=1}^m\sum_{1\le p<\alpha_j}
+ \frac{|D^p b_j|^{1/p}}{(|b_j|+T^{-B})^{1/p-1/\alpha_j}},
+\end{equation}
+where the displayed sum in $G_T$ is taken once with $b_j=b_j^+$
+and once with $b_j=b_j^-$, and we add both contributions to $1$. Indeed the power obtained in
+the second case is $T^{-1/\alpha_j}$. The two extra orders obey the
+bounds following \eqref{size}.
+
+\subsection{A uniform integral bound}\label{sec:sublevel}
+At a zero of a coefficient the bound $G_T$ can grow with $T$.
+We will use a spatial weight whose Laplacian is large near these
+points, while its gradient stays of order at most $T$. The following
+integral estimate permits this choice.
+
+There are constants $C$ and $\delta>0$ independent of $T$ such that
+for all centers $x$ and $0<\rho\le1$,
+\begin{equation}\label{morrey}
+ \int_{D_0\cap B(x,\rho)}G_T(y)\,dy\le C\rho^{1+\delta}.
+\end{equation}
+It suffices to use real components and finitely many unit directional
+derivatives of order $p$. Indeed the tensor entries are linear combinations
+of evaluations on such directions, by interpolating the polynomial on
+vectors $(1,t)$ at $p+1$ distinct real $t$ and normalizing. The modulus
+of the original function bounds that of each component from above.
+
+Fix a direction and let $g$ be a real component on any parallel chord
+of $D_0$. The lengths and all derivative bounds are uniform. Write
+$\beta=1/p-1/\alpha_j>0$. We prove a uniform bound on the line integral
+of
+\[
+ \left(\frac{|g^{(p)}|^{1/p}}{(|g|+T^{-B})^\beta}\right)^{1+\nu}
+\]
+for some $\nu>0$. Divide $g$ by a fixed constant so that $|g|$ and
+$|g^{(p)}|$ are at most one, at a bounded cost. Take an integer $h$
+large and $\nu>0$ small so that $1/h<1/p$ and
+$\beta(1+\nu)<1/p$.
+On $|g^{(p)}|\ge d$ for $0<d\le1$, the part with $|g|\le s_0$ has
+length at most
+\begin{equation}\label{sublevel}
+ C d^{-1/h}(s_0/d)^{1/p}.
+\end{equation}
+To see this, divide the chord into $O(d^{-1/h})$ intervals of length
+at most $c d^{1/h}$, where the Taylor polynomial of degree $h-1$ of
+$g^{(p)}$ has error $\le d/4$ by the uniform derivative bound. On each
+interval the set where the polynomial has modulus at least $3d/4$
+is a union of a bounded number of intervals, includes the desired
+derivative set there, and has $|g^{(p)}|\ge d/2$. On any such component,
+if the sublevel set has length $l>0$, one can select $p+1$ points with
+mutual separation at least $l/(4p)$, since $p$ deleted neighborhoods
+of that radius cover length at most $l/2$. The degree $p$ interpolation
+polynomial at those points has leading coefficient of modulus
+$\le(p+1)s_0(4p/l)^p$ by the product formula for the interpolation
+basis. Repeated Rolle applied to the difference identifies this coefficient
+with $g^{(p)}(\xi)/p!$ at an intermediate point. This gives
+\eqref{sublevel}, also with outer length or $s_0=0$ by a limit.
+
+Split both $|g^{(p)}|$ and $|g|$ into dyadic bands $[d,2d]$ and
+$[s_0,2s_0]$ with $d=2^{-l}$ and $s_0=2^{-l'}$, independently
+for $l,l'\ge1$. Zero derivatives contribute
+zero, and zeros with nonzero derivative of order $p$ have length zero
+by \eqref{sublevel} in each derivative band. The contribution is bounded
+by a constant times the double sum of
+\[
+ d^{\nu/p-1/h}\,s_0^{1/p-\beta(1+\nu)} .
+\]
+Choose $h>p/\nu$ as well, so both exponents are positive.
+For finite dyadic sums the floor $T^{-B}$ and \eqref{sublevel}
+allow the lower cutoff in $|g|$ to tend to zero in each derivative
+band at fixed $T$. The same floor then lets us remove the lower
+cutoff in $|g^{(p)}|$.
+This proves the uniform line bound. On a subinterval of length $l$
+the integral of the first power is $O(l^{\nu/(1+\nu)})$ by splitting
+at height $l^{-1/(1+\nu)}$. Integrating over a transverse interval
+of length at most $2\rho$ proves \eqref{morrey} with a common positive
+exponent for the finitely many terms, reduced below one if necessary.
+
+\subsection{A common spatial weight}\label{sec:phase}
+Let $F_T(0)=0$ and $F_T'(s_0)=\log(1+T^2s_0^2)/(2s_0)$
+for $s_0>0$. The radial function $F_T(|x|)$ is smooth at zero
+by its even power series there. Its Laplacian is
+$J_T(x)=(T^{-2}+|x|^2)^{-1}$ by differentiation of $s_0 F_T'(s_0)$.
+Define
+\begin{equation}\label{phase}
+ \Phi(x)=T|x|^2+T^{1-\epsilon}\int_{D_0} F_T(|x-y|)G_T(y)\,dy,
+ \qquad H=\Delta\Phi=4T+T^{1-\epsilon}\int_{D_0}J_T(x-y)G_T(y)\,dy .
+\end{equation}
+All differentiations here are of smooth kernels for fixed $T$ against
+continuous functions on a compact disk. Uniformly on the unit disk,
+\begin{equation}\label{phasebounds}
+ \begin{gathered}
+ 0\le\Phi\le CT,\quad |D\Phi|\le CT,\quad
+ 4T\le H=o(T^2),\quad |DH|\le CT H,\quad
+ |D^2\Phi|\le C\log(T) H.
+ \end{gathered}
+\end{equation}
+In fact $\int_{D_0}|x-y|^{-1}G_T(y)\,dy\le C$ by summing
+\eqref{morrey} on dyadic annuli, with bound $C2^{-l\delta}$
+at radius $2^{-l}$. On bounded distances $F_T=O(1+\log^2 T)$ by
+integrating separately below and above $T^{-1}$, and
+$|F_T'|\le C\log(T)/s_0$. Also $J_T(x)\le T/|x|$ away from zero.
+These give the first three bounds. The last two follow from
+$|DJ_T|\le C T J_T$ and the bounds by $C\log(T)J_T$ on both
+radial Hessian eigenvalues $F_T''$ and $F_T'/s_0$, using
+$\log(1+v)\le v$ for $v\le1$ and the Laplacian formula.
+
+Here are the uniform estimates needed after smoothing. Put
+$R=1+E/r$ and
+$\gamma=n^{-1}((L_{\rm b}/L)^2+E)$. Then
+\begin{equation}\label{small}
+ R\le C Q,\qquad QR+Q^2\gamma=o(H),\qquad
+ |D^2\log L|\le C T^{-\epsilon} H/n .
+\end{equation}
+For the local comparison, $|\nabla\log L|\le CT$ makes $L$ and
+$r$ comparable at $x,y$ with $|x-y|\le1/T$. Taylor expansion of
+$D^p b_j(x)$ at $y$ through order $J-p$, for $1\le p\le J$, shows
+\[
+ E_{j,p}(x)\le C\sum_{l=p}^J E_{j,l}(y)
+            + C\frac{r(y)^{J+1}}{T L(y)^{\alpha_j}},
+\]
+because $1/T\le r(y)$ for large $T$. The remainder uses bounded
+derivatives of order $J+1$. After multiplication by $L/r$ the last
+term and the orders above $J$ are $O(T^{-1/2})$ as before. Thus
+$(L/r)E(x)$, with both factors evaluated at $x$, is bounded by
+$CT^{-2\epsilon} G_T(y)$ for every such $y$. The entire ball is in
+$D_0$ for $x$ in the unit disk and large $T$. Average over this ball,
+where $J_T(x-y)\ge T^2/2$, to obtain
+\[
+ Q^2 E/n=T(L/r)E\le C T^{-\epsilon} H.
+\]
+Now $Q=O(T^{1-\epsilon})$, $1/r=Q/n$, $Q$ tends uniformly to infinity,
+and $Q^2(L_{\rm b}/L)^2/n=T^{1-2\epsilon}$. This proves \eqref{small}
+by \eqref{jets}. For neighboring indices all the positive bounds
+$L,Q,R,\gamma$ are comparable, by the finite power formulas.
+Consequently changing $k$ by a bounded amount changes $\log L_k$
+by $O(\gamma)$ by the last bound of \eqref{jets}. In particular
+$\gamma$ is bounded.
+
+\subsection{Products of ratios}\label{sec:products}
+The angular ratios will now include two constant factors. We will
+choose $\mu$ large to reduce the effect of the backward shift. We
+will vary $d$ over a finite set to distinguish the forward shifts
+at the first few indices. Fix $\mu\ge1$. For $1\le d\le2$ set
+\begin{equation}\label{weights}
+ w_0=e^\Phi/L_0,\qquad
+ w_{k+1}/w_k=\mu L_k^{-1/2},\qquad
+ w^d_k=d^k w_k,\qquad \psi_k=\log w^d_k .
+\end{equation}
+Here the superscript $d$ denotes a change of weights, not a power.
+For $0\le k\le K+O(1)$ we have
+\begin{equation}\label{productbounds}
+ \begin{aligned}
+ |D\psi_k|&\le CT,\quad
+ \Delta\psi_k=H+o(H),\quad |D^2\psi_k|\le C\log(T)H,\\
+ |D(\psi_{k+l}-\psi_k)|&\le C R\quad (|l|\ \text{bounded},\ k+l\ge0).
+ \end{aligned}
+\end{equation}
+Indeed, summing the last bound of \eqref{small} costs only
+$O(T^{-\epsilon}\log(T)H)$ for the Hessian, and the short differences
+use \eqref{jets}. For the gradient, the sum over $n\le k+1$ of
+$Q E/n$ is $O(Q_k)$. For $1\le p\le J$ use
+$LE_{j,p}\le \ell_{j,p}$, whose positive power $p/(\alpha_j+p)$ of $n$
+makes $\sum_{n\le k+1}\ell_{j,p}/n\le C \ell_{j,p}(k+1)$ by geometric
+summation over dyadic blocks. For $p>J$ use the $T^{-1/2}$ bound
+and monotonicity of $L$. This proves \eqref{productbounds}.
+
+The two lists need not give comparable values of $L_0$. The factor
+$1/L_0$ in $w_0$ accounts for this disparity when we couple the lists
+in Section~\ref{sec:close}.
+
+One additional consequence at $k=0$ is
+\begin{equation}\label{detect}
+ Q_0^2\le C\sum_{j=1}^m |b_j|^2 L_0^{-j}+o(H).
+\end{equation}
+At least one term of \eqref{Ldef} is comparable to $L_0$ at $n=1$.
+If it is the baseline, $Q_0^2=O(T^{1-2\epsilon})$. If it has $p>0$
+then $E\ge c>0$ and \eqref{small} gives $Q_0^2=o(H)$. If it has
+$p=0$, then $|b_j|\ge c T L_0^{\alpha_j}$ and the corresponding
+summand is at least $c^2Q_0^2$. These alternatives give a uniform
+pointwise inequality, including possible ties.
+
+\section{An estimate on one half of the Fourier series}\label{sec:estimate}
+All sequence indices here are nonnegative unless explicitly extended.
+We use the disk $L^2$ norm with Euclidean area, summed in the sequence
+index, and inner products linear in the first argument. Work with
+finite sequences of smooth zero-trace functions supported at $0\le k\le K$.
+We include every output row, even above $K$. The weights can be defined by the same
+formulas at all higher indices, but estimates are used only up to $K$
+plus a fixed number of rows. In this section $C$ or $o(1)$ may depend
+on the fixed $\mu$ unless independence is stated. All estimates are
+uniform for $1\le d\le2$.
+
+Our aim is to control the weighted sequence by the rows of
+\eqref{system} that involve derivatives and forward shifts within
+this half of the sequence. In the commutator with the adjoint, the
+forward shifts give a positive term at the lower end, while the
+backward shift costs two terms there. We keep both contributions
+until we can compare them.
+
+\subsection{Conjugating the differential system}\label{sec:operator}
+Write
+\begin{equation}\label{operators}
+ \begin{aligned}
+ p_k&=\psi_k+k\lambda,\qquad s_k=\psi_k-k\lambda,\qquad
+ h_k=w^d_k/w^d_{k+2},\\
+ D_k&=\pd-\pd p_k,\qquad C_k=\bd-\bd s_k,\qquad
+ c_{j,k}=b_j w^d_k/w^d_{k-j},\\
+ (Dz)_k&=D_k z_k,\quad (Bz)_k=h_k C_{k+2}z_{k+2},\quad
+ (Az)_k=\sum_{1\le j\le\min(k,m)}c_{j,k}z_{k-j},\qquad P_d=D+B+A .
+ \end{aligned}
+\end{equation}
+Derivatives of $p_k,s_k$ stand for multiplication. These formulas are
+the conjugation by $w^d$ of the two derivative terms and the positive
+shifts in the $k+1$ equation after multiplication by $e^\lambda$.
+For the other list use the conjugated transport equation. We retain
+explicitly the contributions omitted at the lower end of the sequence.
+
+Extend $L_k=L_0$ for $k<0$ and continue the ratios in \eqref{weights}
+backwards when computing $c_{j,k}$ on the full integer line. For a
+sequence $z$ extended by zero below zero, define
+\begin{equation}\label{negative}
+ (\mathcal N_d z)_i=\sum_{1\le j\le m,\ i+j\ge0}
+ \overline{c_{j,i+j}}\,z_{i+j},\qquad -m\le i<0 .
+\end{equation}
+These are the missing negative rows of the full adjoint of the
+forward shifts. On the half line the formal adjoint $P_d^*$ is given by the following formulas.
+$D_k^*=-\bd-\bd p_k$, $C_k^*=-\pd-\pd s_k$,
+$(B^*z)_i=C_i^*(h_{i-2}z_{i-2})$ for $i\ge2$ and zero otherwise,
+and $(A^*z)_i$ has the expression in \eqref{negative} for $i\ge0$.
+
+Here and below use $Q,L,R,\gamma$ at the row under consideration,
+or at index zero for nearby negative rows. For bounded shifts of the
+row, \eqref{size}--\eqref{small} and \eqref{productbounds} give
+\begin{equation}\label{coefbounds}
+\begin{aligned}
+ &|\nabla p_k|+|\nabla s_k|\le CT,\quad
+ |\nabla^2p_k|+|\nabla^2s_k|\le C\log(T)H,\quad
+ \Delta p_k=H+o(H),\\
+ &|\nabla p_{k+l}-\nabla p_k|+|\nabla s_{k+l}-\nabla s_k|\le C R,\\
+ &|h_k|\le C\mu^{-2} L,\qquad |\nabla h_k|\le C\mu^{-2} L R,\qquad
+ |h_{k+l}-h_k|\le C\mu^{-2}L\gamma,\\
+ &|c_{j,k}|\le C_\mu Q,\quad |\nabla c_{j,k}|\le C_\mu Q R,\quad
+ |c_{j,k+l}-c_{j,k}|\le C_\mu Q\gamma .
+\end{aligned}
+\end{equation}
+The first three lines have constants independent of $\mu$.
+Use $k=o(T)$ and bounded derivatives of $\lambda$. For the last two
+lines take the fixed products of ratios. Their relative changes are
+$O(\gamma)$ since the changes of the logarithms are $O(\gamma)$
+with $\gamma$ bounded. In differentiating $b_j$ the extra cost is
+bounded by $C_\mu |\nabla b_j| L^{-j/2}=C_\mu Q E_{j,1}/r$.
+No division by $b_j$ is used.
+
+\subsection{Bounds for terms with a derivative}\label{sec:errors}
+Abbreviate
+\[
+ \mathcal E_d(z)=\|P_d^*z\|^2+\|\sqrt H z\|^2 .
+\]
+Then
+\begin{equation}\label{gradbound}
+ \|(\sqrt H/T)\nabla z\|\le C_\mu \mathcal E_d(z)^{1/2}.
+\end{equation}
+Apply \eqref{grad} to $(\sqrt H/T)z_k$ and use
+$|\nabla\sqrt H|\le CT\sqrt H$. Replacing $-\bd z_k$ by the
+$k$th row of $P_d^*z$ costs zeroth order terms bounded by
+$C_\mu T$ times a fixed sum of neighboring moduli by \eqref{coefbounds}
+and $R\le C Q$. The only other derivative has coefficient
+$O(\sup_k L_k)=o(1)$, so its weighted norm can be absorbed on the left
+since $H$ is common to all rows. Finally $\sqrt H/T=o(1)$ uniformly.
+Thus any fixed number of shifted quadratic terms whose coefficients
+are $o(H/T^b)$ and that contain $b=0,1,2$ first derivatives in total,
+at most one on each factor, contribute $o(1)\mathcal E_d(z)$ after
+integration and summation. This follows by Cauchy--Schwarz in space
+and the sequence index, since each shift has bounded multiplicity.
+
+\subsection{The commutator}\label{sec:comm}
+The estimate for a single $d$ is
+\begin{equation}\label{commresult}
+\begin{aligned}
+ \|P_d z\|^2\ \ge\ &
+ \|P_d^* z\|^2+\tfrac12\|\sqrt H z\|^2+\|\mathcal N_d z\|^2\\
+ &-\sum_{i=0}^1\|C_i^*(h_i z_i)\|^2-o(1)\mathcal E_d(z).
+\end{aligned}
+\end{equation}
+Expand $\|P_d z\|^2-\|P_d^*z\|^2$ using formal adjoints.
+For the diagonal term $[D_k^*,D_k]=\Delta p_k/2$ by
+$4\pd\bd=\Delta$. The integrations by parts are valid since the
+outer test $z_k$ vanishes on the boundary. This gives the asserted
+diagonal contribution by \eqref{coefbounds}.
+
+For the forward shifts use the extension in \eqref{negative}. Acting
+on the extended sequence the forward operator has no negative output,
+whereas its full adjoint has the additional output $\mathcal N_d z$.
+On the full line the coefficient of $z_{i+j-l}$ in the difference
+of the two products, for shifts $j,l$, is
+\[
+ \overline{c_{j,i+j}} c_{l,i+j}
+       -c_{l,i}\overline{c_{j,i+j-l}} .
+\]
+Its size is $O_\mu(Q^2\gamma)=o(H)$ by changing each index by a
+bounded amount. Hence the forward contribution is
+$\|\mathcal N_d z\|^2+o(1)\mathcal E_d(z)$.
+
+The backward contribution is exactly
+\[
+ \sum_{i\ge2}\|h_{i-2} C_i z_i\|^2
+   -\sum_{i\ge0}\|C_{i+2}^*(h_i z_i)\|^2.
+\]
+Replace the first summands by $\|C_i(h_i z_i)\|^2$ and the second
+by $\|C_i^*(h_i z_i)\|^2$. In the first replacement the change inside
+the norm is bounded by
+$C L\gamma (|\nabla z_i|+T|z_i|)+C LR |z_i|$ by product
+differentiation. In the second it is bounded by $C LR|z_i|$.
+Both old and new expressions inside the norms are bounded by
+$CL(|\nabla z_i|+T|z_i|)$ since $R=O(T)$.
+The errors after squaring are negligible by \eqref{gradbound} since
+$T^2L^2\gamma=Q^2\gamma=o(H)$ and $TL^2R=LQR=o(H)$.
+For $i\ge2$ the new difference is the integral of
+$\tfrac12(\Delta s_i)|h_i z_i|^2$, using zero trace and the other
+complex derivative in the diagonal identity. This is negligible
+since $L^2\log T=o(1)$. The first two negative terms remain.
+
+It remains to bound twice the real parts of the pairings with
+$[D^*,A]$, $[D^*,B]$ and $[A^*,B]$. The first has no derivative
+on $z$ and is bounded coefficientwise by $C_\mu QR=o(H)$,
+from differentiating $c_{j,k}$ and differencing the diagonal
+multipliers. For the second, write its row operator as
+\[
+ -(\bd h_k) C_{k+2}
+ +h_k [D_k^*,C_{k+2}]
+ +h_k C_{k+2}(D_k^*-D_{k+2}^*).
+\]
+The middle commutator is multiplication by a sum of second derivatives.
+In the last term the difference is a multiplier of size $O(R)$
+with derivative $O(\log(T)H)$. Thus first derivative coefficients
+are $O(LR)=o(H/T)$ and zeroth order coefficients are
+$O(L\log(T)H+TLR)=o(H)$.
+
+Finally $A^*$ and $B$ both shift backwards, so no intermediate
+index is lost in either order. For each $j$ in row $k$ their
+commutator acts on $z_{k+j+2}$ by
+\[
+ \overline{c_{j,k+j}} h_{k+j} C_{k+j+2}
+   - h_k C_{k+2}\,\overline{c_{j,k+2+j}},
+\]
+with multiplication on the right in the second term.
+The difference of the derivative coefficients is $O_\mu(QL\gamma)$.
+The zeroth order bound is $O_\mu(TQL\gamma+LQR)$ by the product
+rule and the change of $s$-gradients. These give $o(H/T)$ and
+$o(H)$, respectively, by \eqref{small}. Applying \eqref{gradbound}
+to all three mixed terms proves \eqref{commresult}.
+
+\subsection{Separating the shifts at the first rows}\label{sec:separate}
+The negative terms in \eqref{commresult} involve only $z_0,z_1$.
+The part of the positive adjoint norm coming from a single forward
+shift could control a low coefficient, but different shifts can
+cancel in the same row. Varying $d$ separates their contributions.
+
+Choose a fixed set $\mathcal D$ of $m+3$ distinct numbers in $[1,2]$
+including $1$. For a sequence $v$ as above set $z^d_k=d^k v_k$,
+and let
+\[
+ \mathcal F(v)=\sum_{d\in\mathcal D}
+       (\mathcal E_d(z^d)+\|\mathcal N_d z^d\|^2),
+ \qquad \mathcal L(v)=\sum_{i=0}^{m+1}\|Q_0 v_i\|^2 .
+\]
+The crucial bound, uniform for $\mu\ge1$ and large $T$, is
+\begin{equation}\label{low}
+ \mathcal L(v)\le C\mathcal F(v).
+\end{equation}
+In fact, for any $-m\le i\le m+1$ take row $i$ of $P_d^*z^d$
+when $i\ge0$ and of $\mathcal N_d z^d$ otherwise. Divide by $d^i$.
+The result is a sum of the following terms, omitting those whose
+conditions fail.
+\begin{equation}\label{powers}
+ \begin{aligned}
+ & D_i^*v_i &&(i\ge0),\\
+ & d^{-4} C_i^*(h_{i-2}^{[1]} v_{i-2}) &&(i\ge2),\\
+ & d^{2j}\overline{c_{j,i+j}^{[1]}}\, v_{i+j}
+         &&(1\le j\le m,\ i+j\ge0).
+ \end{aligned}
+\end{equation}
+The superscript $[1]$ means evaluation at $d=1$. The derivatives
+of $\psi_i$ are independent of $d$, while $h$ gains $d^{-2}$ and
+$c_{j,k}$ gains $d^j$. After multiplying by $d^4$ this is a polynomial
+of degree at most $m+2$ in $d^2$. Interpolating on the fixed set
+recovers each coefficient by a bounded linear combination of the
+row values. Thus for $0\le l\le m+1$ and $1\le j\le m$ taking $i=l-j$
+bounds $\|c_{j,l}^{[1]} v_l\|^2$ by $C\mathcal F(v)$.
+The extension of the ratios gives
+$|c_{j,l}^{[1]}|\ge c\mu^j |b_j| L_0^{-j/2}$ for these bounded indices.
+Now \eqref{detect} proves \eqref{low}, using the $d=1$ spatial term
+to control the remainder. Neither interpolation nor this comparison
+depends on $\mu$.
+
+For $i=0,1$ the row of $P_d^*$ has no $B^*$ term. In particular
+\begin{equation}\label{first}
+ \sum_{d\in\mathcal D}\sum_{i=0}^1\|C_i^*(h_i z^d_i)\|^2
+ \le C\mu^{-4}\mathcal L(v)+o_\mu(1)\mathcal F(v),
+\end{equation}
+where $C$ is independent of $\mu$ and the error tends to zero for each
+fixed $\mu$. Indeed $\|C_i^*(h_i z_i^d)\|$ is bounded by
+\[
+ C\mu^{-2}
+ \big(\|L_0\pd z_i^d\|+\|Q_0 z_i^d\|\big).
+\]
+Replace the derivative term by $\|L_0\bd z_i^d\|$ at an additive cost
+$2\|\,|\nabla L_0| z_i^d\|$ by applying \eqref{grad} to $L_0 z_i^d$.
+This cost is bounded by $C\|Q_0 z_i^d\|$ by \eqref{jets}.
+The $i$th adjoint row bounds the resulting derivative by
+\[
+ \|L_0(P_d^*z^d)_i\|+ C\|Q_0 z_i^d\|
+       +C_\mu\|L_0\|_\infty\sum_{j=1}^m\|Q_0 z^d_{i+j}\|.
+\]
+Only the final term here has a constant depending on $\mu$.
+Since $\|L_0\|_\infty=o(1)$ and the indices are bounded, squaring,
+summing and using \eqref{low} gives \eqref{first}.
+
+In \eqref{commresult} sum over $d$, then choose $\mu$ sufficiently
+large to absorb $C\mu^{-4}\mathcal L(v)$ by \eqref{low}, and finally
+take $T$ sufficiently large to absorb the errors. We have proved the following estimate.
+
+\begin{proposition}\label{halfprop}
+For $\mu$ sufficiently large and fixed, all sufficiently large $T$,
+and every smooth zero-trace sequence $v$ supported in $0\le k\le K$,
+put $z_k^d=d^k v_k$. Then
+\begin{equation}\label{onehalf}
+ \mathcal L(v)+\sum_{d\in\mathcal D}\|\sqrt H z^d\|^2
+ \le C\sum_{d\in\mathcal D}\|P_d z^d\|^2 .
+\end{equation}
+The same $\mu$ works for both lists by using the larger threshold.
+\end{proposition}
+
+\section{Coupling and removal of the cutoff}\label{sec:close}
+We now finish the proof of Theorem~\ref{thm}. Apply \eqref{onehalf}
+to both signs in \eqref{system} with
+\[
+ v_k^\tau=w_k^\tau u_k^\tau\quad (0\le k\le K),
+ \qquad v_k^\tau=0\quad(k>K),\qquad z_k^{\tau,d}=d^k v_k^\tau .
+\]
+Let $Y$ be the sum of the two left hand sides of \eqref{onehalf}.
+
+\subsection{Residuals near the bottom}\label{sec:bottom}
+For $0\le k\le K-m-2$ use \eqref{system} after multiplication by
+$d^k w_k^\tau$. The terms missing from $P_d^\tau z^{\tau,d}$ with
+$-m-2\le j\le0$ are bounded in norm by a constant times $\|z^{\tau,d}\|$,
+since the weights are increasing in $k$ for large $T$, the shift
+lengths are bounded, and the coefficients are bounded. Their squared
+norms total $O(Y/T)$.
+
+The other omissions have $j>k$. Put $l=j-k\ge1$, so that
+$|u^\tau_{-l}|=|u_l^{-\tau}|$.
+Abbreviate $L_0^\tau=L_+$ and $L_0^{-\tau}=L_-$ just in the
+following estimate, with $Q_-=T L_-$. The bounded indices and
+\eqref{weights} give
+\[
+ d^k w_k^\tau |b_j^\tau|\,|u^\tau_{-l}|
+ \le C_\mu \frac{L_-}{L_+} L_+^{-k/2} L_-^{l/2}
+          |b_j^\tau|\, |v_l^{-\tau}|
+ \le C_\mu (L_+ L_-)^{l/2} Q_- |v_l^{-\tau}|.
+\]
+The common exponential cancels and $|b_j^\tau|\le T L_+^{1+j/2}$
+was used. Thus the sum of these squared norms is $o(Y)$ by the
+low terms in \eqref{onehalf}, even if the scales have very different
+sizes. Both signs include the zero coefficient, with no need for its
+own output equation.
+
+\subsection{Residuals near the top}\label{sec:top}
+The only other nonzero rows of $P_d^\tau z^{\tau,d}$ lie between
+$K-m-1$ and $K+m$, inclusive. They involve only inputs within a fixed distance
+of $K$. By \eqref{operators}, to form each such row we take the
+two derivative terms and the $j>0$ terms of \eqref{system}, with
+inputs outside $[0,K]$ set to zero, and then multiply the result by
+$d^k w_k^\tau$. The norm of the row is bounded by a constant times
+\[
+ (1+K)\sup_x(d^k w_k^\tau(x))
+ \sum_{|i-K|\le 2m+4}\|u_i^\tau\|_{H^1}.
+\]
+Indeed the derivatives of the weights cancel identically, and this
+also holds for output rows beyond $K$. Recall that
+$L\ge L_{\rm b}=T^{-\epsilon}\sqrt{n/T}$ by \eqref{Ldef}
+and \eqref{size}. With \eqref{phasebounds} and \eqref{weights}
+this gives
+\[
+ d^k w_k^\tau\le C e^{CT} T^{1/2+\epsilon}
+ (2\mu)^k T^{\epsilon k/2}(T^k/k!)^{1/4}.
+\]
+For $k=K+O(1)$ the logarithm is at most
+$(\epsilon/2+o(1))K\log K$. Use $\log k!\ge k\log k-k$,
+$\log(T/K)=O(\log\log T)$ and $T=o(K\log K)$.
+Here $\epsilon=1/(100(J+2)^2)$ with $J=m+4$, so
+$\epsilon/2<1/(16m)=\sigma$. Thus \eqref{tail} forces
+these finitely many residuals to tend to zero.
+
+Consequently $Y\le o(1)Y+o(1)$ by \eqref{onehalf}, with constants
+independent of $T$ after fixing $\mu$. Hence $Y\to0$.
+For large $T$, $w_0^\tau\ge1$ by \eqref{phasebounds} and
+\eqref{size}, all ratios are at least one, and $H\ge4T$.
+The $d=1$ norm therefore forces each fixed signed coefficient
+to vanish in $L^2$. By smoothness it vanishes everywhere.
+Fourier completeness gives $u=0$, and \eqref{transport} yields $f=0$
+on the whole surface.\hfill$\square$
+
+\section*{AI disclosure}
+OpenAI Codex developed the argument, drafted the manuscript and
+checked the mathematical reasoning.
+
+\begin{thebibliography}{9}
+\bibitem{PSU}
+G.~P. Paternain, M. Salo and G. Uhlmann,
+\emph{Geometric Inverse Problems: With Emphasis on Two Dimensions},
+Cambridge University Press, 2023.
+\href{https://doi.org/10.1017/9781009039901}{doi:10.1017/9781009039901}.
+
+\bibitem{SU}
+M. Salo and G. Uhlmann,
+The attenuated ray transform on simple surfaces,
+\emph{J. Differential Geom.} \textbf{88} (2011), 161--187.
+\href{https://arxiv.org/abs/1004.2323}{arXiv:1004.2323}.
+\end{thebibliography}
+\end{document}
