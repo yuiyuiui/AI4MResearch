@@ -1,0 +1,2049 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in,a4paper]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Hil}{H}
+\newcommand{\pv}{\operatorname{pv}\!}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\dbar}{\overline{\partial}}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title{A bounded-slope singularity for the two-phase Muskat problem on the whole plane}
+\author{Kaiwen Jin\thanks{Email \texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+\maketitle
+
+\begin{abstract}
+We give a negative answer to the bounded-slope continuation question
+for the stable two-phase Muskat problem on the whole plane, with equal
+viscosities and zero surface tension. For a smooth compactly supported
+initial graph, the slope remains uniformly bounded up to a finite
+singular time. Two points approach the origin with separation
+proportional to the time remaining, yet the slopes there tend to
+distinct limits. The proof constructs a
+backward self-similar slope by a computer-assisted argument in a complex
+strip. A localization argument in the curvature variable then produces
+a single compactly supported initial height whose rescaled slope
+approaches this profile locally.
+\end{abstract}
+
+\section{Introduction}
+The two-phase Muskat problem describes the motion of the interface
+between two immiscible fluids in a porous medium under Darcy's law.
+Take two infinite regions of the plane separated by a graph $y=f(t,x)$,
+with equal viscosities, the denser fluid below, and no surface tension.
+After a positive rescaling of time the equation
+\cite[Section 1.1]{CGSV}, \cite[(1.1)]{Matioc} is
+\begin{equation}\label{eq:muskat}
+ f_t(t,x)=\pv\int_\R
+ \frac{h[f_x(t,x)-f_x(t,x-h)]}{h^2+[f(t,x)-f(t,x-h)]^2}\dd h,
+ \qquad f(0,x)=f_0(x).
+\end{equation}
+We use symmetric cuts at zero and infinity. In this stable configuration
+smooth Sobolev data give a unique local classical flow, analytic for
+positive times \cite[Theorems 1.1 and 1.3]{Matioc}. A bound on the
+$H^{7/4}$ norm suffices to continue it. A geometric question is whether
+the interface can lose regularity while it remains a graph with
+uniformly bounded slope.
+
+Constantin, Gancedo, Shvydkoy and Vicol \cite[Section 1.3 and
+Theorem 1.2]{CGSV} control the curvature for finite slopes under a
+further assumption. There must be one bounded continuous nondecreasing
+function $\omega$, vanishing at zero, such that
+\[
+ |f_x(t,x)-f_x(t,y)|\le\omega(|x-y|)
+\]
+throughout the interval. This allows arbitrarily large slopes.
+They also discuss a conjectural well-posedness theory based on the
+slope bound alone. The distinction matters at small scales. A dilation
+of both spatial coordinates preserves the size of the slope while
+compressing its oscillations into shorter intervals.
+
+Overturning loses slope control \cite[Section 1.2]{CGSV}. In the
+half-plane construction of Zlatoš \cite[Theorem 1.2]{Zlatos}, the
+initial interface already touches an impermeable bottom.
+The bottom introduces a reflected interaction absent from
+\eqref{eq:muskat}. Zlatoš \cite[Section 1]{Zlatos} explicitly raises
+the whole-plane question. In the formulation of \cite{AIM} one asks
+whether, for every real $f_0\in\bigcap_{k\ge0}H^k(\R)$ and maximal
+classical time $T_*<\infty$, the bound
+$\sup_{0\le t<T_*}\norm{f_x(t)}_\infty<\infty$ implies classical
+extension beyond $T_*$. We give a counterexample.
+
+\begin{thm}\label{thm:main}
+There is a real even $f_0\in C_c^\infty(\R)$ for which the unique
+classical solution of \eqref{eq:muskat} in the smooth Sobolev class
+has maximal time $T=1/c$, where $c=0.0255734100417532723$.
+It is smooth at positive times and satisfies
+\[
+ f\in C([0,T),H^k(\R))\quad(k=0,1,\ldots),\qquad
+ \sup_{0\le t<T}\norm{f_x(t)}_\infty<\infty .
+\]
+Writing $\ell=1-t/T$, there are distinct $X_1,X_2\in\R$ such that
+the two limits $\lim_{t\uparrow T}f_x(t,\ell X_j)$, $j=1,2$,
+exist and differ. For some $X_0\in\R$,
+$\lim_{t\uparrow T}\ell f_{xx}(t,\ell X_0)$ exists and is nonzero.
+\end{thm}
+
+The datum belongs to every required Sobolev space. The two paths meet
+at $(T,0)$, excluding an extension even with a jointly continuous
+spatial derivative there. They also show exactly how a common modulus
+fails. Since the slope stays bounded, the geometric curvature diverges
+in magnitude along the third path. The theorem concerns continuation
+of smooth data. It gives neither a threshold for overturning nor a
+claim of stability under arbitrary perturbations of the datum.
+
+\paragraph{How the singularity forms.}
+We seek a slope that depends on space and time through $x/\ell$.
+Self-similarity also occurs in the forward smoothing of small corners
+constructed by García-Juárez, Gómez-Serrano, Nguyen and Pausader
+\cite[Theorem 1.1]{Corners}. Here the scale shrinks as time increases.
+We construct a stationary slope in the shrinking coordinates, with
+nonzero opposite limits at infinity. To prove existence we use a
+finite trigonometric approximation in a transformed coordinate. A
+small residual on a grid would leave open both the behavior between
+nodes and invertibility on the full function space. Analytic continuation
+controls the residual, and estimates on two horizontal lines exclude
+approximate null vectors. A boundary argument gives surjectivity.
+
+The profile itself has a height growing at infinity. Cutting off the
+slope changes it by order one there, and even the leading coefficient
+of the equation can change by order one. Instead we measure the
+derivative of the slope error. Dilation and diffusion damp this error
+up to a term confined to a bounded interval. In the linear limit
+only finitely many directions can obstruct the decay we need.
+A degree argument chooses the initial corrections in those directions
+for all successive time intervals at once. The resulting solution
+approaches the profile on every bounded interval in the shrinking
+coordinates.
+
+Section~\ref{sec:flow} gives the slope equation. Section~\ref{sec:local}
+proves the theorem assuming the profile estimates. Sections~\ref{sec:strip},
+\ref{sec:residual} and \ref{sec:inverse} construct the profile, with
+the finite calculations in Appendix~\ref{sec:arith}.
+
+\paragraph{Conventions.}
+Spatial norms are on $\R$ unless specified. We use real spaces unless
+complexifying, and smooth representatives for pointwise derivatives.
+Write $\widehat w(\xi)=\int\e^{-\ii x\xi}w(x)\dd x$ and
+$\norm w_{H^s}=(2\pi)^{-1/2}\norm{(1+|\xi|^2)^{s/2}\widehat w}_2$.
+The Hilbert transform $H$ has multiplier $-\ii\sgn\xi$ and
+$\Lambda=H\partial_x$ has multiplier $|\xi|$. Primes on spatial
+functions denote differentiation in the indicated coordinate.
+\section{The equation for a shrinking graph}\label{sec:flow}
+
+\subsection{Analytic conventions and elementary estimates}\label{sec:tools}
+We use the integration, Hilbert space and Fourier results of
+\cite[3.31, 5.28, 5.32, 6.69, 7.9, 7.14, 7.24, 8.11, 8.47, 8.63, 8.67,
+11.30, 11.76, 11.87(a)]{Axler}, changing frequency by $\xi=2\pi t$
+from the cycles convention. We recall some details to fix in particular
+the constants in the slope equation.
+
+\paragraph{Translation and approximation.}
+Translation by $h$, acting by $w(x-h)$, has multiplier $\e^{-\ii h\xi}$,
+first by substitution and then by truncation in $L^2$. The derivative
+has multiplier $\ii\xi$ by integration by parts on tests or by dominated
+convergence of difference quotients when $\xi\widehat w\in L^2$.
+If $\widehat w\in L^1$ for $w\in L^2$, the inverse integral equals $w$
+almost everywhere. Truncate in frequency and pair with $L^1\cap L^2$
+functions supported on any fixed bounded interval, using Plancherel.
+Frequency truncation thus gives smooth approximants of all Sobolev
+orders converging in $H^s$ for data in $H^s$. Smooth spatial cutoffs
+at radius $R$, obtained by dilating a fixed cutoff equal to one on
+$[-1,1]$ and zero off $[-2,2]$, then approximate these in any fixed
+integer order $k\ge\max(s,0)$ by Leibniz' rule and the $L^2$ tails.
+One can use even cutoffs throughout, built for example from
+$\exp(-1/x)$ on $x>0$ extended by zero.
+
+\paragraph{Interpolation and difference estimates.}
+Hölder's inequality on the Fourier side gives interpolation between
+Sobolev orders. Splitting frequencies at a fixed threshold bounds an
+intermediate norm by an arbitrarily small multiple of the higher norm
+plus a constant times the lower one. Cauchy--Schwarz with the reciprocal
+weight gives $H^s\subset C_b$ for $s>1/2$, and the bound
+$|\e^{\ii h\xi}-1|\le 2\min(1,|h\xi|)^\theta$ gives $\theta$-Hölder
+continuity if $0<\theta\le1$ and $s>1/2+\theta$. In $H^1$ the endpoint
+$\theta=1/2$ follows by integrating the derivative and using
+Cauchy--Schwarz, first for smooth functions. The translation difference
+in $L^2$ costs at most $2|h|^\theta\norm{\Lambda^\theta w}_2$.
+
+Pair the two signs of $h$ in the truncated kernel $1/h$. The multiplier
+$-2\ii\int\sin(\xi h)\dd h/h$ over the positive cut interval is uniformly
+bounded and tends to $-\ii\pi\sgn\xi$. Indeed, introducing
+$\exp(-\eps h)$ in the integral over the positive half-line gives
+$\arctan(\xi/\eps)$ by differentiation in $\xi$, and integration by parts
+in $|\xi|h$ bounds the tails uniformly in $\eps\ge0$. Thus $H$ has
+principal value kernel $1/(\pi h)$ in $L^2$, also pointwise for smooth
+$H^1$ data by local subtraction and Cauchy--Schwarz at infinity.
+Integration by parts in $h$ gives
+\begin{align}
+ \pv\int_\R\frac{w(x)-w(x-h)}{h^2}\dd h
+   &=\pi H w'(x)=\pi\Lambda w(x),\label{eq:pv}\\
+ \iint_{\R^2}\frac{|w(x)-w(x-h)|^2}{h^2}\dd x\dd h
+   &=2\pi\norm{\Lambda^{1/2}w}_2^2.\label{eq:half}
+\end{align}
+In \eqref{eq:pv} it suffices that $w$ be smooth bounded with $w'\in H^1$,
+since the constant terms at the inner cuts cancel. In \eqref{eq:half}
+take $w\in H^{1/2}$ and use Plancherel and Tonelli with
+$\int(1-\cos(\xi h))\dd h/h^2=\pi|\xi|$ by the same integration by parts.
+Splitting the difference of a product and using a bound $C\min(1,|h|)$
+for the coefficient difference proves that bounded Lipschitz functions
+multiply $H^{1/2}$ boundedly, hence also $H^{-1/2}$ by duality with
+the Fourier weights. Applying this to the function and its derivative
+gives the smooth cutoff bound on $H^{3/2}$.
+
+\subsection{Classical solutions and a continuation bound}\label{sec:classical}
+In \cite[(1.1), Theorems 1.1 and 1.3]{Matioc} take $s_0=7/4$,
+zero surface tension and $\Delta\rho\, k/(2\pi\mu)=1$ with positive
+permeability $k$, viscosity $\mu$ and gravity times density difference
+$\Delta\rho$. Dividing numerator and denominator by the separation
+squared gives precisely \eqref{eq:muskat}. For smooth compact initial
+heights we have a unique maximal classical solution, continuous into
+$H^{7/4}$, a continuous semiflow there, and for positive times
+analyticity in space and time and into every $H^k$. Bounded $H^{7/4}$
+norm prevents a finite maximal endpoint. Reflection $x\mapsto -x$
+preserves the equation by changing the sign of the integration variable,
+so even data remain even.
+
+On any closed initial time interval inside the lifetime, the $H^{7/4}$
+bound gives continuity of the slope in the supremum norm and a common
+spatial modulus $C\min(1,|h|^{1/8})$ since $3/4>1/2+1/8$.
+Thus \cite[Theorem 1.2]{CGSV} gives continuity in $H^k$ up to the
+initial time for every integer $k\ge3$. The modulus here may depend
+on the interval. The equation holds pointwise with velocity continuous
+up to time zero. Near zero use the second derivative bound. For $|h|>1$
+subtract the odd term $f_x(x)/h$, use
+$|f(x)-f(x-h)|\le2\norm f_\infty$ and apply Cauchy--Schwarz to
+$f_x(x-h)/h$. Truncation gives continuity in space and passage to the
+initial time using the Sobolev continuity. Integration in time then gives
+the right derivative there.
+
+Write $p=f_x$ and
+\[
+ q=q_h[p](x)=\frac{f(x)-f(x-h)}h=\int_0^1 p(x-ah)\dd a.
+\]
+The velocity integrand is $\partial_x\arctan q$. Pairing with $f$ gives
+\begin{equation}\label{eq:log}
+ -\frac{d}{dt}\norm f_2^2=2\pv\iint p(x)\arctan q\dd x\dd h
+ =\iint\log(1+q^2)\dd x\dd h.
+\end{equation}
+Indeed, the velocity converges in $L^2$ under symmetric cuts. At zero the
+difference quotient costs at most $\norm{p'}_2$, and at infinity removing
+the Hilbert integral and $p(x)/h$ leaves an $O(|h|^{-3})$ tail in $L^2$.
+For fixed $h$ replace $p(x)$ by $p(x-h)$ in the pairing. The difference
+times $\arctan q$ is $h\partial_x B(q)$ with
+$B(q)=\int_0^q\arctan z\dd z$, of integral zero by cutoffs since
+$0\le B(q)\le q^2/2$. Now $p(x-h)=q+h\partial_h q$, so
+\[
+ p(x-h)\arctan q=\partial_h(hB(q))+\tfrac12\log(1+q^2).
+\]
+The bound $\norm q_2\le\min(\norm p_2,2\norm f_2/|h|)$ removes the
+boundary terms and proves integrability. This proves \eqref{eq:log}
+at positive times and its integrated form from time zero by continuity.
+In particular, a uniform bound on $\norm{f_{xx}}_2$ up to a finite
+endpoint controls $H^2$ by the Fourier weights, hence precludes maximality.
+
+\subsection{Differentiation with one point fixed}\label{sec:slope}
+Set $K(q)=(1+q^2)^{-1}$ and $d=d_h p=p(x)-q$. Define
+\begin{align}
+ V(p)&=\pv\int K(q)\frac{\dd h}h,\qquad
+ J(p,q)=-2dK(q)+d^2 K'(q),\label{eq:V}\\
+ G(p)&=V(p)p'+\pv\int J(p(x),q)\frac{\dd h}{h^2}.\label{eq:G}
+\end{align}
+We will also use these expressions for smooth bounded odd slopes $P$
+with $P^{(j)}=O((1+|x|)^{-2})$ for $1\le j\le5$. Their heights need
+not decay. Near zero subtract $K(p)$ in $V$. At infinity, reflection
+of an even primitive gives
+$|q_h+q_{-h}|\le2\norm p_\infty|x|/|h|$ for odd $p$, so the paired
+integral converges by evenness of $K$. As $h\to0$ we have
+$q=p-hp'/2+O(h^2)$, and the two local poles in $G$ cancel.
+
+Put $y=x-h$. Subtract $\partial_y\arctan q$ from the velocity integrand,
+replacing $p(y)$ by $q$. The integrated derivative contributes endpoint
+terms tending to zero for a decaying height and to a constant independent
+of $x$ for the profile height, since both limiting slopes exist.
+At fixed $y$, $\partial_x q=d/h$. Differentiating $dK(q)/h$ thus gives
+the combined integrand in \eqref{eq:G}. For the profile take the
+difference of velocities at $x$ and $0$ with $|y|\le R$. The derivative
+integrals converge uniformly for bounded $x$ by local cancellation, the
+paired estimate for $V$ and the $O(|h|^{-2})$ remainder at infinity.
+Changing the symmetric far cuts from $y$ to $h$ costs $O((1+|x|)/R)$.
+The velocity difference converges by integration of its derivative and
+the common endpoint limits. The secant average gives smooth extension
+at $y=x$. We obtain $p_t=G(p)$ for the physical solution and derivative
+$G(P)$ of the subtracted profile velocity.
+
+Separating the first-order terms gives
+\begin{align}
+ G(p)&=V(p)p'-\pi K(p)H p'+Q(p),\label{eq:split}\\
+ Q(p)&=\int d^2 A(p,q)\frac{\dd h}{h^2},\qquad
+ A(p,q)=2\int_0^1 K'(q+a(p-q))\dd a+K'(q).\notag
+\end{align}
+In $-2dK(q)$ add and subtract $-2dK(p)$ and use
+$2\pv\int d\dd h/h^2=\pi H p'$ by \eqref{eq:pv} and $\int_0^1 2a\dd a=1$.
+The uniform symmetric Taylor bound near zero and bounded tails justify
+averaging in $a$ under this principal value. The factor $d^2$ will allow
+us to estimate $Q$ without a sign condition on its kernel.
+
+\subsection{Rescaling and the profile}\label{sec:rescale}
+For $c>0$ let
+\[
+ \ell=1-ct=\e^{-cs},\qquad dt/ds=\ell,\qquad p(s,x)=f_x(t,\ell x).
+\]
+Using physical separation $\ell h$ preserves $q,V$ and contributes the
+factor $1/\ell$ to $G$, including the derivative in its first term. Thus
+\begin{equation}\label{eq:scale}
+ p_s=G(p)-cxp'.
+\end{equation}
+One can restart at $s_0$ with height $f(t(s_0),\ell(s_0)x)/\ell(s_0)$
+and physical time increment $\ell(s_0)t$ by the same substitution.
+This height belongs to all $H^k$ and the smooth flow conclusions apply.
+On finite $s$-intervals $\ell$ stays bounded below by a positive number.
+
+\begin{prop}\label{prop:profile}
+For $c=0.0255734100417532723$ there exists a nonzero smooth bounded
+real odd function $P$ on $\R$ such that
+\begin{equation}\label{eq:profile}
+ G(P)=cxP',\qquad |P^{(j)}(x)|\le C_j(1+|x|)^{-2},\quad 1\le j\le5.
+\end{equation}
+\end{prop}
+We prove Proposition~\ref{prop:profile} starting in
+Section~\ref{sec:strip}. We first explain how these real estimates alone
+give the initial height in Theorem~\ref{thm:main}.
+\section{Localization of the profile}\label{sec:local}
+
+A profile as in \eqref{eq:profile} may approach different nonzero slopes
+at the two ends of the line. Cutting off its slope can therefore cause
+a large error in supremum norm. The derivative of the error can be made
+small, and the odd symmetry then controls the slope near the origin.
+We work in that derivative norm, leaving finitely many directions to be
+chosen by degree.
+
+\subsection{An estimate with a local error}\label{sec:energy}
+Assume \eqref{eq:profile} with any $c>0$ and $P$ as in the proposition.
+In rescaled coordinates set
+\[
+ v=p-P,\qquad r=v',\qquad X=H^1_{\rm even}(\R),\qquad
+ M=\norm r_X,\qquad D=\norm{\Lambda^{1/2}r}_X.
+\]
+Here and in the projection estimates below, an unmarked vector norm
+is the norm of $X$. We write $[\,\cdot\,]_{1/2}$ for the spatial
+Hölder seminorm of exponent $1/2$. Use even heights, so $v(s,0)=0$. Fix $B>3\norm P_\infty+4$ and
+assume $\norm p_\infty\le B$, $M\le1$. Constants may depend on $B,P,c$.
+
+\begin{lem}\label{lem:energy}
+There are $a,b>0$ and the indicator $\chi$ of a bounded interval such
+that for sufficiently small $M$,
+\begin{align}
+ (M^2)'&\le-2a M^2-bD^2+C\norm{\chi r}_2^2,\label{eq:energy}\\
+ |(\partial_s+(cx-V(p))\partial_x)v|&\le CM.\label{eq:char}
+\end{align}
+The first inequality holds in integrated form on smooth solution intervals.
+\end{lem}
+
+\begin{proof}
+Write $\Delta$ for the difference of expressions evaluated at $p$ and
+$P$. With $r_j=\partial_x^j r$ for $j=0,1$, write
+\begin{equation}\label{eq:rj}
+ \partial_s r_j=-c(x\partial_x+j+1)r_j+V(p)r_j'-\pi K(p)\Lambda r_j+E_j .
+\end{equation}
+Here $E_j$ contains the remaining terms in $\partial_x^{j+1}\Delta G$.
+We show that for every $\eta>0$, for $M$ sufficiently small,
+\begin{equation}\label{eq:err}
+ \norm{E_j}_2\le \eta(M+D)+C_\eta\norm{\chi_\eta r}_2
+\end{equation}
+with $\chi_\eta$ the indicator of a bounded interval.
+This permits changes of order one in the leading diffusion coefficient
+far from the origin.
+
+\paragraph{Local and far estimates.}
+Put $W=1+|x|$ in this proof. On each half-line
+$|P(x)-P(\pm\infty)|\le C/W$.
+For $i=1,2,3$, $|H P^{(i)}|\le C/W$, improved for $i=2,3$ to
+$CW^{-2}\log(2W)$. Indeed, pair up to distance one, use decay up to
+$W/2$ and the $L^1$ bound farther away. For the improvement subtract
+$1/x$ from $1/(x-y)$ in the far region using zero mean. For
+$|y|\le |x|/2$ the difference costs at most $2|y|/x^2$. Otherwise
+use the $L^1$ tail and the distance bound. The subtracted term over
+the omitted region costs $O(W^{-2})$ for large $|x|$.
+
+We use repeatedly
+\begin{align*}
+ |v(x)|&\le M\sqrt{|x|},&
+ |v(x)-v(x-h)|&\le CM\min(|h|,\sqrt{|h|}),\\
+ \norm r_\infty+[r]_{1/2}&\le CM,&
+ \norm{r'(\cdot-z)-r'}_2&\le C|z|^{1/2}D,\\
+ \norm{d_h v}_2&\le |h|M,&
+ \norm{d_h P}_2&\le C\sqrt{|h|}\quad (|h|\ge1).
+\end{align*}
+For the last bound the square of an increment of $P$ is at most
+$2\norm P_\infty$ times its absolute value, whose integral is at most
+$|h|\norm{P'}_1$ by Fubini. For bounded $h$ and bounded $x$, the
+$L^2$ norms of $r,r'$ and supremum of $r$ on an enlarged interval are
+controlled by the local $H^1$ norm. By a smooth cutoff and the interpolation
+of Section~\ref{sec:tools} this costs
+$\eps(M+D)+C_{\eps,I}\norm{\mathbf1_I r}_2$ for a still larger bounded
+interval $I$. We refer to this as local interpolation. Include zero in
+$I$ to control $v$ by integration. All scalar coefficients and their
+derivatives used below are bounded on the slope range. For their
+differences one also has the mean-value bound $CM(\sqrt W+\sqrt{|h|})$.
+
+\paragraph{The drift and its first derivative.}
+Symmetric pairing gives
+\begin{equation}\label{eq:drift}
+ |V(p)|\le C\log(2W),\qquad |\Delta V|\le CM\sqrt W\log(2W).
+\end{equation}
+For $|h|<1$ subtract the value at zero, and for $1<|h|<2W$ use the
+coefficient bounds directly. For $|h|\ge2W$ the paired numerators
+are bounded by $CW/|h|$ and $CMW/\sqrt{|h|}$, respectively. For the
+second, differentiate the pair along the segment from $P$ to $p$.
+Reflection of the primitives gives
+$|q_h[v]+q_{-h}[v]|\le CMW/\sqrt{|h|}$, and $K'$ is odd.
+At bounded $x$ the small and large tails can thus be removed with an
+arbitrarily small cost times $M$, leaving local interpolation.
+
+One also has
+\begin{equation}\label{eq:outer}
+ \norm{V'(p)}_\infty\le C,\qquad
+ \lim_{R\to\infty}\limsup_{M\to0}\ \sup_{|x|>R}|V'(p)|=0,\qquad
+ |\Delta V'|\le CM\sqrt W .
+\end{equation}
+At small $h$ subtract $K'(p)p'$ from $K'(q)q'$, gaining $|h|^{1/2}$.
+For the difference the gain has coefficient $CM\sqrt W$ by the bounds
+on $r$ and the scalar coefficients. At infinity
+$q'=(p(x)-p(x-h))/h=O(1/|h|)$ and $|\Delta q'|\le M/\sqrt{|h|}$.
+On fixed intermediate $h$ ranges $p'$ tends uniformly to zero in the
+outer limit of \eqref{eq:outer}. In particular, $\Delta V,\Delta V'$
+times the base derivatives of positive order here satisfy \eqref{eq:err}
+by their small $L^2$ tails and local interpolation after truncation.
+Terms with $V'(p)$ times $r_j$ use \eqref{eq:outer} and local interpolation.
+
+\paragraph{The second drift derivative.}
+For $j=1$ it remains to estimate
+\[
+ \Delta(V''p')=\Delta V''\,P'+V''(P)r+\Delta V''\,r .
+\]
+The middle term satisfies \eqref{eq:err}, since $V''(P)$ is bounded
+and vanishes at infinity by the argument for $V'$. Use
+\[
+ V''(p)=\pv\int\big[K'(q)q''+K''(q)(q')^2\big]\frac{\dd h}h .
+\]
+For $|h|\le \rho<1$ subtract the bracket at zero. The $L^2$ norm of
+the difference $\Delta$ of the subtracted expressions divided by
+$|h|$ is at most $C(M+D)|h|^{-1/2}$. Indeed the only second derivative
+of $v$ is averaged $r'$, whose subtraction uses the translation estimate
+above. For derivatives on the base use $CM\sqrt W$ for coefficient
+differences and $CW^{-2}$ for base derivatives. More explicitly, for
+each smooth coefficient $k$,
+\[
+ |\Delta(k(q)-k(p))|\le
+ C\big(|d_h v|+|d_hP|(|v|+|q_h[v]|)\big)
+\]
+by integrating $k'$. First differences use $|d_hv|\le CM|h|$ and
+those of $q'$ use the $H^1$ bound on $r$.
+
+For $|h|>R>1$, $\norm{\Delta q''}_2\le 2M/|h|$,
+$\norm{\Delta q'}_2\le M$ and $\norm{q'}_\infty\le2B/|h|$.
+A coefficient difference times $q_h[P]''$ costs at most
+$CM/\sqrt{|h|}$ in $L^2$ by the formula
+$(P'-P'(\cdot-h))/h$ and the weighted base bound. For $(q_h[P]')^2$
+use $\norm{\sqrt W q_h[P]'}_2\le C\sqrt{|h|}$ by translating and
+averaging $P'$. This gives the same cost before division by $h$.
+Consequently $\norm{\Delta V''}_2\le C(M+D)$.
+For the product with $P'$ discard both tails, cut off in $x$ by decay
+of $P'$ and use local interpolation. Multiplication by $r$ instead
+gains the small factor $CM$.
+
+\paragraph{Hilbert terms.}
+Besides $\Delta K\,H P^{(j+2)}$, the remainders come from the differences of
+\[
+ K_x H p',\qquad 2K_x H p'',\qquad K_{xx}H p',\qquad
+ K_x=K'(p)p',\quad K_{xx}=K''(p)(p')^2+K'(p)p''.
+\]
+Use the base decay above, the $L^2$ isometry of $H$ and
+$\norm{Hr}_\infty\le CM$. A single $r'$ or $H r'$ is multiplied by
+a base coefficient vanishing at infinity or an $O(M)$ coefficient.
+On bounded intervals the tail of a Hilbert transform of $r$ or $r'$
+beyond distance $R$ costs at most $CM/\sqrt R$ pointwise by
+Cauchy--Schwarz. Apply local interpolation to the remaining localized
+functions using the $L^2$ bound of $H$. Differences of $K$ or its
+scalar derivatives times base derivatives cost $CM\sqrt W$ times the
+latter. Terms with only $r$ or $Hr$ and base factors localize in the
+same way. This proves \eqref{eq:err} for these terms.
+\paragraph{The quadratic remainder.}
+Recall from \eqref{eq:split} that $Q$ has numerator $d^2 A(p(x),q)$,
+with bounded scalar derivatives of $A$ on the slope range.
+The first two spatial derivatives of this numerator are
+\[
+ 2dd'A+d^2A_x,\qquad
+ 2((d')^2+dd'')A+4dd'A_x+d^2 A_{xx}.
+\]
+For $|h|\le\rho$ the bounds, up to fixed constants, are
+\[
+\begin{array}{c|cc}
+ &p&\Delta\\\hline
+ \norm d_\infty&|h|&M|h|\\
+ \norm{d'}_2&|h|&M|h|\\
+ \norm{d'}_\infty&\sqrt{|h|}&M\sqrt{|h|}\\
+ \norm{d''}_2&|h|+\sqrt{|h|}D&\sqrt{|h|}D
+\end{array}
+\]
+by the increment bounds. Use bounded $p'$ for $A_x$ and $L^2$ control
+from $p'',q'',p',q'$ for $A_{xx}$. Coefficient differences multiplying
+base terms use the weighted base estimate as above. Thus after division
+by $h^2$ each differentiated difference has $L^2$ norm at most
+$C(M+D)|h|^{-1/2}$.
+
+For $|h|>R$ use $|d|\le2B$, $|\Delta d|\le M\sqrt{|h|}$,
+$\norm{d'}_\infty\le C$ and $L^2$ control of $d',d'',A_x,A_{xx}$
+with factors $M$ for derivatives of the perturbation. A scalar
+coefficient difference times a base derivative of $p$ or $q$ costs
+$CM\sqrt{|h|}$ in $L^2$, since translating a base derivative by at most
+$|h|$ gives $\sqrt W$-weighted norm at most $C\sqrt{|h|}$. The resulting
+bound is $CM|h|^{-3/2}$ after division.
+
+For $\rho\le |h|\le R$ use local interpolation on bounded intervals.
+Outside a large interval, terms after subtraction have two perturbation
+factors with one small in $L^\infty$, a vanishing base derivative or
+$d_hP$, or a coefficient difference times base derivatives with small
+weighted tails. In particular the highest derivatives in $\Delta d''$
+and $\Delta A_{xx}$ have small multipliers there. This proves \eqref{eq:err}.
+
+Without differentiation the same splitting gives $|\Delta Q|\le CM$.
+For $|\Delta A|\,|d_h P|^2$ use
+$|d_h P|\le C|h|W^{-2}$ up to $|h|=W/2$, enlarging $C$ for $|x|\le2$,
+and the uniform bound beyond. For the other terms use
+$\int\min(|h|,1)\min(|h|,\sqrt{|h|})\dd h/h^2<\infty$.
+The left side of \eqref{eq:char} is the absolute value of
+\[
+ \Delta V\,P'-\pi K(p)Hr-\pi\Delta K\,H P'+\Delta Q .
+\]
+The factors $P'$ and $H P'$ absorb $\sqrt W\log(2W)$ and $\sqrt W$
+respectively, proving \eqref{eq:char}.
+
+\paragraph{Energy.}
+Pair \eqref{eq:rj} with $r_j$. Dilation contributes
+$-c(j+1/2)\norm{r_j}_2^2$ and transport contributes
+$-\int V'(p)|r_j|^2/2$. These integrations by parts use cutoffs
+at radius $R$, linear growth and $L^2$ tails. For diffusion use
+\begin{equation}\label{eq:diff}
+ 2\int k w\Lambda w=\int w^2\Lambda k+
+ \frac1\pi\iint k(x)\frac{(w(x)-w(y))^2}{(x-y)^2}\dd x\dd y,
+ \qquad k=K(p).
+\end{equation}
+Indeed $2w\Lambda w-\Lambda(w^2)$ is the integral of the squared
+difference against $1/(\pi h^2)$. Move $\Lambda$ to $k$ with truncated
+kernels and pass to the limit using \eqref{eq:half} and the uniform
+symmetric second-difference bound $C\min(|h|^{3/2},1)$ on $k$.
+The double integral with its factor is at least
+$2K(B)\norm{\Lambda^{1/2}w}_2^2$. Also $\Lambda k$ is bounded and
+vanishes in the outer limit of \eqref{eq:outer}, by symmetrization,
+the $C^{1,1/2}$ bound and decay of $p'$ up to $O(M)$.
+The potential and transport therefore cost an arbitrarily small multiple
+of $M^2$ plus a local $H^1$ cost. Local interpolation and
+\eqref{eq:err} give \eqref{eq:energy}, for example with $2a=c/2$.
+Integrate first on compact positive time intervals of the smooth
+physical solutions, where all the Sobolev norms needed are finite,
+and use continuity at the initial time.
+\end{proof}
+
+\subsection{The linear limit on finite intervals}\label{sec:limit}
+Fix $0<S<\infty$. For $M(0)$ small and
+$\norm{v(0)}_\infty\le B-\norm P_\infty-1$, \eqref{eq:energy}
+with an integrating factor $\exp(-Cs)$ gives
+\begin{equation}\label{eq:finite}
+ \sup_{[0,S]}M+\left(\int_0^S D^2\dd s\right)^{1/2}\le C_S M(0),
+ \qquad
+ \sup_{[0,S]}\norm v_\infty\le\norm{v(0)}_\infty+C_S M(0).
+\end{equation}
+For the second estimate integrate \eqref{eq:char} along characteristics.
+The velocity grows at most linearly, is continuous by local truncation
+of the paired integrals, and is uniformly Lipschitz in space by
+\eqref{eq:outer}. In either time direction the integral equation on
+continuous paths is a contraction on intervals shorter than half the
+reciprocal Lipschitz bound. Thus continuity preserves both small $M$
+and the slope bound, with room to spare if $M(0)$ is small enough.
+The physical curvature is controlled in $L^\infty$ and its $L^2$ norm
+is at most $\ell^{-1/2}(\norm{P'}_2+M)$. Section~\ref{sec:classical}
+gives continuation through $S$. This also applies to restarts.
+
+We need only a weak first variation in $X$. We give the compactness
+and time integration details since the slope perturbation need not be
+small at infinity.
+
+\paragraph{Integration and weak convergence.}
+We use norm integrals, with the norm bounded by the
+integral of the norm by simple approximation, or by Riemann sums on
+compact intervals of continuity and norm-integrable tails. The Hilbert
+spaces here are separable. For $L^2(\R)$ use the circle basis on
+countably many disjoint intervals after rescaling, then use Fourier
+weights, parity projections and products of bases for time-dependent
+spaces. Measurable coordinates suffice for strong measurability by finite
+expansions and pointwise norm convergence. One may approximate by the
+first point of a countable dense set within $1/n$ and truncate its
+range by dominated convergence. Bounded sequences have weakly convergent
+subsequences by diagonal coordinate convergence, the bounds on finite
+sums of squares and finite approximation of test vectors. These sums
+also give weak lower semicontinuity of the norm. Bounded finite-rank
+operators take weak convergence to norm convergence.
+
+\paragraph{Time regularity and local compactness.}
+A distributional time derivative in $L^2$ in time with values in a Hilbert
+space determines the locally integrable function up to a constant by
+integration. Test in each coordinate and subtract the integral using
+Fubini. Every smooth compact test of integral zero is a test derivative,
+and equality on such tests gives the assertion by density for the
+locally square-integrable functions here. Weak continuity or initial
+terms determine endpoints. For a sequence bounded in $L^\infty H^1$
+with time derivatives bounded locally in $L^2 L^2$, a fixed smooth
+spatial cutoff gives time modulus $C|s-u|^{1/2}$ in $L^2$ by
+Cauchy--Schwarz. At each time spatial compactness follows from the $H^1$
+bounds and Arzelà--Ascoli \cite[Theorem 6.1.6]{Lebl}. Extract at dense
+times, then use the modulus for uniform convergence in $L^2$ and
+interpolate. Increasing the cutoffs diagonally gives compactness in
+$C([0,S],H^\nu_{\rm loc})$ for $0\le\nu<1$.
+
+We will also use that a weakly $L^2$-continuous $w\in L^2 H^{1/2}$
+with $w_s\in L^2 H^{-1/2}$ satisfies
+\begin{equation}\label{eq:time}
+ \norm{w(t)}_2^2-\norm{w(u)}_2^2
+ =2\Rea\int_u^t \la w_s,w\ra\dd s
+\end{equation}
+with the indicated duality. Truncate frequencies to $|\xi|\le n$.
+The derivative now takes $L^2$ values and the identity follows from
+the integral representation by expanding the square and splitting the
+time square into triangles. Pass to the limit by Cauchy--Schwarz in the
+two indicated spaces and dominated convergence at the endpoints.
+Continuity of norms and weak continuity give strong continuity.
+
+\begin{lem}\label{lem:weak}
+Under the slope margin of \eqref{eq:finite}, suppose $\eps_i\downarrow0$,
+$M_i(0)=O(\eps_i)$ and $r_i(0)/\eps_i\rightharpoonup z$ in $X$.
+Then $r_i(s)/\eps_i\rightharpoonup S_s z$ in $X$ at each time, with
+convergence in $C([0,S],H^\nu_{\rm loc})$ for $0\le\nu<1$.
+Here $S_s$ is a strongly continuous bounded linear evolution on each
+finite interval, satisfying \eqref{eq:energy} and generated in the
+weak sense by
+\begin{equation}\label{eq:linear}
+ R_s=-c(xR)'+\partial_x DG(P)\left[\int_0^x R(s,y)\dd y\right].
+\end{equation}
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:finite}, $R_i=r_i/\eps_i$ is bounded in $L^\infty X$
+and $L^2 H^{3/2}$. Its time derivative is locally bounded in $L^2 L^2$
+by \eqref{eq:rj} and \eqref{eq:err} with $j=0$. Extract by the preceding
+compactness argument. Local restrictions determine any pointwise weak
+subsequential limit in $X$, giving weak convergence along this subsequence
+at every time and, by the same argument at converging times, weak
+continuity of the limit. A further weak subsequence in $L^2 H^{3/2}$
+has the same limit by local testing.
+
+To obtain \eqref{eq:linear} it suffices to pass in the slope equation
+after one spatial integration by parts. Taking $\nu>1/2$ gives local
+$C^1$ convergence of $v_i/\eps_i$ in space, uniformly in time.
+For $\Delta V/\eps_i$ the two tails are uniformly small on bounded
+$x$ by the paired estimates, and the middle part differentiates by the
+mean-value formula. For $\Delta Q/\eps_i$ its integrand is uniformly
+$O(1)$ at zero and $O(|h|^{-3/2})$ at infinity on bounded $x$.
+Products with $P'$ converge there by \eqref{eq:drift}, and
+$V(p_i)\to V(P)$ there. The factors $H R_i$ pass weakly by the $L^2$
+isometry and local uniform convergence of their coefficients. The
+difference multiplying $H P'$ uses the ordinary derivative of $K$.
+Thus $DG(P)[v]$ denotes the sum of the first variations of the three
+terms in \eqref{eq:split}, varying $q$ by $q_h[v]$. The paired bounds
+apply to the linear variations even for growth $O(\sqrt{|x|})$ of the
+primitive. This proves the equation with the stated initial value.
+For existence from arbitrary $z\in X$ approximate it strongly by even
+smooth compact $z_i$. Take initial slopes
+\[
+ \psi(x/L_i)P(x)+\eps_i\int_0^x z_i(y)\dd y
+\]
+with a smooth even cutoff $\psi$ as in Section~\ref{sec:tools}, and
+add an odd correction vanishing near zero to cancel the constant tails.
+Choose $\eps_i=o(1/(i(1+\norm{z_i}_1)))$. On the right use minus the
+constant tail times a smooth transition from zero to one outside the
+support, reflected oddly on the left. For transition length $l\ge1$
+its derivative has $X$ norm at most $C\eps_i\norm{z_i}_1/\sqrt l$,
+which can be made $o(\eps_i)$. Take $L_i$ large enough that
+$\norm{(\psi(\cdot/L_i)P-P)'}_X=o(\eps_i)$ by decay and scaling.
+The scaled primitive and correction are uniformly $o(1)$.
+Integration of each compact odd slope from $-\infty$ gives a smooth
+compact even height. The preceding limit therefore gives existence
+for every $z$.
+
+For uniqueness we justify the linear form of \eqref{eq:energy} on
+$L^\infty X\cap L^2 H^{3/2}$ with weak continuity in $X$.
+First take smooth compact even $r$ with odd primitive $v$, and apply
+\eqref{eq:err} at $P+\lambda v$, dividing by $|\lambda|$. Its proof
+used only the indicated bounds on smooth bounded odd slopes. On truncated
+integrals and compact $x$ ranges differentiate at zero. The uniform tail
+bounds, or distributional convergence from the slope formula and weak
+$L^2$ lower semicontinuity, give \eqref{eq:err} for the first variation
+with no size restriction on $r$. Approximate in $H^{3/2}$ to extend the
+estimate. The formula tested on compact sets passes by the paired bounds
+and local convergence of the primitive.
+
+Remove dilation by $x=\e^{cs}y$. The norm changes on finite intervals
+are bounded by Fourier substitution. Dilations and their adjoints are
+strongly continuous on fixed vectors by substitution first on smooth
+compact spatial or frequency tests and then by density. The change in
+the weak equation follows by the chain rule on space-time tests.
+Here $V(P)$ is bounded by using decay of $P'$ below $W/2$, boundedness
+up to $2W$ and pairing beyond, with $W=1+|x|$. Its first two derivatives
+are bounded. Thus the differentiated linear equations for $j=0,1$
+in the new coordinates have time derivatives in $L^2 H^{-1/2}$,
+by the multiplier bounds of Section~\ref{sec:tools} on the transport
+and diffusion coefficients and the linear error estimate.
+Apply \eqref{eq:time} to $r_j(s,\e^{cs}y)$, weakly continuous by the
+$X$ bound and local convergence. Its squared norm is
+$\e^{-cs}\norm{r_j}_2^2$, so $-c(j+1)$ contributes $-c(j+1/2)$
+to half the derivative of the unscaled squared norm per unit squared
+norm. Transport and diffusion pairings follow by $H^{1/2}$ density,
+the multiplier bounds and \eqref{eq:diff}.
+
+This proves \eqref{eq:energy} for the linear equation and strong
+continuity in $X$. The integrating factor proves uniqueness and the
+finite-interval bounds in $X$ and $L^2 H^{3/2}$. The limits therefore
+hold for the full sequence and uniqueness gives linearity and
+$S_{s+t}=S_s S_t$. The same compactness argument applies to the
+linear evolution of bounded initial sequences.
+\end{proof}
+
+\subsection{The finite-dimensional part of the evolution}\label{sec:finite}
+Write $S=S_1$. For any weakly null unit-ball sequence $z_i$ in $X$,
+local compactness on $[0,1]$ for the linear equation and \eqref{eq:energy}
+give $\limsup\norm{S z_i}\le\e^{-a}$. For each $\gamma>\e^{-a}$ the
+norm of $S$ on the orthogonal complement of a sufficiently large finite
+coordinate space is therefore less than $\gamma$. Otherwise unit vectors
+in successive tails would contradict this bound.
+
+Complexify $X$ for the moment, which preserves the norm of a real
+operator. With $\e^{-a}<\gamma<1$ write $S=D_0+A_0B_0$ with
+$\norm{D_0}<\gamma$ and $B_0:X\to\C^k$, $A_0:\C^k\to X$ bounded.
+For $|\lambda|>\gamma$ put $R_0=(\lambda I-D_0)^{-1}$ by geometric
+series. Multiplication gives
+\[
+ R(\lambda)=(\lambda I-S)^{-1}
+ =R_0+R_0 A_0(I-B_0 R_0 A_0)^{-1}B_0 R_0
+\]
+away from isolated zeros of the determinant, which tends to one at
+infinity. The Laurent principal parts have finite rank by the adjugate
+formula and Taylor expansion of the other factors. There are finitely
+many zeros outside each fixed larger radius. Choose
+$\gamma<\delta<\rho<1$ with no such zeros on $\delta\le|\lambda|\le\rho$.
+Put
+\[
+ Q_0=\frac1{2\pi\ii}\oint_{|\lambda|=\rho}R(\lambda)\dd\lambda,
+ \qquad \Pi=I-Q_0 .
+\]
+The integral is unchanged at radius $\delta$. Here and below the scalar
+contour formulas \cite[Theorems 3.3.1 and 5.3.2]{Lebl} apply by bounded
+linear functionals and Hahn--Banach, with winding numbers on nested
+circles given by geometric series. Integrating
+$R(\lambda)R(\mu)=(R(\mu)-R(\lambda))/(\lambda-\mu)$ on the outer
+$\lambda$ and inner $\mu$ circles gives $Q_0^2=Q_0$. On a circle beyond
+$\norm S$ the integral gives the identity, so the difference $\Pi$ has
+finite rank by residues. Both projections commute with $S_s$ and preserve
+the real space by conjugation. Return to that space and put
+$Y=\ker\Pi$, $U=\operatorname{ran}\Pi$.
+
+For integers $n\ge0$, $SR=\lambda R-I$ gives
+\[
+ S^n Q_0=\frac1{2\pi\ii}\oint_{|\lambda|=\delta}\lambda^n R(\lambda)
+ \dd\lambda .
+\]
+Thus $\norm{S_t|_Y}\le C\delta^t$ for $t\ge0$ by the finite-interval
+bounds. Choose $\tau>\rho$ sufficiently close that the intervening
+closed annulus contains no determinant zero. Integrating
+$\lambda^{-n}R(\lambda)$ on the very large circle minus the circle
+of radius $\tau$, with factor $1/(2\pi\ii)$, gives operators $R^{\mathrm{out}}_n$
+with $R^{\mathrm{out}}_0=\Pi$ and $S R^{\mathrm{out}}_n=R^{\mathrm{out}}_{n-1}$ for $n\ge1$, since the
+integrals of $\lambda^{-n}$ cancel. Thus $S$ is onto $U$ from $U$
+using $\Pi R^{\mathrm{out}}_1$ and hence invertible there by finite dimension.
+For $U\ne0$, $\Pi R^{\mathrm{out}}_n$ and the contour lengths give
+$\norm{(S|_U)^{-n}}\le C\tau^{-n}$. Fix $\rho<\sigma<\min(1,\tau)$.
+
+\subsection{Selecting one fixed initial height}\label{sec:select}
+There is a large integer $N$, followed by a choice of arbitrarily small
+fixed $\kappa>0$ and then $R_*>0$, with the following property.
+Write $\beta=\sigma^N$. If $0<R\le R_*$ and
+\begin{equation}\label{eq:initial}
+ \norm{Q_0 r(0)}\le R,\quad \norm{\Pi r(0)}\le\kappa R,\quad
+ \norm{v(0)}_\infty\le B-\norm P_\infty-1 ,
+\end{equation}
+then the solution continues through $N$ with $\sup M\le C_N R$,
+increase in $\norm v_\infty$ at most $C_N R$, and
+\begin{equation}\label{eq:step}
+ \norm{Q_0 r(N)}<\beta R,\qquad
+ \norm{\Pi r(N)-S_N\Pi r(0)}<\beta\kappa R/2 .
+\end{equation}
+Also $\norm{S_N u}\ge2\beta\norm u$ for $u\in U$. Omit estimates on
+$U$ when $U=0$.
+
+Indeed \eqref{eq:finite} gives the interval bounds. For fixed $N$
+the second error in \eqref{eq:step} divided by $R$ tends uniformly
+to zero as $R\downarrow0$ by weak subsequential convergence in
+Lemma~\ref{lem:weak} and finite rank. For the first take
+$\kappa_i,R_i\to0$ and extract $r_i(0)/R_i\rightharpoonup z$ in $X$
+with $z\in Y$, $\norm z\le1$. Then $\Pi r_i(N)/R_i\to0$, and
+\begin{align*}
+ \limsup_i\norm{r_i(N)/R_i}^2
+ &\le\e^{-2aN}+C\int_0^N\e^{-2a(N-t)}\norm{\chi S_tz}_2^2\dd t\\
+ &\le C_0\delta^{2N}
+\end{align*}
+by \eqref{eq:energy}, local convergence and $\e^{-a}<\delta$, with
+$C_0$ independent of $N$. Choose $N$ so $\sqrt{C_0}\delta^N<\beta/2$
+and the lower bound on $S_N|_U$ holds by the inverse estimate.
+The sequential argument gives the first inequality for all sufficiently
+small $\kappa,R$. Fix $\kappa$ and decrease $R_*$ for the other bounds.
+
+Choose a linear map $E$ from $U$ to even compact smooth functions of
+integral zero with $\Pi E=I_U$. Such functions are dense in $X$ by
+smooth approximation followed by a diffuse smooth bump correcting the
+integral, so they project onto $U$. Put
+$d_L=(\psi(\cdot/L)P-P)'$, $0\le\psi\le1$ as before. Then $d_L\to0$
+in $X$. Take $\norm{Q_0}\norm E\kappa<1/4$, then $R$ small and $L$
+large. Prescribe
+\begin{equation}\label{eq:shoot}
+ r(0)=(I-E\Pi)d_L+Eu,\qquad \norm u\le\kappa R .
+\end{equation}
+The slope is the cutoff profile plus the primitives from zero of even
+compact corrections of zero integral, hence is odd and compact. Integrate
+from $-\infty$ to obtain smooth compact even heights. The $Q_0$ component
+has norm $<R/2$ and $\norm{v(0)}_\infty\le\norm P_\infty+1$ since
+the primitives on the fixed finite-dimensional correction space are
+bounded. With $C_N R/(1-\beta)<1$, the slope margin in \eqref{eq:initial}
+therefore persists at each admissible step.
+
+For $U\ne0$ identify it with Euclidean space by orthonormal coordinates.
+Set $R_j=\beta^j R$, $F_j(u)=\Pi r(jN)$ and
+$D_0=\{\norm u<\kappa R\}$, so $F_0(u)=u$. Inductively
+\eqref{eq:step} defines $F_{j+1}$ on the compact closure of $D_j$ and we set
+\[
+ D_{j+1}=\{u\in D_j:\ \norm{F_{j+1}(u)}<\kappa R_{j+1}\}.
+\]
+Continuity follows from the continuous physical semiflow in $H^{7/4}$
+and boundedness of the final curvature differences in $X$, which gives
+weak $X$ continuity by identification in distributions, hence continuity
+after $\Pi$. On $\partial D_j$ the current constraint is an equality.
+Indeed this holds initially, and the straight homotopy between $F_{j+1}$
+and $S_N F_j$ there has norm greater than $\kappa R_{j+1}$ by
+\eqref{eq:step} and the lower bound on $S_N|_U$. Thus
+$\overline D_{j+1}\subset D_j$, so earlier constraints are strict
+at the next boundary.
+
+Let $A=S_N|_U$. The degree of $A^{-j}F_j$ in $D_j$ at zero is one for
+$j=0$ by normalization and excision \cite[Definition 4.1 and Theorem 4.2]{Degree}.
+Apply $A^{-j-1}$ to the straight homotopy. Its zeros stay in a compact
+subset of $D_j\times[0,1]$ since there are none on the boundary.
+Homotopy invariance gives degree one for $A^{-j-1}F_{j+1}$ in $D_j$,
+hence by excision in $D_{j+1}$. Here additivity gives zero degree for
+an empty preimage by taking both subsets empty, and excision by taking
+one empty. In particular $D_{j+1}$ is nonempty. The nested compact closures
+have a common point by subsequence extraction, and it meets every
+constraint strictly. When $U=0$ simply iterate the estimates.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Proposition~\ref{prop:profile}]
+For the single height just obtained we have a classical solution on
+$0\le t<1/c$ with uniformly bounded physical slope. On step $j$ the
+bound $C_N R_j$ for $M$ tends to zero. At each fixed $x$,
+$v(s,x)\to0$ by integration from zero. Since $P$ is odd and nonzero,
+choose $X_1,X_2$ with $P(X_1)\ne P(X_2)$. Then
+$f_x(t,\ell X_j)\to P(X_j)$ for $j=1,2$. This excludes even a jointly
+continuous slope extension at $(1/c,0)$, proving maximality by
+Section~\ref{sec:classical}. Choose $P'(X_0)\ne0$ by the mean-value
+theorem. The $H^1$ embedding gives
+$\ell f_{xx}(t,\ell X_0)=P'(X_0)+o(1)$.
+\end{proof}
+\section{A strip equation for the profile}\label{sec:strip}
+
+We look for a profile by prescribing its weighted curvature. The spatial
+change $X=L\sinh\tau$ puts the two infinities at exponential scales,
+while a bounded perturbation of the weighted curvature allows the
+limiting slopes to change. First we give the equation and estimates for
+this choice of variable. Section~\ref{sec:residual} bounds the residual
+and Section~\ref{sec:inverse} proves invertibility and constructs the
+profile. Appendix~\ref{sec:arith} specifies the finite computations
+used in the bounds. All input decimals are exact.
+
+\subsection{Coordinates and secants}\label{sec:coords}
+From here on $X$ denotes the spatial map, and $s=\Rea\tau$ is a spatial
+parameter. Take $c,L$ from \texttt{cl.dat} and $m,a_1,\ldots,a_{960}$
+from \texttt{map960\_4.dat}, in that order. Thus
+$.025<c<.026$, $3.19<L<3.2$ and $1.748<m<1.750$. Define
+\begin{align*}
+ X(\tau)&=L\sinh\tau,\quad W(\tau)=L\cosh\tau,\quad \Omega_s=L\cosh s,
+ \qquad z(\tau)=\arctan\sinh(\tau/8),\\
+ D&=\frac{2m}{c(1+m^2)},\qquad
+ \cH(\tau)=\sum_{j=1}^{960}a_j(\cos(2jz(\tau))-1),\\
+ F(\tau)&=m(W(\tau)-L)+D\log\cosh\tau+\cH(\tau).
+\end{align*}
+Use $z'=\sech(\tau/8)/8$ and $(\log\cosh\tau)'=\tanh\tau$ with
+zero initial values for the primitives on $|\Ima\tau|\le.45$.
+In particular $\e^{\pm\ii z}=\sech(\tau/8)\pm\ii\tanh(\tau/8)$.
+In these coordinates write $P_0$ for the approximate slope at $X(\tau)$
+and $w_0$ for the physical second derivative times $W^2$. Thus
+\begin{align}
+ P_0&=F'/W=m\tanh\tau+(D\tanh\tau+\cH')/W,\notag\\
+ w_0&=W P_0'=mL\sech\tau+D(1-2\tanh^2\tau)+\cH''-\tanh\tau\,\cH'.
+ \label{eq:w0}
+\end{align}
+The right limit of $P_0$ is $m$.
+
+Put $\delta=.18$. Let $\cX$ be the even bounded holomorphic functions
+on $|\Ima\tau|<\delta$ continuous on the closed strip, with supremum
+norm, and $\cY$ the odd analogue. We impose reality on the axis
+(equivalently conjugation symmetry) except when taking complex
+perturbations. These spaces are complete by uniform convergence and
+the holomorphic limit theorem. For $w\in\cX$ define
+\begin{equation}\label{eq:primitive}
+ U'=w/W,\qquad f'=W U,\qquad U(0)=f(0)=0,\qquad \mu=U(+\infty).
+\end{equation}
+These primitives exist on the strip, $U$ is odd, $f$ even, and $1/W$
+decays exponentially, giving the limit. In formulas for the perturbed
+equation use the simultaneous substitutions
+\begin{equation}\label{eq:replace}
+ (m,F,P_0,w_0)\ \longmapsto\ (m+\mu,F+f,P_0+U,w_0+w)
+\end{equation}
+without recalculating $D$. They preserve the primitive relations.
+
+We use the elementary complex analysis of
+\cite[Theorems 2.2.8, 3.2.13, 3.3.1, 3.3.4, 3.3.8, 3.4.5, 5.3.2,
+5.4.2 and Corollaries 3.2.12, 3.3.7, 5.4.3]{Lebl}.
+A bounded holomorphic function continuous on a closed horizontal strip
+is bounded by its edge supremum. Multiply by $\exp(-\eps\tau^2)$,
+apply the maximum principle on long rectangles and let $\eps\downarrow0$.
+Dividing first by an exponential with log modulus interpolating the
+logs of the two positive edge bounds gives the three-lines estimate,
+with zero bounds by approximation. Applying norm-one functionals gives
+these estimates and Cauchy bounds in norm by Hahn--Banach. For arrays
+or integrable kernels we use local Cauchy expansions with integrable
+coefficient bounds. Linear interpolation on a real interval of length
+$d$ costs at most $d^2/8$ times the supremum norm of the second
+derivative by Taylor expansion about the evaluation point and the two
+endpoint weights.
+
+The image of $|\Ima\tau|\le b$ under $W$, for $0<b\le.45$, is
+\[
+ \Rea W\ge L\cos b\sqrt{1+(\Ima W/(L\sin b))^2}.
+\]
+For nonzero fixed imaginary part the right side with $y$ in place
+of $b$ decreases from infinity as $0<y\le b$ increases, with
+$L\sinh s\sin y=\Ima W$. For zero use both axes. The region is convex
+by the second derivative of the right side. The only identifications
+are $\pm\tau$ by the quadratic in $\e^\tau$. Thus an even analytic
+height here is holomorphic as a function of $W$ in the interior, also
+at $L$ by its even series and the nonzero derivative of $W$ with
+respect to $\tau^2$. Its derivative in $W$ is $Q=P_0/\tanh\tau$
+with the removable value at zero. In this section $Q$ denotes this
+derivative.
+
+For $\tau=s+\ii r$, $v=u+\ii r'$ put
+\begin{equation}\label{eq:secant}
+ h=X(\tau)+X(v),\qquad
+ q=\frac{F(\tau)-F(v)}h
+ =\tanh\left(\frac{\tau-v}2\right)\frac{F(\tau)-F(v)}{W(\tau)-W(v)} .
+\end{equation}
+The last quotient averages $Q$ over a straight segment in the $W$ plane.
+Use continuous limits at coincidences and from the interior on the edges.
+Likewise $q_U=(f(\tau)-f(v))/h$ uses $U/\tanh\tau$. The hyperbolic
+addition formula bounds the modulus of the $\tanh$ factor by one and
+its imaginary part in magnitude by $\tan(|r-r'|/2)$.
+
+\subsection{The operator and the contour correction}\label{sec:operator}
+Take $v=u+\ii r$ and integrate in real $u$. Using \eqref{eq:V} put
+\begin{align}
+ V&=\int K(q)\frac{W(v)}h\dd u-2\ii r K(m),\notag\\
+ \cN(w_0)(\tau)&=(cX(\tau)-V)\frac{w_0(\tau)}{W(\tau)}
+    -W(\tau)\int J(P_0(\tau),q)\frac{W(v)}{h^2}\dd u .
+ \label{eq:N}
+\end{align}
+Use \eqref{eq:replace} throughout for $\cN(w_0+w)$. Pair at infinity
+and combine the integrands at a local pole. On the real line the
+substitution $y=-X(v)$ reverses orientation. Evenness of the height
+and Section~\ref{sec:slope} give
+$\cN=W(cX\partial_X P_0-G(P_0))$, with the slope interpreted in the
+physical coordinate. This explains the plus sign in $h$.
+
+To see the correction, use $v=\tau+u$ with symmetric real offset cuts.
+The drift integrand has opposite limits $\pm K(m)$. Shifting the real
+endpoints by $s$ adds $2sK(m)$, so subtracting $2\tau K(m)$ in these
+coordinates gives the displayed formula and an analytic continuation
+agreeing on the axis. The $J$ integrand tends to zero at either end.
+We justify the convergence and analyticity below.
+
+\subsection{Bounds for the data and chords}\label{sec:moments}
+Use Euclidean absolute value on $\C$. On $|\Ima\tau|\le.45$ we have
+$.9\Omega_s\le |W|\le\Omega_s$, $|X|\le\Omega_s$, $|\tanh\tau|\le1$.
+The following are upper bounds for
+$M_k(b)=\sum_j|a_j|\exp(.251bj)(j/4)^k$, and for $Q$ on the
+corresponding closed strips.
+\begin{equation}\label{eq:table}
+\begin{array}{c|rrrr|rr}
+ b&M_0&M_1&M_2&M_3&|Q|&|\arg Q|\\\hline
+ .18&44&64&184&865&8.1&.25\\
+ .21&46&70&213&1080&8.25&.30\\
+ .31&54&98&386&2710&9.2&.43\\
+ .45&73&210&1718&30125&13&.70
+\end{array}
+\end{equation}
+The first four columns of bounds use the sums in \texttt{moments.jl}.
+Since $2|\Ima z|\le.251 b$, we have $|\cH|\le2M_0$ and, by
+differentiation, bounds $1.002M_1$, $1.005M_2+.126M_1$ and
+$1.01M_3+.4M_2+.06M_1$ for the first three derivatives.
+At $.45$ these are at most $212,1760,32000$ respectively.
+Equation~\eqref{eq:w0} gives $|w_0|\le350,650,2200$ on the strips
+of widths $.18,.31,.45$ respectively. At $.18$ use
+\[
+ |2\sech^2\tau-1|^2
+ =1+4(1-\Rea(\cosh^2\tau))/|\cosh\tau|^4
+ \le1+4\sin^2(.18)/\cos^4(.18)<1.1^2.
+\]
+For the other widths one can use $|1-2\tanh^2\tau|\le3$.
+
+To verify the last two columns, $Q=m+D/W+\cH'/X$ with removable
+value at zero. On each indicated upper edge $|X|\ge.56$ and
+$|W/X|\le5.6$. Differentiation gives $|Q''|\le2\cdot10^5$, using
+$|(1/X)''|\le(1+2\cdot5.6^2)/.56$ and the bounds above. With
+spacing $.001$ the interpolation error is at most $.025$.
+For $s\ge12$, $|Q-m|\le250/|X|\le.0011$. The sampled bounds up
+to $12$ from Appendix~\ref{sec:arith} for $|Q|$ are
+$7.97,8.14,9.02,12.59$, with real parts exceeding $1.74$ and
+$|\Ima Q|/\Rea Q$ at most $.183,.216,.345,.63$, respectively.
+Interpolation, reflection and the maximum principle on supporting
+half-planes give \eqref{eq:table}. The convex averages satisfy the
+same bounds. For equal imaginary parameters this gives $|K(q)|\le1$
+and $|q\pm\ii|\ge\cos\theta$, where $\theta$ bounds $|\arg Q|$.
+In general the latter bound loses at most the bound for $|Q|$ times
+$\tan(|r-r'|/2)$, by first dropping the imaginary part of the $\tanh$
+factor. At distance at least $\kappa$ from both poles, partial fractions
+give $|K^{(j)}|\le j!\kappa^{-j-1}$.
+
+For $\norm w\le1$ on the $.18$ strip,
+\begin{equation}\label{eq:U}
+ |U|\le\frac{\pi/2+.18}{L\cos(.18)}<.56,\quad
+ |U/\tanh\tau|\le1,\quad |q_U|\le1,\quad |f|\le\Omega_s.
+\end{equation}
+For the ratio use $|\tanh\tau|\ge\tanh|s|$ when $|s|\ge.7$.
+Inside use $|\sinh\tau|\ge.99|\tau|$ since
+$|\sin r|\ge.994|r|$, $|\cosh\tau|\le\cosh(.7)$ and
+$|U(\tau)|\le|\tau|/(L\cos(.18))$ on the radial segment.
+Convexity gives the secant bound also for unequal shifts.
+Integrate first on the imaginary axis and then horizontally for $f$.
+With $\sigma_s=\sgn s$, on the two halves
+\begin{equation}\label{eq:Utail}
+ |U-\sigma_s\mu|\le2/\Omega_s,\qquad
+ |f-\mu W|\le5(1+|s|).
+\end{equation}
+Indeed $\cosh s\int_s^\infty\sech v\dd v\le\pi/2$ for $s\ge0$
+by shifting the integration variable.
+\subsection{Analyticity and bounds for the operator}\label{sec:analytic}
+On $|\Ima\tau|\le.18$ allow complex $\norm w\le.25$ and use the
+perturbed notation \eqref{eq:replace}. For equal imaginary parts $q$
+stays at distance at least $.71$ from $\pm\ii$, and $|P_0|,|q|\le8.4$.
+On wider strips only use the original data. In all these cases
+\begin{equation}\label{eq:tails0}
+ |F-mW|\le250(1+|s|),\qquad |P_0-\sigma_s m|\le300/\Omega_s
+\end{equation}
+by the formulas for $\log\cosh,\cH',F$ and the perturbation bounds.
+
+For unperturbed pairs on the $.31$ strip with positive imaginary parts
+differing by at most $.125$ and summing to at least $.235$, one has
+$|q|\le9.2$ and pole separation $>.32$. With one imaginary part $.06$
+and the other within $.10$ of it the unperturbed separation is at least
+$.55$. In fact \eqref{eq:secant} gives
+\[
+ \frac{|h|}{\Omega_s+\Omega_u}
+ \ge|\sin((r+r')/2)|\cos((r-r')/2)
+\]
+by factoring $h=2L\sinh((\tau+v)/2)\cosh((\tau-v)/2)$.
+Thus we can use lower bounds $\sin r$ for equal positive heights,
+$.116$ for the $.31$ pair above, and $.0099$ for the inner pair.
+We will use
+\begin{equation}\label{eq:measures}
+ \int_{|u|\le |s|+12}\frac{\Omega_u\dd u}{\Omega_s+\Omega_u}\le26,\quad
+ \int\frac{\Omega_u\dd u}{(\Omega_s+\Omega_u)^2}\le\frac\pi L,\quad
+ \int\frac{\Omega_s\Omega_u\dd u}{(\Omega_s+\Omega_u)^2}\le8 .
+\end{equation}
+Integrate $\Omega_u/\Omega_s$ to $|s|$ on each half for the first,
+$1/\Omega_u$ for the second, and use
+$\cosh a/\cosh b\le2\e^{a-b}$ for $0\le a\le b$ on each half
+for the last.
+
+For $l=|u|-|s|\ge12$, we have $\Omega_s/\Omega_u\le2\e^{-l}$
+and $|W(v)-\sigma_u X(v)|=L\e^{-|u|}$. Consequently
+\begin{align}
+ |W(v)/h-\sigma_u|&\le4\e^{-l},&
+ |q+\sigma_u m|&\le2000(1+l)\e^{-l},\notag\\
+ |q_U+\sigma_u\mu|&\le40(1+l)\e^{-l}
+ \qquad\text{for a unit variation}.\label{eq:tails}
+\end{align}
+In the last bound $U,\mu$ come from \eqref{eq:primitive} in an
+additional direction of norm at most one, independent of the base
+perturbation of norm at most $.25$. Use $F(\tau)-F(v)+\sigma_u m h$, \eqref{eq:tails0}, $|m|\le2$
+and $(2+|s|+|u|)/\Omega_u\le2(1+l)\e^{-l}$. Differentiating on this
+short terminal segment in $q$ bounds the drift integrand minus
+$\sigma_u K(m)$ by $10^4(1+l)\e^{-l}$, and its unit first variation
+minus $\sigma_u K'(m)\mu$ by $10^5(1+l)\e^{-l}$. This gives uniform
+paired convergence. From \eqref{eq:measures} with $|K|\le1.41,1,3.125$
+respectively, the correction and the tails, we obtain
+\[
+ |V|\le220\ \text{on the $.18$ edge},\quad
+ |V|\le90\ \text{on the $.45$ edge},\quad
+ |V|\le800\ \text{for the unequal $.31$ pair}.
+\]
+In the last case keep the correction at the height of the second
+variable, with that line fixed as the first variable moves in a collar.
+
+We explain boundedness through the real axis where separate estimates
+on the two poles would fail. At $v=-\tau$ the expansion
+$q=P_0-h w_0/(2W^2)+O(h^2)$ cancels the poles in \eqref{eq:N}.
+For $|u+s|<1/10$, $|r|<1/40$, the disk of radius $\Omega_s/10$ about
+$X(\tau)$ lifts holomorphically to the $.18$ strip. Indeed on
+$|z|=.14$, $|W(\tau)|\ge.999\Omega_s$ and
+\[
+ |X(\tau+z)-X(\tau)-W(\tau)z|
+ \le\Omega_s(\exp(.14)-1-.14)\le.012\Omega_s .
+\]
+For any target in the disk the linear part minus that target dominates
+the remainder. Rouché's theorem gives a unique simple root and the
+local inverse theorem gives the lift, with $|W|$ comparable to $\Omega_s$.
+The first three physical derivatives of the height there are bounded by
+$C,C\Omega_s^{-2},C\Omega_s^{-3}$, respectively, by \eqref{eq:w0},
+the primitive relations and interior Cauchy estimates. For
+$|h|\le.07\Omega_s$ Taylor's formula therefore has error
+$O(|h|^2\Omega_s^{-3})$ in the secant expansion above. After cancellation,
+multiplication by $W(\tau)W(v)/h^2$ leaves a uniform bound. For larger
+$|h|$ in this range use the direct denominator bound. Outside the
+neighborhood $|h|$ is at least a fixed multiple of $\Omega_s+\Omega_u$
+on matching lines, and the tail estimates apply.
+
+With $v=\tau+u$ these bounds also give holomorphy across the real axis.
+Remove the divided differences locally and truncate at a fixed radius
+on each compact set, taking the paired tails uniformly. Away from the
+axis the integrals converge absolutely after subtraction of the odd
+limits. On a ball strictly inside $\norm w\le.25$, the power series in
+increments converge in strip norm by Cauchy coefficient bounds on a
+larger ball and geometric summation. The coefficients are homogeneous
+polynomials by expansion of the rational kernels on compact subsets,
+pole separation and the local cancellation. Polarization yields the
+Fréchet derivatives. The output is odd also for complex inputs and
+real on the axis for real inputs.
+
+For the edges we have the sharper estimate
+\begin{equation}\label{eq:sharp}
+ \int \Abs{\frac{W(\tau)W(v)}{h^2}}\dd u\le\frac\pi{\cos r\sin r}
+ \qquad(r=r'>0)
+\end{equation}
+by retaining the square of $\Rea h$ and the contribution $\Omega_s\sin r$
+to $\Ima h$, and substituting $L\sinh u$. Thus on the $.18$ strip
+$\norm{\cN(w_0+w)}\le60000$ for $\norm w\le.25$ by
+$|J|\le 2\cdot17\cdot1.41+17^2/.71^2$, weighted curvature at most
+$351$ and $|W|\ge3.13$. On the unperturbed $.45$ strip the bound is
+$10^6$ by $|J|\le2\cdot26+26^2/.76^2$ and $|w_0|\le2200$.
+Here we used the strip maximum principle. On the $.01$ ball it follows
+that
+\begin{equation}\label{eq:second}
+ \norm{\cN''(w_0+w)}\le4\cdot60000/.24^2<4.2\cdot10^6 .
+\end{equation}
+The diagonal Cauchy bound costs $2!$ and polarization with the sum and
+difference at most another factor two.
+
+\subsection{The limit at the ends}\label{sec:large}
+On the upper edge $r=.18$ for $s\ge31$ we claim, in the perturbed
+notation of \eqref{eq:replace} throughout the $.25$ ball,
+\begin{equation}\label{eq:infty}
+ |\cN(w_0)(\tau)-c w_0(\tau)-2mK(m)|\le10^9(1+s)\e^{-s}.
+\end{equation}
+The local term has this error with constant $10^6$ by the drift bound.
+Write $E_a=L\e^{a+\ii r}/2$ for $a\ge0$. For $u\ge0$ replace $W,X$
+at $\tau,v$ by $E_s,E_u$ with errors at most $2\e^{-s},2\e^{-u}$
+respectively and replace the heights by $mE_s,mE_u$. For $u<0$
+use $\overline E_{|u|},-\overline E_{|u|}$ for $W(v),X(v)$ and
+$m\overline E_{|u|}$ for the height. The limiting $q$ is then $m$
+on the negative half and $m\tanh((s-u)/2)$ on the positive half.
+
+Both approximate denominators have modulus at least
+$.99\cdot.17(\Omega_s+\Omega_u)$ since $|h|\ge.179(\Omega_s+\Omega_u)$
+and the change is at most four. The error in $q$ is at most
+$5000(2+s+|u|)/(\Omega_s+\Omega_u)\le10^4(1+s)/\Omega_s$
+by the cosh ratio. The slope error is at most $300/\Omega_s$.
+The secant segments are within $.001$ of the indicated limits.
+Use $|m|\le2$, $|\Ima m|\le.14$ and partial fractions with separation
+$.85$ to get $|J|\le70$, $|J_p|\le30$, $|J_q|\le260$ there.
+The error with the original measure costs at most
+$18(260\cdot10^4(1+s)+9000)/\Omega_s$ by \eqref{eq:sharp}.
+
+The limiting $J$ vanishes for $u<0$. For $u\ge0$ the exponential
+replacements give relative measure error at most
+$50(\e^{-2s}+\e^{-2u}+1/\Omega_s)$ compared with
+$\e^{u-s}/(1+\e^{u-s})^2$. This density integrates to at most one
+and is bounded by $\e^{u-s}$ for the term with $\e^{-2u}$, so the
+integrated absolute measure error is at most $200\e^{-s}$.
+Set $k=\e^{u-s}$ and extend to zero at cost at most $70\e^{-s}$. Then
+\[
+ \int_0^\infty J\left(m,m\frac{1-k}{1+k}\right)\frac{\dd k}{(1+k)^2}
+ =\frac1{2m}\left[(m-q)^2K(q)\right]_{-m}^{m}=-2mK(m).
+\]
+Indeed $J(m,q)=\partial_q[(m-q)^2 K(q)]$, also along the complex
+segment. This integral is subtracted in \eqref{eq:N}, proving
+\eqref{eq:infty}.
+
+Return to the original notation and let $\cL=\cN'(w_0)$. Cauchy's
+estimate in a unit direction gives for $\norm w\le1$
+\begin{equation}\label{eq:linfty}
+ |\cL w(\tau)-cw(\tau)-2(K(m)+mK'(m))\mu|
+ \le4\cdot10^9(1+s)\e^{-s}<.0045 .
+\end{equation}
+Also $|(cX-V)/W-c|\le.001$ directly. At negative $s$ use parity
+and reflection for real inputs.
+\section{From height samples to a slope residual}\label{sec:residual}
+The height equation allows accurate evaluation on the real axis.
+We need a bound for its derivative on both edges of the strip. We use
+a localized interpolation formula before taking the derivative.
+
+For an analytic function with uniform exponential decay at the two
+ends of a closed strip of half-width $b$, the infinite trapezoidal
+rule of step $\Delta$ and any real offset has error bounded by the
+sum of its two boundary $L^1$ norms divided by
+$\exp(2\pi b/\Delta)-1$. Indeed sum the translates by $\Delta$ and
+multiply by $\Delta$. This continuous periodic function has Fourier
+coefficient of index $k$ equal by Fubini to the real-line integral
+against $\exp(-2\pi\ii kx/\Delta)$. For $k>0$ shift to the lower
+edge by rectangles and for $k<0$ to the upper edge. Summing the
+geometric bounds gives a uniformly convergent Fourier series equal
+to the periodization by completeness and continuity. Evaluate at the
+offset.
+
+For real $\tau=s\ge0$ let $T(F)$ denote the graph velocity with height
+$F$ in the coordinate $X$, using only its difference as in
+Section~\ref{sec:slope}. Put
+\[
+ E(s)=T(F)(X(s))-T(F)(0)-c(X(s)P_0(s)-F(s)).
+\]
+The velocity difference has integrand
+\[
+ W(v)\left[\frac{(P_0(s)+P_0(v))K(q)}{X(s)+X(v)}
+        -\frac{P_0(v)K(q_0)}{X(v)}\right],
+ \qquad q_0=-F(v)/X(v).
+\]
+Use analytic extension at the two removable points. Subtract also
+$P_0(s)K(m)\tanh v$, whose symmetric integral and sum on the paired
+half-step lattice both vanish.
+At $|\Ima v|=.21$ the pole separation is at least
+$\cos(.30)-8.25\tan(.105)>.08$. Each quotient of $W(v)$ by a
+denominator is bounded by $1/\sin(.21)<5$ from the imaginary part.
+Thus the absolute integrand is $<1700$. Beyond $|\Rea v|=s+12$
+use \eqref{eq:tails} with first argument $s$ and $0$ and
+$|1-\sigma_u\tanh v|\le4\e^{-2|u|}$ for a bound
+$3\cdot10^6(1+l)\e^{-l}$, $l=|u|-s$. For $s\le100$ the boundary
+norms sum to less than $10^6$. With $\Delta=1/104$ the trapezoidal
+error is $<2.6\cdot10^{-54}$.
+
+Use the half-step offset and pair the two signs. For real $v\ge s+134$,
+$|P_0|\le8.25$ and the large separation give
+\[
+ |q-q_0|\le17\Omega_s/\Omega_v,\qquad
+ \Abs{\frac{W(v)}{X(s)+X(v)}-\frac{W(v)}{X(v)}}\le2\Omega_s/\Omega_v.
+\]
+The terms $P_0(s)K(q_0)W(v)/X(v)$ cancel in pairs. Since $|K'|\le1$
+on the axis the omitted sum costs $<2000\e^{-134}$. The computed
+maximum $<4\cdot10^{-57}$ including roundoff in
+Appendix~\ref{sec:arith} gives
+\begin{equation}\label{eq:Esamp}
+ |E(j\Delta)|\le10^{-53}\quad (|j|\le10400),
+\end{equation}
+using evenness and $E(0)=0$.
+
+On $|\Ima\tau|\le.45$ define $E$ by the primitive of $-\cN(w_0)$
+vanishing at zero. The real-axis identity follows by differentiation
+with common far cutoff as in Section~\ref{sec:slope}, integrating the
+total $y$ derivative first. Its endpoint constants are independent
+of $x$. Thus $|E(\tau)|\le10^6|\tau|$. Put
+$\eta(\tau)=\exp(1-\cosh(3\tau))$, bounded by $\exp(-4.5\tau^2)$ on
+the real line and by $\e\exp(-.21\cosh(3\Rea\tau))$ on the strip.
+For $|s|\le96$ and $|\xi-s|\le.003$, write
+\begin{align*}
+ E(\xi)\eta(\xi-s)
+ &=\sum_{j\in\mathbb Z} E(j\Delta)\eta(j\Delta-s)
+       \sinc((\xi-j\Delta)/\Delta)+\mathcal R,\qquad
+ \sinc(x)=\frac{\sin(\pi x)}{\pi x},\\
+ |\mathcal R|&\le
+ \frac{|\sin(\pi\xi/\Delta)|}{2\pi\cdot.447\sinh(.45\pi/\Delta)}
+ \sum_{\pm}\int_{\R\pm.45\ii}|E(z)\eta(z-s)|\,|dz| .
+\end{align*}
+Here $\sinc(0)=1$. Apply residues to the function divided by
+$(z-\xi)\sin(\pi z/\Delta)$ on rectangles closed at half-grid
+verticals, passing by continuity at grid points. The boundary integrals
+sum to less than $4\cdot10^9$ by the envelope above. Both the sine in
+the bound and each sinc have modulus at most $2.7$, using the average
+of complex exponentials for sinc. Thus $|\mathcal R|<10^{-53}$.
+On the real line the sum of translates of $\eta$ is at most
+$2+\sqrt{2\pi}/(3\Delta)<90$. Terms with $|j\Delta|>100$ contribute
+$<10^{-80}$, using $\cosh(3d)\ge80000+100(d-4)$ and
+$|E(j\Delta)|\le10^6(96+d)$ for $d=|j\Delta-s|\ge4$.
+
+Since $|\eta(\xi-s)|>.999$, \eqref{eq:Esamp} and the Cauchy derivative
+estimate give $|\cN(w_0)(s)|\le9\cdot10^{-49}$ for $|s|\le96$.
+For $|s|\le94$ use three lines on $\cN(w_0)(\tau)\eta(\tau-s)$
+between heights zero and $.45$. The lower edge bound is $10^{-48}$
+using the double exponential outside $[-96,96]$, and the upper bound
+is $3\cdot10^6$. As $\eta(.18\ii)\ge1$ this gives
+$|\cN(w_0)(s+.18\ii)|\le7\cdot10^{-27}$.
+
+For $s\ge94$ set $\alpha=\pi/2-z=2\arctan(\e^{-\tau/8})$ on this
+edge. Then $|\alpha|\le2.01\e^{-s/8}$, $|\alpha'|\le.126|\alpha|$
+and $|\alpha''|\le.016|\alpha|$. Write
+$\cos(2jz)=(-1)^j\cos(2j\alpha)$. The magnitudes of the coefficients
+of $\alpha^2,\alpha^4,\alpha^6$ in $\cH$ are below
+$3\cdot10^{-50},3\cdot10^{-45},3\cdot10^{-40}$ by
+\texttt{moments.jl}. The sum of absolute contributions to the
+coefficient of $\alpha^8$ is $<4.1\cdot10^9$. Thereafter each majorant
+term including the power of $\alpha$ is smaller than $.001$ times its
+predecessor by $|2j\alpha|\le.031$ and the factorial ratio.
+For one or two derivatives the factors at exponent $n$ are at most
+$.126 n$ or $.016n+.126^2 n(n-1)$. Hence
+$|\cH'|+|\cH''|\le2\cdot10^{-28}$ and $|w_0+D|\le3\cdot10^{-28}$.
+Now $cD=2mK(m)$, so \eqref{eq:infty} gives the required residual
+bound here as well. By reflection and the maximum principle,
+\begin{equation}\label{eq:res}
+ \norm{\cN(w_0)}_{\cY}\le10^{-26}.
+\end{equation}
+\section{Invertibility and construction of the profile}\label{sec:inverse}
+We prove that $\cL=\cN'(w_0):\cX\to\cY$ is invertible on the real
+spaces with $\norm{\cL^{-1}}\le10^9$. First suppose
+\begin{equation}\label{eq:null}
+ \norm w=1,\qquad \norm{\cL w}\le10^{-9}.
+\end{equation}
+On a line inside the strip, a matrix estimate forces small values of
+the primitives of $w$. These bounds persist with controlled loss up
+to the edge. There we will show that the multiplication term in $\cL$
+dominates the rest, contradicting the unit norm. We then prove
+surjectivity separately.
+
+\subsection{The derivative on a horizontal line}
+For $\tau=s+\ii r$, $v=u+\ii r$, $r>0$ the derivative is
+\begin{align}
+ \cL w(\tau)&=A w(\tau)+B U(\tau)
+   +\int C(s,u)(f(\tau)-f(v))\dd u+M\mu,\label{eq:der}\\
+ A&=(cX-V)/W,\qquad B=-W\int J_p W(v)\dd u/h^2,\notag\\
+ C&=-\left(\frac{w_0 K'}{W}+\frac{W J_q}{h}\right)\frac{W(v)}{h^2},
+ \qquad M=2\ii r\frac{w_0}W K'(m),\qquad C_0=\int C\dd u.\notag
+\end{align}
+Unmarked quantities outside $K,J$ and their derivatives are at $\tau$.
+Differentiate \eqref{eq:N} using $q_U$ and the variation of the drift
+correction. In particular,
+$J_p=-2K+2dK'$ and $J_q=2K-4dK'+d^2K''$ with $d=P_0(\tau)-q$.
+For complex $s$ near an edge keep the integration line and correction
+fixed. The separated denominators of Section~\ref{sec:analytic} give
+analytic continuation there. For $A$ this agrees with using a line
+at the new height of the first argument. Indeed deform the contour of
+the second variable at fixed $\tau$ without meeting a pole in the
+collar. The end segments give exactly the change $2\ii\Delta r K(m)$
+by \eqref{eq:tails}. Thus $A\to\pm c$ at the two ends uniformly on a
+small collar, and $A(-\overline\tau)=-\overline{A(\tau)}$, with conjugate
+reflection to the lower collar.
+
+\subsection{The inner line}\label{sec:inner}
+Take $r=.06$, $\Delta=1/90$, $n=32/\Delta$, $b=68/\Delta$,
+and $\tau_k=k\Delta+.06\ii$ for integer $k$. Use $i$ for the row
+index and $\ii=\sqrt{-1}$ for the imaginary unit. Evaluate
+\eqref{eq:der} for $|i|\le n$. In addition to the multiplication
+$cXw/W$ and the endpoint terms, the derivative has integrand
+\[
+ -\big[w(\tau)K+w_0(\tau)K'q_U\big]\frac{W(v)}{W(\tau)h}
+ -W(\tau)W(v)\frac{J_p U(\tau)+J_q q_U}{h^2}.
+\]
+Subtract the positive end limit times $\tanh u$, which leaves symmetric
+integrals and sums unchanged. At relative heights $\pm.10$ this
+integrand is analytic with $|q_U|\le1$, $|h|\ge.0099(\Omega_s+\Omega_u)$,
+$|d|\le17$ and pole separation at least $.55$. Thus
+$|K|\le2$, $|K'|\le4$, $|J_p|\le150$, $|J_q|\le4400$.
+These give absolute bound $10^8$ and boundary $L^1$ bound $2\cdot10^{10}$
+on either edge. For the latter split at $|u|=|s|+12$ and use the
+exponential bounds for the drift and its derivative and
+$\Omega_s/\Omega_u\le2\e^{-l}$ in the second term. The trapezoidal
+error is $<2\cdot10^{-14}$.
+
+Use nodes $v=\tau_k$, $|k|\le b$. At the omitted nodes $l\ge36$ the
+$J$ part is bounded by $2\cdot10^4\e^{-l}$ since $|h|\ge.99\Omega_u$.
+The subtracted drift is bounded by $10^8(1+|u|)\e^{-|u|}$ since
+the tail estimates carry a factor $1/\Omega_s$. In fact
+$(10^4+350\cdot10^5)/(\Omega_s\cos(.06))\le3\cdot10^7\e^{-|s|}$,
+leaving room for the $\tanh$ term. Summing both tails with weight
+$\Delta$ gives $<1.1\cdot10^{-11}$, so the total quadrature cost
+before interpolation is $<2\cdot10^{-11}$.
+
+\paragraph{Recovering the primitives.}
+Set $g(s)=w(s+.06\ii)/W(s+.06\ii)$ and
+$j(s)=\tanh(s+.06\ii)w(s+.06\ii)$. Both have modulus at most one
+in $|\Ima s|\le a=.12$, and $g$ has $L^1$ norm at most $1.01$ on
+each edge. Use residues as in Section~\ref{sec:residual} with the
+factor $\exp(-50(z-s)^2)$. At real $s$ this gives interpolation
+weights $\sinc((s-k\Delta)/\Delta)\exp(-50(s-k\Delta)^2)$ and error
+at most
+\[
+ L_0=\frac{\e^{50a^2}\sqrt{\pi/50}}{\pi a\sinh(\pi a/\Delta)}
+ <5.2\cdot10^{-15}
+\]
+for $j$ and $g$ pointwise. For $g$ the $L^1$ error is at most $1.01 L_0$
+by integrating the contour bound over $s$. Use the same rectangle with
+denominator $(z-s)\sin(\pi z/\Delta)$, vertical distance $a$,
+$|\sin(\pi s/\Delta)|\le1$ and approach the edges from within.
+Here $\int \e^{-b_0x^2}\dd x=\sqrt{\pi/b_0}$ for $b_0>0$ by squaring
+and polar integration. Inserting $\e^{-\ii kx}$ gives the additional
+factor $\e^{-k^2/(4b_0)}$ by differentiation and integration by parts,
+which give derivative $-k/(2b_0)$ times the integral.
+
+For integer $l$ put
+\[
+ S_l=\begin{cases}
+ \displaystyle\int_0^l \sinc(x)\exp(-50\Delta^2 x^2)\dd x,& |l|<100,\\
+ \sgn(l)/2,& |l|\ge100.
+ \end{cases}
+\]
+We have $|S_l|\le.61$ by \texttt{finite.jl}. The replacement for
+$|l|\ge100$ costs $<10^{-26}$ per weight. The Gaussian tail from
+$100$ is bounded by $\exp(-50\Delta^2 100^2)/(10000\Delta^2)$.
+For the integral to infinity use $\sinc(x)=\int_0^1\cos(\pi\lambda x)\dd\lambda$.
+With $b_0=50\Delta^2$ the integral over $x\ge0$ is
+$\sqrt{\pi/b_0}\int_0^1\exp(-\pi^2\lambda^2/(4b_0))\dd\lambda/2$
+by Fubini. Extending to infinity gives $.5$ with error $<10^{-160}$
+by inserting $\lambda$ on the tail.
+
+Use subscripts for evaluation at $\tau_k$, for example $X_k=X(\tau_k)$.
+For $|k|\le b$ take
+\begin{align}
+ \mu^*&=\frac\Delta2\sum_{|l|\le n}g(l\Delta),\qquad
+ U_k^*=\Delta\sum_{|l|\le n} S_{k-l}g(l\Delta),\notag\\
+ f_k^*&=X_k U_k^*-\Delta\sum_{|l|\le n}
+        (S_{k-l}-S_{-l}) j(l\Delta).\label{eq:primdisc}
+\end{align}
+Indeed, the opposite limits of $U$ give
+\[
+ U(s+.06\ii)=\tfrac12\int_{\R}\sgn(s-t)g(t)\dd t,
+ \qquad (XU-f)'=j\quad\text{on this line}.
+\]
+Thus $f_k^*$ approximates
+$f(\tau_k)-f(\tau_0)+X_0 U(\tau_0)$, sufficient for differences.
+Kernel summation and integration interchange by the sum of $L^1$ norms
+for $g$ and uniform summability of translated Gaussians on finite
+intervals for $j$.
+
+For $\mu,U$ the errors are at most $2\cdot10^{-14}$, since $\Delta$
+times the sum of the omitted absolute $g$ samples is at most
+$1.28\e^{-32}$ and the integral errors cost at most $1.01 L_0/2$.
+For $f^*$ divided by $W_k$ the error is at most $5\cdot10^{-14}$.
+Indeed the integrated $j$ error costs $L_0|k\Delta|/|W_k|\le.22 L_0$.
+The omitted $j$ samples contribute at most
+\[
+ 1.22(|k\Delta|-32+100\Delta)_+/|W_k|<1.2\cdot10^{-14}.
+\]
+For $k>0$ only $l>n$ with $k-l>-100$ can contribute, numbering at
+most $(k-n+100)_+$. Use $\max_{v\ge0} v\e^{-v}=1/\e$ and reflect for
+negative $k$. Before omitting samples the replacement of the weights
+in primitive differences costs $<10^{-22}$. For $|l|\le2b$ use the
+per-weight bound and outside sum decreasing Gaussian tails since the
+infinite limits match. This also covers the exponentially small
+normalization error for $\mu$.
+
+\paragraph{The matrix.}
+Let $A_i,B_i,D_i,M_i$ be the quadrature versions of $A,B,C_0,M$
+respectively, and $C_{ik}=\Delta C(i\Delta,k\Delta)$. Substituting
+\eqref{eq:primdisc} into the quadrature gives the matrix of
+\texttt{finite.jl},
+\begin{align}
+ \mathsf J_{il}&=A_i\delta_{il}
+  +\frac{\Delta}{W_l}\left[(B_i+D_i X_i)S_{i-l}
+       -\sum_{|k|\le b} C_{ik} X_k S_{k-l}+M_i/2\right]\notag\\
+ &\hspace{12mm}+\frac{\Delta X_l}{W_l}
+    \left[\sum_{|k|\le b} C_{ik} S_{k-l}-D_i S_{i-l}\right],
+ \qquad |i|,|l|\le n .\label{eq:matrix}
+\end{align}
+Here $D_i=\sum_k C_{ik}$ cancels the additive constant. The summation
+used to form the entries is, for any finite array $a$,
+\[
+ \sum_k a_k S_{k-l}
+ =\sum_{p=-100}^{99}(S_{p+1}-S_p)
+ \left(\tfrac12\sum_k a_k-\sum_{k\le l+p}a_k\right).
+\]
+Reflection gives $\mathsf J_{-i,-l}=-\overline{\mathsf J_{il}}$.
+The maximum bounds for $|B_i|,|D_i W_i|,\sum_k|C_{ik}W_k|,|M_i|$
+are $15,40,350,.2$ by Appendix~\ref{sec:arith}. Thus the primitive
+replacement costs $<3\cdot10^{-11}$. That appendix also gives
+$\norm{\mathsf J^{-1}}_\infty\le19000$ in maximum absolute row sum.
+Hence
+\[
+ \max_{|i|\le n}|w(\tau_i)|\le19000(10^{-9}+5\cdot10^{-11})<.000020 .
+\]
+
+At these nodes $|U|\le.61\cdot1.02\cdot.000020+2\cdot10^{-14}$,
+since $\Delta\sum_l |1/W_l|\le1.02$ by comparison with the integral
+of $\sech$ and one extra mesh term. Between nodes $|g|\le.00016$
+by the sinc bound. Indeed the sum of absolute Gaussian weights is
+$\le1+\sqrt{\pi/50}/\Delta<24$, the samples of $g$ are bounded by
+$.000020/(L\cos(.06))$, and beyond $n$ the factor $1/W$ already
+has modulus $<10^{-13}$. Integrate from the nearer node and use the
+exponential tails beyond the end nodes. We get
+\begin{equation}\label{eq:eps}
+ |U(s+.06\ii)|\le.000014,\qquad |U(s+.06\ii)|,|\mu|\le\eps=.000025 ,
+\end{equation}
+using $.61\cdot1.02\cdot.000020+2\cdot10^{-14}+.00016/180+
+10^{-13}<.000014$.
+\subsection{The outer line}\label{sec:outer}
+Take $r=.18$, $\lambda=1/800$, $Z(s)=(\sech^2 s+.04)^{-1}$
+and $\eps$ from \eqref{eq:eps}. In \eqref{eq:der} the coefficient
+integrals use the full symmetric line. We will bound the terms
+besides $ZA w$ in $Z\cL w$, treating the tails of the height term
+separately. The distance between lines is $.12$. One integration
+of $w/W$ across this distance gives the factor $.12$, and a second
+integration gives $.12^2/2=.0072$. Define
+\begin{align}
+ \Gamma(s)=Z(s)\Big[&.12|B/W|+.0072\Big(|C_0|+\int_I |C|\dd u\Big)\notag\\
+ &+\eps\Big(|B|+|M|+1.1\Big(|W C_0|+
+          \int_I |C W(v)|\dd u\Big)\Big)\Big],
+ \quad I=[-60-\lambda/2,60+\lambda/2].\label{eq:gamma}
+\end{align}
+For real $s$ this is the sum of the $\ell^1$ and $L^1$ norms of
+the indicated components of an analytic vector, with $Z$ inside each
+component. Define $\Gamma_g$ by replacing the two absolute integrals
+by sums of weight $\lambda$ at $u=j\lambda+g$, $|j\lambda|\le60$.
+Only those two components vary with $g$.
+
+At $s=k\lambda$, $|s|\le32$, \texttt{rows.jl} and
+Appendix~\ref{sec:arith} give, allowing $.0001$ to replace the finite
+sums in $A,B,C_0$ by full integrals,
+\begin{align}
+ .176<|ZA|<.64,\qquad \Gamma_0<.39,\qquad |ZA|-\Gamma_0&>.052,\notag\\
+ \Ima(ZA)>.097\quad(0\le s\le3),\qquad
+ \Rea(ZA)&>.123\quad(3<s\le32).\label{eq:rows}
+\end{align}
+Successive $ZA$ differ by $<.0016$, giving real part $>.121$ also
+at $3$. Use reflection at negative $s$.
+
+For the integral allowances use the $.31$ pair of
+Section~\ref{sec:analytic} at relative height $\pm.125$.
+Then $|J_p|\le400$, $|J_q|\le25000$ by $|d|\le18.4$ and separation
+$.32$. Apply the trapezoidal estimate to the analytic integrands,
+subtracting the leading odd drift limit times $\tanh u$. The factor
+$\exp(-200\pi)$ absorbs even a boundary $L^1$ bound of $10^{12}$.
+On the actual lines for $l\ge28$ the subtracted drift integrand is
+bounded by $10^4(1+l)\e^{-l}$, giving two omitted sums or integrals
+of total cost $<5\cdot10^{-7}$. The $B,C,CW(\tau)$ integrands are
+each bounded by $10^5\e^{-l}$ there, using $|h|\ge.99\Omega_u$,
+$|W(\tau)/h|\le3\e^{-l}$, $|w_0/W(\tau)|\le112$, $|K'|\le2$
+and \eqref{eq:der}. This suffices with $Z\le25$.
+
+\paragraph{Interpolation before taking absolute values.}
+For the two absolute integrals in \eqref{eq:gamma} we interpolate
+the underlying analytic vectors. When either $s$ or $g$ varies by
+imaginary part at most $.125$ with the other real, these vectors have
+norm at most $3\cdot10^8$, and $|ZA|\le30000$. Indeed $|Z|\le25$
+since $\Rea\sech^2s\ge0$. With $K_*=220000\cdot75$, the separation
+and denominator estimates give
+\[
+ |C|\le K_*\frac{\Omega_u}{(\Omega_s+\Omega_u)^2},\quad
+ |CW(v)|\le K_*,\quad |CW(\tau)|\le K_*\frac{\Omega_s\Omega_u}
+ {(\Omega_s+\Omega_u)^2},\quad |B|\le400\cdot75\cdot8 ,
+\]
+where the $\Omega$ subscripts use real parts for complex parameters.
+Here $650\cdot10/3+25000/.116<220000$. Thus $|C|\le2.8\cdot10^6$,
+its full absolute integral is at most $1.65\cdot10^7$, and the
+truncated integral or sum has length $<121$. Use \eqref{eq:measures}
+and the drift bound, with real $u$ for $B,C_0$ when varying $s$,
+and $|\tanh\tau|\le1$, $|W(\tau)|\ge.9L$ for $ZA$. Splitting at
+$l=12$ also gives the crude boundary $L^1$ bound used above.
+
+For grid $s$ and shifts $g=p\lambda$ with $p\in\mathbb Z$, $|g|\le1$, $\Gamma_g$ differs
+from $\Gamma_0$ by $<.0001$. Only end cells move. There $l\ge27$,
+$|C|\le10^5\e^{-l}$ and $C W(v)$ differs from
+$\sigma_u(w_0/W) K'(m)$ by $<.001$ on substituting \eqref{eq:tails}
+in \eqref{eq:der}. The absolute limiting values are equal at the two ends.
+
+To interpolate at a real $x$, multiply the analytic vector by
+$\exp(1-\cosh(8(z-x)))$. This factor equals one at $x$, has modulus
+at most $\e$ in the strip of width $.125$ on each side, and is below
+$10^{-500}$ at real distances at least one. For the $\Gamma$ vectors
+let $M_*$ be the larger of $.5$ and the real supremum of the resulting
+norm. Three lines gives the bound $M_*\exp(22|y|/.125)$ at height
+$y$ since $\e\cdot3\cdot10^8/.5<\exp(22)$. Cauchy on circles of
+radius $.25/22$ bounds the second derivative by
+$2\e^2 M_*(22/.25)^2$. Thus linear interpolation costs $<.023M_*$.
+If the sampled supremum is at most $.48$, then $M_*=.5$ and the
+loss is $<.0115$. This uses just the triangle inequality after
+interpolating the vector. For $ZA$ take the larger of $.7$ and the
+real supremum, and use $13$ in place of $22$. The loss is then
+$<.0056$ for sampled supremum $<.65$.
+
+First interpolate in $g$ for $|g|\le\lambda/2$ at grid $s$.
+Shifts by whole cells with $|g|\le1$ satisfy the bound $\Gamma_0+.0001$.
+Beyond this range the distance to the center is at least $1-\lambda/2$
+where the exponential factor suffices. Thus the sampled supremum is
+$<.391$. Average the norm over $g$ on this cell to get
+$\Gamma(s)\le\Gamma_0(s)+.012$ at grid $s$. Next interpolate
+$\Gamma(s)$ on $|s|\le31$, with sampled supremum $<.403$.
+For $ZA$ compare linear interpolation with the interpolated endpoint
+magnitudes. Their loss is bounded by $.0016$ using successive differences.
+The exponential factor at adjacent nodes is $>.9999$, costing $<.0001$
+more. Consequently
+\begin{equation}\label{eq:margin}
+ |ZA|-\Gamma\ge.052-.012-.0115-.0056-.0016-.0001>.020
+ \qquad(|s|\le31).
+\end{equation}
+The signs of \eqref{eq:rows} persist with loss $<.01$, including at $3$.
+
+\paragraph{Exclusion of \eqref{eq:null}.}
+Integrate $U'=w/W$ vertically from $.06$ to $.18$. Since $|W|$ decreases,
+$|U(\tau)|\le\eps+.12/|W(\tau)|$. For the height integrate horizontally
+at $.06$ then vertically, to obtain
+\[
+ |f(\tau)-f(.06\ii)|\le1.1\eps|W(\tau)|+.0072 .
+\]
+Indeed \eqref{eq:eps} bounds the horizontal integral and the vertical
+part with $U$ frozen at its inner value by
+$.000014(L\sinh|s|+.12\Omega_s)\le1.1\eps|W(\tau)|$.
+The double integral costs at most $.12^2/2$ by monotonicity of $|W|$.
+The bounds also hold at $v$.
+
+For $|s|\le31$, the omitted tail of $Z C(f(v)-f(.06\ii))$ costs
+$<.001$ by pairing. Use \eqref{eq:Utail} and the opposite leading
+terms of $C W(v)$ whose remainders are bounded by
+$10^7(1+l)\e^{-l}$ by \eqref{eq:der} and \eqref{eq:tails}, $l\ge29$.
+Use $|C|\le10^5\e^{-l}$ for the remaining height error. Together
+the two weighted tails cost at most
+\[
+ 50\e^{-29}\big[10^7\eps\cdot31+10^5(5\cdot63+4)\big]<.001,
+\]
+allowing $|f(.06\ii)|\le4$. Thus \eqref{eq:der} and \eqref{eq:null}
+give $|ZA w|\le\Gamma+.001+25\cdot10^{-9}$. By \eqref{eq:margin}
+and $|ZA|<.7$ this gives a uniform upper bound strictly below one
+for $|w|$. For $|s|\ge31$ use \eqref{eq:linfty}, reflection,
+$|\mu|\le\eps$, $|2(K(m)+mK'(m))|\le2$ and $c>.025$, again
+bounding $|w|$ uniformly below one. Conjugation gives the same bound
+on the other edge, contradicting the strip maximum principle. We have proved
+\begin{equation}\label{eq:lower}
+ \norm{\cL w}>10^{-9}\qquad(\norm w=1,\ w\in\cX\text{ real on the axis}).
+\end{equation}
+\subsection{Surjectivity}\label{sec:index}
+The boundary trace of $\cL-A\cdot$ on both edges is compact in
+supremum norm. On bounded parts of the closed strip the functions
+$U,f$ from the unit ball have bounded derivatives. Extract uniform
+limits there and a limit of $\mu$ by Arzelà--Ascoli and a diagonal
+sequence. For bounded $s$, $C$ is integrable, and $C W(v)$ has
+opposite limits $\pm(w_0/W)K'(m)$ with remainders
+$O((1+|u|)\e^{-|u|})$ uniformly there. Also $f(v)-\mu W(v)=O(1+|u|)$.
+Thus pairing permits uniform truncation of the tails on bounded
+intervals. At the ends \eqref{eq:linfty} and $A\to\pm c$ leave just
+the fixed linear function of $\mu$ up to uniformly vanishing errors,
+with the reflected signs at the other end. This proves compactness.
+
+Multiplication by $\tanh\tau$ is an isomorphism from $\cX$ to $\cY$,
+by division at the simple zero and the lower bound on its modulus away
+from zero. On the upper collar $A/\tanh\tau$ has an analytic logarithm
+tending to $\log c$ at both ends and real on $s=0$. To see this,
+on $s\ge0$ choose the arguments of $A$ and $\tanh\tau$ continuously
+from $\pi/2$ at zero. For $A$ use the upper half-plane through $s=3$
+and then the right half-plane by \eqref{eq:rows}, the interpolation
+bounds and the direct estimate after \eqref{eq:linfty}. For $\tanh\tau$
+use the first quadrant. Both arguments tend to zero. The signs persist
+on a small collar by compactness on bounded intervals and the uniform
+limits. Reflect across the imaginary axis by conjugation. The branches
+agree there and glue by local uniqueness of the normalized logarithm
+from its power series. Use conjugation on the lower collar. Interpolate
+the logarithm with $\log c$ using an even smooth cutoff in $\Ima\tau$,
+one near the edges and zero off the collars. The resulting bounded
+smooth $g$ is even and conjugation symmetric, and $\dbar g$ is supported
+in a smaller interior strip and tends uniformly to zero at infinity.
+Here $\dbar=(\partial_s+\ii\partial_r)/2$.
+
+For real $-1\le\lambda\le1$ let $b_\lambda=\exp(\lambda g)$ and put
+\[
+ T_\lambda w=b_\lambda w-\mathcal S[(\dbar b_\lambda)w],\qquad
+ \mathcal S\psi(\tau)=
+ \iint_{|\Ima z|<\delta}\frac{\psi(z)}{\pi\sinh(\tau-z)}\dd A(z)
+\]
+with plane area measure. The kernel is locally integrable, decays
+exponentially horizontally and has no other pole in the difference
+strip. Thus $\mathcal S$ is bounded for the supremum norm. The output
+is continuous to the edges by removing a small disk and applying
+dominated convergence to the rest. Apply the Cauchy--Pompeiu formula
+\cite[Theorem 4.6.3]{Lebl} to $b_\lambda w$ on a small closed disk
+about any interior point. On this disk the kernel differs from
+$1/(\pi(\tau-z))$ by a holomorphic kernel and the integral outside
+is holomorphic on a smaller disk by uniform bounds. The formula thus
+makes $T_\lambda w$ holomorphic. The kernel and $\dbar b_\lambda$ are
+odd and conjugation symmetric, so $T_\lambda$ preserves $\cX$.
+
+The subtracted operator is compact into the bounded continuous functions
+of the closed strip by normal families \cite[Theorem 6.2.2]{Lebl}
+on bounded parts of its interior support and the small uniform tail of
+$\dbar b_\lambda$. The family is norm continuous in $\lambda$ by its
+formula. Since $b_\lambda b_{-\lambda}=1$, both
+$T_\lambda T_{-\lambda}-I$ and $T_{-\lambda}T_\lambda-I$ are compact,
+by expanding the outer operator on the holomorphic result of the inner
+one. Uniform limits remain in the analytic space.
+
+We recall why a bounded operator $D$ with a two-sided inverse modulo
+compact operators has a locally constant index. Write $BD=I+K$,
+$DB=I+K'$ with $K,K'$ compact. On the kernel $K$ acts as $-I$, so
+the kernel is finite dimensional. Indeed, in infinite dimension one can
+successively choose unit vectors at distance $>1/2$ from the previous
+finite span by normalizing a point minus a near-best approximant.
+Finite-dimensional subspaces are closed by the positive minimum of the
+norm on the Euclidean unit sphere in basis coordinates. Complement the
+kernel by a bounded projection using Hahn--Banach on its coordinate
+functionals. On the complement $D$ is bounded below, since otherwise
+$BD=I+K$ gives a convergent subsequence of unit approximate null vectors,
+impossible there. Thus the image is closed. In the quotient by the image
+each unit-ball element has a representative of norm at most two and
+equals the class of minus $K'$ applied to that representative. Hence
+this quotient too is finite dimensional. Lift a quotient basis to
+complement the image, a bounded splitting by finite dimension.
+The invertible block from kernel complement to image stays invertible
+under small changes by a geometric series. Elimination in its row and
+column leaves a map from the original kernel to the original cokernel,
+so the difference of kernel and cokernel dimensions is locally constant
+by rank-nullity. It is constant along continuous paths of such operators.
+The same inverse modulo compact operators works along any linear
+compact perturbation.
+
+Starting at $T_0=I$ gives index zero for $T_1$, hence for
+$(\tanh\tau)T_1$. Its difference from $\cL$ has compact traces since
+$b_1=A/\tanh\tau$ on the edges. It is therefore compact in the full
+norm by the maximum principle on differences of outputs. Consequently
+$\cL$ has index zero, and \eqref{eq:lower} gives an inverse on the
+real spaces with norm at most $10^9$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:profile}]
+On $\norm w\le10^{-16}$ consider $w\mapsto w-\cL^{-1}\cN(w_0+w)$.
+The displacement at zero is at most $10^{-17}$ by \eqref{eq:res}.
+The Lipschitz constant is at most $.42$ by \eqref{eq:second} and
+the inverse bound. The map preserves this complete ball, and the
+geometric bound on successive differences gives a fixed point.
+Its slope $P(X(\tau))=P_0(\tau)+U(\tau)$ is odd and bounded with
+positive right limit since $m>1.748$ and $|\mu|\le.56\cdot10^{-16}$.
+The first physical derivative is $(w_0+w)/W^2$. Interior Cauchy
+estimates on $w_0+w$, $W$ comparable to $1+|X|$ on the real line,
+and further applications of $W^{-1}\partial_\tau$ give smoothness and
+$O((1+|X|)^{-2})$ decay of every positive derivative. The real-axis
+identity in Section~\ref{sec:operator} gives \eqref{eq:profile} since
+$\cN(w_0+w)=0$. This supplies exactly the profile used in
+Section~\ref{sec:local}.
+\end{proof}
+\appendix
+\section{Finite inequalities and arithmetic error}\label{sec:arith}
+
+The accompanying directory \texttt{inputs} contains the two decimal
+files of Section~\ref{sec:coords} and six Julia sources including
+\texttt{finite.jl}. Every finite decimal in the data denotes an exact
+rational. The proof uses only these data and the inequalities below.
+It requires no information about how the coefficients were found.
+
+Use Julia 1.11.5 with ordinary binary64 round-to-nearest, gradual
+underflow and MPFR 4.2.1 \cite{MPFR}, without fast-math. From
+\texttt{inputs} run
+\begin{verbatim}
+julia --startup-file=no moments.jl
+julia --startup-file=no checks.jl
+julia --startup-file=no residual.jl
+julia --startup-file=no rows.jl 800 32 60
+julia --startup-file=no verifyinv.jl 90 32 68 1
+\end{verbatim}
+The programs include other sources by relative path. In addition to
+the assertions use the following comparisons on the printed quantities.
+The arithmetic assumptions concern the runtime, machine operations and
+the specified MPFR operations. The nominal matrix inverse serves only
+as a witness.
+
+\begin{itemize}
+\item \texttt{moments.jl} gives the four moment bounds in
+\eqref{eq:table} at each width and the absolute endpoint coefficient
+bounds at the end of Section~\ref{sec:residual}.
+\item \texttt{checks.jl} gives the following thresholds for sampled
+$Q$ in the order lower real part, upper absolute value and upper
+absolute ratio of imaginary to real part. The first column is $100b$.
+\[
+ \begin{array}{c|rrr}
+ 18&1.749&7.964&.1818\\
+ 21&1.749&8.128&.2155\\
+ 31&1.749&9.015&.3438\\
+ 45&1.749&12.582&.6288
+ \end{array}
+\]
+Allow $10^{-7}$ towards the weaker bounds in Section~\ref{sec:moments}.
+\item \texttt{residual.jl} gives a final running maximum below
+$3.70\cdot10^{-57}$.
+\item Use the cumulative bounds on the final line $s=32$ of
+\texttt{rows.jl}. The printed $A$ bounds for $|ZA|$ are $.17686$
+from below and $.6394$ from above. In particular the reported upper
+value satisfies
+\[
+ 0.6393352510437001+10^{-8}<0.6394,\qquad 0.6394+0.0001<0.64 ,
+\]
+including the scalar and full-integral allowances in turn.
+The printed $G$ gives an upper bound of $.38919$ for $\Gamma_0$
+in \eqref{eq:rows}. The margin lower bound is $.05253$, the two sign
+lower bounds are $.09798$ and $.12369$, and the difference upper
+bound is $.00138$.
+\item \texttt{verifyinv.jl} gives the four coefficient bounds after
+\eqref{eq:matrix} and the inverse test below. Its last parameter is one
+so that every row is checked.
+\end{itemize}
+
+Elementary inequalities for constants throughout can be checked by
+series. For example $3.1415926535<\pi<3.1415926536$ follows from
+the alternating series through degree $19$ in
+$16\arctan(1/5)-4\arctan(1/239)$, using tangent addition and range.
+For exponential and trigonometric functions halve to arguments of
+magnitude at most one, use order $40$ with error at most $3/41!$
+and double back.
+
+\subsection{Real arithmetic at higher precision}
+At $p$ bits directly rounded real operations and decimal conversion
+have relative error at most $2^{-p}$ on nonzero results in range.
+We use MPFR rounding to nearest for addition, subtraction, multiplication,
+division, integer powers, $\exp,\log$, the trigonometric and hyperbolic
+functions used, $\arctan,\pi$ and numeric conversions. The exponent
+range is ample. Nonzero input data have magnitude above $10^{-120}$
+and even the smallest positive Taylor coefficients for the weights
+exceed $10^{-6000}$ by the product formulas. Exact zeros require no
+relative allowance. The local arithmetic of \texttt{Base} in
+\texttt{residual.jl} uses the same library and the four explicitly
+called arithmetic operations use rounding selector zero.
+
+In \texttt{moments.jl}, $p=512$. The positive sums have at most
+$960$ terms with exponential arguments of magnitude below $110$.
+The small integer powers, products and sums cost $<10^{-140}$ relative
+to the corresponding absolute sums. The argument error in $\exp$
+is at most $220\cdot2^{-512}$ including division. The signed endpoint
+sums use $(-1)^j$ with an additional common sign $(-1)^k$ for order
+$2k$, immaterial to the magnitude. The absolute sums are $<10^{11}$,
+leaving more than $100$ decimal places of absolute accuracy.
+
+\paragraph{The velocity samples.}
+In \texttt{residual.jl} take $p=384$, $u_*=3\cdot10^{-116}$.
+Here $t$ is the real strip coordinate $\tau$ of Section~\ref{sec:coords}.
+For $0\le t\le235$ the argument error is at most $235u_*$.
+Thus $\cosh,\sinh,W,X$ have absolute error $\le10^4 u_*\cosh t$,
+and $\tanh t,\tanh(t/8),\sech(t/8),\log\cosh t$ have error
+$\le10^4u_*$.
+
+The computed pair \texttt{(co,si)} differs in Euclidean
+norm from $(\cos(2z),\sin(2z))$ by at most $10^6 u_*$. Each update
+is a rotation plus error at most $2\cdot10^6 u_*$ times the current
+norm. Induction gives error at most $3\cdot10^9 u_*$ in each pair
+through $960$. As $\sum|a_j|<100$ and $\sum j|a_j|<10^3$
+(use the factor four in the $.18$ first moment), input conversion
+and $960$ additions give absolute errors $<10^{13} u_*$ in
+\texttt{h} and \texttt{q} of \texttt{values}. These variables represent
+\[
+ \texttt{h}=\cH(t),\quad \texttt{q}=-\sum_{j=1}^{960}j a_j\sin(2jz(t)),
+ \quad \cH'(t)=\tfrac14\sech(t/8)\,\texttt{q}.
+\]
+The routine uses \texttt{d} for $D$ and returns \texttt{p} and
+\texttt{f} for $P_0(t)$ and $F(t)$ of Section~\ref{sec:coords}.
+
+Substitution in the formulas for the slope and height gives errors bounded by $10^{15}u_*$ in \texttt{p}
+and $10^{15}u_*\Omega_t$ in \texttt{f}, using $|\texttt{d}|<34$.
+More sharply the bounds are $10^6u_*+10^{14}u_*/\Omega_t$ and
+$10^6u_*\Omega_t+10^{14}u_*$ respectively. Indeed use
+$|\delta X|,|\delta W|\le500u_*\Omega_t$ from $|\delta t|\le235u_*$
+and differentiation, $|\delta\tanh|\le240u_*$,
+$|\delta\log\cosh|\le500u_*$, $|\delta\texttt{d}|\le10^4u_*$
+and the bounds on \texttt{h}, \texttt{q} in the final formulas.
+Here $\delta$ denotes arithmetic error. Thus the error in
+$c(XP_0-F)$ for $t\le100$ is $<10^{-63}$.
+
+At a staggered pair $x=X(s)$, $y=X(v)$, both $|x\pm y|$ are
+at least $.002(\Omega_s+\Omega_v)$ since the ratio for the difference
+is $|\tanh((s-v)/2)|$ with $|s-v|\ge1/208$. In the reference term
+$y\ge.004\Omega_v$. In the product formula of \texttt{evaluation}
+the errors in the separation and height difference divided by
+$\Omega_s+\Omega_v$ are $<10^5u_*$ and $<10^{16}u_*$, respectively,
+with both scaled inputs of magnitude $<10$. Each scaled square-sum
+denominator is at least $4\cdot10^{-6}$ with error $\le10^{18}u_*$.
+Scaled numerators have magnitude $\le100$ and error $\le10^{18}u_*$.
+Division and multiplication by the Jacobian \texttt{V}, equal to
+$W(v)$, give error $\le10^{33}u_*$ per term including the reference term,
+with magnitudes $<10^9$. The division by $104$ after summation
+applies the mesh width. For fewer than $25000$ additions, final
+division and subtraction, the total sample error is $<10^{-61}$.
+The printed maximum is rounded much more finely than this comparison.
+
+\paragraph{Weights and conversion.}
+In \texttt{weights} of \texttt{finite.jl}, $p=1536$. For $0\le l<100$
+integrate the Taylor polynomial through degree $1680$ of
+$\sinc(x)\exp(-50x^2/90^2)$ to $l$. On the circle of radius $200$
+its generating function has modulus at most $\exp(876)$ by the cosine
+average, so the integrated error is at most
+$200\exp(876)2^{-1681}<10^{-115}$. Positive coefficient convolutions
+and Horner evaluation with alternating signs incur $<10^{-440}$ times
+the sum of absolute terms, bounded by
+$100\exp(\pi\cdot100+50\cdot100^2/90^2)$. Each product has fewer
+than $10^5$ roundings along a path including $\pi$ and the coefficients.
+Conversion by \texttt{rd} covers both errors.
+
+For the mesh, inputs and elementary data of \texttt{hyperbolic} in
+\texttt{checks.jl}, $p=256$. The real arguments have magnitude at most
+$68$. The initial hyperbolic functions use real products.
+Here $C=\cosh(s+\ii y)$ in \texttt{hyperbolic} has positive real
+part $\cosh s\cos y$ at the indicated heights. Thus $\log C$ uses $(\log(|C|^2)/2,\arctan(\Ima C/\Rea C))$.
+Accumulated absolute errors before binary64 conversion are bounded by
+$10^{-68}$ times one plus the modulus. This applies also to $Z$ computed
+from the real cosh. The conversion is covered by $4\cdot10^{-16}$ times
+the resulting modulus plus $10^{-65}$ as in \texttt{rd}.
+\subsection{Complex disks and the matrix test}
+Each disk stores a binary64 complex center $z$ and a nonnegative
+upper bound $r$ on the Euclidean radius. Dyadic constants in the
+exact constructor, including the small integers, are exactly
+representable. Use unit roundoff $e_*=2^{-53}$ and absolute error
+at most $10^{-320}$ in place of the relative model for subnormals
+(least positive subnormal $2^{-1074}$). The function \texttt{sizez}
+uses two squares, a sum and a square root, costing at most $4e_*$
+relative plus $10^{-160}$ absolute. The finite tests have no overflow,
+as the evaluated bounds are finite and recurrence operands are also
+bounded directly by the coefficient and coordinate estimates.
+
+For addition the center error is at most $2e_*$ times its computed
+size plus $10^{-315}$. For multiplication two products per component
+and the sum cost at most $5e_*|z_1||z_2|+10^{-315}$ by Cauchy--Schwarz.
+Add $|z_1|r_2+|z_2|r_1+r_1r_2$. For reciprocals the checked interval
+for the computed square sum $b$ excludes underflow there and verifies
+$2r<\sqrt b$. The computed denominator and two real divisions cost
+$<6e_*/|z|+10^{-315}$ in absolute error. Disk variation is at most
+$r/(|z|(|z|-r))$.
+
+The positive radius formulas use larger constants, inflation
+$1.00000000000002$ (more than $150e_*$ above one) and an absolute
+guard at least $10^{-145}$. In reciprocation the computed $\sqrt b$
+in the subtraction loses at most $15e_*$ relatively since $r$ is less
+than half. Other radius sums and products require fewer than $30$
+rounding factors including \texttt{sizez}. If the $10^{-160}$ guard
+matters for a tiny product center operand, the additive guard covers
+the term with the other center. Inflation of $r_1 r_2$ covers the
+factor multiplying the other radius since each non-exact input or
+output has radius at least $10^{-145}$. The only tiny exact center is
+zero. For \texttt{low}, negative subtraction in
+$\texttt{sizez}/\texttt{bump}-r$ permits the lower bound zero,
+and otherwise the subtraction error is at most $2e_*\texttt{sizez}$
+before the absolute guard. The guards similarly cover upper absolute
+values. Negation and conjugation are exact.
+
+In \texttt{checks.jl} the extra quotients and bounds have error
+$<10^{-8}$ since denominators exceed $1.74$ and operands have size
+below $20$. Positive sums in \texttt{rows.jl}, \texttt{finite.jl} and
+\texttt{verifyinv.jl} have fewer than $10^5$ terms. Allow $10^{-8}$
+relative, or absolute on quantities at most one, for scalar arithmetic
+between norms including uninflated final comparisons. Subtractions
+in printed margins cost absolute errors $<10^{-8}$. In particular
+the center matrix $\mathsf J_c$ has norm $<13$ and the row norm of
+its enclosure error is $<10^{-6}$, with radius sum $<2.47\cdot10^{-7}$.
+
+Let $Q$ be the stored nominal inverse. The routine \texttt{product!}
+recomputes every row of $Q\mathsf J_c$ using ordinary complex products
+in sums of length $5761$, with vectorization over independent rows.
+Each real dot product has $2\cdot5761$ scalar products and at most
+as many additions, possibly fused. The error in the residual maximum
+absolute row sum is bounded by
+\[
+ 10^{-10}(1+\norm Q_\infty\norm{\mathsf J_c}_\infty).
+\]
+Indeed expand each term with at most $24000$ roundings along a path,
+a factor at most two for absolute real and imaginary sums and allowance
+for identity subtraction and row summation. Both norm tests check
+finiteness. The row norm of $Q$ is $<18000$ and the computed residual
+is $<.001$ (about $14857.4$ and $5.71\cdot10^{-12}$, respectively).
+It follows that
+\[
+ \norm{I-Q\mathsf J}_\infty<.001+.000024+.018<.020,\qquad
+ \norm{\mathsf J^{-1}}_\infty<19000
+\]
+by the geometric series and finite dimension. This bound is independent
+of the accuracy of the nominal inversion algorithm.
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\bibitem{Axler}
+S.~Axler, \emph{Measure, Integration \& Real Analysis}, Springer, 2020.
+Numbering as in the \href{https://measure.axler.net/MIRA.pdf}{author's text}
+of December 14, 2026.
+
+\bibitem{Degree}
+P.~Benevieri, M.~Furi, M.~P.~Pera and M.~Spadini,
+\emph{An introduction to topological degree in Euclidean spaces},
+\href{https://arxiv.org/abs/2304.06463v1}{arXiv:2304.06463v1}, 2023.
+
+\bibitem{CGSV}
+P.~Constantin, F.~Gancedo, R.~Shvydkoy and V.~Vicol,
+\emph{Global regularity for 2D Muskat equations with finite slope},
+Ann. Inst. H. Poincaré C Anal. Non Linéaire \textbf{34} (2017), 1041--1074.
+Numbering as in the \href{https://cims.nyu.edu/~vicol/CGSV1.pdf}{author version}
+of July 6, 2015.
+
+\bibitem{Corners}
+E.~García-Juárez, J.~Gómez-Serrano, H.~Q.~Nguyen and B.~Pausader,
+\emph{Self-similar solutions for the Muskat equation},
+\href{https://arxiv.org/abs/2109.02565v1}{arXiv:2109.02565v1}, 2021.
+
+\bibitem{Lebl}
+J.~Lebl, \emph{Guide to Cultivating Complex Analysis. Working the Complex Field},
+\href{https://www.jirka.org/ca/ca.pdf}{version 1.10}, November 5, 2026.
+
+\bibitem{Matioc}
+B.-V.~Matioc, \emph{The Muskat problem in 2D: equivalence of formulations,
+well-posedness, and regularity results},
+\href{https://arxiv.org/abs/1610.05546v2}{arXiv:1610.05546v2}, 2018.
+
+\bibitem{AIM}
+AIM problem collection, \emph{Does a bounded interface slope prevent
+two-phase Muskat singularities?},
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/369-muskat-bounded-slope-continuation.md}{AIM, Problem 369}.
+
+\bibitem{MPFR}
+\href{https://www.mpfr.org/mpfr-4.2.1/mpfr.html}{\emph{GNU MPFR}},
+manual for version 4.2.1.
+
+\bibitem{Zlatos}
+A.~Zlatoš, \emph{The 2D Muskat problem II: Stable regime small data
+singularity on the half-plane},
+\href{https://arxiv.org/abs/2401.14660v2}{arXiv:2401.14660v2}, 2024.
+\end{thebibliography}
+
+\paragraph{AI assistance.}
+OpenAI Codex developed the argument, wrote and ran the verification
+programs, drafted the manuscript and checked the mathematics.
+\end{document}

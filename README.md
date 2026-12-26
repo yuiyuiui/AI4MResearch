@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-181 problems · 182 papers · 2 Lean 4 proofs
+182 problems · 183 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -125,6 +125,12 @@ Titles open the files in this repository. First public dates link to version rec
 | [Vanishing center-of-mass diffusion for the three-dimensional FENE dumbbell model](papers/fene-vanishing-center-of-mass-diffusion/) · AIM 376 | [2026-10-15](papers/fene-vanishing-center-of-mass-diffusion/#public-record) | 6.1 Sol | — | [AIM-Solved](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/376-fene-vanishing-center-of-mass-diffusion.md) |
 | [Norm inflation in Ḣ¹⁄⁴(ℝ³) for the defocusing quintic Gabitov–Turitsyn equation](papers/intercritical-dispersion-managed-norm-inflation/) · AIM 413 | [2026-10-15](papers/intercritical-dispersion-managed-norm-inflation/#public-record) | 6.1 Sol | — | [AIM-Solved](https://github.com/MColbrook/AIM/blob/24edaadc6bb272737d8da0745c662c992db07b22/problems/413-intercritical-dispersion-managed-norm-inflation.md) |
 | [Finite-time blowup for a Schrödinger envelope coupled to ionization](papers/ionization-laser-envelope-global-regularity/) · AIM 441 | [2026-10-15](papers/ionization-laser-envelope-global-regularity/#public-record) | 6.1 Sol | — | [AIM-Solved](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/441-ionization-laser-envelope-global-regularity.md) |
+
+## Fluid mechanics and free boundaries
+
+| Problem or paper | First public | Research model | Lean 4 | Record |
+|:--|:--|:--|:--:|:--|
+| [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | Posted |
 
 ## Geometry and spectral theory
 
