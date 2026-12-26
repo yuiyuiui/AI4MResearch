@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-207 problems · 208 papers · 2 Lean 4 proofs
+208 problems · 209 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -143,6 +143,7 @@ Titles open the files in this repository. First public dates link to version rec
 | [Nonexistence of classical solutions near a critical nonisentropic vortex sheet](papers/critical-nonisentropic-vortex-sheet/) · AIM 942 | [2026-12-26](papers/critical-nonisentropic-vortex-sheet/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/306) |
 | [Uniqueness of a self-similar hydraulic fracture profile with positive toughness](papers/hydraulic-fracture-profile-uniqueness/) · AIM 755 | [2026-12-26](papers/hydraulic-fracture-profile-uniqueness/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/299) |
 | [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |
+| [The Overman conjecture for corotating vortex pairs](papers/overman-corotating-vortex-pairs/) | [2026-12-26](papers/overman-corotating-vortex-pairs/#public-record) | 6.3 Astra | — | Posted |
 
 ## Geometry and spectral theory
 

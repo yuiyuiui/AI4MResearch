@@ -1,0 +1,520 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{1.25em}
+\title{The Overman conjecture for corotating vortex pairs}
+\author{Kaiwen Jin\\[2pt]\small\texttt{yui.ui.siki@gmail.com}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the Overman conjecture for corotating vortex pairs on the global branch of Garc\'ia and Haziot for the planar Euler equation. As the branch parameter tends to infinity, the two patches converge to a pair touching only at the origin. Both boundaries have a right angle there. We prove that the patches admit vertical sections along the whole branch by bounding the relative stream function for all heights between two explicit profiles. At contact a weighted comparison gives a unique limiting profile within these bounds. The proof uses interval arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+A vortex patch is a region of constant vorticity in an otherwise irrotational flow. For the two-dimensional incompressible Euler equation, two patches of the same vorticity can rotate together while keeping their shapes. In the rotating frame each boundary is a level curve of the relative stream function. What happens to these curves when the patches grow from a pair of point vortices?
+
+Garc\'ia and Haziot \cite[Theorem 1.1]{GH} constructed a global branch of symmetric pairs. At its far end either a radial derivative of the relative stream function becomes small somewhere on the boundary or the separation of the patches tends to zero, in the precise sense of the minimum in \eqref{alt} below. Numerical evidence suggests a more specific geometry. The patches should touch and both should form a right angle where they touch. This is the Overman conjecture for corotating vortex pairs in the formulation following \cite[(1.6)]{GH}. See also Haziot \cite[p.~1260]{Ha}.
+
+The angle alone does not identify the end of this branch. Wang, Zhang and Zhou \cite[Theorem 1.1 and Remark 1.2]{WZZ} classify singular points under a Lipschitz hypothesis and discuss symmetric rotating pairs. Huang, Tong and Zheng \cite[Theorem 1.1]{HTZ} construct single rotating patches with right angles and sufficiently high rotational symmetry. For the two patches on the given curve one still has to show that they approach each other and that a singularity actually occurs.
+
+We prove that the entire branch converges at its far end, in the fixed physical frame. The limiting patches meet only at the origin, each with a right angle there. Their boundaries converge in Hausdorff distance and their characteristic functions in area. The result concerns the corotating pair. It makes no assertion about oppositely signed translating pairs.
+
+The difficulty with using the level curves directly is that the derivative needed to follow one can degenerate. We measure each patch in units of its horizontal span and enclose its upper height between two explicit functions. For every distribution of heights between these bounds, the relative stream function has opposite signs at the two proposed boundaries after subtraction of the endpoint value. We also bound its vertical derivative and its radial derivative about the conformal center. These estimates let us continue the description by vertical sections from the nearly circular patches all the way to contact. The estimates are computer-assisted and cover whole intervals of heights.
+
+The resulting bounds give compactness. They also force a logarithmically large quadratic term in the local expansion of the potential, which determines the angle. To see why different subsequences give the same shape, we compare two possible limiting height functions at a point of largest absolute weighted difference. There the effect of moving the evaluation point strictly dominates the change in the potential due to moving the sources.
+
+Sections \ref{sec:branch} and \ref{sec:cont} give the precise result, the estimates needed for continuation and their geometric consequences. Section \ref{sec:comparison} treats uniqueness. Sections \ref{sec:arith}--\ref{sec:rowcheck} prove the finite inequalities, including the error bounds and the treatment of the small scales near contact.
+
+\section{The curve and a change of scale}\label{sec:branch}
+
+\begin{theorem}\label{main}
+Fix $\ell>0$. On the corotating curve $\mathscr C$ of Garc\'ia and Haziot, in the frame with conformal centers $\pm\ell$, the two closed patches and their boundaries converge in Hausdorff distance as the curve parameter tends to infinity. The indicators converge in $L^1$. The limiting closures meet precisely at zero. Each boundary there consists of two one-sided $C^1$ arcs making interior angle $\pi/2$. Both quantities in \cite[(1.6)]{GH} tend to zero.
+\end{theorem}
+
+We identify the plane with $\mathbb C$, with the two point vortices on the real axis. We use $dA$ for area and $\log$ for the natural logarithm. Write $\lambda>0$ for the curve parameter. We use the following input from \cite[Sections 1.2, 2.2--2.3, 4, Theorems 5.3, 5.8 and 5.12]{GH}.
+At each finite $\lambda$ we have separated regular patches $D_1,-D_1$ of vorticity $1/(\pi\varepsilon^2)$ with $\varepsilon>0$. We take the positive local branch of \cite[Theorem 5.3]{GH}. Its scale cannot change sign along a continuous curve of physical patches, since at $\varepsilon=0$ the physical parametrization collapses to a point. The physical conformal parametrization from $|w|>1$ of the exterior of the right patch extends to its boundary and has the form
+\[
+ \ell+\varepsilon\phi(w),\qquad
+ \phi(w)=w+\varepsilon\sum_{j\ge1}a_j w^{-j},\qquad a_j\in\mathbb R.
+\]
+In particular the patch is symmetric across the real axis. The boundary maps vary continuously in $C^2$ and $\phi$ tends to the identity in that topology at the point-vortex end, where $\varepsilon\to0$. Indeed the solution space used in Section 5 of \cite{GH} has exponent $3+\alpha$, $0<\alpha<1$. The boundaries at finite parameters are regular polar graphs about $\ell$ by the open set condition $\Re(w\phi'/\phi)>0$ and winding one inherited from the initial circle. Indeed the argument increment divided by $2\pi$ is a continuous integer on this curve of nonzero traces. They have two real intercepts, both positive since an intersection with the imaginary axis would violate separation by symmetry. The relative stream function
+\[
+ \Psi(Z)=\frac1{2\pi^2\varepsilon^2}\int_{D_1\cup(-D_1)}\log|Z-Z'|\,dA(Z')
+                  -\frac{\Omega}{2}|Z|^2
+\]
+is constant on each boundary. Here $\Omega$ is the physical angular velocity. By \cite[Theorem 5.12(a)]{GH}, as $\lambda\to\infty$,
+\begin{equation}\label{alt}
+ \min\left\{\min_{\partial D_1}\varepsilon\nabla\Psi(Z)\cdot
+             \frac{Z-\ell}{|Z-\ell|},\
+             \operatorname{dist}(\partial D_1,-\partial D_1)\right\}\longrightarrow0 .
+\end{equation}
+Indeed the radial derivative in that statement is for $\widetilde\Psi(z)=\Psi(\ell+\varepsilon z)$, and the two independent circle arguments give exactly the two physical boundary points. We do not use a lower bound for $\varepsilon$ from part (b).
+
+\subsection{Vertical sections}\label{sec:sections}
+
+Let $L$ be the distance between the real intercepts, and write them as $Lp$ and $L(p+1)$. Define
+\[
+ a=2p,\quad q=(1+a)^{-1},\quad
+ x=p+t,\quad e=1-q+qt,\quad G=t(1-t)e,\quad N=1-q+2qt=2qx.
+\]
+At first we work whenever the right patch in units of $L$ has the form
+\begin{equation}\label{graph}
+ 0<t<1,\qquad |y|< f(t)
+\end{equation}
+at $x=p+t$, with $f$ continuous, positive inside and zero at the ends. The companion is its reflection across the imaginary axis. This extra graph property will be proved by continuation. Include $p=0$ for the limiting equations. We use $q=0$ only for auxiliary limiting formulas. Write $s$ for the source coordinate, $F=f(s)$ and $V$ for the integral of log distance over both scaled patches, without a prefactor. Put
+\[
+  B=q[V(p+1,0)-V(p,0)],\quad \rho=te+qy^2,\qquad
+  R(t,y)=V(x,y)-V(p,0)-\rho B/q .
+\]
+Indeed $x^2-p^2=t(a+t)=te/q$. Subtracting the endpoint equations fixes $B=\pi^2\varepsilon^2\Omega$, since scaling produces the common factor $L^2/(2\pi^2\varepsilon^2)$ on $V$ and an additive constant. Thus $R(t,f(t))=0$.
+
+All strip integrations below are valid for arbitrary continuous heights of the indicated sizes. On bounded sets the kernels $\log|z|$ and $\nabla\log|z|$ have integrals of absolute values over a disk of radius $r<1/2$ bounded by $C r^2(1+|\log r|)$ and $2\pi r$, respectively. For example, truncate the logarithm inside $r$ by $\log r+(|z|^2/r^2-1)/2$. Its integral and first derivatives converge uniformly by those bounds. The regularized integrals admit vertical slicing by uniform rectangular approximation (continuous graph boundaries have area zero by uniform continuity). Integration along segments gives $C^1$ convergence, also for patches converging in area on a common bounded set by fixing $r$ first. Bounds on the gradient are uniform even for widely separated patches of bounded total area by splitting at distance one. For the unregularized strips one can omit a vertical slab of width $2r$ at a target abscissa, then pass to zero width by the disk estimates and boundedness off any fixed disk. The same argument applies to both reflections.
+
+\subsection{Strip identities}\label{sec:strips}
+For signed distance $d$ let $P(d,y,F)$ be the strip integral $\int_{-F}^F\log|d+i(y-v)|\,dv$ plus $2F$. Then
+\[
+ P(d,y,F)=\sum_{v=F\pm y}
+ \left(\tfrac v2\log(d^2+v^2)+|d|\arctan(v/|d|)\right),\qquad P_0(d)=P(d,0,F).
+\]
+The sum uses both signs, and limiting values are understood in the primitive. Differentiation or direct integration gives for $d\ne0$
+\[
+ X(d)=P_d=\sum_{v=F\pm y}\arctan(v/d),\quad
+ Y(d)=P_y/y=\frac1{2y}\log\left(1+\frac{4Fy}{d^2+(F-y)^2}\right)
+\]
+with $Y(d)=2F/(d^2+F^2)$ at $y=0$. Exceptional source abscissae can be discarded. Set
+\[
+ U=P_0(1-s)-P_0(s)+P_0(1+a+s)-P_0(a+s),
+\]
+\[
+ H=X(t-s)+X(a+t+s),\quad J=Y(t-s)+Y(a+t+s).
+\]
+Unmarked integrals in $s$ run from 0 to 1. Thus $B=q\int U\,ds$ and
+\begin{align}
+ R&=\int[P(t-s,y,F)+P(a+t+s,y,F)-P_0(s)-P_0(a+s)-\rho U]\,ds,\label{res}\\
+ A&=R_y/y=\int(J-2qU)\,ds,\qquad
+ R_t=\int(H-NU)\,ds,\qquad M_c=(t-c)R_t+y^2A .\label{der}
+\end{align}
+Here $c$ is measured in the $t$ coordinate, so $M_c$ is the radial derivative about $(p+c,0)$ multiplied by the radius.
+Since $0\le P_0'(d)=2\arctan(F/d)\le\pi$ on $d>0$, we have $-\pi/4\le\int U\,ds\le5\pi/4$ by integrating the self difference separately on the two half intervals. At $q=0$ the image differences and derivatives vanish, $N=1$ and $\rho=t$. This convention follows by the same derivative formula as $a\to\infty$.
+
+\subsection{The bounds used in the proof}\label{sec:bounds}
+Let $W_-,W_+$ be the positive continuous bilinear interpolants on the rectangular grid of \texttt{tube.h}, with vertex values \texttt{coeff} at faces $-1,+1$ and width scale one. The vertex data are the actual binary numbers defined there. In particular at $q=0$ the two factors bracket 1 strictly. Put
+\[
+ f_\pm(q,t)=\sqrt G\,W_\pm(q,t).
+\]
+We say a continuous source is in the band if $f_-\le f\le f_+$ everywhere. The following inequalities are proved in Sections \ref{sec:arith}--\ref{sec:tip} with the accompanying finite calculations. Their universal quantifiers allow the source and evaluation height to vary independently.
+
+\begin{lemma}\label{bounds}
+Let $0<q\le1$ and let the source lie in the band.
+\begin{enumerate}
+\item At either face, $\sigma R(t,f_\sigma)>0$ for $0<t<1$, $\sigma=\pm1$. For fixed $q<1$ the quotient by $G$ of this signed residual has positive lower limit at both ends.
+\item At every $f_-(q,t)\le y\le f_+(q,t)$ with $x>0$, including the axial tips by limits,
+\[
+ A>1,\qquad M_c>N/1024\quad (13/32\le c\le41/64).
+\]
+\item For a finite patch of the branch represented by such a graph, the normalized exterior map in the coordinate $t+iy$ has expansion $\kappa w+c+O(1/w)$ with
+\[
+ \kappa=\varepsilon/L,\qquad 13/32<c=\ell/L-p<41/64 .
+\]
+\end{enumerate}
+\end{lemma}
+
+Here is the axial interpretation of $A$. For fixed $q<1$, $F$ is bounded below by a positive multiple of $\sqrt{s(1-s)}$. Where $F\ge2y$, $Y\le8/F$, an integrable bound. The remainder lies in two intervals of length $O(y^2)$ near the tips. There bound $Y$ by $(2y)^{-1}\log(1+8y^2/d^2)$. Its integral over any interval of that length is $O(y(1+|\log y|))$, by centering at zero and integrating $|\log |d||$. Thus cutting off the ends first gives the asserted continuous extension as $(t,y)$ approaches an axis tip from any direction with $y\ge0$. At $q=1,t=1$ first separate $s<1/4$, where both distances are bounded below nearby. This argument also applies below the band when passing to an axis.
+
+\section{Following the given curve}\label{sec:cont}
+
+Consider the set of finite parameters with graph \eqref{graph} such that the upper arc has nonsingular horizontal coordinate in its interior, both intercepts are nondegenerate horizontal extrema, and $f/\sqrt G$ lies strictly between its two bounds including at the endpoints by extension. It is open. Indeed on compact interior pieces the horizontal derivative stays away from zero. At each end use signed height as a smooth parameter, possible by regularity and the vertical tangent. The inward horizontal displacement is $y^2$ times an average of the signed second derivative with weight $1-u$ at $uy$, $0\le u\le1$, which stays uniformly positive under small $C^2$ variations. This gives monotonicity on the half arcs and continuity of the extended ratio jointly in the parameter and abscissa (invert the strictly monotone pieces). Symmetry fixes the real intercepts at the two real circle parameters. At the initial end, in units of $\varepsilon$, the patches approach the disk in $C^2$, $L/\varepsilon\to2$ and $q\to0$. The same argument gives uniform convergence of $f/\sqrt G$ to 1. Thus this set contains the initial interval.
+
+On it, $h=f^2$ satisfies
+\[
+ h'=-2R_t/A .
+\]
+By Lemma \ref{bounds}, \eqref{der} and $|H|\le2\pi$, the functions $h$ are uniformly Lipschitz on $[0,1]$. For any sequence of such profiles, successive subsequences converging on a countable dense set and a diagonal selection converge uniformly by this bound, hence the heights do too.
+
+Take a sequence in the set tending to a finite positive parameter. Both intercepts converge to distinct positive intercepts there. A uniformly convergent subsequence of the heights gives the actual boundary by convergence of the parametrizations and equality of the two resulting Hausdorff limits. The interior is the region between the two graphs, since each interior vertical line has just these two crossings and encloses the real interval. The closed inequalities pass to the limit. By \eqref{der}, $R_y>0$ on the open upper arc, so its horizontal coordinate is nonsingular by regularity and the level equation. At $i=0,1$ the inequality for $M_{1/2}$ gives $R_t(i,0)\ne0$ with sign $2i-1$. The last formula for $h'$ gives finite nonzero one-sided slopes by the axial extension. Equivalently the regular, symmetric curve has a nonzero quadratic coefficient in horizontal displacement as a function of height, since $h(t)/|t-i|$ tends to a strictly positive number. The face inequalities now exclude equality inside. Equality of the extended ratio at an end would imply $f_\sigma^2-f^2=o(G)$, giving $R(t,f_\sigma)=o(G)$ by integration of $R_y=yA$ with bounded $A$ there. This contradicts the endpoint margin. The set is relatively closed and hence is all of $(0,\infty)$.
+
+In physical coordinates the separation is $2Lp$ and the quantity minimized on $\partial D_1$ in \eqref{alt} is
+\[
+ \frac{L}{2\pi^2\varepsilon}\frac{M_c}{|t-c+iy|}.
+\]
+The denominator in the second factor is uniformly bounded above. So is $\kappa$, by averaging the boundary map times $w^{-1}$ on the circle, or directly by \cite[(2.4)]{GH}. If $q\le1-\delta$ for some fixed $\delta>0$, then $N\ge\delta$ and $2Lp=2\ell p/(p+c)$ is bounded below. This includes arbitrarily small $q$. Thus \eqref{alt} forces $q\to1$.
+
+By the Lipschitz estimate every sequence going to infinity has a subsequence with uniformly convergent heights. The limit is in the band at $q=1$ and satisfies $R(t,f(t))=0$, by \eqref{res} or the area continuity of the potential. Area convergence in these coordinates follows by integrating the height difference and using uniform continuity for translations, with zero extension. Each such profile is $C^1$ in the open interval by $R_y>0$ (subtract the equations at neighboring abscissae and use the mean value theorem in each variable). We prove below that there is at most one such profile.
+
+\subsection{The corner and the physical scale}\label{sec:scale}
+
+For any such limit $q=1$ the two closed graphs meet only at zero. Near zero the band gives $c_0s\le f(s)\le C_0s$ with $c_0>0$. Let $z=t+iy$, $|z|\le 2r$, and let $\zeta$ run over both limiting patches. Set
+\[
+ D(r)=\frac12\int_{|\Re\zeta|>4r}\Re(\zeta^{-2})\,dA(\zeta)
+     =\int_{4r}^1\frac{2 f(s)}{s^2+f(s)^2}\,ds .
+\]
+Here the vertical primitive is $v/(s^2+v^2)$. In particular $D(r)$ is comparable to $\log(1/r)$ for small $r$. Uniformly on the indicated disk,
+\[
+ R(t,y)=-D(r)\Re z^2+O(r^2),\qquad
+ \nabla R=(-2t,2y)D(r)+O(r).
+\]
+Indeed the omitted region is in a disk of radius $O(r)$, so its gradient is $O(r)$ and subtraction at zero costs $O(r^2)$. On the rest, expand $\log|1-z/\zeta|$ through the quadratic term by integrating the geometric series. Reflection and central symmetry cancel the imaginary coefficient and linear term. The gradient remainder is bounded by $C r^2\int_{|\zeta|>4r}|\zeta|^{-3}\,dA=O(r)$, and the rotation term satisfies the same bounds. Set $r=|t+if(t)|$. The level equation and the wedge bounds imply $f(t)/t\to1$, then $f'=-R_t/R_y\to1$. Reflection gives the stated one-sided arcs and angles.
+
+For clarity we recover the physical scale without requiring boundary convergence of the conformal parametrizations at contact. The limit profile satisfies $(t-1/2)f'(t)<f(t)$ by $M_{1/2}>0$. Dilating its closed graph domain about $1/2$ by any factor $0<d<1$ puts it strictly inside itself. Indeed $f(1/2+uv)/u$ decreases strictly in $u>0$ on each ray $t=1/2+uv$ in the interval by the displayed inequality, with the endpoints handled by continuity and positivity inside. Consequently for any fixed $d<1$ positive, the $d$-dilate of any sufficiently late member of a convergent subsequence is inside every other sufficiently late member in that subsequence, by a positive minimum height margin on the compact interval. This applies to any two sequences with the same limit.
+
+For nested such domains with normalized exterior maps $\phi_s,\phi_b$ of the smaller and bigger and coefficients $(\kappa_s,c_s),(\kappa_b,c_b)$, the map
+\[
+ g(z)=1/\phi_s^{-1}(\phi_b(1/z))
+      =\frac{\kappa_s}{\kappa_b}z+
+       \frac{\kappa_s(c_s-c_b)}{\kappa_b^2}z^2+O(z^3)
+\]
+maps the open disk to itself. The expansion uses $\phi_s^{-1}(w)=(w-c_s)/\kappa_s+O(1/w)$ by substitution. On radius $r$ the first two coefficients displayed above, multiplied by $r,r^2$, give the respective circular Fourier modes. Indeed $\partial_\theta g=ir\partial_r g$ gives $b_n'=n b_n/r$ for mode $n$ by integration by parts. Subtracting these orthogonal modes in the mean square and letting $r\uparrow1$ shows that the sum of the squared moduli of the two coefficients is at most 1. The same mode calculation justifies exterior averages by taking radii down to one. Dilating changes $(\kappa,c)$ to $(d\kappa,dc+(1-d)/2)$. Hence ratios of any two late capacities $\kappa$ are between $d$ and $1/d$. Taking $d=1/2$ first keeps capacities away from zero. Letting $d\uparrow1$ then proves they are Cauchy and the second coefficient bound shows that the centers are Cauchy too.
+
+Once uniqueness is proved, the full family of heights converges, since any sequence violating convergence would have a convergent subsequence with the same limit. The dilation argument thus gives unique positive limits of $\kappa,c$, and $L=\ell/(p+c)$ and $\varepsilon=\kappa L$ have unique positive limits. Uniform graph convergence under these scalings gives both Hausdorff assertions and the indicator convergence. At the inner tip $R_t$ tends to zero by symmetry of the limit and gradient convergence. The projected derivative is positive and its value there tends to zero, while $2Lp\to0$. This proves Theorem \ref{main} subject to Lemma \ref{bounds} and uniqueness.
+
+
+\section{Uniqueness at contact}\label{sec:comparison}
+
+Now $q=1$. Only uniqueness within the band is needed. For this purpose reduce its width scale in \texttt{coeff} to $.45$ on $[.004,.997]$, leaving the rest unchanged. Interval endpoints and constants defining these auxiliary functions are the binary values in the source. The reduction is justified in Section \ref{sec:mid}. For a weight take
+\[
+ w(t)=\max\{.00018,.02t,t\sqrt{1-t}\,k(t)\},
+\]
+where $k$ is the increasing piecewise linear interpolant in \texttt{basis} in \texttt{unique.h}. The small positive floors let us use an attained maximum even without weighted boundary asymptotics.
+
+With $y=f(t)$, $F=f(s)$ and $\rho=t^2+y^2$, set
+\begin{align*}
+ L_\pm&=\log\left(((t-s)^2+(y\pm F)^2)((t+s)^2+(y\pm F)^2)\right),\\
+ L_0&=2\log(s^2+F^2),\qquad
+ L_1=\log\left(((1-s)^2+F^2)((1+s)^2+F^2)\right),\\
+ K&=(L_++L_-)/2-(1-\rho)L_0-\rho L_1,\qquad
+ Y_*=(L_+-L_-)/2=yJ .
+\end{align*}
+Recall that $U$ is the axial endpoint difference for a strip pair. At contact $a=0$, $B=\int U\,ds$ and $A=\int(J-2U)\,ds$. For all profiles in the reduced band we will show that for $0<t<1$
+\begin{equation}\label{row}
+ \int\left[J-2U-\frac{w(s)}{yw(t)}|K|\right]ds>0.
+\end{equation}
+Assume two different solutions $f_0,f_1$ exist and write $\delta=f_1-f_0$. Along $f=f_0+\theta\delta$ the derivative of $R(t,f(t))$ in $\theta$ is
+\[
+ y A\delta(t)+\int K\delta(s)\,ds .
+\]
+Indeed the moving evaluation point contributes the first term by \eqref{der}. Differentiating the upper and lower strip endpoints gives the two logarithms in their half sum and the corresponding subtractions at 0 and 1. All source derivatives for fixed interior $t$ are bounded by a constant times $1+|\log s|+|\log(1-s)|+|\log|s-t||$, uniformly on the segment, also for nearby evaluation heights at that $t$. Cut out small intervals about these three points and differentiate uniformly on the remainder. The omitted difference quotients are controlled by the integrals of the same bound by the mean value theorem. This also proves continuity up to $\theta=0,1$. At a maximum of $|\delta|/w$, necessarily interior, \eqref{row} makes the derivative strictly of the sign of $\delta(t)$. This contradicts the identical zero endpoint values of the residual.
+
+\subsection{Two analytic tails}\label{sec:tails}
+
+The interval verification in Section \ref{sec:rowcheck} covers $2^{-38}\le t\le1-2^{-38}$. The wider band at $q=1$ gives
+\[
+ .49s\sqrt{1-s}\le F\le 1.2s\sqrt{1-s},\qquad F\ge .8s\quad(s\le 2^{-38}).
+\]
+These follow by interpolation from the vertex bounds checked in \texttt{shrink.cpp}. We have $w\le1.16$ and $\int |L_1-L_0|\,ds<14$ by
+$4\log s\le L_0\le4\log s+2\log 2.5$ and $2\log(1-s)\le L_1\le\log 12$. Put $\zeta=s+iF$, $z=t+iy$. Then
+\[
+ L_*=(L_++L_-)/2=\log|z^2-\zeta^2|+\log|z^2-\bar\zeta^2|.
+\]
+
+For $t\le2^{-38}$ the estimate of Section \ref{sec:polar} on $8t\le s\le1/8$ gives $\int J\,ds\ge1.38\log(1/(64t))$. Also $B<.45$ by Section \ref{sec:tip}. Thus $A>29$. Here $w(s)=w(t)$ up to $s=10^{-4}$ and $w(s)/w(t)\le6500$ everywhere. Subtract $L_0$ from $L_*$. For $s=vt\le 2t$ each resulting logarithm is of a ratio between $|1-v|/5$ and $6.5/v^2$, since
+$|z^2-\zeta^2|\ge|t^2-s^2|$ and $s^2\le|\zeta|^2\le2.5s^2$, also for the conjugate. Its absolute value is bounded by
+$\log(6.5/(\min(1,v^2)|1-v|))$ with integral below $7.75$ on $[0,2]$. For $s\ge2t$, $|z^2/\zeta^2|\le2.5t^2/s^2\le.625$. Using that $-\log(1-r)/r$ increases and is below $1.6$ up to $.625$ gives $|L_*-L_0|\le8t^2/s^2$. The weighted loss in \eqref{row} is at most
+\[
+ \frac{15.5t+4t+6500(8\cdot10^4+2.5\cdot14)t^2}{.8t}<25,
+\]
+including the term with $\rho(L_1-L_0)$.
+
+For $u=1-t\le2^{-38}$ set $v=1-s$, $\xi=z^2-1$, $C=\Re\zeta^2-1$, $D=|1-\zeta^2|^2$. Here
+\[
+ w(t)\ge.019,\quad y\ge.48\sqrt u,\quad
+ |\xi|^2\le6u,\quad|\Re\xi|\le3.5u,\quad .23v\le D\le12,\quad |C|/D\le6 .
+\]
+Indeed $v^2+F^2\ge v(v+.24s^2)$, and for $s\le.8$ use $D\ge C^2$. For $s>.8$ use $D\ge4s^2F^2$ and $|C|\le2v+F^2$.
+Now $L_*-L_1=\log|1+\Delta|$ with $\Delta=(\xi^2-2C\xi)/D$. If $v\ge100u$ then
+\[
+ |\Delta|\le27u/v+30\sqrt u<.3,\qquad
+ |\Re\Delta|\le27u/v+42u .
+\]
+Summing the log series from degree two bounds the absolute logarithm by $|\Re\Delta|+|\Delta|^2\le42u/v+1842u$.
+If $v<100u$, then $w(s)\le .0201$ and each of the two moduli in $L_*$ lies between $|u-v|$ and 6 by factorization and $s+t\ge1$. Consequently
+\[
+ |L_*-L_1|\le2\log(6/|u-v|)+\log(60/v).
+\]
+This integrates to at most $300u(\log(1/u)+5)$, by scaling $v/u$ and integrating the positive parts of the negative logs. Since $|1-\rho|\le2u$, the loss is at most
+\[
+ \frac{\sqrt u}{.019\cdot.48}
+ \left[1.16(42\log(1/u)+1842+28)+.0201\cdot300(\log(1/u)+5)\right]<.8.
+\]
+The bound is increasing up to the indicated cutoff, and $A>1$ by Lemma \ref{bounds}. This proves both tails.
+
+
+\section{Finite inequalities and arithmetic}\label{sec:arith}
+
+This section and the next ones give the computer-assisted part of the proof. The finite data and verification algorithms are in the accompanying directory \texttt{inputs}. From its parent directory run
+\begin{verbatim}
+sh inputs/check.sh
+\end{verbatim}
+The script compiles six C++17 programs and runs all required parameter ranges. We used Apple clang 17.0.0 on arm64, binary64, round to nearest with gradual underflow, correctly rounded basic arithmetic and square roots, no contraction or fast math, assertions enabled. These are the arithmetic requirements. Decimal literals specifying the band, weight, test partitions and auxiliary poles refer to their compiled binary64 values, with the same conversions for the common command line endpoints. The table, including the vertex formula, defines the band exactly. The node arrays and strict order of faces are checked by \texttt{verify}. The choices of partitions, including any sine evaluations, need no accuracy as approximations. The programs use consecutive shared endpoints and complete intervals. Their assertions, positive lower tests and failure exits are part of the calculation. Printed decimals are diagnostics only.
+
+\subsection{Enclosures}\label{sec:enclose}
+In \texttt{ball.h} a closed interval uses two doubles. Advancing one representable number outwards after each operation suffices for rounded endpoint arithmetic. For nonzero finite doubles the magnitude bits are in increasing order, giving \texttt{up} and its reflection \texttt{dn}. Zero is treated separately. Squares use the nearest and farthest distances to zero. Reciprocals require strictly positive lower bound. Intersecting with nonnegative values or with a second enclosure is used only for quantities known to be in both. Unbounded log lower bounds are allowed in derivative estimates. The code also uses empty initial bounds for taking hulls. In \texttt{tube.h}, \texttt{tab} encloses the bilinear polynomial and its two partial derivatives over the cells met by the input. Evaluating the first polynomial on the whole rectangle is harmless as all other cells are included. The derivatives apply piecewise, sufficient for bounds along a line segment. The expression \texttt{Wspan} always intersects with each actual cell.
+
+Here are details of error budgets for the scalar functions. Write $\eta=2^{-53}$, so one finite rounding costs at most $\eta$ times the magnitude plus $2^{-1074}$. The integer exponents and binary rescales in \texttt{lg} are exact. For $2^{-500}<x<2^{500}$ the reduced $m$ has $|\frac{m-1}{m+1}|<.172$, and
+\[
+ \log x=k\log 2+2\sum_{j=0}^9 z^{2j+1}/(2j+1)+E,\quad
+ z=(m-1)/(m+1),\quad |E|\le\frac{2(.172)^{21}}{21(1-.172^2)}.
+\]
+The rounded $z$ changes by at most $4\eta|z|$. In \texttt{lg} the reduced polynomial is evaluated by Horner's rule in $z^2$. In an expanded term there are at most nine copies of the rounded square, nine product and nine addition roundings, one rounded coefficient and the final multiplication by $2z$. Thus 35 bounds the number of rounding factors. The polynomial evaluation error on the reduced argument is below $50\eta$ by bounding each expanded term by its absolute value times $(1+\eta)^{35}-1$ and summing, with a further $10\eta$ for argument error. For $|k|\le500$ the stored $\log 2$ differs by less than $3\cdot10^{-17}$, and the product and final sum cost less than $2\cdot348\eta$. Thus the absolute allowance $2\cdot10^{-13}$ suffices.
+
+For \texttt{at} first use the smaller over the larger absolute coordinate. Above the cut near $\sqrt2-1$ replace the ratio $z$ by $(z-1)/(z+1)$ and add $\pi/4$ to the answer, then use the complementary angle as needed. Both alternatives are identities near the cut. The absolute reduced argument is below $.415$. The alternating polynomial through power 35 misses at most $.415^{37}/37$. Reduction costs below $8\eta$ in absolute error since the original ratio is at most one and the fractional transformation has derivative at most two. Each expanded term has at most 56 multiplicative or additive rounding factors, so the absolute polynomial rounding cost is at most
+$((1+\eta)^{56}-1)\cdot .415/(1-.415^2)+10^{-300}$
+by expanding Horner's rule, also for alternating signs. In these two polynomial bounds the subnormal additive errors are harmless: each is multiplied only by bounded factors in the remaining evaluation. With the stored $\pi$ within $2\cdot10^{-16}$ and quadrant operations this costs less than $5\cdot10^{-14}$. For ratio at most $3/16$ with no complementary angle the same sum with $|z|$ in place of $.415$ and the tail starting at degree 37 give error at most $2\cdot10^{-14}|z|+10^{-300}$. The stated errors of the two constants can for instance be checked by the log series at $z=1/3$ through degree 41 with its geometric tail, and $\pi=16\arctan(1/5)-4\arctan(1/239)$ through degree 29 by tangent addition and the alternating bound. Interval angles use quadrant monotonicity, with the full possible upper angle when both coordinates may vanish.
+
+\subsection{Scalar centers}\label{sec:centers}
+For efficiency some primitives at single arguments in \texttt{mid.h} and \texttt{tip.h} use scalar arithmetic. Recall that the summand in $P$ is $v\log(d^2+v^2)/2+|d|\arctan(v/|d|)$. At rounded $d,v$, the sum $d^2+v^2$ supplied to \texttt{lg} is checked to be in its exponent range (zero terms are skipped). The input log error is below $5\eta$ by the three roundings, including possible underflow of a summand. The output error is therefore below $2.02\cdot10^{-13}$ before multiplication. Each term $d\arctan(v/d)$ costs at most $5\cdot10^{-14}|d|$ before the final product rounding, or $2\cdot10^{-14}|v|+10^{-295}$ for $|v/d|\le3/16$. The final product is bounded in magnitude before errors by $|v|$. To track perturbations of the arguments, the derivative of a single primitive term in $|d|$ is the signed arctangent, bounded by $\pi/2$. In $v$ it is $1+\log\sqrt{d^2+v^2}$. Thus a $v$ error of size $\delta\le10^{-12}$ in our ranges costs at most $\delta(13+|\log\delta|)$ by centering the negative logarithm about zero. These bounds include continuous extension at the axes.
+
+In the middle calculation $F,y\le1$, $|d|\le10005$. Distance additions incur at most $5\cdot10^{-12}$ by at most three additions, and $v=F\pm y$ changes by at most $2\eta$. For $|d|>16$ use the relative angle bound. Each primitive has error below $3\cdot10^{-11}$, including the final arithmetic (each log is bounded by 347 in magnitude). The endpoint difference \texttt{endterm} uses only two axial primitives at a time: for self distances at most 1 with at most one subtraction and $v=F$ exact, their combined error is below $10^{-11}$, and for image distances at most 22 below $10^{-10}$. In \texttt{leftH}, which computes the horizontal quotient in Section \ref{sec:tip}, the four axial primitives have $F\le16$, $|d|\le10$, exact $v$ and distance errors below $5\cdot10^{-15}$. Even allowing $16\cdot347$ per log product, the error in the numerator including the final division rounding charged back to that numerator is below $10^{-10}$. In \texttt{Vprec}, which tests the maximum of the vertical difference in Section \ref{sec:tip}, the two normalized primitives have $|d|,F\le100$, $|v|\le101$, including a possible perturbation below $10^{-13}$ of the critical height from its interval midpoint (one square, addition and square root with outward endpoints). The above bounds give combined error below $10^{-9}$.
+
+For \texttt{endterm}, the self difference is enclosed about its midpoint by differentiating in $s,F$. The derivatives are $-P_0'(1-s)-P_0'(s)$ and $\log(((1-s)^2+F^2)/(s^2+F^2))$. On panels meeting an endpoint, bypass the derivative estimates and enclose the self difference $P_0(1-s)-P_0(s)$ directly in $[-4,4]$, since $|P_0'|\le\pi$ on positive distances and the displacement is at most one. For the image use $g=a+s$, so the corresponding derivatives in $g,F$ are $P_0'(g+1)-P_0'(g)$ and $\log(1+(2g+1)/(g^2+F^2))$. The rounded midpoint $a$ is included by interval inversion and subtraction. For small $q$ or a vanishing lower distance enclose the unit increment by the range of $P_0'$ instead. This justifies the strip $U$ enclosure used throughout except for the separate method below.
+
+
+\section{Vertical and radial bounds}\label{sec:polar}
+We describe \texttt{polar/verify.cpp}. To localize the conformal center, write $r=t$ or $1-t$ and $H_b=(r-b)/((r-b)^2+y^2)$. This is the real part of a simple pole evaluated on the direct or reflected boundary, at a pole strictly inside the corresponding domain. Its circular average in the exterior parameter is zero by the circular coefficient calculation in Section \ref{sec:scale}, since the reciprocal vanishes at infinity. The means of $r$ are $c$ and $1-c$, respectively. Subtract $\sum_j d_j H_{b_j}$ from $r$ with the following pairs $(b_j,d_j)$:
+\[
+\begin{array}{ll}
+ q\le1/2,\ \text{both}&(.5,.213),(.8,.0286)\\
+ q>1/2,\ \text{direct}&(.4,.1192),(.55,.0281),(.75,.0522),(.9,.01)\\
+ q>1/2,\ \text{reflected}&(.4,.1152),(.55,.0278),(.75,.0354),(.9,.0092).
+\end{array}
+\]
+On $128\times512$ equal $(q,t)$ rectangles with 16 subdivisions in squared height, \texttt{center} checks that the direct expression exceeds $13/32$ and one minus the reflected one is below $41/64$. Averaging gives the center bounds. At the partition boundary either complete test suffices.
+
+For fixed $F$, $U$ decreases in $s$ and increases in $q$ by monotonicity of $P_0'$ on positive distances. Its derivative in $F$ is the log of a ratio with numerator $((1-s)^2+F^2)((1+a+s)^2+F^2)$ and denominator $(s^2+F^2)((a+s)^2+F^2)$. The difference is $(1+a)(1+a-2s(s+a)+2F^2)$. Thus \texttt{extrema} uses both endpoints and the possible interior minimum, with only endpoints needed at $q=0$. 
+
+Recall $H=X(t-s)+X(a+t+s)$ from Section \ref{sec:strips} and $N=1-q+2qt$. For $H$ one may compute $|X|$ as the angle of
+$d^2+y^2-F^2+2i|d|F$ in $[0,\pi]$, by multiplying the two complex factors corresponding to the arctangents. When $s>t$, subtraction of angles gives
+\begin{equation}\label{pair}
+ H=-\sum_{v=F\pm y}\arctan\frac{Nv}{E(s-t)+qv^2},\qquad E=1-q+q(t+s).
+\end{equation}
+There is no branch ambiguity as the arguments being subtracted have like signs.
+
+The derivative of $Y$ in $F$ has sign $d^2+y^2-F^2$, so its minimum uses only the two endpoints. In \texttt{lowerY} lower bound $v=4F/(d^2+(F-y)^2)$, scaling the image distances by $q$ and taking zero as lower bound if the scale may vanish. Then $\log(1+vy)/(2y)$ increases in $v$ and decreases in $y$. Also
+\[
+ Y(d)\ge 2F/(d^2+F^2+y^2)
+\]
+by $\operatorname{atanh} z\ge z$ for $z=2Fy/(d^2+F^2+y^2)$. In \texttt{enclose}, the local variable \texttt{B} contains the sum of lower estimates for $Y$. Its use in \eqref{der} is valid because the multipliers are 1 and $y^2$. The calculation takes minima of the resulting integrands over source height subdivisions on each panel, then sums with panel lengths. For $M_c$ test the two extreme $c$ by affinity and compare the lower bounds divided by the upper bound of $N$ against $1/1024$.
+
+The initial $16\times32$ rectangles are quartered upon failure. At depth $j$, with $m=2^{\min(j,2)}$, there are $4m$ evaluation height subdivisions, $64m$ source panels and $2m$ source height subdivisions. For $q_{\min}\ge7/8$ the initial source panel is further partitioned into an initial fraction $2^{-j-1}$ and four pieces per subsequent dyadic annulus. The program accepted 1328 rectangles, leaving three to the following estimate and none unresolved. A rectangle is left to this estimate only if $q_{\min}>.999$ and the upper interval endpoint for $(1-q)/(2q)+t$ is at most $2^{-22}$. This bounds $x$ throughout that rectangle. Lemma \ref{bounds} excludes $x=0$ from its derivative assertions.
+
+Suppose $0<x\le2^{-22}$. Then $q>.999$ and \texttt{center} checks $.64\le W_\pm\le1.25$ for this $q$ up to $t=1/8$. Since $G=q(1-t)(x^2-p^2)$, we have $y\le1.25x$. With $u=p+s$, on $8x\le u\le1/8$ we have
+\[
+ .57\le .64\sqrt{.999(7/8)(63/64)}\le F/u\le1.25 .
+\]
+For $u\ge2x$ we have $H\le0$: the sum of the two arguments in \eqref{pair} before the arctangents has the sign of $F(u^2-x^2+F^2-y^2)\ge0$ by clearing denominators, and arctangent is odd and increasing. On the smaller range $[8x,1/8]$, put $h=x/u$ and $v=(F\pm y)/u$. Then $.41\le v\le1.41$ and each argument satisfies
+\[
+ .68h\le 2hv/(1-h^2+v^2)\le h/\sqrt{1-h^2}<1/7 .
+\]
+The first bound uses the endpoint minima of $2v/(1+v^2)$. Hence $H\le-1.33x/u$ by $\arctan z\ge z-z^3/3$. Elsewhere for $u\le2x$ use $H\le2\pi$. Thus
+\[
+ V_x\le (4\pi-1.33\cdot16\log 2)x<-2x,\qquad R_t<-.42x
+\]
+by $\int U\ge-\pi/4$. On $[8x,1/8]$ each $Y$ is bounded below by
+$u^{-1}2r/(1.3+r^2)>.69/u$ with $r=F/u$, since $(9/8)^2+(1.25/8)^2<1.3$. Hence $A\ge1.38\cdot16\log2-5\pi/2>1$. Since $t-c<-.4$, $M_c>.168x>N/1024$. This proves the claimed derivative and center bounds.
+
+
+\section{Face inequalities away from the ends}\label{sec:mid}
+
+In \texttt{mid.h} fix a rectangle of $q,t$ and a face $\sigma$. Enclose all source heights allowed on the rectangle in independent intervals for the panels in $s$. We first lower bound $\sigma R$ at central $Q,T$ for any fixed source in those intervals. We then vary the evaluation parameters with that same source, including the variation of the image distance. There is no derivative of the source profile in this procedure.
+
+\subsection{Integration at the center}
+In this subsection $Y$ denotes a single evaluation height, with the strip quotient written as $Y(d)$ when needed. Take the computed values of $a,Y,r$ at $Q,T$ (image shift, evaluation height and $\rho$) as exact for the moment. Let $C(s,F)$ be the integrand in \eqref{res} at these values. On a panel of length $l$ with midpoint $m$ the program bounds $\sigma C(m,F)$ below for the full height interval and encloses $C_s$ for the entire panel at fixed $F$ by an interval of width $b$. If $D$ is its center, subtract $\sigma D(s-m)$ before bounding. Its integral is zero. Integrating the remaining error $b|s-m|/2$ costs at most $bl^2/8$. This holds for varying $F(s)$ because each comparison uses the very same value at $s$ and $m$. A cusp in a primitive at zero distance is harmless by splitting there and using its bounded one-sided derivatives. Rounding the midpoint costs less than $2\cdot10^{-11}$ per unit length, since $|C_s|\le 2\pi(1+|1-r|+|r|)$ and the midpoint error is at most $2\eta$.
+
+Here are the formulas behind \texttt{Center}. Put $d=T-s$, $e'=a+T+s$, choose $u=0$ for $T<1/2$ and $u=1$ otherwise and write $d_0=u-s$, $e_0=a+u+s$. Let
+\[
+ P_i^{\rm pair}=P_0(i-s)+P_0(a+i+s),\qquad
+ L_i=\log(((i-s)^2+F^2)((a+i+s)^2+F^2))\quad(i=0,1).
+\]
+The axial subtractions in $C$ are $(1-r)P_0^{\rm pair}+rP_1^{\rm pair}$, where $P_i^{\rm pair}$ denotes the displayed two-term sum (we use $P_0(d)$ with an argument for the single axial primitive).
+The raw $C_F$ is the half sum of the logs of $(D^2+(F-Y)^2)(D^2+(F+Y)^2)$ over $D=d,e'$, minus $(1-r)L_0+rL_1$. The constants from the dropped linear terms cancel. With $T_0=(T-u)(a+T+u)$, an equivalent expression is
+\begin{align*}
+ &\log\left(1+\frac{T_0(T_0+2(F^2+d_0e_0))}{(d_0^2+F^2)(e_0^2+F^2)}\right)
+ -(r-u)(L_1-L_0)\\
+ &\hspace{10mm}+\frac12\sum_{D=d,e'}\log\left(1+\frac{Y^2(2(D^2-F^2)+Y^2)}{(D^2+F^2)^2}\right).
+\end{align*}
+Indeed $de'=d_0e_0+T_0$ and $d^2+e'^2=d_0^2+e_0^2+2T_0$. Bounds that lose positivity in a logarithm may use an infinite lower bound or fall back to the raw expression. In \texttt{low} a derivative interval $[l_0,h_0]$ for $\sigma C$ of one sign selects the minimizing endpoint. Otherwise subdivide or subtract $\min(-l_0,h_0)$ times the height width from the smaller endpoint value, using the bounds from the left and right. A logarithmic singularity in the derivative is treated by continuity from either side.
+
+The raw $C_s$ is $-X(d)+X(e')-(1-r)(P_0^{\rm pair})'-r(P_1^{\rm pair})'$ with primes here denoting $s$ derivatives. The correction $X(D)-P_0'(D)$ is the angle with numerator $-2DFY^2$ and real part $(D^2+F^2)^2+(D^2-F^2)Y^2$ by multiplication by the conjugate of the axial factor. For the horizontal contribution at $Y=0$ relative to $u$, when $d,d_0$ have like nonzero sign, put $\delta=T-u$, $A_0=dd_0+F^2$, $A_1=e'e_0+F^2$. This contribution is
+\[
+ 2\left(\arctan\frac{\delta F}{A_0}-\arctan\frac{\delta F}{A_1}\right)
+ =2\arctan\frac{\delta F(a+2s)(a+T+u)}{A_0A_1+\delta^2F^2}.
+\]
+Both denominators $A_i$ are positive and the angles have like signs. Combining these terms leaves $-(r-u)(P_1^{\rm pair}-P_0^{\rm pair})'$. These are the intersected bounds in \texttt{slope}.
+
+The code checks $Q\ge10^{-4}$, $Y>0$, the central height interval width below $10^{-12}$ and $F,y\le1$. Rounding $a=1/Q-1$ costs at most $3\cdot10^{-12}$, and $r$ differs from its exact face value by less than $3\cdot10^{-12}$ by substitution. The shift changes each image primitive by at most $\pi$ times the error. The height perturbation costs less than $12\cdot10^{-12}$ by the disk bound on the gradient plus area at most 4 outside radius one. The error in $r$ multiplies an integral of $U$ bounded in magnitude by $2\pi$. Together with the scalar primitive errors in Section \ref{sec:centers}, with two evaluation primitives and two axial pairs weighted by $1-r,r$ ($|r|\le2.01$), and the few scalar multiplications and sums of numbers below $10^4$ in magnitude, the absolute error is less than the $10^{-9}$ subtracted in \texttt{check}. Subdivision and minimization do not accumulate endpoint errors: a common uniform error bound passes unchanged through a minimum.
+
+\subsection{Variation across a rectangle}
+Along a face $y=\sqrt G W_\sigma$ use its piecewise derivatives from the product rule. The full $t$ derivative is $R_t+y_tR_y$. The full $q$ derivative is
+\[
+ \int\big[Q_*+(t(1-t)-y^2)U\big]ds+y_q R_y,\qquad
+ Q_*=\frac{(1-\rho)P_0'(a+s)+\rho P_0'(1+a+s)-X(a+t+s)}{q^2}.
+\]
+This follows from $a'=-1/q^2$ and strip integration of the gradient. The positive $t$ range avoids the inner singularity of the image, and the possible endpoint $s=0$ causes no difficulty for the bounded horizontal derivative. For $q$ arbitrarily small the following identities remove the division. Write $g=1-q+qs$, $g_1=g+q$, $E=g+qt$, $b=qF$. With
+\[
+ D(z,G_0,G_1)=2\arctan\frac{F q^2 z}{G_0G_1+b^2}
+\]
+the numerator is the sum of
+\[
+ D(t,g,E)-\rho D(1,g,g_1)
+ \quad\text{or equivalently}\quad
+ -D(1-t,E,g_1)+(1-\rho)D(1,g,g_1)
+\]
+and the angle with imaginary part $2Eb(qy)^2$ and real part $(E^2+b^2)^2+(E^2-b^2)(qy)^2$. These identities are exactly the axial subtraction and vertical correction above. For small $q$ the real part is positive and each $\arctan(q^2 z)/q^2$ with $z\ge0$ is enclosed by $z[1-(q^2z)^2/3,1]$. The code also uses \eqref{pair}. For the vertical derivative, \texttt{ygrad} bounds the panel average $l^{-1}\int_{\rm panel}yY(t-s)\,ds$ by its interval estimate and by
+\[
+ 1+\tfrac12\log(1+4\sup(Fy)/(l/2)^2).
+\]
+Indeed center the decreasing log kernel in the panel and bound the excess at distance $r\le l/2$ by $\log((l/2)/r)$. The program multiplies the average bound by $l$ when summing the integral. The implemented half length rounds safely down. A small positive floor in the denominator is used only for the lower estimate if the denominator approaches zero, since increasing the upper denominator reduces that estimate. The two derivative intervals times displacements enclose the total change by integration along line segments. The sign is applied to both contributions.
+
+\texttt{middle.cpp} accepts only a strictly positive signed lower bound (it tests after division by a positive central scale). Each accepted step advances the left endpoint, or both children cover the subproblem before advancing. The ten invocations in \texttt{check.sh} cover all $q$ on $.001\le t\le .999998$, and $q\le.98$ on $.00002\le t\le.001$. No claim about a continuum follows from point evaluation alone.
+
+\subsection{Narrowing the band at contact}
+In \texttt{shrink.cpp} reduce the width in 17 successive steps from 1 to $.45$ on $[.004,.997]$. The source panels entirely in this interval use the preceding bound and all others use the original bound. The vertex comparisons prove nesting by linear interpolation. Both new strict signs hold by the same rectangle calculation with $q=1$. Since $R_y=yA>0$ throughout the original band for the fixed source, its root there must lie between the new faces. Induction proves the reduction used in Section \ref{sec:comparison}.
+
+
+\section{The ends of the band}\label{sec:tip}
+
+The remaining tests avoid dividing a difference of nearly equal potentials by a small number. For one strip let
+\[
+ Z(d,y,F)=\frac{P(d,y,F)-P_0(d)}{y^2},\qquad D=d^2+F^2 .
+\]
+Integrating $Y$ in squared height gives
+\[
+ Z=\int_0^1\frac{F}{D+\tau y^2}\frac{\operatorname{atanh} v}{v}\,d\tau,\qquad
+ v=\frac{2F\sqrt\tau y}{D+\tau y^2}.
+\]
+Use limits at zero and improper integrals at $v=1$. This follows first for $d\ne0$ and extends by the primitive or by integration of the single integrable logarithmic singularity. The bounds in \texttt{Vbound} are
+\[
+ Z\ge F/(D+y^2/2),\qquad
+ Z\le\frac{F}{D}\left(1+\frac{v_1^2}3+\frac{v_1^4}{5(1-v_1^2)}\right)
+ \quad (y^2<D,\ v_1=v(1)<1).
+\]
+Use the tangent line to the convex reciprocal for the first and increasing $v$ and the series for the second. Also $Z\le1.80/\max(F,y)$ with both zero excluded. Indeed the integrand decreases with $|d|$. At $d=0$, $F/y\le1$, use homogeneity and maximize $Z(0,1,k)$ at $k=1/\sqrt2$ by differentiating in $k$, giving $2\log(1+\sqrt2)<1.8$. For $F\ge y$ expand $(1+r)\log(1+r)+(1-r)\log(1-r)$ at $r=y/F$. Its quotient by $r^2$ has positive series coefficients $1/(j(2j-1))$ at $r^{2j-2}$, $j\ge1$, and is at most $2\log2$. More generally $Z(D',1,k)$ increases then decreases in $k$, with maximum at $k^2=(D')^2+1/2$ by the sign of $2((D')^2-k^2)+1$ in the log derivative. Thus \texttt{Vprec} uses endpoints and this possible maximum after scaling $d,F$ by $y$ and dividing the result by $y$.
+
+\subsection{Ordinary endpoints}
+Recall $e=1-q+qt$, $E=e+qs=q(a+t+s)$ for $q>0$ and $G=t(1-t)e$, using the limiting scaled quantities at $q=0$. In \texttt{ends.cpp} divide \eqref{res} by $G$ on a face of factor $W$. The vertical contribution per strip pair is
+\[
+ W^2[Z(t-s,y,F)+qZ(E,qy,qF)] .
+\]
+At the inner end subtract the axial value at 0, and at the outer end subtract that at 1. Write $H_0(u)=P_0'(u-s)+P_0'(a+u+s)$, and $\langle\cdot\rangle$ for the mean in $u$ over the indicated interval. The remaining integrand is respectively
+\[
+ \frac{\langle H_0\rangle_{[0,t]}}{e(1-t)}
+ +\left(-\frac1{1-t}-qW^2\right)U,\qquad
+ -\frac{\langle H_0\rangle_{[t,1]}}{te}
+ +\left(\frac{1+qt}{te}-qW^2\right)U .
+\]
+For $s>t$ the paired inner formula \eqref{pair} at $y=0$ contains the factor $1-q+2qu$ whose mean is $e$. Bound the remaining factor by its range after writing $\arctan z=z(\arctan z/z)$, whose quotient decreases for $z\ge0$ (near zero use $1-z^2/3\le\arctan z/z\le1$). Thus the cancellation of $e$ in \texttt{leftx} takes place after averaging.
+
+For the first source panel $[0,l]$ at the inner end an alternative upper bound on the mean of $Z$ is
+$3.6/(\sqrt{l(1-l)(1-q)}\,\inf W_-)$, by integrating $1.8/F$. For the last panel $[r,1]$ at the outer end it is $3.6/(r\sqrt{1-r}\inf W_-)$ since $e(s)\ge s$. When using these mean bounds the program keeps the whole source height interval together. The other panels use extrema over height subintervals. The test covers $t\le .00002$ for $q\le .98$ and $t\ge .999998$ for all $q$, including the limits of the quotients.
+
+\subsection{The inner end near contact}
+It remains to treat $q\ge.98$, $0<t\le.001$. Put
+\[
+ b=a+t,\quad h=t/b,\quad v=s/b,\quad k=F/b,\quad
+ w=q(1-t)W^2,\quad Y=y/b=\sqrt{hw}.
+\]
+Here $0<b<.0215$, $0<h\le1$. The scaled source height is $\sqrt{qv(1-h+v)(1-s)}$ times a source factor in the band. By homogeneity of primitive differences,
+\begin{align*}
+ R/(tb)&=\int_0^{1/b}\left[\mathcal H+w\big(Z(h-v,Y,k)+Z(1+v,Y,k)\big)\right]dv-(1+w)B,\\
+ \mathcal H&=\frac{P_0(h-v)-P_0(v)+P_0(1+v)-P_0(1-h+v)}{h},
+\end{align*}
+where the axial primitives now have height $k$. In particular $G/(tb)=q(1-t)$, bounded above and away from zero. In \texttt{tip.cpp}, \texttt{Bspan} uses 720 panels with 16 height parts and \texttt{endterm} to bound $B$ on the whole $q$ interval (in particular $B<.45$).
+
+The numerator of $\mathcal H$ is the integral from 0 to $h$ of $P_0'(u-v)+P_0'(1-h+v+u)$. When $v>h$ this is the integral of
+\[
+ -2D_u(1-h+2u)\,\frac{\arctan z}{z},\qquad
+ D_u=\frac{k}{k^2+(v-u)(1-h+v+u)},\quad z=D_u(1-h+2u).
+\]
+The denominator ranges from $k^2+v(1-h+v)-h$ to $k^2+v(1-h+v)$. Use the exact mean of the nonnegative linear factor, 1, or its means on four equal subintervals. Otherwise use the direct derivative range and optionally the following refinement in \texttt{leftH}. About a midpoint $(H,V,K)$ write $c$ for the computed value of $\mathcal H$. For the numerator $T$, enclose
+\[
+ \mathcal H-c=\frac{(T_h-c)(h-H)+T_v(v-V)+T_k(k-K)+E_c}{h}
+\]
+with derivatives ranging over the box and $E_c=T(H,V,K)-cH$, where $|E_c|\le10^{-10}$ by Section \ref{sec:centers}. Direct differentiation gives $T_h=P_0'(h-v)+P_0'(1-h+v)$,
+$T_v=-P_0'(h-v)-P_0'(v)+P_0'(1+v)-P_0'(1-h+v)$ and $T_k$ the logarithm of the product ratio of the two positive-sign squared distances plus $k^2$ to the two negative-sign ones, adding $k^2$ to each distance square separately.
+
+For $0\le v\le8$ the partition ends at $8j^2/n^2$, $1\le j\le n$. If the first interval $[0,r]$ also meets $h=0$, the code checks $h\le.5$, $q>.9$, $s<.1$ and source factor above $.5$. Hence $k\ge .25\sqrt v$, and the first $Z$ has mean at most $14.4/\sqrt r$, while $|\mathcal H|\le2\pi$. All other panels use pointwise enclosures.
+
+For $v\ge8$ multiply the integrand by $v$ and use $dv/v=ds/s$. Write $r=1/v$ and replace $k$ by $F/s$. Then $vD_u$ ranges between the bounds obtained by dividing the new $k$ by
+\[
+ [1+(1-h)r+k^2-hr^2,\ 1+(1-h)r+k^2],
+\]
+and the vertical terms become $Z(1-hr,Yr,k)$ and $Z(1+r,Yr,k)$. This is \texttt{farpair}. For a positive lower bound on $b$ the code partitions from $8\inf b$ to 1 in $s$ and includes zero on panels possibly cut by $8b$. Each panel weight is the log of its endpoint ratio. For the initial box $0\le b\le b_0=10^{-6}$, integrate $8\le v\le32$ in unit panels with logarithmic weights. On $32b\le s\le32b_0$ the signed rescaled integrand is checked positive for all $0\le r\le1/32$ and $0\le s\le32b_0$, so this part may be dropped from the lower bound. From $32b_0$ to 1 use the ordinary far estimate. This argument only needs $b>0$.
+
+The outer loops cover $b$ up to $.0215$ and all $0\le h\le1$. Boxes are intersected with the required $t,q$ ranges using $t=bh$, $q=1/(1+b(1-h))$ and may be skipped if $b(1-h)>.02042$ since $1/.98-1<.02042$. Failed lower tests subdivide both halves of one coordinate or exit with failure. The 2105 accepted signed boxes complete the face bounds, including the positive lower limit for each fixed $q<1$ at zero.
+
+
+\section{The finite comparison test}\label{sec:rowcheck}
+
+Finally \texttt{unique.cpp} and \texttt{unique.h} test \eqref{row} on $2^{-38}\le t\le1-2^{-38}$ with width scale $.45$ on $[.004,.997]$ and 1 elsewhere. They split the evaluation factor $y/(t\sqrt{1-t})$ independently of source heights. Panels meeting both widths use the wider enclosure. The piecewise linear factor in $w$ is increasing so only endpoints are needed before bounding the product.
+
+Here are the details controlling cancellation and the singularities. Use the notation of Section \ref{sec:comparison}, and let $a_*=w(s)/w(t)$. Here $w$ again denotes the comparison weight. The integrand to be bounded below is $I(s)=J-a_*|K|/y-2U$, with $Y_*=yJ$.
+For $J$ take the two lower bounds from the endpoints of the source-height interval for each strip, as in Section \ref{sec:polar}. The function $\mathcal L(z)=\log(1+z)/z$ extended by 1 decreases for $z>-1$ by its integral $\int_0^1(1+uz)^{-1}du$. For $|z|<.0002$ use $1-z/2+z^2/3$ with error at most $|z|^3/(4(1-|z|))<2.1\cdot10^{-12}$.
+
+Away from the singular panels \texttt{Knorm} intersects the direct interval for $K/J_0$, $J_0=t^2(1-t)$, with a second expression when useful. Put $z=t+iy$, $\zeta=s+iF$, $b=0$ or 1, $T=t^2$, $X=y^2/J_0$, $R_*=(T-b)/J_0$, $c_2=4TX$, $a=R_*-X$, $U_*=\Re\zeta^2$, $M=|\zeta^2-b|^2$. Then
+\[
+ \frac{(z^2-\zeta^2)(z^2-\bar\zeta^2)}{M}
+   =1+J_0\alpha+i(2ty)\beta,\quad
+ \alpha=\frac{J_0a^2-c_2-2(U_*-b)a}{M},\qquad
+ \beta=\frac{2(J_0a-(U_*-b))}{M}.
+\]
+This follows by expanding about $b$, since $z^2-b=J_0a+2ity$. Taking the squared modulus gives $1+J_0 Z$ with $Z=2\alpha+J_0\alpha^2+c_2\beta^2$. Consequently
+\[
+ K/J_0=\tfrac12 Z\mathcal L(J_0 Z)-(R_*+X)(L_1-L_0).
+\]
+The code uses this only when the interval denominators are positive and the log argument safely positive.
+
+On a panel of length $l$, the possible singular part $\log((t-s)^2+(y-F)^2)$ of $L_-$ may be clipped from below at $\log c$ with $0<c\le(l/2)^2$. The average increase after multiplication by $1/2$ is at most
+\[
+ \frac1l\int_{-l/2}^{l/2}\log\frac{l/2}{|v|}\,dv=1.
+\]
+The clip is used according to the interval for $(t-s)^2$ alone, with a slightly reduced half length. The upper interval endpoint already accommodates the clip since the maximum distance is at least $l/2$. On the first panel clip $L_0$ from below at $4\log l$ and on the last panel $[r,1]$ clip $L_1$ at $2\log(1-r)+2\log(1+r)$. The same endpoint reasoning and $L_0\ge4\log s$, $L_1\ge2\log(1-s)+2\log(1+r)$ give average increases at most 4 and 2. Accordingly charge the relevant sum of $1,4|1-\rho|,2\rho$ to the absolute kernel.
+
+One lower estimate uses the original $J$ lower bound and the clipped kernel. Another, used off the first and last panels, combines the two before interval evaluation. With $D=(1-\rho)L_0+\rho L_1$ use
+\[
+ Y_*-a_*|K|=(1-a_*)Y_*+a_*\min(L_+-D,D-L_-).
+\]
+Clipping $L_-$ decreases $Y_*$ and we pay the same absolute kernel correction. The direct lower bound for $Y_*$ can strengthen the combined estimate only where no clipping is used. Thus both estimates, and their maximum, hold pointwise after subtracting a common nonnegative error envelope. More precisely the envelope for the diagonal is $\log^+((l/2)/|t-s|)$ and for the endpoints use $4\log(l/s)$ or $2\log(l/(1-s))$ times the respective absolute coefficients. Multiply each by the panel upper bound of $a_*/y$. Write $E(s)$ for the resulting common envelope. If $b_{ij}$ is the lower estimate before charging the error, for height part $i$ and available method $j$, then
+\[
+ I(s)\ge\min_i\max_j b_{ij}-E(s).
+\]
+The mean error bound can therefore be subtracted inside both extrema. The program has already charged the corresponding constant mean bounds in each lower estimate. This justifies taking the minimum over source height parts even when the selected part changes arbitrarily with $s$.
+
+The source partitions consist of sine-squared nodes, additional geometric nodes from both ends and the width changes. Meshes have base sizes 180, 640 and 1260 with 4, 10 and 20 source height parts respectively. The nine calls of \texttt{part} share consecutive endpoints. Each \texttt{tile} accepts a lower bound greater than $.00001$, retries with a finer mesh on the same box, or checks both children. The calculation accepted 10586 boxes, with least computed lower bound above $.00013$. This proves \eqref{row} in conjunction with Section \ref{sec:tails}, completing the proof.
+
+
+
+\begin{thebibliography}{9}
+\bibitem{GH}
+C. Garc\'ia and S. V. Haziot,
+\emph{Global bifurcation for corotating and counter-rotating vortex pairs},
+Comm. Math. Phys. \textbf{402} (2023), 1167--1204.
+\href{https://doi.org/10.1007/s00220-023-04741-6}{doi:10.1007/s00220-023-04741-6}.
+Numbering as in \href{https://arxiv.org/abs/2204.11327v2}{arXiv:2204.11327v2}.
+
+\bibitem{Ha}
+S. V. Haziot,
+\emph{Global bifurcation for corotating vortex patches},
+in \emph{Mathematical Advances in Geophysical Fluid Dynamics},
+Oberwolfach Report 24/2025, 1258--1260.
+\href{https://ems.press/content/serial-article-files/51855}{doi:10.4171/OWR/2025/24}.
+
+\bibitem{HTZ}
+D. Huang, J. Tong and X. Zheng,
+\emph{Uniformly rotating vortex patches with 90-degree corners},
+\href{https://arxiv.org/abs/2608.13134v2}{arXiv:2608.13134v2} (2026).
+
+\bibitem{WZZ}
+Y. Wang, G. Zhang and M. Zhou,
+\emph{Boundary regularity of uniformly rotating vortex patches and an unstable elliptic free boundary problem},
+\href{https://arxiv.org/abs/2306.03498v5}{arXiv:2306.03498v5} (2026).
+\end{thebibliography}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the argument, wrote the verification programs, drafted the manuscript and reviewed the proof and exposition.
+\end{document}
