@@ -83,7 +83,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Nonuniqueness of the invariant law for a stochastic one-dimensional compressible fluid](papers/nonuniqueness-compressible-fluid/) | [2026-12-27](papers/nonuniqueness-compressible-fluid/#public-record) | 6.3 Astra | — | Posted |
+| [Nonuniqueness of the invariant law for a stochastic one-dimensional compressible fluid](papers/nonuniqueness-compressible-fluid/) · AIM 1001 | [2026-12-27](papers/nonuniqueness-compressible-fluid/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/312) |
 | [Nonuniqueness in law for the stationary fractional stochastic Burgers equation](papers/nonuniqueness-stationary-fractional-burgers/) · AIM 999 | [2026-12-26](papers/nonuniqueness-stationary-fractional-burgers/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/304) |
 | [An invariant measure for the one-dimensional stochastic compressible Navier–Stokes equations with pure power pressure](papers/stochastic-compressible-pure-power/) · AIM 1000 | [2026-12-26](papers/stochastic-compressible-pure-power/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/302) |
 | [Uniqueness of Glimm–Lax solutions for bounded measurable data](papers/glimm-lax-uniqueness-bounded-measurable-data/) · AIM 360 | [2026-12-25](papers/glimm-lax-uniqueness-bounded-measurable-data/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.07596v1](https://hexagonmath.org/2612.07596v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/issues/276) |
