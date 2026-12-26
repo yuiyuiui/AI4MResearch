@@ -1,0 +1,933 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stability of higher Laplace eigenvalue bounds on the sphere and Conjecture 1.8 of Karpukhin, Nahon, Polterovich and Stern},pdfauthor={Kaiwen Jin}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\title{Stability of higher Laplace eigenvalue bounds on the sphere and Conjecture 1.8 of Karpukhin, Nahon, Polterovich and Stern}
+\author{Kaiwen Jin}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the remaining cases $k\ge3$ of Conjecture 1.8 of Karpukhin,
+Nahon, Polterovich and Stern on the two-sphere. For an admissible
+measure with $k$th Laplace eigenvalue two, the deficit from $8\pi k$
+in the area-normalized eigenvalue controls the squared distance in
+the dual of $C^1$ to round area plus $k-1$ point masses of size $4\pi$,
+after a conformal change of coordinates. The constant may depend
+on $k$. We compare the measure with pullbacks of round area by
+rational maps of degree $k$. Changing the phases of the residues while
+preserving orthogonality to a negative subspace gives a quantitative
+estimate for the separation of the concentrating components.
+\end{abstract}
+
+\section{Introduction}
+
+Write $S=S^2$ and let $g_0$ be its round metric of curvature one,
+with area measure $dA$ of mass $4\pi$. The sharp bound for the $k$th
+Laplace eigenvalue times area on $S$ is $8\pi k$. For $k\ge2$ the bound
+is strict for smooth metrics, even allowing conical singularities.
+It can be approached by degeneration to $k$ equal round spheres
+\cite[Theorem 1.2 and Remark 1.3]{KNPP}. How close to this configuration
+must an arbitrary near maximizer be?
+
+We use the formulation of Karpukhin, Nahon, Polterovich and Stern
+\cite{KNPS}. A nonzero finite positive Radon measure $\mu$ on $S$ is
+\emph{admissible} if the identity on smooth functions extends to a
+bounded compact operator $W^{1,2}(S,g_0)\to L^2(S,\mu)$. We count
+eigenvalues with multiplicity, starting with $\lambda_0=0$, and write
+\begin{equation}\label{eq:minmax}
+ \lambda_j(\mu)=
+ \inf_{\substack{E\subset C^\infty(S;\R)\\
+       \dim E=\dim_{L^2(\mu)}E=j+1}}
+ \ \sup_{0\ne f\in E}
+ \frac{\int_S|df|^2\,dA}{\int_S f^2\,d\mu},
+ \qquad
+ \bar\lambda_j(\mu)=\lambda_j(\mu)\mu(S).
+\end{equation}
+The second dimension is that of the image of $E$ in $L^2(\mu)$.
+All norms of differentials on the domain sphere refer to $g_0$.
+For a signed measure $\sigma$ set
+\[
+ \|\sigma\|_*=
+ \sup_{\substack{f\in C^1(S;\R)\\
+             \|f\|_\infty+\|df\|_\infty\le1}}
+ \left|\int_S f\,d\sigma\right|.
+\]
+
+\begin{theorem}\label{thm:main}
+For each integer $k\ge3$ there is a constant $c_k>0$ with the
+following property. Let $\mu$ be admissible with $\lambda_k(\mu)=2$.
+There are a conformal automorphism $\Phi$ of $S$, distinct points
+$p_1,\ldots,p_m\in S$ and positive integers $\alpha_1,\ldots,\alpha_m$
+with $1\le m\le k-1$ and $\sum_i\alpha_i=k-1$ such that
+\[
+ 8\pi k-\bar\lambda_k(\mu)\ \ge\
+ c_k\left\|dA+4\pi\sum_{i=1}^m\alpha_i\delta_{p_i}
+                         -\Phi_*\mu\right\|_*^2.
+\]
+Here $\delta_p$ denotes unit point mass and
+$\Phi_*\mu(U)=\mu(\Phi^{-1}(U))$ on Borel sets.
+\end{theorem}
+
+The theorem settles the remaining indices in \cite[Conjecture 1.8]{KNPS},
+numbered Conjecture 1.7 in the 2021 preprint. The authors proved
+the case $k=2$ in \cite[Theorem 1.7]{KNPS}. The comparison keeps one
+sphere at its original scale and counts each of the others with mass
+$4\pi$. Several can concentrate at the same point. Our argument
+gives no lower bound on the distances between comparison points
+and no uniformity in $k$.
+
+\subsection*{How the scales enter the estimate}
+
+We argue by contradiction along a sequence with deficit
+$\delta=8\pi k-\bar\lambda_k(\mu)$ tending to zero. In
+Section~\ref{sec:components} we find $k$ disjoint pieces of the measure
+that each converge to round area in their own conformal coordinates.
+The key input here is Vinokurov's result on maximizing nonatomic
+measures \cite{V}. This step gives no rate of convergence.
+
+Section~\ref{sec:balance} uses one negative direction of the
+Dirichlet form minus twice the mass form for each piece. We construct
+rational maps of degree $k$ whose three spherical coordinates are
+orthogonal to these directions for that form. The pullback of round
+area by each such map agrees with the measure to order
+$\sqrt{\delta}$ on tests with bounded supremum and Dirichlet norm.
+This estimate survives any change of conformal coordinates.
+
+The freedom to rotate the image of each component is essential.
+In Section~\ref{sec:scale} we choose coordinates midway between
+the two least separated components and compare two maps with
+different rotations. The mixed terms in their area densities detect
+the relative scale of the pair. This bounds the size of every other
+component when we return to coordinates in which one stays round.
+Finally we estimate the error of replacing the remaining components by
+point masses. A cancellation in the logarithmic potential gives a
+linear bound in the size of the components even when their centers
+cluster.
+
+\section{The round components of a maximizing sequence}\label{sec:components}
+
+We first identify the pieces of a nearly maximizing measure on which
+to center our test maps.  It is useful to do this with smooth test
+functions throughout, since the weak limits need not a priori be
+admissible.
+
+\subsection{Mass and negative directions}
+
+For a finite positive measure $\nu$ write
+\[
+ Q_\nu(f,h)=\int_S df\cdot dh\,dA-2\int_S fh\,d\nu ,
+ \qquad I(\nu)=\sup\{\dim V: Q_\nu|_V<0\},
+\]
+where $V$ ranges over finite-dimensional subspaces of $C^\infty(S;\R)$
+and the inequality means negative definiteness. We set $I(0)=0$.
+Throughout the paper we identify the extended complex plane with $S$ by
+\[
+ X(w)=\frac{(2\Re w,2\Im w,|w|^2-1)}{1+|w|^2},
+ \qquad X(\infty)=(0,0,1).
+\]
+The partial derivatives of $X$ are orthogonal and have length
+$2/(1+|w|^2)$. The Dirichlet integral in this chart is therefore
+the Euclidean one. A M\"obius change of variable preserves $Q$ when
+we push the measure forward and compose the functions with the inverse,
+since the square of the length factor is the area factor.
+
+For every nonzero nonatomic $\nu$ use the min-max formula
+\eqref{eq:minmax}, regardless of admissibility. There are arbitrarily
+many independent test functions in $L^2(\nu)$, by taking disjoint
+bumps at distinct support points. We have
+\begin{equation}\label{eq:index}
+ I(\nu)\le j \quad\Longleftrightarrow\quad \lambda_j(\nu)\ge 2 .
+\end{equation}
+Indeed, a negative subspace injects into $L^2(\nu)$ and the maximum of
+the quotient on its coefficient unit sphere is strictly below two.
+Conversely, an infimum less than two supplies a whole $(j+1)$-dimensional
+space on which the quotient is less than two.
+
+We will repeatedly use the fact that points have zero capacity. In
+a centered conformal disk choose a smooth cutoff equal to one for
+$r\le a$ and zero for $r\ge b$, $0<a<b$, with values in $[0,1]$.
+Applying a fixed smooth transition to $\log(r/a)/\log(b/a)$ gives
+\begin{equation}\label{eq:cut}
+ \int_S |d\chi|^2\,dA \le \frac{C}{\log(b/a)}
+\end{equation}
+by radial integration. Taking $b\to0$ and $a/b\to0$ shows in particular
+that a bounded trace as in the definition of admissibility excludes
+atoms. For a nonatomic measure, a fixed finite family of smooth tests
+can be made to vanish near any finite set with arbitrarily small
+changes in its energy and mass matrices. Multiply by $1-\chi$ in
+disjoint disks. The change in the gradient of $f$ in $L^2$ is bounded
+in each disk by the old gradient norm there plus
+$\|f\|_\infty\|d\chi\|_2$, and the omitted mass tends to zero.
+
+\begin{lemma}\label{lem:mass}
+If $\nu$ is nonzero and nonatomic and $j=I(\nu)<\infty$, then
+$\nu(S)\le 4\pi j$. Equality requires $j=1$ and some M\"obius
+transformation sends $\nu$ to $dA$.
+\end{lemma}
+\begin{proof}
+Constants give $j\ge1$. We use two results of Vinokurov
+\cite[Theorem 1.1, Remark 1.12 and \S3.2.3]{V}. The supremum of
+$\bar\lambda_j$ on the sphere over all nonatomic measures is $8\pi j$.
+Moreover, on a closed surface a nonatomic measure attaining the supremum
+satisfies $\lambda_j(\nu)\,d\nu=|du|^2dA$ for a smooth harmonic map
+$u$ to a finite-dimensional unit sphere. Here the eigenvalue multiplying
+the measure is unnormalized. In \cite[\S1.1]{V} the variational definition
+allows smooth tests in place of Lipschitz tests. A nonzero smooth
+function with zero denominator has positive energy, so spaces losing
+dimension under the trace cannot improve the infimum.
+
+It follows from \eqref{eq:index} that
+\[
+ 2\nu(S)\le\bar\lambda_j(\nu)\le 8\pi j.
+\]
+At equality in the mass bound, $\lambda_j(\nu)=2$ and we can apply the
+attainment statement. Since $u$ is nonconstant,
+$g_u=\tfrac12|du|^2g_0$ is a metric with at most finitely many conical
+singularities at zeros of $du$ \cite[\S1.4]{KNPS}. Its area measure
+is $\nu$. We use the Friedrichs Laplacian at these points
+\cite[\S2.2]{K}.
+Its $j$th eigenvalue is at least two. Otherwise the first $j+1$ real
+orthonormal eigenfunctions span a strictly negative space for energy
+minus twice the squared $L^2(\nu)$ norm. Approximate them in the form
+norm by smooth functions compactly supported in the regular part.
+All matrix entries converge, so strict negativity persists. On these
+approximants, extended by zero, the form is exactly $Q_\nu$ by conformal
+invariance. This contradicts $I(\nu)=j$. Thus $j\ge2$ is impossible by
+the strict inequality of Karpukhin, Nadirashvili, Penskoi and
+Polterovich \cite[Theorem 1.2]{KNPP} for such metrics.
+
+For $j=1$ we give the centering argument to specify the conformal
+coordinates. For $a\in\R^3$, $|a|<1$, set
+\[
+ H_a(x)=a+(1-|a|^2)\frac{x+a}{|x+a|^2}\qquad(x\in S).
+\]
+For $a=rX(\infty)$ this is $w\mapsto(1+r)w/(1-r)$. Other axes follow
+by conjugating with projective unitary transformations. Indeed, a
+unitary matrix on homogeneous coordinates $[w:1]$ acts isometrically
+on $S$, since chordal distance is twice the absolute determinant of
+unit representatives. Such maps are transitive by completion to
+orthonormal bases and act by orthogonal matrices on $\R^3$ since they
+preserve inner products on $S$.
+
+The barycenter $\nu(S)^{-1}\int H_a\,d\nu$ extends to the identity
+on the boundary of the ball. As $a\to a_0\in S$, convergence of
+$H_a$ to $a_0$ is uniform off any neighborhood of $-a_0$, and this
+neighborhood can have arbitrarily small mass. The barycenter must
+vanish somewhere, since otherwise its negative unit direction would
+give a fixed-point-free self-map of the closed ball, contradicting
+Brouwer's theorem \cite[Corollary 2.15]{H}.
+
+Write $\eta$ for the centered pushforward. Its coordinate functions
+$x_l$ are $Q_\eta$-orthogonal to the negative constant direction,
+on whose complement $Q_\eta$ is nonnegative. We have
+$\sum_l Q_\eta(x_l,x_l)=8\pi-2\eta(S)=0$. Each $x_l$ thus pairs to
+zero with the entire complement, by expanding the quadratic in a real
+parameter, and hence with all smooth tests. Summing the pairings with
+$f x_l$ gives $2\int f\,dA=2\int f\,d\eta$ since
+$\sum_l x_l\,dx_l=0$. This gives $\eta=dA$ by uniform approximation
+and regularity. Here and below smooth approximation in $C^0$ or $C^1$
+can be obtained by radially extending to a neighborhood of $S$,
+cutting off and convolving in $\R^3$ with smooth nonnegative kernels
+of integral one supported in shrinking balls. The errors are bounded
+by the moduli of continuity of the extension and, for $C^1$, its first
+derivatives.
+\end{proof}
+
+\subsection{Extracting the components}
+
+Suppose Theorem~\ref{thm:main} fails for some fixed $k\ge3$.
+Taking $c_k=1/n$, choose admissible $\mu_n$ with $\lambda_k(\mu_n)=2$
+for which the inequality fails for every comparison. By
+\eqref{eq:index} and Lemma~\ref{lem:mass} the deficits
+\[
+ \delta_n=8\pi k-2\mu_n(S)
+\]
+are positive. All comparison errors are at most $8\pi k$ by total
+mass. Hence $\delta_n\to0$, and every error divided by
+$\sqrt{\delta_n}$ exceeds $\sqrt n$. It will suffice to bound this
+ratio along a subsequence, even with a constant depending on that
+subsequence. We keep the original indices. All weak limits of
+measures below are tested against continuous functions on $S$.
+
+A frame $B$ will be a M\"obius map from a coordinate sphere to
+the original sphere. Write $K(B)$ for the ratio of the larger to the
+smaller singular value of any complex two by two matrix representing
+$B$. This is independent of scalar factors, and
+\[
+ K(B^{-1})=K(B),\qquad K(BC)\le K(B)K(C),
+\]
+since it is the product of the operator norms of the matrix and its
+inverse. Up to unitary maps on either side, $B$ acts as $w\mapsto K(B)w$.
+Indeed, an orthonormal eigenbasis of the positive Hermitian matrix
+$B^*B$ has orthogonal images of lengths the singular values.
+Consequently bounded $K$ gives subsequential convergence to a
+M\"obius map. If $K\to\infty$, after taking subsequences of the two
+unitary maps we get convergence to a constant uniformly on compact
+sets off one exceptional point. The inverse maps converge to that
+exceptional point away from the first constant.
+
+\begin{proposition}\label{prop:frames}
+After passage to a subsequence there are $k$ disjoint restrictions
+$\nu_{i,n}$ of $\mu_n$ and frames $B_{i,n}$ such that
+\begin{equation}\label{eq:pieces}
+ (B_{i,n}^{-1})_*\nu_{i,n}\rightharpoonup dA,\qquad
+ K(B_{i,n}^{-1}B_{j,n})\longrightarrow\infty\quad(i\ne j).
+\end{equation}
+The mass of $\mu_n-\sum_i\nu_{i,n}$ tends to zero.
+\end{proposition}
+\begin{proof}
+We split restrictions recursively, starting with $\mu_n$. At a vertex
+$v$ let $\rho_n$ be the current restriction, with limiting mass
+$m>0$. Since the omitted point of a stereographic plane has zero
+mass, expanding disks exhaust the mass of $\rho_n$. Choose a closed
+disk of least radius carrying at least half this mass.
+For fixed $n$ the radii in a minimizing
+sequence are bounded. The centers are bounded too, since every such
+disk meets a fixed large disk containing more than half the mass.
+A slight enlargement of the limiting disk along a subsequence
+contains the approximating disks eventually. Letting the enlargement
+decrease to zero proves attainment. The radius is positive since
+$\rho_n$ has no atoms.
+
+Translate and dilate this disk to the unit disk. Write $B_{v,n}$
+for the inverse change of coordinates. After a subsequence,
+$(B_{v,n}^{-1})_*\rho_n$ has a weak limit $\tau_v$ of mass $m$.
+We use here weak sequential compactness on a compact metric space
+and the open and closed set bounds, applied after dividing by total
+mass \cite[Theorems 4.1 and 2.1]{B}. Every open disk of radius less
+than one has limiting measure at most $m/2$, by minimality and the
+open set bound. The closed unit disk has limiting measure at least
+$m/2$. Thus every atom of $\tau_v$, including one at infinity, has
+mass at most $m/2$.
+
+There are at most $k$ atoms. Otherwise take $k+1$ disjoint cutoffs
+as in \eqref{eq:cut} around positive atoms, each with energy less
+than twice the respective atomic mass. They span a strictly negative
+space for $Q_{\tau_v}$. By convergence on fixed tests this holds for
+the rescaled restrictions for large $n$. Returning to the original
+sphere and increasing the measure to $\mu_n$ preserves negativity,
+contrary to \eqref{eq:index}.
+
+Write $\tau_v=\sigma_v+\sum_p m_p\delta_p$, where $\sigma_v$ is
+nonatomic. For each atom take as a child the restriction of $\rho_n$
+to the image by $B_{v,n}$ of a shrinking spherical disk about $p$.
+The disks can be taken disjoint with masses tending to $m_p$.
+Indeed, choose radii decreasing to zero for which the boundary has
+zero $\tau_v$-mass, avoiding at most countably many radii. For each
+choice, convergence of masses holds on a sufficiently long tail to
+within any prescribed positive tolerance. Let the radii and tolerances
+decrease to zero along successive tails for all the atoms together.
+Each child then converges in the vertex chart to $m_p\delta_p$ by
+uniform continuity of tests. The remainder at $v$, after subtracting
+all its children, converges in that chart to $\sigma_v$.
+
+\smallskip
+\noindent\emph{Counting negative directions.}
+At any finite stage we claim that
+\begin{equation}\label{eq:count}
+ \sum_{v\ \mathrm{processed}} I(\sigma_v)
+       +\#\{\text{vertices awaiting processing}\}\le k.
+\end{equation}
+Choose at each processed vertex an arbitrary finite basis of a
+strictly negative space for its nonatomic part, allowing the empty
+family. At a vertex awaiting processing take the function one.
+
+Work from the leaves up. At each vertex we construct a family for
+$\rho_n$ containing as many independent tests as have been chosen in
+its subtree. For combinations with unit coefficient vector, both the
+supremum and the Dirichlet norm will be bounded independently of $n$,
+and $Q_{\rho_n}$ will be bounded above by a fixed negative number
+for all large $n$. These assertions hold for a pending vertex by
+the positive mass limit. At a processed vertex first make the family
+for $\sigma_v$ vanish on fixed disks about the atoms, using
+\eqref{eq:cut} and retaining a strict negative margin. The family
+now has the same form for $\tau_v$ and for $\sigma_v$, and weak
+convergence transfers a strict margin to the rescaled restrictions.
+
+View a child's family in the parent chart. Its two norm bounds are
+unchanged. Multiply by a fixed cutoff $\chi$ supported inside the
+corresponding disk and equal to one on a smaller disk. For any unit
+coefficient combination $g$ in this family,
+\[
+ \|d(\chi g)\|_2\le \|dg\|_2+\|g\|_\infty\|d\chi\|_2.
+\]
+The two uniform bounds allow us to choose the inner radius so small
+that the increase in squared energy is less than half the child's
+negative margin. For all large $n$ the entire child restriction lies
+where $\chi=1$. Thus the mass term with the parent measure is at
+least as large as the old one with the child measure. The resulting
+families have disjoint supports across children and from the parent
+tests. Adding their forms proves the inductive assertion, with
+independence following from negativity. At the initial vertex this
+bounds the sum of the chosen dimensions by $k$. The choices were
+arbitrary, proving \eqref{eq:count} even without assuming finite
+indices in advance.
+
+Each step producing children increases the left side of
+\eqref{eq:count} by at least one. If the nonatomic remainder vanishes,
+there must be at least two children by the half-mass bound. Otherwise
+the remainder contributes at least one negative direction. A step
+without children ends a branch without decreasing the count.
+Consequently there are at most $k-1$ steps producing children, each
+with at most $k$ children. The construction terminates after finitely
+many subsequence choices. Adding the mass identities over the tree
+and using Lemma~\ref{lem:mass} gives
+\[
+ 4\pi k=\sum_v \sigma_v(S)
+ \le 4\pi\sum_v I(\sigma_v)\le 4\pi k .
+\]
+There are precisely $k$ positive limiting remainders, each of index
+one. Keep the corresponding disjoint restrictions and adjust their
+frames by the fixed transformations from Lemma~\ref{lem:mass}.
+This gives the weak convergence in \eqref{eq:pieces} with only
+$o(1)$ mass left over.
+
+\smallskip
+\noindent\emph{Separation of frames.}
+A retained descendant is supported in a shrinking disk in the chart
+of any ancestor. A bounded subsequence of relative singular-value
+ratios would send its limiting round area by a limiting M\"obius
+bijection to a measure supported at a point. This is impossible.
+For vertices in different branches, use the chart of their last
+common ancestor. The two changes from this chart to the retained
+charts must each diverge, with exceptional points at the respective
+disk centers in the limit. Otherwise a positive remainder would
+collapse to a point in its own chart. The centers are distinct.
+A bounded subsequence of relative ratios between the two retained
+charts would make one change a postcomposition of the other by maps
+converging to a bijection, forcing the same exceptional point.
+This proves the separation.
+\end{proof}
+
+In each retained chart the other restrictions thus converge, after
+subselection, to point masses of size $4\pi$. To see this, take a
+small closed cap about the exceptional point of a transition in the
+source chart. Its mass in the limsup is bounded by its round area,
+while the transition converges uniformly to a constant off the cap.
+This argument also applies after precomposing the frames with
+$n$-dependent unitary maps. We can pass to convergent subsequences of
+these isometries, which preserve the round limits.
+
+\section{Balancing rational maps}\label{sec:balance}
+
+The decomposition just obtained gives no rate of convergence.
+We use it to solve a finite-dimensional system of orthogonality
+conditions. Once these hold exactly, the original spectral deficit
+bounds the error of a test map independently of the convergence rate.
+
+\subsection{Comparison with the area of a map}
+
+For vector-valued functions we sum $Q_{\mu_n}$ over the components.
+Pairing a vector with a scalar test instead gives a vector of pairings.
+For the frames of Proposition~\ref{prop:frames} choose smooth
+$0\le h_{i,n}\le1$ satisfying
+\begin{equation}\label{eq:almost}
+ \|dh_{i,n}\|_2=o(1),\qquad
+ \int_S(1-h_{i,n})\,d\nu_{i,n}
+       +\sum_{j\ne i}\int_S h_{i,n}\,d\nu_{j,n}=o(1).
+\end{equation}
+In the $i$th chart take a function vanishing near the finitely many
+collapse values of the other restrictions, and equal to one off
+slightly larger disks. By \eqref{eq:cut} the total energy and the
+round area removed can be made arbitrarily small. Weak convergence
+for each fixed choice, followed by a diagonal selection, gives
+\eqref{eq:almost}.
+
+Suppress $n$ when no confusion is likely and put $Q=Q_{\mu_n}$.
+The Gram matrix $G=(Q(h_i,h_j))$ tends to $-8\pi\,\mathrm{Id}$.
+Indeed $h_i$ approaches the indicator of its piece in $L^1(\mu_n)$
+by \eqref{eq:almost} and the $o(1)$ mass remainder, and all $h_i$
+are bounded by one. For large $n$ their span is negative definite,
+and on its $Q$-orthogonal complement the form is nonnegative by
+\eqref{eq:index}.
+
+For a smooth map $F:S\to S$ write $dA_F=\tfrac12|dF|^2dA$.
+Call $F$ balanced if $Q(F,h_i)=0$ for all $i$. The following
+variant of the comparison in \cite[Lemma 2.1]{KNPS} allows us to
+use the negative space just constructed in place of a space of
+eigenfunctions.
+
+\begin{lemma}\label{lem:form}
+For all sufficiently large $n$, a balanced map with
+$\int_S|dF|^2dA=8\pi k$ satisfies
+\begin{equation}\label{eq:form}
+ \left|\int_S f\,(dA_F-d\mu_n)\right|
+ \le C_k\sqrt{\delta_n}\,(\|f\|_\infty+\|df\|_2)
+ \qquad(f\in C^1(S)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $f$ smooth and put $V=fF$. Since $F\cdot dF=0$,
+\[
+ Q(F,V)=2\int_S f\,(dA_F-d\mu_n),\qquad Q(F,F)=\delta_n .
+\]
+For each scalar component $V_l$ let $b_l=(Q(h_i,V_l))_{i=1}^k$.
+Subtract the combination of the $h_i$ with coefficients $G^{-1}b_l$
+from that component to obtain $V_+$. Then $Q(F,V_+)=Q(F,V)$ and
+\[
+ Q(V_+,V_+)=Q(V,V)-\sum_l b_l^tG^{-1}b_l
+ \le C_k(\|f\|_\infty+\|df\|_2)^2 .
+\]
+In fact the inverse Gram matrices are uniformly bounded,
+$\|dV\|_2\le\|df\|_2+\sqrt{8\pi k}\|f\|_\infty$, and each entry of
+$b_l$ is bounded by
+$\|dh_i\|_2\|dV\|_2+2\mu_n(S)\|f\|_\infty$.
+On the nonnegative complement we have
+$|Q(F,V_+)|^2\le Q(F,F)Q(V_+,V_+)$, which proves
+\eqref{eq:form}. Smooth approximation gives the assertion for $C^1$
+tests.
+\end{proof}
+
+Both norms on the right of \eqref{eq:form} are invariant under
+M\"obius changes of the domain. This will allow us to compare two
+balanced maps in a chart varying with $n$.
+
+We use rational functions $R$ in a complex coordinate $z=x+\mathrm i y$.
+For $F=X\circ R$, denote $dA_F$ in this coordinate by $dA_R$. The
+map is smooth across poles in reciprocal coordinates. Off them
+\begin{equation}\label{eq:area}
+ dA_R=\frac{4|R'|^2}{(1+|R|^2)^2}\,dx\,dy
+     =\Delta_e\log(1+|R|^2)\,dx\,dy ,
+ \qquad \Delta_e=\partial_x^2+\partial_y^2 .
+\end{equation}
+The first equality uses the two orthogonal columns of the same
+length in the differential, and the second follows by applying
+$4\partial_z\partial_{\bar z}$ to the logarithm.
+We use only simple poles. At such a pole $p$ the logarithm is
+$-2\log|z-p|$ plus a smooth function, giving outward flux $4\pi$
+in the limit at a circular hole. At a large outer circle the limiting
+flux is zero if $R$ is finite at infinity and $4\pi$ if it has a simple
+pole there, by expansion in $1/z$. Green's formula thus gives total
+area $4\pi k$ for $k$ poles including any pole at infinity, precisely
+the energy normalization of Lemma~\ref{lem:form}.
+
+\subsection{A simple fraction for each concentrating component}
+
+We will use two kinds of coordinates. In one, every component
+concentrates. In the other, one component stays round in the limit.
+Let $M_n$ map the coordinate sphere to the original one. Assume
+$K(M_n^{-1}B_{i,n})\to\infty$ for all frames except possibly one
+equal to $M_n$, which we call the root when present.
+
+After passage to a subsequence, rotate the coordinate sphere to
+make all the collapse values finite and nonzero, choosing an
+antipodal pair outside this finite set. Rotate the input of the
+root frame accordingly. For the other frames, independent unitary
+changes on the input give
+\begin{equation}\label{eq:affine}
+ M_n^{-1}B_{i,n}(w)=x_{i,n}+r_{i,n}w,\quad
+ x_{i,n}\longrightarrow x_i^*\in\C,\quad r_{i,n}>0,\quad
+ r_{i,n}\asymp K(M_n^{-1}B_{i,n})^{-1}.
+\end{equation}
+Indeed, make the bottom row of a representing matrix $(0,1)$ by
+a unitary change and a scalar factor, and rotate $w$ to make the
+slope positive. Taking a subsequence of these unitaries, convergence
+at two distinct finite nonexceptional arguments forces the slope
+to tend to zero and the intercept to the finite collapse value.
+The largest singular value of the triangular matrix is between
+$1$ and $(1+|x_{i,n}|^2+r_{i,n}^2)^{1/2}$, while the product of
+the two is $r_{i,n}$. This proves \eqref{eq:affine}.
+Choose the functions \eqref{eq:almost} for these frames.
+
+For brevity omit $n$ from centers and radii. Pass to a subsequence
+on which the concentrating frames have a fixed order of decreasing
+$r_i$. Index them from $1$ to $N$, where $N=k$ or $k-1$, reserving
+index zero for the root when present. Relabel the restrictions and
+the functions $h_i$ accordingly.
+For $1\le i<j\le N$ take limits of all ratios $r_j/r_i$ and relative centers
+\[
+ w_{ij}=\lim_n\frac{x_j-x_i}{r_i}\in\C\cup\{\infty\},\qquad i<j,
+\]
+after a common subsequence. If $w_{ij}$ is finite then $r_j/r_i\to0$.
+Otherwise the affine transition from frame $j$ to frame $i$ would
+have an invertible limit, contrary to \eqref{eq:pieces}. Denote the
+set of finite $w_{ij}$ for fixed $i$ by $E_i$. These are the points
+in the $i$th sphere at which later components may concentrate.
+
+Give each of the $k$ frames three real parameters $u_i\in\R^3$,
+collectively $s$, close to zero. Write
+\[
+ A_u(w)=e^{u_3}w+u_1+\mathrm i u_2 .
+\]
+We start with $R_0(z)=A_{u_0}(z)$ in the presence of a root,
+and with the constant $R_0=1$ otherwise. We want a sum
+\begin{equation}\label{eq:partial}
+ R_i(z)=R_{i-1}(z)+\frac{r_i a_i}{z-p_i},
+ \qquad p_i=x_i+r_i d_i,\qquad 1\le i\le N ,
+\end{equation}
+whose limit in each frame is its own $A_{u_i}$ followed by a round
+isometry. The coefficients $a_i\ne0$ and $d_i$ will depend smoothly
+on $s$ and on a choice of phases, independently of $n$.
+
+Suppose the earlier fractions are chosen. In the coordinate
+$z=x_i+r_iw$, the preceding sum tends locally uniformly for finite
+$w$ to
+\begin{equation}\label{eq:background}
+ H_i=R_0(x_i^*)+
+   \sum_{\substack{\ell<i\\w_{\ell i}\ne\infty}}
+             \frac{a_\ell}{w_{\ell i}-d_\ell}.
+\end{equation}
+In fact the $\ell$th denominator after division by $r_\ell$ is
+$(x_i-x_\ell)/r_\ell+(r_i/r_\ell)w-d_\ell$. For a finite relative
+center we will have $d_\ell\notin E_\ell$, and for an infinite one
+the denominator diverges in modulus.
+
+To keep $H_i$ both finite and nonzero we impose a condition at
+each earlier step. The local map obtained upon inserting fraction
+$\ell$ must send every point of $E_\ell$ away from zero and infinity.
+To see why this suffices, take the last $\ell<i$ with
+$w_{\ell i}$ finite, if one exists. Then $x_i^*=x_\ell^*$.
+For $b<\ell$, use
+\[
+ \frac{x_i-x_b}{r_b}=\frac{x_\ell-x_b}{r_b}
+      +\frac{r_\ell}{r_b}\frac{x_i-x_\ell}{r_\ell}.
+\]
+When $w_{b\ell}$ is finite the added term tends to zero.
+When $w_{b\ell}$ is infinite the added term stays bounded, so
+$w_{bi}$ is infinite too. Hence
+$H_i=H_\ell+a_\ell/(w_{\ell i}-d_\ell)$, the local map at
+$w_{\ell i}$. If there is no such $\ell$, the initial term
+$R_0(x_i^*)$ already has the required property for $s$ small.
+
+For $|\zeta|=1$ the transformation
+\[
+ T_{H,\zeta}(v)=\frac{Hv+\zeta}{v-\overline H\zeta}
+  = H+\frac{(1+|H|^2)\zeta}{v-\overline H\zeta}
+\]
+is a round isometry, since its matrix has orthogonal columns of
+equal length. Choose
+\begin{equation}\label{eq:residue}
+ a_i=e^{-u_{i,3}}(1+|H_i|^2)\zeta_i,\qquad
+ d_i=e^{-u_{i,3}}(\overline{H_i}\zeta_i-u_{i,1}-\mathrm i u_{i,2}).
+\end{equation}
+The local map after insertion is now
+$H_i+a_i/(w-d_i)=T_{H_i,\zeta_i}(A_{u_i}(w))$.
+At $s=0$, each point of $E_i$ excludes at most two values of
+$\zeta_i$ by the condition on zero and infinity, as $H_i\ne0$.
+Choose any other unit phase at each step. Shrinking a closed
+parameter ball about zero preserves all these strict separations,
+so the construction and its limits are uniform there.
+
+For $j>i$ we have
+\[
+ \frac{p_j-p_i}{r_i}=\frac{x_j-x_i}{r_i}+\frac{r_j}{r_i}d_j-d_i .
+\]
+This tends to $w_{ij}-d_i\ne0$ for a finite relative center, and
+diverges in modulus otherwise. Thus $R=R_N$ has $k$ distinct simple
+poles for large $n$, counting infinity if there is a root. Also,
+in the $i$th frame the later fractions tend to zero uniformly on
+compact subsets of $\C\setminus E_i$. For finite $w_{ij}$ this uses
+$r_j/r_i\to0$, and otherwise the denominator diverges. The sphere
+maps therefore converge there to the prescribed local map, uniformly
+in $s$. This includes the moving pole $d_i$, since the one singular
+fraction is identical in both expressions and a small additive
+error is small in chordal distance. At the root the limit is
+$A_{u_0}$ off the finite set of limiting centers and infinity.
+
+\subsection{Solving the balance equations}
+
+Let $F_{n,s}(M_nz)=X(R(z))$. Write the local limiting sphere maps as
+$O_i(s)X(A_{u_i}(w))$ with $O_i(s)$ orthogonal, taking the identity
+at the root. For any fixed allowable choice of phases, the
+$3k$ scalar conditions for balance have left sides
+\[
+ D_n(s)_i=Q_{\mu_n}(F_{n,s},h_{i,n})\in\R^3 .
+\]
+These depend continuously on $s$ for large fixed $n$, also near
+the poles by using reciprocal target coordinates. We claim that
+uniformly on the parameter ball
+\begin{equation}\label{eq:balance}
+ D_n(s)_i\longrightarrow D(s)_i=-2O_i(s)J(u_i),\qquad
+ J(u)=\int_S X(A_u(w))\,dA(w).
+\end{equation}
+Indeed the gradient term is $o(1)$ by \eqref{eq:almost} and the
+fixed energy $8\pi k$. In the other term we may replace
+$h_{i,n}\mu_n$ by $\nu_{i,n}$ with error $o(1)$ in total variation.
+In the $i$th frame enclose the finite exceptional set in closed caps
+of arbitrarily small total area. The mass of the caps for the
+transformed $\nu_{i,n}$ is bounded in the limsup by this area.
+Off the caps the maps converge uniformly. Finally, testing the weak
+convergence in \eqref{eq:pieces} against the limiting maps is uniform
+in $s$, by taking a finite net in their compact family in $C^0(S)$.
+This proves \eqref{eq:balance}.
+
+We have $J(0)=0$ and $J'(0)=(8\pi/3)\mathrm{Id}$. In fact
+translation in direction $j=1,2$ differentiates the first two
+components at zero to $(1-X_3)\delta_{jl}-X_jX_l$, $l=1,2$,
+and the third to $(1-X_3)X_j$. Logarithmic dilation gives
+$-X_3 X_l$ and $1-X_3^2$, respectively. The family is smooth on
+the compact sphere, so we can integrate the derivatives and use
+$\int_S X_jX_l\,dA=(4\pi/3)\delta_{jl}$. Since the terms from
+differentiating $O_i$ multiply $J(0)$, the derivative
+$\mathcal L=D'(0)$ is block diagonal with invertible blocks
+$-(16\pi/3)O_i(0)$.
+
+On any sufficiently small ball $|s|\le b$ we have
+$|s-\mathcal L^{-1}D(s)|\le b/3$. For large $n$, replacing $D$
+by $D_n$ costs at most another $b/3$. Brouwer's theorem applied to
+$s\mapsto s-\mathcal L^{-1}D_n(s)$ gives a zero of $D_n$ in the
+ball. Taking successively smaller balls on successive tails, we
+obtain $s_n\to0$ giving exact balance. In particular, we may vary
+the phases and solve the balance equations anew for each fixed
+choice. We will use this freedom twice in the same coordinate.
+
+\section{Relative scales and the stability estimate}\label{sec:scale}
+
+\subsection{Comparing phases between two components}
+
+Put
+\[
+ L_n=\min_{i\ne j}K(B_{i,n}^{-1}B_{j,n}),\qquad t_n=L_n^{-1/2}.
+\]
+Unitary changes of the frame inputs leave $L_n$ unchanged.
+By Proposition~\ref{prop:frames}, $L_n\to\infty$. We will show that
+\begin{equation}\label{eq:scale}
+ L_n^{-1}\le C\sqrt{\delta_n}.
+\end{equation}
+The difficulty is to detect a small interaction in a configuration
+where all pairs of frames are diverging. We choose a coordinate
+midway between a pair attaining the minimum. In this coordinate the
+two components contribute tails of the same order to the rational
+function, and changing a phase changes the leading area density.
+
+Pass to a subsequence on which the minimizing pair is fixed, say
+$a,b$. Using unitary matrices $U,V$, which may depend on $n$, write
+in projective coordinates
+\[
+ B_a^{-1}B_b=U\,\mathrm{diag}(L_n,1)\,V,\qquad
+ M=B_a U\,\mathrm{diag}(\sqrt{L_n},1).
+\]
+Then $M^{-1}B_a$ and $M^{-1}B_b$ are dilations by $t_n$ and
+$1/t_n$ after unitary changes of input. For $i\ne a$,
+\[
+ L_n\le K(B_a^{-1}M)K(M^{-1}B_i)
+      =\sqrt{L_n}\,K(M^{-1}B_i).
+\]
+Thus every $K(M^{-1}B_i)$ is at least $\sqrt{L_n}$, with equality for
+$a,b$. Apply \eqref{eq:affine} without a root, making the common
+rotation once. All $r_i=O(t_n)$, and we can suppose
+$r_i/t_n\to c_i$ with at least two $c_i>0$.
+
+The limiting centers for $c_i>0$ are distinct. Indeed, with
+$K_{ij}=K(B_i^{-1}B_j)$, the affine transition gives
+\[
+ K_{ij}+K_{ij}^{-1}
+ =\frac{r_i^2+r_j^2+|x_i-x_j|^2}{r_i r_j}.
+\]
+This is the sum of the squared matrix entries in modulus divided by
+the absolute determinant. For $c_i,c_j>0$, $L_n r_i r_j$ has positive
+limit, while $r_i^2+r_j^2\to0$. Moreover, an index with $c_i>0$
+can have no finite predecessor in \eqref{eq:background}, since
+$r_i/r_\ell\to0$ and $r_\ell=O(t_n)$ would imply $c_i=0$.
+Thus for all these indices $H_i=1$. Their phases can be chosen
+independently outside the finite excluded sets. We then choose
+the remaining phases and balance the map as above.
+
+On compact subsets of the plane off all the limiting centers,
+\eqref{eq:partial} and \eqref{eq:residue} give
+\[
+ R\longrightarrow1,\qquad
+ t_n^{-1}R'\longrightarrow
+ -2\sum_{c_i>0}\frac{c_i\zeta_i}{(z-x_i^*)^2}
+\]
+uniformly. In fact $s_n\to0$, so $a_i\to2\zeta_i$ for $c_i>0$,
+and the remaining residues are $o(t_n)$. By \eqref{eq:area},
+\begin{equation}\label{eq:interference}
+ t_n^{-2}\frac{dA_R}{dx\,dy}\longrightarrow
+ 4\left|\sum_{c_i>0}\frac{c_i\zeta_i}{(z-x_i^*)^2}\right|^2 .
+\end{equation}
+
+Fix all but one of the phases in this sum. The sum of the fixed
+terms has a genuine double pole at another center, so it is nonzero
+at some finite point $z_0$ outside the exceptional set. At that point
+the squared modulus is a nonconstant sinusoid of the free phase.
+Choose two allowed phases giving different values. The limiting
+densities then differ with a strict sign on a small closed disk
+around $z_0$. Complete the two constructions separately, keeping
+the same $M_n$ and the same frames. For a nonzero nonnegative smooth
+function supported in this disk, the two area integrals differ in
+absolute value by at least $c\,t_n^2$ for some $c>0$ and all large
+$n$, by uniform convergence in \eqref{eq:interference}.
+
+Pull this test back by $M_n^{-1}$ to the original sphere. Its supremum
+and Dirichlet norm are fixed. In \eqref{eq:form} both balanced maps
+are compared to the same measure $\mu_n$. Subtraction gives
+$c\,t_n^2\le C\sqrt{\delta_n}$, proving \eqref{eq:scale}.
+
+\subsection{Replacing the concentrating components by point masses}
+
+We now take any one of the $k$ frames as root and repeat the
+construction of Section~\ref{sec:balance} in this new coordinate.
+The other $k-1$ frames have singular-value ratios relative to the
+root at least $L_n$. Set $\varepsilon=L_n^{-1}$. By
+\eqref{eq:affine} each nonroot radius is $O(\varepsilon)$.
+After a further subsequence we have a balanced map represented by
+\begin{equation}\label{eq:root}
+ R(z)=A(z)+H(z),\qquad A(z)=az+b,\qquad
+ H(z)=\sum_{i=1}^{k-1}\frac{\beta_i}{z-p_i},
+\end{equation}
+where $a\to1$, $b\to0$, the $p_i$ are bounded and pairwise distinct
+for each $n$, and $0<|\beta_i|\le C\varepsilon$.
+We continue to suppress $n$. We need an estimate independent of
+how close the poles come to one another.
+
+\begin{lemma}\label{lem:poles}
+For the maps in \eqref{eq:root},
+\begin{equation}\label{eq:collapse}
+ \left\|dA_R-dA_A-4\pi\sum_{i=1}^{k-1}\delta_{p_i}\right\|_*
+ \le C\varepsilon .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $U(v)=\log(1+|v|^2)$ and $W=U(R)-U(A)$. The logarithmic
+singularities at infinity cancel, so $W$ is smooth there in the
+reciprocal coordinate. At each finite pole $W$ is
+$-2\log|z-p_i|$ plus a smooth function. For $f$ smooth on $S$,
+\eqref{eq:area} gives
+\begin{equation}\label{eq:potential}
+ \int_S f\,(dA_R-dA_A)-4\pi\sum_i f(p_i)
+ =-\int_{\C}\nabla_e f\cdot\nabla_e W\,dx\,dy .
+\end{equation}
+Here $\nabla_e$ denotes the Euclidean gradient. For each fixed $n$,
+integrate $\operatorname{div}(f\nabla_e W)$ on a disk with small
+disjoint holes. The flux at each hole tends to $4\pi f(p_i)$ as
+its radius goes to zero. The outer flux tends to zero since
+$\nabla_e W=O(|z|^{-2})$ at infinity. The local gradient singularities
+are integrable and
+\begin{equation}\label{eq:test}
+ |\nabla_e f(z)|\le\frac{2\|df\|_\infty}{1+|z|^2}.
+\end{equation}
+
+A direct absolute bound on the differentiated fractions would
+involve the radial integral of $\varepsilon/r$. We separate their
+harmonic parts first. Take a smooth function $\chi$ equal to zero
+on $[0,1/2]$ and to one on $[1,\infty)$, and put
+\[
+ P_i(z)=\chi\left(\frac{|z-p_i|}{\varepsilon}\right)
+ DU(A(p_i))\left[\frac{\beta_i}{z-p_i}\right],\qquad
+ DU(v)[w]=\frac{2\Re(\overline v w)}{1+|v|^2}.
+\]
+The expression without the cutoff is the real part of a holomorphic
+function off its pole. Thus $\Delta_e P_i$ is supported on the
+transition annulus and bounded by $C\varepsilon^{-2}$ there, by
+the residue bound. Its integral vanishes by the flux at infinity,
+where $|\nabla_e P_i|=O(\varepsilon/|z|^2)$. Its contribution to
+\eqref{eq:potential} therefore satisfies
+\[
+ \left|-\int_\C\nabla_e f\cdot\nabla_e P_i\,dx\,dy\right|
+ =\left|\int_\C(f-f(p_i))\Delta_e P_i\,dx\,dy\right|
+ \le C\varepsilon\|df\|_\infty .
+\]
+
+To bound the remaining gradient take a fixed large disk containing
+all unit neighborhoods of the poles. Put $d=\min_i|z-p_i|$.
+In the disk with $d\ge\varepsilon$ we have
+$|H|\le C\varepsilon/d$ and $|\nabla_e H|\le C\varepsilon/d^2$.
+Both $DU$ and $D^2U$ are bounded. In the derivative of
+$W-\sum_i P_i$ the term
+$[DU(A+H)-DU(A)]\nabla_e A$ is $O(\varepsilon/d)$. The coefficient
+of the derivative of the $i$th fraction is
+$DU(A+H)-DU(A(p_i))$, of norm at most $C(|H|+|z-p_i|)$. Hence
+\[
+ \left|\nabla_e\left(W-\sum_i P_i\right)\right|
+ \le C\left(\frac{\varepsilon}{d}+\frac{\varepsilon^2}{d^3}\right).
+\]
+The integral over this region is $O(\varepsilon)$, by summing
+integrals of $\varepsilon+\varepsilon^2/r^2$ from $\varepsilon$
+to a fixed radius about each pole. Outside the large disk,
+$H=O(\varepsilon/|z|)$ and
+$|\nabla_e H|+\sum_i|\nabla_e P_i|=O(\varepsilon/|z|^2)$.
+The resulting $O(\varepsilon/|z|)$ bound on the remaining gradient
+is sufficient there by \eqref{eq:test}.
+
+Finally $\{d<\varepsilon\}$ has area at most
+$(k-1)\pi\varepsilon^2$. Each $|\nabla_e P_i|\le C/\varepsilon$
+there and $U(A)$ has bounded gradient. To treat $U(R)$ even where
+the fractions nearly cancel, use
+\[
+ |\nabla_e U(R)|=\frac{2|R|\,|R'|}{1+|R|^2}
+ \le 2\left|\frac{R'}{R}\right|
+ \le 2\sum_q\frac{1}{|z-q|}
+\]
+off zeros and poles. The sum counts finite zeros and poles with
+multiplicity, at most $2k-1$ in all, by factoring the numerator and
+denominator in \eqref{eq:root} using \cite[Theorem 1.8]{H}. Each summand integrates to at most
+$C\varepsilon$ on any disk of radius $\varepsilon$, as is seen by
+separating $|z-q|<\varepsilon$ and its complement. This proves
+\eqref{eq:collapse} by \eqref{eq:potential} and smooth approximation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In the root coordinate, \eqref{eq:form} puts $(M_n^{-1})_*\mu_n$
+within $C\sqrt{\delta_n}$ of $dA_R$ in the dual norm, since
+$\|df\|_2\le\sqrt{4\pi}\|df\|_\infty$. By \eqref{eq:collapse}
+and \eqref{eq:scale} the same bound, with a different constant,
+holds for the distance to $dA_A+4\pi\sum_i\delta_{p_i}$.
+Now $A_*dA_A=dA$ and the spherical derivative of $A$ has norm
+\[
+ |a|\,\frac{1+|z|^2}{1+|az+b|^2},
+\]
+uniformly bounded since $a\to1$ and $b\to0$. Composing the tests
+with $A$ thus costs only a fixed factor. Taking $\Phi=A\circ M_n^{-1}$
+and the $k-1$ distinct points $A(p_i)$ with unit weights gives a
+bounded error divided by $\sqrt{\delta_n}$ along our subsequence.
+This contradicts the choice of $\mu_n$, for which the ratio exceeds
+$\sqrt n$ for every comparison.
+\end{proof}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the mathematical argument, drafted the manuscript
+and checked the reasoning.
+
+\begin{thebibliography}{KNPP}
+
+\bibitem{B}
+P. Billingsley,
+\emph{Weak Convergence of Measures: Applications in Probability},
+CBMS-NSF Regional Conference Series in Applied Mathematics 5,
+SIAM, Philadelphia, 1971.
+
+\bibitem{H}
+A. Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, Cambridge, 2002.
+
+\bibitem{K}
+M. Karpukhin,
+Index of minimal spheres and isoperimetric eigenvalue inequalities,
+\href{https://arxiv.org/abs/1905.03174v2}{arXiv:1905.03174v2} (2019).
+
+\bibitem{KNPP}
+M. Karpukhin, N. Nadirashvili, A. V. Penskoi and I. Polterovich,
+An isoperimetric inequality for Laplace eigenvalues on the sphere,
+\href{https://arxiv.org/abs/1706.05713v4}{arXiv:1706.05713v4} (2019).
+
+\bibitem{KNPS}
+M. Karpukhin, M. Nahon, I. Polterovich and D. Stern,
+Stability of isoperimetric inequalities for Laplace eigenvalues on surfaces,
+\href{https://doi.org/10.4310/jdg/1738163208}{\emph{J. Differential Geom.}
+\textbf{129} (2025), no.~2, 415--490}.
+Numbering follows the
+\href{https://discovery.ucl.ac.uk/id/eprint/10205710/1/stability_submit_v2.pdf}{accepted manuscript}.
+Earlier version
+\href{https://arxiv.org/abs/2106.15043v1}{arXiv:2106.15043v1} (2021).
+
+\bibitem{V}
+D. Vinokurov,
+Eigenvalue optimization via a first-variation formula,
+\href{https://arxiv.org/abs/2606.31869v2}{arXiv:2606.31869v2} (2026).
+\end{thebibliography}
+
+\noindent Kaiwen Jin \quad
+\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}
+\end{document}

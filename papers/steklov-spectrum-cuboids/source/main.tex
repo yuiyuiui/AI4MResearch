@@ -1,0 +1,698 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The Steklov spectrum determines every cuboid},
+            pdfauthor={Kaiwen Jin}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Spec}{Spec}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\title{The Steklov spectrum determines every cuboid\\[4pt]
+{\large Conjecture 1.9 of Girouard, Lagacé, Polterovich and Savo}}
+\author{Kaiwen Jin\\{\small\texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture 1.9 of Girouard, Lagacé, Polterovich and Savo.
+Two Steklov isospectral cuboids are isometric. In dimensions at least
+two, agreement of the unweighted spectra with multiplicities above
+some fixed threshold suffices. We compute the leading oscillatory
+coefficients of a smooth band of the spectrum. After normalization,
+the first nonzero coefficient at positive time determines the shortest
+half-length, its multiplicity and the sum of the reciprocals of all
+half-lengths. This sum
+allows us to subtract the contributions of all integer directions
+supported on the known axes. The next side can then be read off
+even if its contribution coincides with others at the same time.
+\end{abstract}
+
+\section{Introduction}
+
+Can one recover the side lengths of a rectangular box from its Steklov
+spectrum? Girouard, Lagacé, Polterovich and Savo
+\cite[Theorem 1.1 and Corollaries 1.7--1.8]{GLPS} obtained a two-term
+Weyl law in dimensions at least three, distinguished the cube among
+cuboids and recovered both side lengths of a rectangle. They asked
+whether the spectrum determines every cuboid
+\cite[Conjecture 1.9]{GLPS}. We answer this question affirmatively
+without restrictions on the side lengths.
+
+For $a=(a_1,\ldots,a_d)\in(0,\infty)^d$ let
+$\Omega_a=\prod_{j=1}^d(-a_j,a_j)$. Write $\Spec(\Omega_a)$ for its
+unweighted Steklov spectrum. A real number $\sigma$ belongs to this
+multiset if some nonzero $u\in H^1(\Omega_a;\R)$ satisfies
+\begin{equation}\label{eq:weak}
+ \int_{\Omega_a}\nabla u\cdot\nabla v\,dx
+ =\sigma\int_{\partial\Omega_a}u v\,dS
+ \qquad\text{for every }v\in H^1(\Omega_a;\R).
+\end{equation}
+Its multiplicity is the real dimension of the solution space. We use
+the usual $L^2$ Sobolev space with square-integrable weak first
+derivatives. The boundary integral uses the traces and Euclidean
+surface measure on all faces. This is the weak problem for harmonic
+functions with $\partial_\nu u=\sigma u$ for the outward normal $\nu$.
+
+\begin{theorem}\label{thm:main}
+Let $d,d'\ge2$, $a\in(0,\infty)^d$ and $b\in(0,\infty)^{d'}$.
+Suppose that for some real $M$ the multisets $\Spec(\Omega_a)$ and
+$\Spec(\Omega_b)$ coincide on $(M,\infty)$. Then $d=d'$ and $b$ is
+a permutation of $a$. In particular any two Steklov isospectral
+cuboids are isometric.
+\end{theorem}
+
+The conclusion retains the scale of the box. If one includes intervals,
+the assertion for the full spectrum still holds, as we show in
+Sections~\ref{sec:separation} and~\ref{sec:poisson}.
+The theorem concerns exact infinite data. We make no stability claim
+for a finite or noisy spectrum.
+
+To see the difficulty with repeated lengths, consider the frequencies
+obtained by separation of variables. After Poisson summation, different
+integer vectors can contribute at the same time. In particular a
+direction along a new axis can occur together with directions involving
+only shorter sides. We compute the complex coefficient at each time,
+including the phase from the Robin condition. The contribution of
+a given vector depends on the sides outside its support through just
+one scalar. We recover that scalar at the first positive time, so we
+can subtract the total contribution of the known axes even in the
+presence of cancellation.
+
+Section~\ref{sec:inverse} gives the coefficient formula and proves
+the inverse result from it. Section~\ref{sec:separation} parametrizes
+the high eigenvalues with multiplicities, and Section~\ref{sec:poisson}
+computes the coefficients. Throughout, $|\cdot|$ denotes the Euclidean
+norm on vectors, and $\arctan$ takes values in $(-\pi/2,\pi/2)$.
+Constants in estimates may depend on the box, the cutoff, the fixed
+time and any stated order of differentiation or decay.
+
+\section{Recovering the side lengths}\label{sec:inverse}
+
+Fix a nonnegative, nonzero $\chi\in C_c^\infty((1,2))$. For sufficiently
+large $R$ form the finite sum
+\begin{equation}\label{eq:W}
+ W_R(t)=\sum_{\sigma\in\Spec(\Omega_a)}
+                \chi(\sigma/R)e^{it\sigma},\qquad t\ge 0,
+\end{equation}
+with multiplicities. We let $R\to\infty$ with $t$ fixed.
+At time zero we will recover the dimension and the quantity $T$ defined below.
+For $t>0$ we use the same sum to distinguish individual lengths.
+
+For a box in dimension $d\ge 2$, put
+\[
+ D=d-1,\qquad U=\sum_{j=1}^d\frac{1}{a_j},\qquad
+ T=\sum_{j=1}^d\prod_{l\ne j}a_l
+   = U\prod_{j=1}^d a_j.
+\]
+The following two quantities describe a direction $k\in\Z^d\setminus\{0\}$
+in the sum that will arise from Poisson summation.
+\[
+ L(k)=\left(\sum_{j=1}^d a_j^2 k_j^2\right)^{1/2},\qquad
+ P(k)=\exp\left(4i\sum_{j=1}^d k_j\arctan\frac{a_j k_j}{L(k)}\right).
+\]
+Write $S(k)=\{j:k_j\ne 0\}$. For integers $r\ge 1$ and $t>0$ set
+\begin{equation}\label{eq:moment}
+ C_r(t)=e^{i\pi(r-1)/4}\left(\frac{2\pi}{t}\right)^{(r-1)/2}
+       \int_0^\infty \chi(s)s^{(r-1)/2}\,ds .
+\end{equation}
+The radial moment is positive.
+
+\begin{proposition}\label{prop:coefficients}
+For $d\ge2$ one has
+\begin{equation}\label{eq:zero}
+ W_R(0)=\frac{2T}{\pi^D} R^D \int_{\R^D}\chi(|u|)\,du+O(R^{D-1}).
+\end{equation}
+For every $t>0$ the following limit exists and satisfies
+\begin{align}
+ H(t)&:=\frac{\pi^D}{2T C_D(t)}
+       \lim_{R\to\infty}R^{-(D+1)/2}W_R(t) \notag\\
+     &=\sum_{\substack{k\in\Z^d\setminus\{0\}\\4L(k)=t}}
+       \left(1-\frac{1}{U}\sum_{j\in S(k)}\frac1{a_j}\right)P(k).
+       \label{eq:H}
+\end{align}
+\end{proposition}
+
+The weight in \eqref{eq:H} is the fraction of the sum $U$ contributed
+by the zero coordinates of $k$. Thus it vanishes when every coordinate
+is nonzero. On each bounded range of $t$ the sum involves just finitely
+many vectors, since $|k_j|\le t/(4a_j)$ at a contributing time.
+We prove the proposition in Sections~\ref{sec:separation} and~\ref{sec:poisson}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Proposition~\ref{prop:coefficients}]
+If the spectra agree above a threshold, then \eqref{eq:W} agrees for
+all sufficiently large $R$. The positive leading coefficient
+in \eqref{eq:zero} determines $T$ once the growth exponent has given
+$D$. We therefore know $H(t)$ for every $t>0$.
+
+Let $x$ be the smallest half-length and $m$ its multiplicity.
+The least possible value of $L(k)$ is $x$, attained only by the
+$2m$ signed unit vectors on the corresponding axes. Each has
+$P(k)=\exp(4i\arctan 1)=-1$ and weight $1-1/(xU)>0$ since $d\ge2$.
+Consequently $4x$ is the first positive time at which $H$ is nonzero.
+Its value determines two quantities at once. Indeed,
+\[
+ A=-\tfrac12 H(4x)=m\left(1-\frac1{xU}\right),\qquad m-1\le A<m,
+\]
+because $xU\ge m$, with equality for a cube. We obtain
+\begin{equation}\label{eq:floor}
+ m=\lfloor A\rfloor+1,\qquad U=\frac{m}{x(m-A)} .
+\end{equation}
+
+After relabeling the axes, let $K$ index the half-lengths already
+recovered, beginning with the $m$ copies of $x$. At each $t$ subtract
+from $H(t)$ all terms in \eqref{eq:H} with $S(k)\subseteq K$.
+We know their lengths, phases and weights, since the unknown axes
+enter these terms only through $U$. We make this subtraction even
+at times when $H(t)=0$.
+
+If any coordinates remain, let $y$ be their least half-length and $m_y$
+its multiplicity among them. Every remaining vector uses at least one
+of these coordinates. Thus $L(k)\ge y$, and equality again singles out
+the signed unit vectors on axes of half-length $y$. The first nonzero
+value of the difference occurs at $4y$ and equals
+\[
+ -2m_y\left(1-\frac{1}{yU}\right).
+\]
+Since $yU>1$, this determines $y$ and $m_y$. Adding all these copies to
+$K$ and repeating recovers the entire multiset in finitely many steps.
+The resulting permutation of coordinates is an isometry.
+\end{proof}
+
+\section{From the boundary problem to a lattice sum}\label{sec:separation}
+
+We follow the separation of variables of Girouard, Lagacé, Polterovich
+and Savo \cite[Sections 2.1--2.3]{GLPS}. We give the details of the
+multiplicity count for the weak problem and retain the angular dependence
+of the shift of the lattice. An error bounded uniformly in the frequency
+could change the phase in \eqref{eq:W}. We will have an exponentially
+small error.
+
+\subsection{Counting separated products}
+
+Fix $\sigma\in\R$. On the $j$th interval consider the Robin problem
+\begin{equation}\label{eq:robin}
+ -f''=\mu f,\qquad
+ f'(-a_j)=-\sigma f(-a_j),\qquad f'(a_j)=\sigma f(a_j).
+\end{equation}
+It has a countable real orthonormal eigenbasis in the volume $L^2$ of
+the interval. To specify the realization, take $f,f'$ locally absolutely
+continuous with $f,f''\in L^2$ and impose the two conditions
+in \eqref{eq:robin}. Both $f'$ and $f$ have endpoint limits, by integration
+first of $f''\in L^1$ and then of the bounded derivative $f'$.
+
+In the notation of \cite[Theorems 9.6 and 9.10]{Teschl}, both the
+leading coefficient and the weight are one and the potential is zero.
+For the limit-circle condition at $c=\pm a_j$, it suffices by the
+definition preceding (9.18) there to exhibit a real maximal-domain
+function $v_c$ for which $W_c(v_c,f)=(v_cf'-v_c'f)(c)$ vanishes at
+$f=v_c$ but is nonzero for some maximal-domain $f$. The affine function
+$v_c(s)=1\pm\sigma(s-c)$ works at the corresponding end, since
+$W_c(v_c,s-c)=1$. Thus both ends are limit circle. Setting
+$W_c(v_c,f)=0$ at each end imposes exactly \eqref{eq:robin}.
+The cited theorems yield a self-adjoint operator with discrete
+spectrum and an orthonormal eigenbasis.
+
+The eigenvalues are real and the equation gives smoothness up to the
+endpoints by successive integration. A solution with zero value at
+the left end has zero derivative there as well. Integrating twice over
+a segment of length $\delta$ bounds its supremum norm by
+$|\mu|\delta^2/2$ times that norm. Choosing the factor less than one
+and proceeding by segments gives uniqueness for the initial data.
+Thus the eigenspaces are simple, and normalizing first by the value
+at the left end gives real solutions by conjugation. Rescaling to
+unit norm gives the asserted real basis, since a real function
+orthogonal to it is also orthogonal in complex $L^2$
+\cite[Theorem 1.3]{Teschl}. The set is countable by discreteness
+and simplicity.
+
+Products $V(x)=\prod_j f_j(x_j)$ of these basis elements are
+orthonormal and complete in $L^2(\Omega_a)$. Indeed, for a function
+orthogonal to all the products, the partial inner product against
+any one first-coordinate basis element is in $L^2$ of the remaining
+variables by Cauchy--Schwarz and Fubini. It is orthogonal to all
+remaining products and hence vanishes by induction. There are only
+countably many such partial inner products. Almost every first-coordinate
+section is therefore in $L^2$ with every coefficient zero.
+
+To integrate by parts with all the tests in \eqref{eq:weak}, we use
+density in $H^1(\Omega)$ of functions smooth near $\overline\Omega$,
+where $\Omega=\Omega_a$.
+
+Here is a direct proof of density. Let $0<\epsilon<1/2$,
+$\lambda=1-\epsilon$, and choose a nonnegative
+smooth kernel $\rho_\epsilon$ of integral one supported in the ball
+of radius $\epsilon\min_j a_j/2$. For $f\in L^2(\Omega)$ put
+\[
+ S_\epsilon f(x)=\int_\Omega \rho_\epsilon(\lambda x-z)f(z)\,dz .
+\]
+For fixed $\epsilon$ all kernel derivatives pass under the integral by
+uniform convergence of difference quotients on compact sets against
+$f\in L^1$. For $x$ near $\overline\Omega$ the kernel as a function of
+$z$ is supported inside $\Omega$. Thus for $u\in H^1(\Omega)$,
+$\partial_j S_\epsilon u=\lambda S_\epsilon(\partial_j u)$ there.
+By Cauchy--Schwarz against the kernel and a change of variables,
+\[
+ \|S_\epsilon f\|_2^2\le\int_\Omega |f(z)|^2
+ \int_\Omega\rho_\epsilon(\lambda x-z)\,dx\,dz
+ \le\lambda^{-d}\|f\|_2^2 .
+\]
+For continuous $f$ on $\overline\Omega$ the convergence $S_\epsilon f\to f$
+is uniform, since $|x-z|\le\epsilon(|x|+\min_j a_j/2)$ on the support.
+Approximation of the zero extension in $L^2(\R^d)$ by continuous
+compactly supported functions \cite[Corollary 6.4]{Knapp} and the uniform
+norm bound give strong convergence for every $f\in L^2(\Omega)$.
+Applying this also to the weak derivatives gives $H^1$ density of
+functions smooth near $\overline\Omega$.
+
+On a face $x_j=\pm a_j$, set $w_\pm(s)=(s\pm a_j)/(2a_j)$.
+The expression
+\[
+ \int_{-a_j}^{a_j}\big(w_\pm'(s)u+w_\pm(s)\partial_j u\big)\,ds,
+ \qquad s=x_j ,
+\]
+is bounded from $H^1(\Omega)$ to the face $L^2$ by Cauchy--Schwarz.
+It equals restriction for smooth functions and hence gives the trace.
+In particular, $w_-(-a_j)=-1$ gives the correct value at the left end.
+Integrating by parts along each coordinate and using density now gives,
+for every $u\in H^1(\Omega)$ and every product $V$ above,
+\begin{align}
+ \int_\Omega \nabla u\cdot\nabla V\,dx
+   -\sigma\int_{\partial\Omega}uV\,dS
+ &= -\int_\Omega u\Delta V\,dx \notag\\
+ &= \left(\sum_j\mu_j\right)\int_\Omega uV\,dx .
+ \label{eq:product}
+\end{align}
+Here the two signs in \eqref{eq:robin} cancel the boundary terms
+on opposite faces with their respective outward normals.
+
+By symmetry each product with $\sum_j\mu_j=0$ is a Steklov eigenfunction.
+Conversely a weak eigenfunction is orthogonal in volume to all products
+with nonzero sum. Whenever only finitely many products have zero sum,
+subtracting the orthogonal projection onto their span leaves zero
+by completeness. The multiplicity is exactly their number.
+For an interval with counting measure at its endpoints, only $\mu=0$
+can occur. Substitution of $A+Bx$ gives $\sigma A=0$ and
+$(1-\sigma a_1)B=0$, yielding the two simple eigenvalues $0,1/a_1$.
+
+\subsection{Indexing the high eigenvalues}\label{sec:high}
+
+Take $d\ge2$ and fix $\sigma_*>\max_j 1/a_j$. For $\sigma\ge\sigma_*$
+none of the interval eigenvalues is zero. On an interval of half-length
+$a$ the eigenfunctions are even or odd, since reflection preserves the
+equation and boundary conditions and acts by a scalar of square one
+on each eigenspace. Matching the value and derivative at zero and using
+uniqueness on both sides gives the following possibilities.
+
+For $\mu=-\beta^2<0$, $\beta>0$, the functions are multiples
+of $\cosh(\beta x)$ and $\sinh(\beta x)$. The corresponding equations are
+\[
+ \sigma=\beta\tanh(a\beta),\qquad \sigma=\beta\coth(a\beta).
+\]
+Both right sides increase strictly to infinity, starting at the limits
+$0$ and $1/a$, respectively. For the second one the derivative has
+the sign of $\sinh(a\beta)\cosh(a\beta)-a\beta$, which is positive
+by differentiation from zero. Each choice gives a continuous strictly
+increasing $\beta(\sigma)$, since nearby inputs on either side of a root
+bracket the roots for nearby $\sigma$. For both choices,
+$\sigma/\beta=1+O(e^{-2a\beta})$ as $\beta\to\infty$. Hence
+$\beta\ge\sigma/2$ for large $\sigma$ and
+\begin{equation}\label{eq:beta}
+ \beta(\sigma)=\sigma+O(e^{-c\sigma}),
+\end{equation}
+decreasing $c>0$ to absorb a polynomial factor. We may choose the
+same constants for all intervals and parities in the box.
+
+For $\mu=\alpha^2>0$, $\alpha>0$, the functions are multiples of
+$\cos(\alpha x)$ and $\sin(\alpha x)$. Their endpoint values cannot
+vanish by uniqueness. The equations
+$\sigma=-\alpha\tan(a\alpha)$ and $\sigma=\alpha\cot(a\alpha)$
+combine into
+\begin{equation}\label{eq:alpha}
+ a\alpha-\arctan(\alpha/\sigma)=\pi n/2,\qquad n=1,2,\ldots,
+\end{equation}
+with odd $n$ for cosine and even $n$ for sine. In fact the left side
+starts at zero and has derivative $a-\sigma/(\sigma^2+\alpha^2)>0$
+in $\alpha$. It tends to infinity, so each $n$ gives exactly one root.
+The left side also increases strictly in $\sigma$ at fixed $\alpha>0$.
+Bracketing as above shows that $\alpha(\sigma,n)$ is continuous and
+strictly decreasing in $\sigma$. We have
+\begin{equation}\label{eq:bounds}
+ \frac{\pi n}{2a}<\alpha(\sigma,n)<\frac{\pi(n+1)}{2a}.
+\end{equation}
+
+Let $I\subseteq[d]=\{1,\ldots,d\}$ be the set of coordinates with
+$\mu_j>0$, and write $p=|I|$, $q=d-p$. We need $p,q\ge1$ for a zero
+sum. Choose positive integers $n=(n_j)_{j\in I}$ and one of the $2^q$
+assignments $\ell$ of hyperbolic parities in the remaining coordinates.
+Form the vectors of roots $\alpha(\sigma,n)$ and $\beta(\sigma,\ell)$
+in the two groups. Harmonicity is equivalent to
+\begin{equation}\label{eq:cross}
+ |\alpha(\sigma,n)|=|\beta(\sigma,\ell)|.
+\end{equation}
+At each $\sigma$ only finitely many labels can satisfy this equation,
+by \eqref{eq:bounds} and finiteness of the hyperbolic choices. Thus
+the multiplicity count following \eqref{eq:product} applies.
+
+For all sufficiently large $|n|$ the left side of \eqref{eq:cross}
+exceeds the right side at $\sigma_*$. The left side then decreases,
+while the right side increases to infinity. This gives exactly one
+crossing $\sigma(n,\ell)$ for each such label, with $I$ understood.
+The bounds \eqref{eq:bounds} give $c_1|n|\le|\alpha|\le c_2|n|$
+with positive constants. Since $|\beta|=\sqrt q\,\sigma+O(e^{-c\sigma})$,
+the crossing frequency is comparable to $|n|$ for large indices, and
+every sufficiently high eigenvalue arises in this way. Two labels
+giving the same frequency count separately.
+
+\subsection{A smooth change of lattice coordinates}\label{sec:lattice}
+
+We now replace the $2^q$ nearby frequencies for a fixed $I,n$ by a
+single frequency. We need a smooth function of the index even at
+directions close to the coordinate planes. For each nonempty
+$J\subseteq I$, work on $\R^J$ and keep $q=d-|I|$ unchanged. Set
+\begin{align}
+ B=B_{J,q}&=\operatorname{diag}_{j\in J}(2\sqrt q\,a_j/\pi),\notag\\
+ h_j(x)&=\frac2\pi\arctan\frac{\sqrt q\,x_j}{|x|}\quad(j\in J),\qquad
+ F(x)=Bx-h(x)\quad(x\ne0).\label{eq:shift}
+\end{align}
+In particular $h$ is smooth away from zero, bounded and homogeneous
+of degree zero for positive dilations. Differentiating this homogeneity
+and using compactness of the unit sphere bounds every derivative of
+order $k$ by $C_k|x|^{-k}$, also when $|J|=1$.
+
+For all sufficiently large $|y|$, the equation $F(x)=y$ has a unique
+solution $X(y)$. Indeed, fix $M>1+\sup |B^{-1}h|$. The map
+\[
+ x\longmapsto B^{-1}y+B^{-1}h(x)
+\]
+preserves the closed ball of radius $M$ centered at $B^{-1}y$, and
+every solution lies in that ball. For large $|y|$ the ball stays away
+from zero and the derivative has norm at most $1/2$ throughout the
+ball. The distance between successive iterates decreases geometrically,
+so they converge to a fixed point. The same contraction bound gives
+uniqueness. The matrices $B-sDh(x)$ are invertible for $0\le s\le1$
+there, since $\|B^{-1}Dh(x)\|<1$. Thus $\det DF(x)>0$ by continuity
+from $s=0$. By the inverse function theorem
+\cite[Theorem 3.17 and Corollary 3.21]{Knapp}, $F$ maps
+$\{x\ne0:|F(x)|>Y\}$ diffeomorphically onto $\{|y|>Y\}$ for a large
+enough $Y$, common to all the finitely many choices. We have
+$X(y)=B^{-1}y+O(1)$.
+
+The map $F$ commutes with every coordinate reflection, as does $X$ by
+uniqueness. Thus a zero coordinate in $y$ gives the same zero in $X(y)$.
+On a nonempty coordinate subspace the formulas \eqref{eq:shift}
+restrict to the formulas for that subspace with the same $q$.
+Uniqueness gives the same restriction property for the inverse.
+Write $s_{J,q}(y)=|X(y)|$ on $|y|>Y$.
+
+Now take $J=I$, $\sigma=\sigma(n,\ell)$ and $x=\alpha(\sigma,n)/\sqrt q$.
+By \eqref{eq:beta} and \eqref{eq:cross},
+$\big||x|-\sigma\big|=O(e^{-c\sigma})$, and by \eqref{eq:alpha}
+\[
+ n_j=(Bx)_j-\frac2\pi\arctan\frac{\sqrt q\,x_j}{\sigma}.
+\]
+Replacing $\sigma$ in the denominator by $|x|$ costs $O(e^{-c'\sigma})$
+uniformly in direction, since $|x_j|\le|x|$ and the derivative
+of $\arctan$ is at most one. We obtain $|F(x)-n|=O(e^{-c''|n|})$.
+For large $|n|$ both $x$ and $X(n)$ lie in the ball above with $y=n$,
+since the spare unit in $M$ absorbs $\|B^{-1}\|\,|F(x)-n|$.
+Subtracting their equations and applying the contraction bound gives
+\[
+ |x-X(n)|\le 2\|B^{-1}\|\,|F(x)-n|,\qquad
+ |\sigma(n,\ell)-s_{I,q}(n)|\le C e^{-\gamma|n|}
+\]
+for some $\gamma>0$. We will use only this estimate on values.
+
+Put $g_R(s)=\chi(s/R)e^{its}$ for $R\ge1$. For $\varnothing\ne J\subseteq I$
+define
+\[
+ f_{J,q,R}(y)=
+ \begin{cases}
+    g_R(s_{J,q}(y))& |y|>Y,\\
+    0& |y|\le Y,
+ \end{cases}
+ \qquad S_{J,q}(R,t)=\sum_{n\in\Z^J} f_{J,q,R}(n).
+\]
+For large $R$ these functions are smooth and supported in an annulus
+with radii comparable to $R$, by $s_{J,q}(y)=|B^{-1}y|+O(1)$.
+In particular they vanish near the cutoff $|y|=Y$.
+Replacing the true frequencies by $s_{I,q}(n)$ in \eqref{eq:W}
+costs $O(R^{-N})$ for every $N>0$. In fact either summand can be
+nonzero only for $cR\le |n|\le CR$, so at most $O(R^p)$ indices
+contribute, with bounded multiplicity per index. The individual errors
+are exponentially small since
+$\sup |g_R'|\le\|\chi'\|_\infty+t\|\chi\|_\infty$.
+
+All $2^q$ parity choices now give the same sum. To pass from positive
+indices to the full lattice, discard vectors with a zero coordinate
+and divide by $2^p$ for reflections. Expanding
+$\prod_{j\in I}(1-\mathbf 1_{\{n_j=0\}})$ and using the restriction
+property gives
+\begin{equation}\label{eq:lattice}
+ W_R(t)=\sum_{\varnothing\ne I\subsetneq[d]}2^{q-p}
+ \sum_{\varnothing\ne J\subseteq I}(-1)^{p-|J|}S_{J,q}(R,t)
+ +O(R^{-N}).
+\end{equation}
+The origin contributes zero. In particular, the terms on coordinate
+planes still use the hyperbolic count $q$ of the original product.
+
+\section{The leading oscillatory coefficients}\label{sec:poisson}
+
+Fix a term in \eqref{eq:lattice} and let $r=|J|\ge1$.
+We retain $B,h$ from \eqref{eq:shift} with this $J,q$. The dual
+frequencies that enter the computation are
+\[
+ b_m=2\pi Bm,\qquad m\in\Z^J .
+\]
+We call a mode resonant at $t$ if $|b_m|=t$. The diagonal entries
+of $B$ are positive, so at each fixed $t$ only finitely many modes
+are resonant.
+
+\begin{lemma}\label{lem:asymptotic}
+At zero time,
+\begin{equation}\label{eq:sumzero}
+ S_{J,q}(R,0)=R^r\det B\int_{\R^J}\chi(|u|)\,du+O(R^{r-1}).
+\end{equation}
+For each fixed $t>0$, with $C_r(t)$ given by \eqref{eq:moment},
+\begin{equation}\label{eq:sumpos}
+ S_{J,q}(R,t)=R^{(r+1)/2}\det B\,C_r(t)
+ \sum_{|b_m|=t} e^{2\pi i m\cdot h(b_m/t)}+O(R^{(r-1)/2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $f=f_{J,q,R}$, Poisson summation gives
+\[
+ \sum_{n\in\Z^J}f(n)
+ =\sum_{m\in\Z^J}\int_{\R^J} f(y)e^{-2\pi i m\cdot y}\,dy .
+\]
+Indeed, apply the one-dimensional formula
+\cite[Theorem 8.15]{Knapp} at zero in each variable. Each partial
+transform is smooth and compactly supported in the remaining variables,
+by differentiation on the fixed compact support for each $R$.
+Integration by parts twice in each transformed coordinate of nonzero
+frequency gives a bound by a constant depending on $f$ times the product
+of $(1+|m_j|)^{-2}$ over the transformed coordinates. This is summable,
+and only finitely many indices occur in the untransformed variables,
+justifying the iteration.
+
+In each integral change variables by $y=F(Ru)=RBu-h(u)$ on the scaled
+exterior domain from Section~\ref{sec:lattice}. That domain contains
+$1\le |u|\le 2$ for large $R$, by linear growth and the bounded shift.
+On it $|X(y)|=R|u|$ and the Jacobian is positive. For the complex
+integrands we apply the change of variables formula
+\cite[Theorem 6.32]{Knapp} to the positive and negative parts of each
+real and imaginary component. Extending by zero gives
+\begin{align}
+ S_{J,q}(R,t)
+ &=R^r\sum_{m\in\Z^J}\int_{\R^J}
+ \chi(|u|)D_R(u)e^{iR\Phi_{m,R}(u)}\,du,\label{eq:poisson}\\
+ D_R(u)&=\det(B-R^{-1}Dh(u)),\notag\\
+ \Phi_{m,R}(u)&=t|u|-b_m\cdot u+2\pi R^{-1}m\cdot h(u).\notag
+\end{align}
+The last sign comes from the negative shift in $F$. On the annulus
+$1/2\le |u|\le 3$, $D_R$ and its derivatives of each fixed order are
+bounded independently of $R\ge1$.
+
+\medskip
+\noindent\emph{Nonresonant modes.}
+We use the estimate
+\begin{equation}\label{eq:parts}
+ \left|\int A\,e^{iL\psi}\right|\le C_k L^{-k},
+ \qquad L\ge1,\quad k=1,2,\ldots ,
+\end{equation}
+for smooth amplitudes supported in a fixed compact set and real smooth
+phases with $|\nabla\psi|\ge c>0$ near the supports. We require uniform
+bounds on the amplitudes and their derivatives and on all positive-order
+phase derivatives there. Indeed, $V=\nabla\psi/|\nabla\psi|^2$ then has
+bounded derivatives of each fixed order. Since
+$V\cdot\nabla e^{iL\psi}=iLe^{iL\psi}$, integration by parts
+replaces $A$ by $-\operatorname{div}(AV)/(iL)$. After $k$ steps
+the new amplitude has the same support bound and supremum norm
+$O(L^{-k})$, giving \eqref{eq:parts}.
+
+For unbounded $m$ it is important to keep $m\cdot h(u)$ in the phase.
+For large $|m|$ and all sufficiently large $R$ we have on the annulus
+\[
+ |\nabla\Phi_{m,R}|\ge |b_m|-t-C|m|/R\ge c|m|,
+ \qquad |b_m|\ge 2\pi\min_{j\in J} B_{jj}\,|m|.
+\]
+All positive-order derivatives of $\Phi_{m,R}/|m|$ are uniformly
+bounded. Applying \eqref{eq:parts} with $L=R|m|$, we bound this part
+of \eqref{eq:poisson} by
+\[
+ C_k R^{r-k}\sum_{m\ne0}|m|^{-k}.
+\]
+The sum converges for $k>r$ by grouping $2^j\le |m|<2^{j+1}$,
+with $O(2^{jr})$ terms per group. Take $k>r+N$.
+For each of the finitely many remaining nonresonant modes the limiting
+gradient has norm at least $\big||b_m|-t\big|>0$. Applying
+\eqref{eq:parts} with $L=R$ now gives $O(R^{-N})$ in total for all
+nonresonant modes, for every $N>0$.
+
+At $t=0$ only $m=0$ remains. Multilinearity gives
+$D_R=\det B+O(R^{-1})$ on the annulus, proving \eqref{eq:sumzero}.
+The integral there is positive since $\chi$ is positive on an open
+interval.
+
+\medskip
+\noindent\emph{Resonant modes at positive time.}
+Fix $t>0$, $|b_m|=t$ and put $v=b_m/t$. We may now include
+$e^{2\pi i m\cdot h(u)}$ in the amplitude, as only finitely many $m$
+remain. The phase $t(|u|-v\cdot u)$ has gradient $t(u/|u|-v)$,
+vanishing just on the positive ray through $v$. When $r=1$, the phase
+vanishes on this ray and $D_R=\det B$ there because $h$ is constant
+on each ray. The opposite ray contributes $O(R^{-N})$ for every $N$
+by \eqref{eq:parts}. The term from the positive ray is
+\[
+ R\det B\,e^{2\pi i m\cdot h(v)}\int_0^\infty\chi(s)\,ds ,
+\]
+where the integral is $C_1(t)$ in \eqref{eq:moment}.
+
+For $r\ge2$, use a smooth angular cutoff equal to one near $v$ and
+supported on a small cap about $v$. The complementary integral is
+negligible to all orders by \eqref{eq:parts}. In orthonormal coordinates
+with first axis $v$, put $n=r-1$ and parametrize the cap by
+\[
+ u=s\theta(z),\qquad
+ \theta(z)=(w,z),\qquad w=\sqrt{1-|z|^2},\qquad
+ s>0,\quad z\in\R^n,\quad |z|<1/2 .
+\]
+The inverse uses the radius and the transverse coordinates of the unit
+direction. The absolute Jacobian is $s^n/w$. In fact, after factoring
+$s$ out of the $n$ transverse columns the determinant is
+\[
+ \det\begin{pmatrix}w&-z^T/w\\ z&\mathrm{Id}\end{pmatrix}
+ =w+|z|^2/w=1/w.
+\]
+When evaluating $h$ or its derivatives we express $\theta$ back in
+the original coordinate axes. Since $Dh(s\theta)=s^{-1}Dh(\theta)$,
+\[
+ D_R(s\theta)=\sum_{j=0}^r (Rs)^{-j}d_j(\theta),\qquad d_0=\det B,
+\]
+with smooth $d_j$. Thus for each $j$ the angular integral is
+\[
+ \int_{\R^n} e^{iRst\phi(z)} A_j(z)\,dz,\qquad
+ \phi(z)=1-w,\qquad
+ A_j(z)=\frac{\zeta(z)d_j(\theta(z))e^{2\pi i m\cdot h(\theta(z))}}{w},
+\]
+where $\zeta$ denotes the cutoff. All amplitudes are fixed smooth
+functions of compact support. Extend the phase smoothly by a cutoff
+equal to one near the supports and vanishing before $|z|=1$.
+On these supports $\nabla\phi=z/w$, and the Hessian at zero is the
+identity.
+
+Stationary phase \cite[Theorem 3.16(ii), (3.5.10)]{Zworski} gives
+\[
+ \int e^{iRst\phi(z)} A_j(z)\,dz
+ =\left(\frac{2\pi}{Rst}\right)^{n/2} e^{i\pi n/4}A_j(0)
+   +O\big((Rst)^{-n/2-1}\big).
+\]
+Apply the theorem to the real and imaginary parts separately, using
+\eqref{eq:parts} if zero is outside the support of a part. Only the
+parameter $(Rst)^{-1}$ varies, so the estimate holds uniformly for
+$1\le s\le2$ at fixed $t>0$ for all large $R$.
+Integrate with weight $\chi(s)s^n(Rs)^{-j}$ and multiply by $R^r$.
+The term $j=0$ has leading power $R^{r-n/2}=R^{(r+1)/2}$ and
+$A_0(0)=\det B\,e^{2\pi i m\cdot h(v)}$. Its error and every term
+with $j>0$ lose at least one power of $R$. Since $n=r-1$, the
+remaining radial factor with its phase is
+\[
+ e^{i\pi n/4}(2\pi/t)^{n/2}\int_0^\infty\chi(s)s^{n/2}\,ds=C_r(t).
+\]
+Summing over the resonant modes gives \eqref{eq:sumpos}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:coefficients}]
+In \eqref{eq:lattice} we have $r\le p\le D=d-1$. Equality $r=D$
+requires $J=I=[d]\setminus\{j\}$ for some omitted index $j$,
+and then $q=1$. In this case $B_{ll}=2a_l/\pi$ for $l\ne j$, so
+\[
+ 2^{q-p}\det B=\frac{2}{\pi^D}\prod_{l\ne j}a_l .
+\]
+Summing \eqref{eq:sumzero} gives \eqref{eq:zero} since
+$\sum_j\prod_{l\ne j}a_l=T$. In particular the growth for $d\ge2$
+distinguishes these boxes from intervals.
+
+For fixed $t>0$, \eqref{eq:sumpos} shows that every term with $r<D$
+vanishes after division by $R^{(D+1)/2}$ and passage to the limit,
+even at its own resonant times. For $r=D$ insert a zero in the omitted
+position $j$ of $m$ to obtain $k\in\Z^d$. The components of $b_m$
+are $4a_l k_l$ for $l\ne j$. Thus $|b_m|=t$ means $4L(k)=t$, and
+\[
+ e^{2\pi i m\cdot h(b_m/t)}
+ =\exp\left(4i\sum_{l\in S(k)} k_l\arctan\frac{a_lk_l}{L(k)}\right)
+ =P(k).
+\]
+This phase is independent of which zero of $k$ was omitted. Multiplying
+the limiting coefficient by $\pi^D/(2T C_D(t))$ as in \eqref{eq:H}
+and using $T=U\prod_l a_l$, we obtain the total weight from all
+possible omissions,
+\[
+ \frac1T\sum_{j\notin S(k)}\prod_{l\ne j}a_l
+ =\frac1U\sum_{j\notin S(k)}\frac1{a_j}
+ =1-\frac1U\sum_{j\in S(k)}\frac1{a_j}.
+\]
+This proves \eqref{eq:H}.
+\end{proof}
+
+\paragraph{Disclosure.}
+OpenAI Codex developed the argument, drafted the manuscript and checked
+the mathematical reasoning.
+
+\begin{thebibliography}{4}
+
+\bibitem{GLPS}
+A.~Girouard, J.~Lagacé, I.~Polterovich and A.~Savo,
+\href{https://www.cambridge.org/core/journals/mathematika/article/abs/steklov-spectrum-of-cuboids/B0AA49BABBBBBF2A73FC12E4AF1A25E2}{The Steklov spectrum of cuboids},
+\emph{Mathematika} \textbf{65} (2019), 272--310.
+Numbering follows \href{https://arxiv.org/pdf/1711.03075v2}{arXiv:1711.03075v2}.
+
+\bibitem{Knapp}
+A.~W.~Knapp,
+\href{https://www.math.stonybrook.edu/~aknapp/download/b2-realanal-inside.pdf}{\emph{Basic Real Analysis, with an appendix
+``Elementary Complex Analysis''}},
+digital second edition, 2016.
+
+\bibitem{Teschl}
+G.~Teschl,
+\emph{Mathematical Methods in Quantum Mechanics, with Applications
+to Schrödinger Operators}, Graduate Studies in Mathematics \textbf{99},
+American Mathematical Society, 2009.
+\href{https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf}{Online version of 12 February 2009}.
+
+\bibitem{Zworski}
+M.~Zworski, \emph{Semiclassical Analysis}, American Mathematical
+Society, 2012. Numbering follows the
+\href{https://math.jhu.edu/~lindblad/633/Zworski_final.pdf}{linked manuscript}.
+
+\end{thebibliography}
+\end{document}

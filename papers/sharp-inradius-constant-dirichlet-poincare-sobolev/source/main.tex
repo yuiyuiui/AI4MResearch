@@ -1,0 +1,682 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={A series for the sharp inradius constant in the Dirichlet Poincare-Sobolev inequality},
+ pdfauthor={Kaiwen Jin}
+}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A series for the sharp inradius constant in the\\
+Dirichlet Poincar\'e--Sobolev inequality}
+\author{Kaiwen Jin\\[2pt]\small\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an absolutely convergent series for the sharp lower bound
+on the Dirichlet Poincar\'e--Sobolev frequency of a bounded open
+convex set of inradius one. This answers Brasco's question for
+\(q>p>1\) with \(p<\infty\) and \(\theta=1-N/p+N/q>0\),
+including \(q=\infty\) when \(p>N\). At level \(j\) a finite sum over
+integer arrays gives a two-sided enclosure of width at most
+\(C(N,p,q)2^{-j\theta}\), with an explicit constant.
+The rate deteriorates as \(\theta\) decreases to zero.
+Averaging translated cutoffs makes the error independent of the
+diameter. The resulting series is costly to evaluate and requires
+no identification of a minimizing shape.
+\end{abstract}
+
+\section{The inradius problem}\label{sec:intro}
+
+How small can a Dirichlet frequency be if the largest ball that fits
+inside a convex domain has radius one? Even for a bounded domain,
+fixing this radius leaves the diameter unrestricted. A sharp estimate
+has to take account of tests supported on arbitrarily long domains.
+
+Let \(N\ge2\), \(1<p<\infty\), and let \(q>p\) satisfy
+\begin{equation}\label{eq:range}
+ \begin{cases}
+ q<Np/(N-p),&p<N,\\
+ q<\infty,&p=N,\\
+ q\le\infty,&p>N .
+ \end{cases}
+ \qquad
+ \theta=1-\frac Np+\frac Nq,\qquad \frac1\infty=0 .
+\end{equation}
+Thus \(0<\theta<1\). For a nonempty bounded open convex set
+\(\Omega\subset\mathbb R^N\), write
+\[
+ R_\Omega=\sup\{r>0:\ B_r(x)\subset\Omega\text{ for some }x\},\qquad
+ \lambda_{p,q}(\Omega)=
+ \inf_{0\ne u\in C_c^\infty(\Omega)}
+ \frac{\int_\Omega|\nabla u|^p\,dx}{\|u\|_{L^q(\Omega)}^p}.
+\]
+Balls and gradient lengths are Euclidean. We use Lebesgue norms
+without volume normalization and the essential supremum for \(q=\infty\).
+The number we seek is
+\begin{equation}\label{eq:question}
+ C_{\rm opt}(N,p,q)=\inf_\Omega R_\Omega^{p\theta}\lambda_{p,q}(\Omega).
+\end{equation}
+It is the largest coefficient in a lower bound that uses the inradius
+alone.
+
+At \(q=p\) the sharp inradius estimate for the first Dirichlet
+\(p\)-Laplacian eigenvalue is given by Brasco~\cite[Theorem~1.1]{Brasco}.
+For \(q>p\), interpolation with this estimate gives a positive constant
+\cite[Proposition~6.3]{Brasco}. Brasco asked for the sharp value in
+inequality~(15) of that paper \cite[Open problems~1, p.~100]{Brasco}.
+This is exactly \eqref{eq:question}, since \(p\theta=p-N+Np/q\).
+
+There are several ways to obtain more information about the infimum.
+Colbrook~\cite{Colbrook} gives its leading asymptotic for \(p=N\) as
+\(q\to\infty\) and a lower bound for \(q=\infty\), \(p\ge N+1\).
+In the plane, the comparison in \cite[Sections~1 and~4]{Triangles}
+controls long triangles by a strip and gives a finite covering of the
+remaining shape parameters at prescribed precision. The frequencies at
+the chosen shapes still have to be estimated. For a fixed planar domain,
+Tanaka, Sekine, Mizuguchi and Oishi~\cite{Tanaka} obtain verified
+enclosures in the case of gradient exponent two by computing an extremal
+function. Here both the domain and the test function vary, and we want
+the value at each fixed pair of exponents.
+
+We give an absolutely convergent series for \eqref{eq:question}
+throughout \eqref{eq:range}. Each partial sum is a finite expression
+in \(N,p,q\). At level \(j\) it bounds the sharp constant from above
+with an explicit error at most a constant times \(2^{-j\theta}\).
+In particular one can choose the truncation before evaluating any term.
+The sums are very large, and the formula leaves open whether the
+infimum is the frequency of a slab.
+
+The estimate that makes a finite formula possible concerns translates
+of one cutoff. Averaging the \(p\)-th powers of the localized \(L^q\)
+norms preserves enough mass to reduce the problem to tests supported
+in a prescribed cube. In this cube we can round both the values of
+a smoothed test and the directions of supporting planes. The cost of
+rounding the directions is a small increase in the allowed inradius.
+Conversely, the same finite set of direction tests controls the inradius
+of a convex domain on which the rounded values can be interpolated.
+
+Section~\ref{sec:sum} gives the series and its error bound.
+Section~\ref{sec:uniform} proves the uniform estimates and constructs
+tests from the finite data. Section~\ref{sec:recovery} proves the reverse
+bound by approximating arbitrary tests.
+
+\section{A finite sum and the sharp constant}\label{sec:sum}
+
+It is convenient to approximate the best norm ratio first. We write
+\[
+ S=\sup_{R_\Omega=1}\ \sup_{0\ne u\in C_c^\infty(\Omega)}
+                   \frac{\|u\|_q}{\|\nabla u\|_p}.
+\]
+Under dilation by \(s>0\), the test \(u(\cdot/s)\) on \(s\Omega\)
+has norms \(s^{N/q}\|u\|_q\) and \(s^{N/p-1}\|\nabla u\|_p\),
+and the inradius becomes \(sR_\Omega\). The ratio therefore gains
+\(s^\theta\). Scaling in both directions gives
+\begin{equation}\label{eq:scale}
+ \|u\|_q\le S R_\Omega^\theta\|\nabla u\|_p,\qquad
+ C_{\rm opt}=S^{-p},
+\end{equation}
+where positivity and finiteness of \(S\) will also follow below.
+Throughout, tests are extended by zero. Nonnegative tests suffice, since
+\((|u|^2+\varepsilon^2)^{1/2}-\varepsilon\) converges uniformly to
+\(|u|\) on a fixed compact support and its gradient has length at most
+\(|\nabla u|\). Indeed its \(i\)-th derivative is
+\(\operatorname{Re}(\bar u\,\partial_i u)/(|u|^2+\varepsilon^2)^{1/2}\).
+This also gives the same constant for complex tests. A nonzero compact
+test has positive gradient norm, as one sees by restriction to lines.
+
+\subsection{The arrays}
+
+Fix an integer \(m\ge2\). The calculation uses a grid of spacing one.
+In the proof a grid step will correspond to length \(h=m^{-2}\) on
+a domain of inradius one. Thus the radius to be detected on the grid
+is \(m^2\). We allow an error proportional to \(m\), both to smooth the
+test and to use finitely many directions.
+
+The following two constants will bound the cost of restricting a test
+to a cube. We also use a positive lower bound \(b\) for \(S\).
+\begin{equation}\label{eq:PW}
+ P=(3N)^{N+1},\qquad W=2\sqrt N\,18^N,\qquad b=W^{-1}.
+\end{equation}
+Set
+\[
+ \Lambda=\{-2m^3,\ldots,2m^3\}^N,\qquad
+ d=(4m^3+1)^N,\qquad K=P\,6^N m^{2N+3}.
+\]
+Take all arrays \(a\in\{0,\ldots,K\}^{\Lambda}\), extended by zero on
+\(\mathbb Z^N\setminus\Lambda\). The geometric condition on an array
+says that at each possible center there is a direction in which the
+occupied nodes do not extend too far. More precisely, put
+\[
+ H=m^2+5Nm,\qquad R=m^2+7Nm .
+\]
+Call \(a\) admissible if for every \(z\in\Lambda\) there is a
+\(v\in\mathbb Z^N\) such that
+\begin{equation}\label{eq:directions}
+ 0<|v|_\infty\le Nm^2,\qquad
+ v\cdot(i-z)\le H|v| \quad\text{for every }i\text{ with }a_i>0 .
+\end{equation}
+Here \(|v|_\infty=\max_j|v_j|\), whereas \(|v|\) is Euclidean.
+The comparison uses only integers, since a positive left side may be
+squared and a nonpositive one already satisfies it. The extra allowance
+\(R-H\) will cover the passage from nodes to whole cubes.
+
+We measure the gradient along coordinate edges of each unit cube.
+For each lower corner \(k\in\{-2m^3-1,\ldots,2m^3\}^N\) and each
+permutation \(\pi\) of \(1,\ldots,N\), use the vertices
+\[
+ i_0=k,\qquad i_j=k+\sum_{\ell=1}^j e_{\pi(\ell)},\quad 1\le j\le N ,
+\]
+where \(e_1,\ldots,e_N\) are the coordinate vectors. These chains
+give the gradient norm of the affine interpolation on simplices.
+Define
+\begin{equation}\label{eq:energy}
+ E(a)=\left[\frac1{N!}\sum_{k,\pi}
+       \left(\sum_{j=1}^N(a_{i_j}-a_{i_{j-1}})^2\right)^{p/2}\right]^{1/p}.
+\end{equation}
+For the mass we can use just the smallest value on each cube, or the
+largest vertex value for the supremum norm. Put
+\begin{equation}\label{eq:mass}
+ \mu_k(a)=\min_{\varepsilon\in\{0,1\}^N} a_{k+\varepsilon},
+ \qquad
+ M(a)=\begin{cases}
+   \big(\sum_k\mu_k(a)^q\big)^{1/q},&q<\infty,\\
+   \max_{i\in\Lambda}a_i,&q=\infty .
+ \end{cases}
+\end{equation}
+The range of \(k\) includes every cube incident to a node of \(\Lambda\).
+If \(a\ne0\), some edge on a coordinate line joins unequal values since
+the array vanishes far away. A chain starting with this edge gives
+\(E(a)>0\).
+
+\subsection{The formula}
+
+For each admissible nonzero array take the norm ratio with the radius
+allowance \(R\). Set
+\[
+ \sigma(a)=
+ \begin{cases}
+ M(a)/(R^\theta E(a)),&a\ne0\text{ and }a\text{ admissible},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+A high power mean captures even one large value among all the arrays.
+Use
+\begin{equation}\label{eq:mean}
+ r=mdK,\qquad B_m=\left[\frac{1}{(K+1)^d}
+               \sum_a\max\{b,\sigma(a)\}^{r}\right]^{1/r}.
+\end{equation}
+Indeed a single summand gives, for every \(a\),
+\begin{equation}\label{eq:single}
+ \sigma(a)\le(K+1)^{1/(mK)} B_m\le(1+1/m)B_m,
+\end{equation}
+by the first two terms of the binomial expansion of \((1+1/m)^{mK}\).
+
+\begin{theorem}\label{thm:series}
+For the full range \eqref{eq:range}, the constants \(B_m\) in
+\eqref{eq:mean} satisfy, for every integer \(m\ge2\),
+\begin{equation}\label{eq:interval}
+ (B_m+D m^{-\theta})^{-p}\le C_{\rm opt}(N,p,q)\le B_m^{-p}.
+\end{equation}
+Here \(D\) is given in \eqref{eq:constants} below.
+With \(c_j=B_{2^j}^{-p}\) for \(j\ge1\), the sharp constant has the
+absolutely convergent expansion
+\begin{equation}\label{eq:series}
+ \boxed{\displaystyle C_{\rm opt}(N,p,q)=
+       c_1+\sum_{j=1}^\infty(c_{j+1}-c_j)} .
+\end{equation}
+The partial sum ending at \(c_j\) satisfies
+\(0\le c_j-C_{\rm opt}\le p b^{-p-1}D\,2^{-j\theta}\).
+\end{theorem}
+
+For clarity, all constants needed for the error bound are collected here.
+In addition to \eqref{eq:PW}, take
+\begin{equation}\label{eq:constants}
+ \begin{aligned}
+ T&=\frac{3\sqrt N}{1-2^{-\theta}}, & U&=P+T,\\
+ G&=N^{3/2}4^N+2\sqrt N, & J&=T+\sqrt N\,4^N+1,\\
+ A&=2(1+WP)(1+7N)(1+G), & D&=(A-1)U+(1+WP)J .
+ \end{aligned}
+\end{equation}
+The constants are deliberately coarse. The roles of \(T,G,J\) are to
+bound, respectively, the error of smoothing, the excess in gradient norm,
+and the loss in mass. We will prove the stronger estimate
+\begin{equation}\label{eq:goal}
+ b\le B_m\le S\le B_m+D m^{-\theta}.
+\end{equation}
+
+For example, to prescribe an absolute truncation error \(\varepsilon>0\)
+one can take any \(j\ge1\) with
+\(2^{j\theta}>p b^{-p-1}D/\varepsilon\).
+For rational finite exponents, and also for rational \(p\) with
+\(q=\infty\), the endpoints in \eqref{eq:interval} use only rational
+operations, finite comparisons and roots of nonnegative numbers.
+Bisection encloses these roots by comparing integer powers.
+Zero arrays and vanishing masses can be recognized directly, and interval
+minima and maxima are obtained by applying the same operations to the
+endpoints. Refining the intervals separates every positive divisor from
+zero, so continuity gives arbitrarily precise enclosures.
+The main cost is the sum itself, which contains \((K+1)^d\) terms.
+
+\section{Uniform bounds and tests from arrays}\label{sec:uniform}
+
+We first control the effect of cutting off and smoothing a test on an
+arbitrary domain. We can then compare every summand in \eqref{eq:mean}
+with the same finite number \(S\).
+
+\subsection{Localization without a diameter bound}
+
+For \(R_\Omega=1\) and every \(x\in\mathbb R^N\) there is a unit vector
+\(e\) with
+\begin{equation}\label{eq:support}
+ e\cdot(y-x)\le1\qquad(y\in\overline\Omega).
+\end{equation}
+To see this, write \(C=\overline\Omega\). We have
+\(\operatorname{int}C=\Omega\). In fact a segment from \(y\in\Omega\)
+to \(z\in C\) belongs to \(\Omega\) short of \(z\), since one may
+approximate \(z\) from inside and compensate by moving \(y\) slightly
+within \(\Omega\). Any interior point of \(C\) distinct from \(y\) is
+on such a segment, by extending a little beyond the point.
+Also \(C\) is the intersection of its supporting half-spaces.
+For \(w\notin C\) take a closest \(z\in C\). Differentiating the squared
+distance from \(w\) along segments from \(z\) to \(y\in C\) gives
+\((w-z)\cdot(y-z)\le0\), which separates \(w\) from \(C\).
+The function \(e\mapsto\max_{y\in C}e\cdot(y-x)\) is continuous
+by boundedness. If its minimum on the unit sphere were greater than
+one, the open ball of that radius about \(x\) would be contained in
+\(C\), hence in \(\Omega\). This proves \eqref{eq:support}, even for
+\(x\) outside the domain.
+
+It follows that
+\begin{equation}\label{eq:poincare}
+ \|u\|_p\le P\|\nabla u\|_p\qquad(R_\Omega=1).
+\end{equation}
+Indeed, for \(x\in\Omega\) take the direction in \eqref{eq:support}.
+Each \(z\in2e+[-1/\sqrt N,1/\sqrt N]^N\) satisfies \(e\cdot z\ge1\),
+so \(x+z\notin\Omega\) by openness. The cube of these translations
+lies in \([-3,3]^N\). Thus for all \(x\), including those outside \(\Omega\),
+\[
+ (2/\sqrt N)^N |u(x)|^p
+ \le \int_{[-3,3]^N}|u(x+z)-u(x)|^p\,dz .
+\]
+We can now integrate in \(x\) without selecting a measurable direction.
+By integration on segments and the integral triangle inequality,
+\begin{equation}\label{eq:translate}
+ \|u(\cdot+z)-u\|_p
+ \le \int_0^1 |z|\,\|\nabla u(\cdot+s z)\|_p\,ds
+ = |z|\|\nabla u\|_p .
+\end{equation}
+Taking the \(p\)-th root after the two integrations gives the multiplier
+\((3\sqrt N)^{1+N/p}\le P\).
+
+Use the smooth cutoff
+\[
+ \chi(x)=\prod_{i=1}^N \psi(x_i),\qquad
+ \psi(s)=
+ \begin{cases}
+  \exp(-1/(1-s^2)),& |s|<1,\\
+  0,& |s|\ge1 .
+ \end{cases}
+\]
+All derivatives match zero at the endpoints, since inside they are
+products of \(\psi\) with polynomials in \(s,(1-s^2)^{-1}\).
+We have \(|\psi'|\le 2\sup_{z\ge1} z^2 e^{-z}\le2\).
+On the central cube of side one, \(\chi\ge9^{-N}\), while
+\(\|\nabla\chi\|_p\le2\sqrt N\,2^{N/p}\). Hence
+\[
+ \|\nabla\chi\|_p\le W\min\{\|\chi\|_p,\|\chi\|_q\}.
+\]
+Testing on the cube \((-1-\eta,1+\eta)^N\) of inradius \(1+\eta\)
+and letting \(\eta\downarrow0\) gives \(S\ge b\).
+
+\begin{lemma}\label{lem:window}
+Suppose \(\|f\|_q\le L\|\nabla f\|_p\) for every nonnegative test \(f\)
+supported in \([-m,m]^N\) on any domain of inradius one.
+Then \(S\le(1+WP/m)L\).
+\end{lemma}
+
+\begin{proof}
+Let \(u\) be any nonnegative test on a domain of inradius one.
+Set \(\chi_m(x)=\chi(x/m)\) and \(f_y(x)=\chi_m(x-y)u(x)\).
+Translation of the test and domain by \(-y\) allows us to apply
+the hypothesis for every \(y\). The gain from averaging over \(y\)
+is that
+\begin{equation}\label{eq:mixed}
+ \|\chi_m\|_p^p\|u\|_q^p\le\int_{\mathbb R^N}\|f_y\|_q^p\,dy .
+\end{equation}
+For finite \(q\), take the \(L^{q/p}_x\) norm of
+\(\int f_y(x)^p\,dy=\|\chi_m\|_p^p u(x)^p\) and use Minkowski's
+inequality. For \(q=\infty\), evaluate this identity at a maximum of
+\(u\), then bound \(f_y\) there by its maximum. The products have
+compact support in \((x,y)\), and the maximum over \(x\) depends
+continuously on \(y\) by uniform continuity.
+
+In the other direction the product rule gives
+\[
+ \begin{aligned}
+ \left(\int\|\nabla f_y\|_p^p\,dy\right)^{1/p}
+ &\le\|\chi_m\|_p\|\nabla u\|_p+\|\nabla\chi_m\|_p\|u\|_p\\
+ &\le\|\chi_m\|_p(1+WP/m)\|\nabla u\|_p
+ \end{aligned}
+\]
+by \eqref{eq:poincare} and scaling of the cutoff.
+Apply the hypothesis on the right of \eqref{eq:mixed} and cancel
+the common factor.
+\end{proof}
+
+\subsection{Smoothing at two adjacent scales}
+
+Write \(\alpha=N(1/p-1/q)=1-\theta\). For \(t>0\) use
+\[
+ \phi(x)=\prod_{i=1}^N (1-|x_i|)_+,\qquad
+ \phi_t(x)=t^{-N}\phi(x/t),\qquad
+ k_t=t^{-N}\mathbf 1_{[-2t,2t]^N},
+\]
+where \(s_+=\max\{s,0\}\). The second kernel will bound local
+oscillations of the gradient after convolution with the first.
+For either kernel \(k\), let \(a_k=\int k\), respectively \(1\) and \(4^N\).
+For continuous compactly supported \(g\), scalar or vector valued,
+\begin{equation}\label{eq:kernels}
+ \|k*g\|_p\le a_k\|g\|_p,\qquad
+ \|k*g\|_q\le a_k t^{-\alpha}\|g\|_p .
+\end{equation}
+Indeed, for \((k*g)(x)=\int k(y)g(x-y)\,dy\), the first estimate follows
+by the integral triangle inequality. With \(p'=p/(p-1)\),
+H\"older's inequality gives
+\(\|k*g\|_\infty\le\|k\|_{p'}\|g\|_p\le
+t^{-N/p}a_k^{1/p'}\|g\|_p\)
+because \(0\le k\le t^{-N}\). For finite \(q\) use
+\(\int |v|^q\le\|v\|_\infty^{q-p}\|v\|_p^p\) and \(a_k\ge1\).
+
+\begin{lemma}\label{lem:smooth}
+For every \(f\in C_c^\infty(\mathbb R^N)\),
+\[
+ \|f-\phi_t*f\|_q\le T t^\theta\|\nabla f\|_p .
+\]
+In particular \(S\le U\).
+\end{lemma}
+
+\begin{proof}
+Averaging \eqref{eq:translate} gives
+\(\|f-\phi_s*f\|_p\le\sqrt N\,s\|\nabla f\|_p\).
+To estimate a difference in \(L^q\), insert the common double smoothing,
+\[
+ \phi_s*f-\phi_{s/2}*f
+ =\phi_s*(f-\phi_{s/2}*f)-\phi_{s/2}*(f-\phi_s*f).
+\]
+The mixed terms cancel by interchange of two compactly supported
+integrals. By \eqref{eq:kernels} the \(q\)-norm of this difference
+is at most
+\(\sqrt N(1/2+2^\alpha)s^\theta\|\nabla f\|_p\).
+Sum over \(s=2^{-j}t\), \(j\ge0\). The smoothings converge uniformly to
+\(f\) by uniform continuity, and all have support in one bounded box
+for fixed \(t\) and \(f\). Thus convergence holds in \(L^q\), including
+at infinity. Since \(\alpha<1\) and \(\theta>0\), the geometric sum gives
+the stated \(T\). Taking \(t=1\) and using \eqref{eq:kernels}
+and \eqref{eq:poincare} yields \(S\le T+P=U\).
+\end{proof}
+
+\subsection{From an array to a smooth test}
+
+We prove \(B_m\le S\). Consider an admissible nonzero array on the
+unit grid of Section~\ref{sec:sum}. In \(k+[0,1]^N\) write \(x=k+s\)
+and order the fractional coordinates as
+\(1\ge s_{\pi(1)}\ge\cdots\ge s_{\pi(N)}\ge0\).
+With the vertices from \eqref{eq:energy}, put
+\[
+ I_a(x)=a_{i_0}+\sum_{j=1}^N s_{\pi(j)}
+                   (a_{i_j}-a_{i_{j-1}}).
+\]
+The coefficients of the vertex values are successive differences in
+the list \(1,s_{\pi(1)},\ldots,s_{\pi(N)},0\). Thus \(I_a\) is a convex
+combination of those values. Tied coordinates may be interchanged by
+telescoping. Coordinates equal to one occur first and those equal to
+zero last, giving the same restriction from either side of each cube
+face. This defines a continuous function.
+
+The \(N!\) simplices in a cube have equal volume by coordinate
+permutation. On each simplex the components of the gradient are exactly
+the edge differences in \eqref{eq:energy}. Hence, taking derivatives
+off the faces,
+\begin{equation}\label{eq:interpolant}
+ \|\nabla I_a\|_p=E(a),\qquad \|I_a\|_q\ge M(a).
+\end{equation}
+The mass bound uses the vertex minimum on each unit cube.
+At infinity, the maximum is attained at a vertex and equals the
+essential supremum by continuity.
+
+Write \(C_a\) for the convex hull of the positive nodes.
+A cube on which \(I_a\) is nonzero somewhere has a positive vertex,
+so \(\operatorname{supp} I_a\subset C_a+[-1,1]^N\).
+For any \(\eta>0\) the open bounded convex set
+\[
+ D_\eta=C_a+(-1-\eta,1+\eta)^N
+\]
+contains this support compactly. We claim
+\begin{equation}\label{eq:radius}
+ R_{D_\eta}\le H+2\sqrt N(1+\eta)\le R+2\sqrt N\,\eta .
+\end{equation}
+Indeed, for any center \(c\in D_\eta\) choose \(z\in\Lambda\)
+within distance \(\sqrt N(1+\eta)\), rounding the coordinates inside
+the grid box and clipping those outside it to the nearest endpoint.
+The inequality for \(v\) in \eqref{eq:directions} holds on all of \(C_a\)
+by convexity. Thus
+\[
+ \sup_{x\in D_\eta}\frac{v}{|v|}\cdot(x-c)
+ \le H+\sqrt N(1+\eta)+|c-z|.
+\]
+Every ball about \(c\) in \(D_\eta\) has radius at most the left side.
+This proves \eqref{eq:radius} since \(2\sqrt N\le2Nm=R-H\).
+
+To use the original smooth test class, convolve \(I_a\) with
+\(\rho_s=s^{-N}\chi(\cdot/s)/\int\chi\), where \(0<s<\eta\).
+The support stays compactly inside \(D_\eta\). The gradient of the
+smooth convolution is \(\rho_s*\nabla I_a\). To check this identity,
+differentiate the smooth kernel and integrate by parts on each affine
+piece along coordinate lines. Boundary terms cancel by continuity,
+and lines lying in a face form a null set of transverse parameters.
+The outer terms vanish by compact support.
+H\"older's inequality with the probability weight \(\rho_s\) gives
+\[
+ |\nabla(\rho_s*I_a)|^p\le \rho_s*|\nabla I_a|^p .
+\]
+Integration bounds the gradient norm by \(E(a)\).
+The convolutions converge uniformly to \(I_a\) with support in a common
+bounded box, hence also in the required mass norm.
+Apply \eqref{eq:scale} and \eqref{eq:radius}, then let \(s\downarrow0\)
+at fixed \(\eta\), followed by \(\eta\downarrow0\). We obtain
+\[
+ M(a)\le\|I_a\|_q\le S R^\theta E(a).
+\]
+Consequently every term \(\max\{b,\sigma(a)\}\) lies between \(b\) and
+\(S\), proving the first two inequalities in \eqref{eq:goal}.
+
+\section{Recovering the continuous norm}\label{sec:recovery}
+
+It remains to bound \(S\) from above by the finite sum with a controlled
+error. By Lemma~\ref{lem:window}, consider a nonnegative smooth test \(f\)
+on a domain \(\Omega\) of inradius one, with
+\[
+ \operatorname{supp} f\subset [-m,m]^N,\qquad \|\nabla f\|_p=1.
+\]
+We need control of the gradient in all directions simultaneously.
+The edge differences in \eqref{eq:energy} measure different components
+on different edges. We therefore smooth on a scale \(t\) larger than the
+spacing \(h\), so that each component can be compared with the corresponding
+derivative at a common point. Take
+\begin{equation}\label{eq:samples}
+ t=m^{-1},\quad h=m^{-2},\quad \delta=6^{-N}m^{-N-3},
+ \qquad w=\phi_t*f,\quad a_i=\left\lfloor\frac{w(hi)}{\delta}\right\rfloor .
+\end{equation}
+In these units \(h/t=1/m\), and rounding by \(\delta\) costs at most
+order \(1/m\) in gradient norm even over the whole box, as we show below.
+
+\subsection{Checking the support condition}
+
+By \eqref{eq:poincare} and the supremum estimate for the tent kernel,
+\[
+ 0\le w\le P t^{-N/p}\le Pm^N=K\delta .
+\]
+The support of \(w\) is contained in \([-m-t,m+t]^N\subset[-2m,2m]^N\).
+Thus the array in \eqref{eq:samples} has the prescribed entries and
+vanishes outside \(\Lambda\). For each \(i\) with \(a_i>0\), we have
+\(hi\in\overline\Omega+[-t,t]^N\).
+
+Fix any \(z\in\Lambda\). Choose \(e\) from \eqref{eq:support} at \(hz\).
+Every positive node satisfies
+\[
+ e\cdot(i-z)\le (1+\sqrt N\,t)/h=m^2+\sqrt N\,m.
+\]
+Round \(Nm^2e\) to a nearest integer vector \(v\), coordinate by
+coordinate. We have \(|v-Nm^2 e|\le\sqrt N/2<Nm^2\) and hence
+\(0<|v|_\infty\le Nm^2\). Inserting \(v/(Nm^2)\) and using the reverse
+triangle inequality gives
+\[
+ \left|\frac{v}{|v|}-e\right|
+ \le \frac{2|v-Nm^2 e|}{Nm^2}
+ \le \frac{1}{\sqrt N\,m^2}.
+\]
+Since \(|i-z|\le4\sqrt N\,m^3\), this changes each projection by at most
+\(4m\). We have \(\sqrt N+4\le5N\), so \eqref{eq:directions} holds for
+the same \(v\) at every positive node.
+
+\subsection{Gradient and mass}
+
+Use the box kernel of \eqref{eq:kernels} to put
+\(D_t=k_t*|\nabla f|\). For \(x,y\) in the same closed cube of side
+\(h\) we have
+\begin{equation}\label{eq:osc}
+ |\nabla w(y)|\le D_t(x),\qquad
+ |\nabla w(y)-\nabla w(x)|\le N(h/t)D_t(x).
+\end{equation}
+Indeed \(\nabla w=\phi_t*\nabla f\) by differentiation of the smooth
+factor. In the variable integrated against \(\nabla f\), both translated
+tents are supported in \(x+[-2t,2t]^N\) since \(h\le t\).
+Each is bounded by \(t^{-N}\). Changing one factor at a time in the
+product defining the tent bounds their difference by
+\(t^{-N}\sum_i |x_i-y_i|/t\). Integration gives \eqref{eq:osc}.
+
+Scale the interpolant of Section~\ref{sec:uniform} back to the scale of the
+test by setting \(F(x)=\delta I_a(x/h)\) on \(\mathbb R^N\).
+On each simplex the derivative in coordinate \(\pi(j)\) is the
+difference of the rounded values at the ends of the corresponding
+edge divided by \(h\). Before rounding, this difference quotient is
+the average of \(\partial_{\pi(j)}w\) along the edge. At any interior
+point \(x\) of the simplex, \eqref{eq:osc} bounds its difference from
+\(\partial_{\pi(j)}w(x)\) by \(N(h/t)D_t(x)\).
+Rounding adds at most \(2\delta/h\) to each component error.
+Both gradients vanish outside \(Q=[-3m,3m]^N\), since cubes meeting
+a positive sample extend at most \(h\) beyond \([-2m,2m]^N\).
+Taking Euclidean lengths and then \(L^p\) norms gives
+\begin{equation}\label{eq:grad}
+ \begin{aligned}
+ \delta h^{N/p-1}E(a)=\|\nabla F\|_p
+ &\le \|\nabla w\|_p+
+ N^{3/2}(h/t)\|D_t\|_p+2\sqrt N(\delta/h)(6m)^{N/p}\\
+ &\le 1+G/m .
+ \end{aligned}
+\end{equation}
+Here \(\|\nabla w\|_p\le1\), \(\|D_t\|_p\le4^N\) by
+\eqref{eq:kernels}, and
+\((\delta/h)(6m)^{N/p}=m^{-1}(6m)^{N/p-N}\le m^{-1}\).
+In particular the factor depending on dimension from combining components
+multiplies only the error.
+
+For the mass, let \(\ell(x)=\delta\mu_k(a)\) in the cube of side \(h\)
+with lower corner \(hk\), setting \(\ell=0\) for \(k\) outside the prescribed
+range and ignoring faces. Then \(\|\ell\|_q=\delta h^{N/q}M(a)\)
+for finite \(q\), and \(\|\ell\|_\infty\le\delta M(a)\).
+Join \(x\) to a vertex attaining the minimum in its cube and integrate
+the gradient of \(w\) along the segment. By \eqref{eq:osc} and the error
+at this one vertex,
+\[
+ w(x)\le \ell(x)+\sqrt N\,hD_t(x)+\delta\mathbf1_Q(x)
+ \qquad\text{almost everywhere}.
+\]
+By \eqref{eq:kernels}, the \(q\)-norm of the middle term is at most
+\(\sqrt N\,4^N h t^{-\alpha}=\sqrt N\,4^N m^{-1-\theta}\).
+The last term costs \(\delta(6m)^{N/q}\le m^{-3}\), also at infinity.
+Combining this with Lemma~\ref{lem:smooth} yields
+\begin{equation}\label{eq:massbound}
+ \|f\|_q\le \delta h^{N/q}M(a)+J m^{-\theta}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:series}}
+
+If the admissible array just constructed is nonzero,
+\eqref{eq:single} gives \(M(a)\le R^\theta E(a)(1+1/m)B_m\).
+The powers of the mesh size in \eqref{eq:grad} and
+\eqref{eq:massbound} match exactly, since \(\theta+N/p-1=N/q\). Thus
+\[
+ \delta h^{N/q}R^\theta E(a)=(hR)^\theta\|\nabla F\|_p,
+ \qquad hR=1+7N/m .
+\]
+For the zero array \eqref{eq:massbound} already controls the full norm.
+In either case
+\[
+ \|f\|_q\le (1+7N/m)^\theta(1+G/m)(1+1/m)B_m+Jm^{-\theta}.
+\]
+By homogeneity this bounds every localized ratio. Lemma~\ref{lem:window}
+multiplies the full right side by \(1+WP/m\) to bound \(S\).
+
+Since \(0<\theta<1\), the coefficient of \(B_m\) is at most
+\[
+ (1+WP/m)(1+7N/m)(1+G/m)(1+1/m)\le 1+(A-1)/m .
+\]
+The last inequality follows by expanding in \(1/m\). All nonconstant
+coefficients are positive and sum to \(A-1\). Using \(B_m\le S\le U\)
+and \(m^{-1}\le m^{-\theta}\), we obtain
+\[
+ S\le B_m+\big((A-1)U+(1+WP)J\big)m^{-\theta},
+\]
+which proves \eqref{eq:goal} with \eqref{eq:constants}.
+
+The decreasing function \(s^{-p}\) has derivative of modulus at most
+\(p b^{-p-1}\) for \(s\ge b\). By \eqref{eq:scale} we get
+\eqref{eq:interval} with width at most \(p b^{-p-1}D m^{-\theta}\).
+At \(m=2^j\) this proves the claimed error for the telescoping sum.
+Moreover
+\[
+ |c_{j+1}-c_j|\le p b^{-p-1}D\big(2^{-j\theta}+2^{-(j+1)\theta}\big),
+\]
+which is summable. The resulting lower bound holds on every domain by
+scaling. A larger constant would give an upper bound strictly smaller
+than \(S\) for all the ratios at inradius one, contradicting the
+definition of \(S\).
+\hfill\(\square\)
+
+\begin{thebibliography}{9}
+
+\bibitem{Brasco}
+L.~Brasco,
+\href{https://doi.org/10.6092/issn.2240-2829/8945}{On principal frequencies and inradius in convex sets},
+\emph{Bruno Pini Mathematical Analysis Seminar} \textbf{9} (2018), no.~1, 78--101.
+
+\bibitem{Colbrook}
+M.~J. Colbrook,
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/research/solutions/1016-inradius-critical-asymptotics/aim1016.pdf}{Critical inradius asymptotics and a supremum-norm bound for convex domains},
+AIM 1016, 3 November 2026.
+
+\bibitem{Triangles}
+\texttt{gianmukhtar369-CV},
+\href{https://github.com/gianmukhtar369-CV/AIM/blob/a9bab349d28b71fefc2320ebf8abc3c4d9dad8d5/research/solutions/1016-inradius-critical-asymptotics/fixed-exponents-triangle-strip/proof.md}{Fixed-exponent triangles and the strip (AIM 1016, dimension two)},
+\href{https://github.com/MColbrook/AIM/pull/265}{AIM contribution 265}, 2026.
+
+\bibitem{Tanaka}
+K.~Tanaka, K.~Sekine, M.~Mizuguchi and S.~Oishi,
+Sharp numerical inclusion of the best constant for embedding
+\(H^1_0(\Omega)\hookrightarrow L^p(\Omega)\) on bounded convex domain,
+\href{https://arxiv.org/abs/1503.05468v3}{arXiv:1503.05468v3}, 2020.
+
+\end{thebibliography}
+
+\noindent\textbf{AI disclosure.}
+AI assistance was used to develop the proof, draft the manuscript and
+check the mathematical argument and exposition.
+
+\end{document}

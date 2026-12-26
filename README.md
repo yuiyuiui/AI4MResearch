@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-193 problems · 194 papers · 2 Lean 4 proofs
+196 problems · 197 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -143,9 +143,12 @@ Titles open the files in this repository. First public dates link to version rec
 | [Holomorphic convexity of transport twistor spaces of Anosov surfaces](papers/anosov-transport-twistor-convexity/) · AIM 387 | [2026-12-26](papers/anosov-transport-twistor-convexity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/285) |
 | [Bishop's mean-eigenvalue conjecture for three regions on the sphere](papers/bishops-mean-eigenvalue-conjecture-on-the-sphere/) · AIM 1012 | [2026-12-26](papers/bishops-mean-eigenvalue-conjecture-on-the-sphere/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/294) |
 | [A continuous path to the ball for the first Dirichlet eigenvalue and torsional rigidity](papers/continuous-path-to-the-ball-dirichlet-eigenvalue-and-torsion/) · AIM 425 | [2026-12-26](papers/continuous-path-to-the-ball-dirichlet-eigenvalue-and-torsion/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/292) |
+| [Stability of higher Laplace eigenvalue bounds on the sphere and Conjecture 1.8 of Karpukhin, Nahon, Polterovich and Stern](papers/higher-laplace-eigenvalue-stability-sphere/) | [2026-12-26](papers/higher-laplace-eigenvalue-stability-sphere/#public-record) | 6.3 Astra | — | Posted |
 | [The conjecture of Jung and Zelditch on critical points of eigenfunctions on closed hyperbolic surfaces](papers/hyperbolic-eigenfunction-critical-points/) · AIM 1024 | [2026-12-26](papers/hyperbolic-eigenfunction-critical-points/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/293) |
+| [A series for the sharp inradius constant in the Dirichlet Poincaré–Sobolev inequality](papers/sharp-inradius-constant-dirichlet-poincare-sobolev/) | [2026-12-26](papers/sharp-inradius-constant-dirichlet-poincare-sobolev/#public-record) | 6.3 Astra | — | Posted |
 | [The sharp magnetic Berezin–Li–Yau inequality for varying fields in the plane](papers/sharp-magnetic-berezin-li-yau/) · AIM 424 | [2026-12-26](papers/sharp-magnetic-berezin-li-yau/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/291) |
 | [Stein interiors of transport twistor spaces over simple surfaces](papers/stein-interiors-of-transport-twistor-spaces/) · AIM 795 | [2026-12-26](papers/stein-interiors-of-transport-twistor-spaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/287) |
+| [The Steklov spectrum determines every cuboid (Conjecture 1.9 of Girouard, Lagacé, Polterovich and Savo)](papers/steklov-spectrum-cuboids/) | [2026-12-26](papers/steklov-spectrum-cuboids/#public-record) | 6.3 Astra | — | Posted |
 | [A counterexample to Sunada's no-gap conjecture for maximal abelian covers of closed hyperbolic surfaces](papers/sunada-no-gap-hyperbolic-surfaces/) · AIM 096 | [2026-12-26](papers/sunada-no-gap-hyperbolic-surfaces/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/289) |
 | [The ratio of the first two Dirichlet eigenvalues of a polygon](papers/polygonal-ppw/) · AIM 019 | [2026-12-21](papers/polygonal-ppw/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/263) |
 | [The first attractive Robin eigenvalue on simply connected planar domains](papers/bareket-simply-connected/) · AIM 020 | [2026-12-20](papers/bareket-simply-connected/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/256) |
