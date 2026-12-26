@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-216 problems · 217 papers · 2 Lean 4 proofs
+217 problems · 218 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -225,6 +225,7 @@ Titles open the files in this repository. First public dates link to version rec
 |:--|:--|:--|:--:|:--|
 | [Polynomial mixing of Glauber dynamics for the critical four-state Potts model on the square torus](papers/critical-four-state-potts-mixing/) · AIM 288 | [2026-12-27](papers/critical-four-state-potts-mixing/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/311) |
 | [The sharp uniform Monte Carlo rate for the extended ensemble Kalman–Bucy filter](papers/extended-ensemble-kalman-bucy-rate/) · AIM 888 | [2026-12-27](papers/extended-ensemble-kalman-bucy-rate/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/314) |
+| [Initial Wasserstein bounds do not ensure sharp propagation of chaos on path space](papers/initial-wasserstein-bounds-path-space/) | [2026-12-27](papers/initial-wasserstein-bounds-path-space/#public-record) | 6.3 Astra | — | Posted |
 | [Sharp uniform-in-time propagation of chaos for arbitrarily strong convex interactions](papers/sharp-propagation-of-chaos-convex-interactions/) · AIM 980 | [2026-12-27](papers/sharp-propagation-of-chaos-convex-interactions/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/315) |
 | [Systematic updates vs. random updates in the ferromagnetic Ising model](papers/ising-systematic-scan/) · AIM 267 | [2026-12-26](papers/ising-systematic-scan/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/310) |
 | [A Degree-Two Spectral Gap for the Brownian Energy Process](papers/brownian-energy-quadratic-gap/) · AIM 608 | [2026-12-03](papers/brownian-energy-quadratic-gap/#public-record) | 6.2 Sol | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/215) |

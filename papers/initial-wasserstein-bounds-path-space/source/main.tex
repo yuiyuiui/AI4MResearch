@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Initial Wasserstein bounds do not ensure sharp propagation of chaos on path space},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\title{Initial Wasserstein bounds do not ensure sharp propagation of chaos on path space}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a negative answer to Lacker's question on sharp propagation of
+chaos for mean field diffusions. Even when the reference initial law
+satisfies a quadratic transport inequality, squared Wasserstein errors
+of order $(k/n)^2$ for every initial $k$-particle marginal need not
+give the same rate on path space. We construct a two-dimensional system
+with a linear unbounded Markovian interaction for which the one-particle
+squared error times $n^2$ is unbounded. A rare initial position signals
+a shift in the average drift. The joint law of one coordinate at times
+zero and one already detects the failure.
+\end{abstract}
+
+\section{The question and the counterexample}
+
+For a system of $n$ mean field diffusions, propagation of chaos compares
+the paths of $k$ particles with $k$ independent copies of the limiting
+diffusion. How accurately must the initial positions approximate a product
+law to obtain a squared Wasserstein error of order $(k/n)^2$ on path space?
+
+For Lipschitz drifts and a reference initial law satisfying a quadratic
+transport inequality, Lacker obtained this rate from bounds of order
+$(k/n)^2$ on the initial relative entropies at all levels
+\cite[Theorem 2.2(4) and Corollary 2.7]{Lacker}. The entropy estimate
+propagates to path space, where a transport inequality gives the
+Wasserstein bound. Immediately after Corollary 2.7 he asked whether the
+initial Wasserstein bounds themselves suffice. We give a negative
+answer. A single particle can already violate the proposed rate.
+
+We use the following uniform formulation of the question. Fix $T>0$, $d\ge1$, and write
+$E=C([0,T],\mathbb R^d)$, $\|x\|_t=\sup_{s\le t}|x(s)|$.
+Consider the equations
+\begin{align*}
+ dX_t^{i,n}&=\left[b_0(t,X^{i,n})+
+ \frac1{n-1}\sum_{\ell\ne i}b(t,X^{i,n},X^{\ell,n})\right]dt+dW_t^i,
+ \qquad 1\le i\le n,\\
+ dY_t&=\left[b_0(t,Y)+\int_E b(t,Y,y)\,\mu(dy)\right]dt+dW_t,
+ \qquad \mu=\operatorname{Law}(Y).
+\end{align*}
+The driving noises are independent standard $d$-dimensional Brownian
+motions independent of the initial data. The Borel drifts depend only
+on paths up to time $t$, with $\int_0^T|b_0(t,0)+b(t,0,0)|\,dt<\infty$
+and, for some finite $L$ and all arguments,
+\[
+ |b_0(t,x)-b_0(t,x')+b(t,x,y)-b(t,x',y')|
+ \le L(\|x-x'\|_t+\|y-y'\|_t).
+\]
+Let $P_0^n$ be the exchangeable initial law of the particles, and
+write $P_0^{n,k}$ and $P^{n,k}$ for the initial and path laws of the
+first $k$ particles. The law $\mu_0$ of $Y_0$ belongs to
+$\mathcal P_2(\mathbb R^d)$, the probability laws with finite second
+moment, and satisfies
+\begin{equation}\label{eq:t2}
+ W_2^2(\nu,\mu_0)\le\eta_0 H(\nu\mid\mu_0)
+ \qquad\text{for every }\nu\in\mathcal P_2(\mathbb R^d)
+\end{equation}
+for some finite $\eta_0$. We use natural logarithms and
+$H(\nu\mid\tau)=\int h\log h\,d\tau$ for $h=d\nu/d\tau$, with
+$0\log0=0$ and entropy $+\infty$ if $\nu\not\ll\tau$.
+
+Squared Wasserstein distances are infima of expected squared distances
+over all couplings. We use the ordinary Euclidean norm for $W_2$ at time
+zero and, for $W_{2,T}$ on $E^k$, the metric
+\[
+ d_{k,T}(x,y)=\sup_{0\le t\le T}
+ \left(\sum_{i=1}^k|x^i(t)-y^i(t)|^2\right)^{1/2}.
+\]
+Neither cost is divided by $k$. The question is whether
+$W_2^2(P_0^{n,k},\mu_0^{\otimes k})\le C_0(k/n)^2$ for all
+$n\ge2$, $1\le k\le n$, implies
+$W_{2,T}^2(P^{n,k},\mu^{\otimes k})\le C(k/n)^2$ throughout the
+same range, with $C$ depending only on the drifts, $T,d,\mu_0,C_0$.
+
+\begin{theorem}\label{thm:main}
+Take $T=1$, $d=2$, $b_0=0$ and $b(t,x,y)=(y_2(t),0)$, where $y_2$
+is the second coordinate of $y$. There exist a single law
+$\mu_0\in\mathcal P_2(\mathbb R^2)$ satisfying \eqref{eq:t2} with
+$\eta_0=64$ and exchangeable laws $P_0^n\ll\mu_0^{\otimes n}$ such that
+\[
+ W_2^2(P_0^{n,k},\mu_0^{\otimes k})\le68(k/n)^2
+ \qquad(n\ge2,\ 1\le k\le n),
+ \qquad
+ \sup_{n\ge2}n^2 W_{2,1}^2(P^{n,1},\mu)=\infty .
+\]
+The supremum remains infinite if both path laws are replaced by their
+images under $x\mapsto(x_1(0),x_1(1))$ with the maximum metric.
+\end{theorem}
+
+Thus even a constant depending on the particular family would fail.
+The interaction is linear and Markovian, but unbounded. Lei
+\cite{Lei} obtains the sharp rate from initial transport bounds for
+time marginals with bounded Lipschitz pair interactions in a Markovian
+setting. Our test uses both the starting position and a later position.
+It gives no conclusion about a single positive time or about bounded
+interactions.
+
+The first coordinate records a rare event. When it is high, the other
+particles have a systematically shifted second coordinate on average.
+In a small sample it is rare to see both a high first coordinate and
+one of the shifts, which makes the initial dependence cheap to remove.
+But the drift of the tagged particle averages the second coordinates of
+all the other particles. Its increment can therefore reveal the shift
+even when we observe only that particle. Section~\ref{sec:law} constructs
+the initial laws, Section~\ref{sec:initial} bounds their transport costs
+at every level, and Section~\ref{sec:path} uses the increment to separate
+the path laws.
+
+\section{A fixed reference law and correlated initial positions}\label{sec:law}
+
+We use a bounded first coordinate to indicate a rare event, and a Gaussian
+second coordinate to which we occasionally add a large shift. We first
+construct the reference law. The freedom to put flat pieces in a map of an
+exponential random variable will allow us to prescribe the probabilities
+of a sequence of upper tails. A related use of such maps in transport
+inequalities appears in Gozlan \cite[Section 4.3.1]{Gozlan}.
+
+\paragraph{A transport estimate.}
+Write $\lambda(du)=\tfrac12 e^{-|u|}\,du$ and let $\gamma$ be the standard
+normal law on the line. We will use
+\begin{equation}\label{eq:transfer}
+ W_2^2(\nu,\tau)\le 64 H(\nu\mid\tau),\qquad
+ \nu\in\mathcal P_2(\mathbb R^m),
+\end{equation}
+for products $\tau$ of $m\ge1$ factors, each equal to $\gamma$ or
+$f_\#\lambda$, where $f\colon\mathbb R\to[0,1]$ is $1$-Lipschitz.
+Here $\#$ denotes the image of a measure under a map.
+
+To see this, let $\Lambda=\lambda^{\otimes\mathbb N}$ and put
+$S(u)=u-1+e^{-u}$. Talagrand's exponential product inequality
+\cite[Theorem 1.2, (1.7)]{Talagrand}, at parameter $1/2$, gives
+\begin{equation}\label{eq:tal}
+ \inf_{\pi\in\Pi(\rho,\Lambda)}
+ \int\sum_{i\ge1} S\bigl(|x_i-y_i|/2\bigr)\,d\pi(x,y)
+ \le H(\rho\mid\Lambda)
+ \qquad(\rho\ll\Lambda),
+\end{equation}
+where $\Pi$ denotes the set of probability couplings.
+
+For the normal factors write $\varphi(z)=(2\pi)^{-1/2}e^{-z^2/2}$,
+$\bar\Phi(z)=\int_z^\infty\varphi(w)\,dw$, and define the odd map $g$ by
+$\bar\Phi(g(u))=e^{-u}/2$ for $u\ge0$. The tail decreases continuously
+from $1/2$ to zero on the positive half-line, so $g$ is well defined
+and $g_\#\lambda=\gamma$ by comparison of the two tails.
+Differentiating the defining relation for $u>0$ and translating the
+integral by $z=g(u)$ gives
+\[
+ g'(u)=\frac{\bar\Phi(z)}{\varphi(z)}
+      =\int_0^\infty e^{-zr-r^2/2}\,dr
+      \le 2,\qquad z g'(u)\le1.
+\]
+Indeed the integral is bounded by $1+\int_1^\infty r e^{-r^2/2}\,dr<2$
+and also by $1/z$ on dropping the quadratic term. Thus $g$ and $g^2$
+are both $2$-Lipschitz on $[0,\infty)$, including zero by continuity.
+Oddness extends the bound for $g$ to the line. With $r=|u-v|$ we have
+\[
+ |g(u)-g(v)|^2\le 4\min(r^2,r),\qquad
+ |f(u)-f(v)|^2\le\min(r^2,1).
+\]
+For the linear bound on the left, when $u,v$ have the same sign use
+$|g(u)^2-g(v)^2|$, and across zero use $2(g(u)^2+g(v)^2)\le4r$.
+
+For $0\le r\le1$, integrating $S''(u)=e^{-u}$ twice from
+$S(0)=S'(0)=0$ gives $S(r/2)\ge e^{-1/2}r^2/8$. For $r\ge1$,
+convexity gives $S(r/2)\ge rS(1/2)$. Each squared difference is
+therefore bounded by $32e^{1/2}S(r/2)\le64 S(r/2)$, since the
+exponential series at $1/2$ is bounded by the geometric series.
+
+Let $F$ act on the first $m$ coordinates by the appropriate maps $f,g$.
+Then $F_\#\Lambda=\tau$ by independence, and $\tau$ has finite second
+moment. In the finite entropy case put $h=d\nu/d\tau$ and
+$d\rho=(h\circ F)\,d\Lambda$. Integration against the image law gives
+$\rho$ mass one, $F_\#\rho=\nu$ and
+\[
+ H(\rho\mid\Lambda)=\int (h\log h)\circ F\,d\Lambda=H(\nu\mid\tau).
+\]
+This holds even on flat pieces of $f$. The density identities follow
+first for nonnegative simple functions and then by monotone approximation
+and subtraction, using $z\log z\ge-1/e$ for the negative part.
+Mapping both sides of any coupling in \eqref{eq:tal} by $F$ bounds the
+image cost by $64$ times the full sum cost. Taking infima proves
+\eqref{eq:transfer}, the infinite entropy case being immediate.
+
+In fact \eqref{eq:transfer} holds for every probability $\nu$ with costs
+allowed to be infinite, as in \cite[(2.12)]{Lacker}. For finite entropy
+the density lift above uses no moment assumption on $\nu$.
+By \eqref{eq:tal} some coupling of the lifted laws has finite cost,
+so its image has finite squared Euclidean cost. In this image coupling,
+$|x|^2\le 2|x-y|^2+2|y|^2$ and $y$ has law $\tau$. Hence $\nu$ has
+finite second moment and the estimate applies.
+
+\paragraph{Choice of the upper tails.}
+At level $j\ge1$ we choose a width $\delta_j$ and a probability $q_j$.
+In a rare component of the initial law, a fraction $q_j$ in expectation
+of the particles will receive a shift $R_j$ with $q_jR_j=8$.
+Set
+\[
+ \delta_j=2^{-j},\qquad q_j=\delta_j^4,\qquad
+ R_j=8/q_j,\qquad M_j=q_j^{-3}.
+\]
+The cost of simply removing all shifts will suffice for $k>M_j$.
+For $k\le M_j$ we need the component to be rare enough to compensate
+for the second moment of a likelihood ratio. Choose strictly increasing
+integers $n_j$, writing $n,q,M,R$ for the values at level $j$, so that
+\begin{align}
+ n>M,\qquad n-1&\ge 4/3+64/q,\qquad n^2\ge q^{-4}e^{MR^2},\label{eq:sizes}\\
+ s_j&=\log(n_j^2 q_j/2)>s_{j-1}+2,\qquad s_0=0.\label{eq:spacing}
+\end{align}
+These are finitely many lower bounds at each step, since the logarithm
+tends to infinity with $n$ for fixed $q$. The bound on $n-1$ controls
+the variance of the tagged increment in Section~\ref{sec:path}.
+The component probability $p_j$ and the upper tail probability $\theta_j$
+are
+\begin{equation}\label{eq:prob}
+ p_j=\frac{1}{n_j^2q_j^2},\qquad
+ \theta_j=p_j q_j=\tfrac12 e^{-s_j}.
+\end{equation}
+They lie strictly between zero and one. In particular, $p_j q_j^2=n_j^{-2}$
+whereas $n_j^2\theta_j\delta_j^2=\delta_j^2/q_j$ tends to infinity.
+
+Now fix the single map
+\[
+ f(u)=\sum_{j\ge1}\delta_j [u-s_j+1]_0^1,\qquad
+ [v]_0^1=\min\{1,\max\{0,v\}\}.
+\]
+The sum is locally finite by \eqref{eq:spacing}. The map is nondecreasing,
+takes values in $[0,1]$ and has Lipschitz constant at most
+$\sum_j\delta_j=1$. Set $\sigma=f_\#\lambda$ and
+$\mu_0=\sigma\otimes\gamma$. Thus \eqref{eq:transfer} gives the required
+inequality for $\mu_0$. At height $a_j=\sum_{\ell\le j}\delta_\ell$,
+\begin{equation}\label{eq:tails}
+ \sigma([a_j,\infty))=\theta_j,\qquad
+ \sigma([a_j-\delta_j/2,\infty))=e^{1/2}\theta_j .
+\end{equation}
+Indeed, all earlier ramps end before $s_j-1$ and all later ramps begin
+after $s_j$. The two inverse images are exactly $[s_j,\infty)$ and
+$[s_j-1/2,\infty)$ in the positive half-line. The closed rays include
+the atom at the upper end of the ramp.
+
+\paragraph{The mixture.}
+For $n$ outside the sequence take $P_0^n=\mu_0^{\otimes n}$.
+For $n=n_j$ suppress the index $j$ and call the first coordinate a
+marker. Let $\sigma_1,\sigma_0$ denote the normalized restrictions of
+$\sigma$ to $[a,\infty)$ and its complement, respectively. Draw a
+Bernoulli variable $D$ of parameter $p$. When $D=0$ put all the
+indicators $A_i,B_i$, $1\le i\le n$, equal to zero. When $D=1$ draw
+all $2n$ indicators independently with probability $q$ of one.
+Take mutually independent $U_i^0\sim\sigma_0$, $U_i^1\sim\sigma_1$
+and $Z_i\sim\gamma$, independent also of $D$ and the indicators.
+Our initial positions have joint law $P_0^n$ given by
+\begin{equation}\label{eq:start}
+ (U_i,V_i)=(U_i^{A_i},Z_i+RB_i),\qquad 1\le i\le n .
+\end{equation}
+They are iid given $D$, hence exchangeable, and have finite second
+moments at each $n$. Each $U_i$ has law $\sigma$ because
+$\mathbb P(A_i=1)=pq=\theta$. The event $U_i\ge a$ agrees almost surely
+with $A_i=1$. Conditional on the indicators, the factors are restrictions
+of $\sigma$ with normalization and translates of a Gaussian with positive
+density. Multiplying the corresponding densities and taking the finite
+mixture yields $P_0^n\ll\mu_0^{\otimes n}$.
+
+\section{Transport at time zero}\label{sec:initial}
+
+Fix $1\le k\le n=n_j$. The coordinates $U=(U_i)_{i\le k}$ and
+$V=(V_i)_{i\le k}$ are dependent. We couple the markers conditionally
+on the shift indicators $B=(B_i)_{i\le k}$ in such a way that the
+comparison markers use only fresh randomness. This lets us choose the
+coupling of the second coordinates freely.
+
+\paragraph{The markers.}
+Start with $B$ drawn from its marginal distribution. Generate
+$A_1,\ldots,A_k$ successively. At step $i$ let $r_i$ be the conditional
+probability in \eqref{eq:start} of $D=1$ given $B,A_1,\ldots,A_{i-1}$.
+All these histories take finitely many values, and null histories may
+be ignored. With fresh independent uniforms $L_i$ on $(0,1)$ set
+\[
+ A_i=\mathbf1_{\{L_i\le q r_i\}},\qquad
+ \widehat A_i=\mathbf1_{\{L_i\le pq\}} .
+\]
+The conditional success probability of $A_i$ is indeed $q r_i$ by
+independence given $D$. Multiplying successive conditional probabilities
+recovers the original joint indicator law. The $\widehat A_i$ are iid of
+parameter $\theta$ and independent of $B$. Use the same independent
+candidates $U_i^0,U_i^1$ on both sides, so
+$\widehat U_i=U_i^{\widehat A_i}$ are iid of law $\sigma$.
+
+There are $m=k+i-1$ indicators in the history. A one among them forces
+$r_i=1$ and occurs with probability $p[1-(1-q)^m]$. On the all-zero
+history,
+\[
+ r_i=\frac{p(1-q)^m}{1-p+p(1-q)^m}\le p .
+\]
+Since $\mathbb E r_i=p$ by summation over histories, the mean absolute
+deviation from $p$ is twice the mean positive part. Consequently
+\[
+ \mathbb P(A_i\ne\widehat A_i)=q\mathbb E|r_i-p|
+ =2qp(1-p)[1-(1-q)^m]\le 2pq^2m,
+\]
+using the union bound $1-(1-q)^m\le mq$. A mismatch costs at most one
+in squared distance and $m\le 2k$, so
+\begin{equation}\label{eq:markers}
+ \mathbb E\sum_{i\le k}|U_i-\widehat U_i|^2
+ \le 4p q^2 k^2=4(k/n)^2 .
+\end{equation}
+
+\paragraph{The second coordinates.}
+Let $\rho_k$ be the law of $V$ and let $\gamma_R$ denote the translate
+of $\gamma$ by $R$. Then
+\[
+ \rho_k=(1-p)\gamma^{\otimes k}+p\beta^{\otimes k},
+ \qquad \beta=(1-q)\gamma+q\gamma_R .
+\]
+Recall that $R=8/q$, $M=q^{-3}$ and $pq^2=n^{-2}$.
+Simply removing the shifts costs
+\begin{equation}\label{eq:remove}
+ \mathbb E\sum_{i\le k}|V_i-Z_i|^2
+ =kpqR^2=\frac{64 kM}{n^2}\le 64(k/n)^2\qquad(k>M).
+\end{equation}
+For $k\le M$, we instead use the small weight $p$ twice by estimating
+the squared difference of densities. Taking the ratio of Gaussian
+densities gives
+\[
+ h(z)=\frac{d\beta}{d\gamma}(z)=1-q+q e^{Rz-R^2/2},
+ \qquad \int h^2\,d\gamma=1+q^2(e^{R^2}-1)\le e^{R^2}.
+\]
+Here $\int e^{tz}\,d\gamma(z)=e^{t^2/2}$ by completing the square.
+Writing $w=d\rho_k/d\gamma^{\otimes k}=1+p(\prod_{i\le k}h(z_i)-1)$,
+we use $\log w\le w-1$ and $\int w\,d\gamma^{\otimes k}=1$ to get
+\begin{align*}
+ H(\rho_k\mid\gamma^{\otimes k})
+ &\le\int (w-1)^2\,d\gamma^{\otimes k}
+ =p^2\left[\left(\int h^2\,d\gamma\right)^k-1\right]\\
+ &\le p^2 e^{MR^2}=\frac{e^{MR^2}}{n^4 q^4}\le n^{-2}
+\end{align*}
+by \eqref{eq:sizes}. The second moment of the density and the lower
+bound on $w\log w$ ensure integrability. Applying \eqref{eq:transfer}
+to $\gamma^{\otimes k}$ gives an upper bound $64/n^2$ on the squared
+transport distance in this range. Together with \eqref{eq:remove} this
+gives
+\begin{equation}\label{eq:disp}
+ W_2^2(\rho_k,\gamma^{\otimes k})\le64(k/n)^2
+ \qquad(1\le k\le n).
+\end{equation}
+
+\paragraph{The joint law.}
+Choose any coupling of $V\sim\rho_k$ with
+$\widehat V\sim\gamma^{\otimes k}$. Given this pair, sample $B$ using
+only $V=v$, with probabilities proportional to
+\[
+ \mathbb P(B=b)\prod_{i=1}^k\varphi(v_i-Rb_i),\qquad b\in\{0,1\}^k.
+\]
+The normalizing sum is the strictly positive density of $\rho_k$.
+Integration against this density cancels the denominator and recovers
+the joint law of $(B,V)$. Now perform the marker coupling with uniforms
+and candidates independent of $(V,\widehat V,B)$. In \eqref{eq:start}
+the conditional law of $U$ given $(B,V)$ depends only on $B$, since the
+normals are independent of the indicators and candidates. This proves
+that $(U,V)$, in particle order, has law $P_0^{n,k}$. The vector
+$\widehat U$ depends only on the new uniforms and candidates. Thus
+$(\widehat U,\widehat V)$ has law $\mu_0^{\otimes k}$ in the same order.
+The squared Euclidean costs add. Taking the infimum over the coupling
+of the second coordinates, \eqref{eq:markers} and \eqref{eq:disp} yield
+\[
+ W_2^2(P_0^{n,k},\mu_0^{\otimes k})\le68(k/n)^2.
+\]
+Off the sequence the initial cost is zero.
+
+\paragraph{Comparison with initial entropy.}
+For $n=n_j$ consider the event that both of the first two markers
+lie in $[a,\infty)$. Its probabilities under $P_0^{n,2}$ and
+$\mu_0^{\otimes 2}$ are $v=pq^2=n^{-2}$ and $w=\theta^2=pv$,
+respectively. Integrating the tangent lines of the convex function
+$z\log z$ at $v/w$ on the event and at $(1-v)/(1-w)$ on its complement
+gives
+\[
+ H(P_0^{n,2}\mid\mu_0^{\otimes 2})
+ \ge v\log\frac{v}{w}+(1-v)\log\frac{1-v}{1-w}
+ \ge \frac{\log(1/p)-1}{n^2}.
+\]
+The last inequality uses $z\log z\ge z-1$ in the second term.
+As $p\le q^2\to0$ by \eqref{eq:sizes}, the entropy hypothesis already
+fails at level two. To see the failure of the path bound we will
+instead look at a single particle.
+
+\section{The increment of a tagged particle}\label{sec:path}
+
+For $b_0=0$ and $b(t,x,y)=(y_2(t),0)$, the Lipschitz bound holds
+with $L=1$ since $|y_2(t)-y'_2(t)|\le\|y-y'\|_t$. The drift vanishes
+at zero. Evaluation uses only the present and is jointly continuous
+in the time and path, as one sees by inserting the limiting path at
+the varying time.
+
+Write $W^i=(W^{i,1},W^{i,2})$ for the independent Brownian motions.
+The second coordinate evolves freely. Substituting it into the first
+equation gives
+\begin{align}
+ X_{t,1}^{i,n}
+ &=U_i+W_t^{i,1}+\frac1{n-1}\sum_{\ell\ne i}
+ \left(tV_\ell+\int_0^t W_s^{\ell,2}\,ds\right),\label{eq:particle}\\
+ X_{t,2}^{i,n}&=V_i+W_t^{i,2}.\notag
+\end{align}
+Here $(U_i,V_i)$ denote the iid starts off the sequence as well.
+In the nonlinear equation the second coordinate starts at a centered
+normal and remains centered, so the drift vanishes. Thus $\mu$ is
+the law of an initial point of law $\mu_0$ plus an independent standard
+two-dimensional Brownian motion. These formulas are forced by the
+equations and give adapted continuous solutions by substitution, with
+Borel dependence on the initial data and paths since time integration
+is continuous for the uniform norm. Permuting the initial positions and the Brownian motions
+together preserves their joint law and permutes the paths in
+\eqref{eq:particle} accordingly. Thus the particle paths are exchangeable.
+
+We give the moment details used below. For the elementary probability
+facts, including the continuous version of Brownian motion, see
+\cite[Sections 1.1, 1.6, 1.7, 7.1 and Appendix A.4]{Durrett}.
+On continuous paths the uniform Borel and coordinate $\sigma$-fields
+agree. Evaluations are continuous, and a closed ball is measurable by
+testing dyadic times. Open balls are increasing unions of smaller
+closed balls. Rational piecewise linear paths on dyadic grids are
+countable and dense by uniform continuity and rounding, so open sets
+are countable unions of balls. The same argument works for the finite
+products here.
+
+For a real Brownian motion $W$ let $J$ be the maximum of $|W|$ on a
+finite dyadic grid including $0$ and $1$. Partition $\{J\ge r\}$ for
+$r>0$ according to the first grid time $t$ with $|W_t|\ge r$.
+On each such event the integral of $|W_1|$ dominates that of
+$\operatorname{sign}(W_t)W_1$, which equals the integral of $|W_t|$
+by independent centered increments after the deterministic time $t$.
+Hence
+\[
+ r\mathbb P(J\ge r)\le \mathbb E[|W_1|\mathbf1_{\{J\ge r\}}].
+\]
+Multiply by $2$ and integrate over $r\in(0,\infty)$. Tonelli's
+theorem and completion of the square give
+\[
+ \mathbb E J^2\le2\mathbb E[|W_1|J]
+ \le 2\mathbb E W_1^2+\tfrac12\mathbb E J^2 .
+\]
+On each grid $J^2$ is bounded by the sum of the squares, with finite
+expectation. The bound $\mathbb E J^2\le4$ passes to the full supremum
+by continuity and monotone convergence on nested grids. Since
+$|\int_0^t W_s\,ds|\le\sup_{s\le1}|W_s|$, all the solution paths have
+finite squared supremum moments by the explicit formulas.
+
+The drift terms are also separately absolutely integrable as required
+in \cite[p.~9]{Lacker}. Indeed $b_0=0$ and $|b(t,x,y)|\le\|y\|_1$.
+For each particle the integral of the average absolute interaction is
+bounded by the average of the other path suprema. For the limit it is
+bounded by $\int\|y\|_1\,\mu(dy)<\infty$, since $2r\le1+r^2$ for
+$r\ge0$.
+
+\paragraph{Conditioning on a high marker.}
+Take $n=n_j$. The event $U_1\ge a$ has probability $\theta=pq$ and
+forces $D=1$. Given $D=1$, this event concerns only the first marker.
+The $B_\ell$ for $\ell\ne1$ therefore remain independent Bernoulli
+variables of parameter $q$, independent of the normals and noises.
+For $I(x)=x_1(1)-x_1(0)$, equation \eqref{eq:particle} gives
+\[
+ I(X^{1,n})=W_1^{1,1}+\frac1{n-1}\sum_{\ell\ne1}
+ \left(Z_\ell+RB_\ell+\int_0^1 W_s^{\ell,2}\,ds\right).
+\]
+The normal law has mean zero by symmetry and variance one by integrating
+$\varphi'=-z\varphi$ by parts, since $z\varphi(z)$ vanishes at infinity.
+Independent centered increments give $\mathbb E W_sW_t=\min(s,t)$.
+The Brownian time integral is centered and has variance
+\[
+ \int_0^1\int_0^1\min(s,t)\,ds\,dt
+ =2\int_0^1(t^2/2)\,dt=1/3 .
+\]
+Fubini's theorem applies by the integrable squared supremum and
+$2|W_s|\le 1+|W_s|^2$. The cross terms vanish after centering by
+independence. Thus under our conditioning the increment has mean
+$Rq=8$ and variance
+\[
+ 1+\frac{1+R^2q(1-q)+1/3}{n-1}\le2
+\]
+by \eqref{eq:sizes} and $R=8/q$.
+
+\paragraph{A lower bound for every coupling.}
+Consider the Borel events
+\[
+ A=\{x:x_1(0)\ge a,\ I(x)\ge4\},\qquad
+ A^+=\{x:x_1(0)\ge a-\delta/2,\ I(x)\ge3\}.
+\]
+On conditioning as above, an increment below $4$ requires a deviation
+of at least $4$ from its mean, of probability at most $2/16$ by the
+second moment of the deviation. Thus $P^{n,1}(A)\ge7\theta/8$.
+Under $\mu$ the increment is standard normal independent of the start.
+Its probability of being at least $3$ is at most $1/9$ by its second
+moment. From \eqref{eq:tails} we get
+\[
+ \mu(A^+)\le e^{1/2}\theta/9\le 2\theta/9.
+\]
+
+If $x\in A$ and $\|x-y\|_1\le\delta/2$, then $y\in A^+$ since
+$|I(x)-I(y)|\le\delta\le1$. In every coupling, at least
+$(7/8-2/9)\theta\ge\theta/2$ of the mass must therefore move farther
+than $\delta/2$. Restoring the level index and using
+$n_j^2\theta_j=1/q_j$, $q_j=\delta_j^4$ and $\delta_j=2^{-j}$, we find
+\[
+ n_j^2 W_{2,1}^2(P^{n_j,1},\mu)
+ \ge \frac{n_j^2\delta_j^2\theta_j}{8}
+ =\frac{\delta_j^2}{8q_j}=\frac{2^{2j}}8\longrightarrow\infty .
+\]
+The same argument applies directly to every coupling of the laws of
+$(x_1(0),x_1(1))$ with the maximum metric, since both events and the
+distance comparison use only these two values. This proves
+Theorem~\ref{thm:main}.\hfill$\square$
+
+\paragraph{AI disclosure.}
+An AI system developed the counterexample, drafted the manuscript and
+checked the argument.
+
+\begin{thebibliography}{9}
+
+\bibitem{Durrett}
+R. Durrett,
+\href{https://services.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{\emph{Probability: Theory and Examples}},
+author's version 5, January 11, 2019.
+
+\bibitem{Gozlan}
+N. Gozlan,
+\href{https://arxiv.org/abs/1203.0326}{Transport-entropy inequalities on the line},
+\emph{Electron. J. Probab.} \textbf{17} (2012),
+\href{https://doi.org/10.1214/EJP.v17-1864}{doi:10.1214/EJP.v17-1864}.
+
+\bibitem{Lacker}
+D. Lacker,
+\href{https://doi.org/10.2140/pmp.2023.4.377}{Hierarchies, entropy, and quantitative propagation of chaos for mean field diffusions},
+\emph{Probab. Math. Phys.} \textbf{4} (2023), 377--432.
+Numbering and page references follow
+\href{https://arxiv.org/abs/2105.02983v2}{arXiv:2105.02983v2},
+in particular the question on p.~12.
+
+\bibitem{Lei}
+Y. Lei,
+\href{https://github.com/yuhaolei-ctrl/Sharp-W2-to-W2-Propagation-of-Chaos/blob/84dbe881384ad2f0358857b025ef6fd824ebc9a1/paper/sharp_wasserstein_chaos.tex}{Sharp Wasserstein propagation of chaos from correlated initial data},
+manuscript (2026), main theorem and Further directions.
+
+\bibitem{Talagrand}
+M. Talagrand,
+\href{https://doi.org/10.1007/BF02249265}{Transportation cost for Gaussian and other product measures},
+\emph{Geom. Funct. Anal.} \textbf{6} (1996), 587--600.
+See also the \href{https://michel.talagrand.net/preprints/transportationcost.dvi}{author's version}, pp.~4--5.
+
+\end{thebibliography}
+\end{document}
