@@ -35,8 +35,8 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Global exact controllability to trajectories for the three-dimensional Boussinesq system by a localized heat source](papers/boussinesq-trajectory-control-localized-heat/) | [2026-12-27](papers/boussinesq-trajectory-control-localized-heat/#public-record) | 6.3 Astra | — | Posted |
-| [Global exact controllability to trajectories for heat equations with polynomial reactions of odd degree and positive leading coefficient](papers/odd-polynomial-heat-trajectory-control/) | [2026-12-27](papers/odd-polynomial-heat-trajectory-control/#public-record) | 6.3 Astra | — | Posted |
+| [Global exact controllability to trajectories for the three-dimensional Boussinesq system by a localized heat source](papers/boussinesq-trajectory-control-localized-heat/) | [2026-12-27](papers/boussinesq-trajectory-control-localized-heat/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09225v1](https://hexagonmath.org/2612.09225v1) |
+| [Global exact controllability to trajectories for heat equations with polynomial reactions of odd degree and positive leading coefficient](papers/odd-polynomial-heat-trajectory-control/) | [2026-12-27](papers/odd-polynomial-heat-trajectory-control/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09067v1](https://hexagonmath.org/2612.09067v1) |
 | [Injectivity of the geodesic ray transform with attenuation of finite angular degree](papers/finite-angular-attenuation/) · AIM 062 | [2026-12-26](papers/finite-angular-attenuation/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/288) |
 | [The non-Abelian ray transform for simple Gaussian thermostats](papers/non-abelian-ray-transform-gaussian-thermostats/) · AIM 070 | [2026-12-26](papers/non-abelian-ray-transform-gaussian-thermostats/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/286) |
 | [Injectivity of the broken ray transform with two smooth convex obstacles](papers/two-convex-obstacles-broken-rays/) · AIM 060 | [2026-12-26](papers/two-convex-obstacles-broken-rays/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/284) |
@@ -85,9 +85,9 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Selection by vanishing viscosity and separation of conservative approximations for the fractional stochastic Burgers equation](papers/selection-conservative-fractional-burgers/) | [2026-12-28](papers/selection-conservative-fractional-burgers/#public-record) | 6.3 Astra | — | Posted |
+| [Selection by vanishing viscosity and separation of conservative approximations for the fractional stochastic Burgers equation](papers/selection-conservative-fractional-burgers/) | [2026-12-28](papers/selection-conservative-fractional-burgers/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09626v1](https://hexagonmath.org/2612.09626v1) |
 | [Nonuniqueness of the invariant law for a stochastic one-dimensional compressible fluid](papers/nonuniqueness-compressible-fluid/) · AIM 1001 | [2026-12-27](papers/nonuniqueness-compressible-fluid/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/312) |
-| [Nonuniqueness in law for stationary Markov solutions of the fractional stochastic Burgers equation](papers/nonuniqueness-stationary-fractional-burgers/) · AIM 999 | [2026-12-26](papers/nonuniqueness-stationary-fractional-burgers/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/304) |
+| [Nonuniqueness in law for stationary Markov solutions of the fractional stochastic Burgers equation](papers/nonuniqueness-stationary-fractional-burgers/) · AIM 999 | [2026-12-26](papers/nonuniqueness-stationary-fractional-burgers/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09625v1](https://hexagonmath.org/2612.09625v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/304) |
 | [An invariant measure for the one-dimensional stochastic compressible Navier–Stokes equations with pure power pressure](papers/stochastic-compressible-pure-power/) · AIM 1000 | [2026-12-26](papers/stochastic-compressible-pure-power/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/302) |
 | [Uniqueness of Glimm–Lax solutions for bounded measurable data](papers/glimm-lax-uniqueness-bounded-measurable-data/) · AIM 360 | [2026-12-25](papers/glimm-lax-uniqueness-bounded-measurable-data/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.07596v1](https://hexagonmath.org/2612.07596v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/issues/276) |
 | [A bounded critical Besov norm criterion for stochastic Navier–Stokes equations with transport noise](papers/stochastic-navier-stokes-critical-besov/) · AIM 477 | [2026-12-25](papers/stochastic-navier-stokes-critical-besov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/273) |
@@ -146,7 +146,7 @@ Titles open the files in this repository. First public dates link to version rec
 |:--|:--|:--|:--:|:--|
 | [Nonexistence of classical solutions near a critical nonisentropic vortex sheet](papers/critical-nonisentropic-vortex-sheet/) · AIM 942 | [2026-12-26](papers/critical-nonisentropic-vortex-sheet/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/306) |
 | [Uniqueness of a self-similar hydraulic fracture profile with positive toughness](papers/hydraulic-fracture-profile-uniqueness/) · AIM 755 | [2026-12-26](papers/hydraulic-fracture-profile-uniqueness/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/299) |
-| [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |
+| [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.08662v1](https://hexagonmath.org/2612.08662v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |
 | [The Overman conjecture for corotating vortex pairs](papers/overman-corotating-vortex-pairs/) · AIM 1057 | [2026-12-26](papers/overman-corotating-vortex-pairs/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/309) |
 
 ## Geometry and spectral theory
@@ -195,7 +195,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Nonuniqueness of bounded potential vorticity for the three-dimensional semigeostrophic equations](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/) · AIM 389 | [2026-12-26](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/282) |
+| [Nonuniqueness of bounded potential vorticity for the three-dimensional semigeostrophic equations](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/) · AIM 389 | [2026-12-26](papers/semigeostrophic-nonuniqueness-bounded-potential-vorticity/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.08661v1](https://hexagonmath.org/2612.08661v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/282) |
 
 ## Numerical analysis and approximation
 

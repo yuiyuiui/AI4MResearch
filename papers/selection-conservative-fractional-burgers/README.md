@@ -1,6 +1,6 @@
 # Selection by vanishing viscosity and separation of conservative approximations for the fractional stochastic Burgers equation
 
-Kaiwen Jin · 6.3 Astra · Posted
+Kaiwen Jin · 6.3 Astra · [Preprint](https://hexagonmath.org/2612.09626v1) · Hexagon 2612.09626v1
 
 [Full abstract and public record](https://yuiyuiui.github.io/AI4MResearch/papers/selection-conservative-fractional-burgers/) · [Paper](paper.pdf) · [Source](source/) · [BibTeX](citation.bib)
 
@@ -13,5 +13,6 @@ Independent verification is pending. With matched noise and νₙ → 0, the pap
 ## Public record
 
 - 2026-12-28 · First manuscript · [Original](https://github.com/yuiyuiui/AI4MResearch/commits/main/papers/selection-conservative-fractional-burgers/paper.pdf)
+- 2026-12-28 · [Hexagon 2612.09626v1 · Preprint](https://hexagonmath.org/2612.09626v1) · 2026-12-27T20:23:21.622Z
 
 PDF SHA-256 · `1d73b3cd80ffae0b992e9f5cb93d9eaaa5bd4775beed6b1b957f1b3cd0c42db8`
