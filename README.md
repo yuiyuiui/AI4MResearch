@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-219 problems · 220 papers · 2 Lean 4 proofs
+220 problems · 221 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -85,8 +85,9 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Selection by vanishing viscosity and separation of conservative approximations for the fractional stochastic Burgers equation](papers/selection-conservative-fractional-burgers/) | [2026-12-28](papers/selection-conservative-fractional-burgers/#public-record) | 6.3 Astra | — | Posted |
 | [Nonuniqueness of the invariant law for a stochastic one-dimensional compressible fluid](papers/nonuniqueness-compressible-fluid/) · AIM 1001 | [2026-12-27](papers/nonuniqueness-compressible-fluid/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/312) |
-| [Nonuniqueness in law for the stationary fractional stochastic Burgers equation](papers/nonuniqueness-stationary-fractional-burgers/) · AIM 999 | [2026-12-26](papers/nonuniqueness-stationary-fractional-burgers/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/304) |
+| [Nonuniqueness in law for stationary Markov solutions of the fractional stochastic Burgers equation](papers/nonuniqueness-stationary-fractional-burgers/) · AIM 999 | [2026-12-26](papers/nonuniqueness-stationary-fractional-burgers/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/304) |
 | [An invariant measure for the one-dimensional stochastic compressible Navier–Stokes equations with pure power pressure](papers/stochastic-compressible-pure-power/) · AIM 1000 | [2026-12-26](papers/stochastic-compressible-pure-power/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/302) |
 | [Uniqueness of Glimm–Lax solutions for bounded measurable data](papers/glimm-lax-uniqueness-bounded-measurable-data/) · AIM 360 | [2026-12-25](papers/glimm-lax-uniqueness-bounded-measurable-data/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.07596v1](https://hexagonmath.org/2612.07596v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/issues/276) |
 | [A bounded critical Besov norm criterion for stochastic Navier–Stokes equations with transport noise](papers/stochastic-navier-stokes-critical-besov/) · AIM 477 | [2026-12-25](papers/stochastic-navier-stokes-critical-besov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/273) |

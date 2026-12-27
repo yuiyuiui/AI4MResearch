@@ -1,512 +1,717 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1.14in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.12in]{geometry}
 \usepackage{xcolor}
-\definecolor{citeblue}{RGB}{24,64,113}
-\usepackage[colorlinks=true,linkcolor=citeblue,citecolor=citeblue,urlcolor=citeblue]{hyperref}
-\hypersetup{pdftitle={Nonuniqueness in law for the stationary fractional stochastic Burgers equation},pdfauthor={Kaiwen Jin}}
+\usepackage[colorlinks,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
 \newcommand{\cE}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\Id}{\mathrm{Id}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[2]
-\setlength{\emergencystretch}{1.5em}
-\begin{document}
-\title{Nonuniqueness in law for the stationary fractional stochastic Burgers equation}
-\author{Kaiwen Jin\thanks{\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}}
-\date{December 26, 2026}
-\maketitle
 
+\hypersetup{pdftitle={Nonuniqueness in law for stationary Markov solutions of the fractional stochastic Burgers equation},pdfauthor={Kaiwen Jin}}
+\title{Nonuniqueness in law for stationary Markov solutions of the fractional stochastic Burgers equation}
+\author{Kaiwen Jin\thanks{\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
 \begin{abstract}
-For every $1/2<\theta<3/4$ and every $T>0$, we construct two distinct stationary controlled solution laws for the stochastic Burgers equation on the circle with dissipation $(-\partial_x^2)^\theta$. Both have spatial white-noise marginals, the same prescription for the integrated square by sharp Fourier truncation, and the required martingales with prescribed brackets in both time directions. Both laws are invariant under shifts of time windows inside $[0,T]$. The construction uses a functional of two Brownian bridges to find a continuous martingale in the slope filtration orthogonal to all the driving noises. Its positive variance survives a vanishing-viscosity limit. Coupling stopped increments on disjoint time intervals changes the path law while preserving the forward and backward equations. The construction does not decide uniqueness within the Markov class.
+For every $1/2<\theta<3/4$, we construct two stationary time-homogeneous Markov solutions of the stochastic Burgers equation on the circle with dissipation $(-\partial_x^2)^\theta$. They have the same spatial white-noise marginal, the same definition of the integrated drift by sharp Fourier cutoffs and the prescribed martingale brackets in both time directions. Their laws differ on every interval of positive length. This answers AIM Problem 999 in the negative, even with the Markov requirement added. The construction couples two observations of a martingale orthogonal to the driving noise on adjacent time intervals. A separate construction gives two stationary controlled laws on $[0,T]$ that agree on every window of length at most $T/2$ but differ on the full interval.
 \end{abstract}
 
-\section{The stationary uniqueness question}
+\section{Stationary dynamics below the uniqueness threshold}
 
-The one-time law of the stationary stochastic Burgers equation is especially simple. Every nonconstant real Fourier coordinate in an orthonormal basis has variance one, and the coordinates at a fixed time are independent Gaussians. Do the equation and its time reversal determine how these fields at different times are coupled? We give a negative answer throughout the interval between $1/2$ and the critical exponent $3/4$.
+Spatial white noise specifies the slope of a stationary noisy conservation law at one time. How much of its time evolution is fixed by the equation? For the fractional stochastic Burgers equation there are two difficulties. The square of the slope has to be interpreted after integration in time, and the resulting dynamics must have the prescribed martingales when read in either direction. Even with these requirements, two stationary Markov processes can have different transition laws.
 
-On $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ let $A=-\partial_x^2$ on the mean-zero subspace of real $L^2(dx)$, with powers defined by Fourier multipliers. We consider the formal equation
-\begin{equation}\label{eq:spde}
- du_t=-A^\theta u_t\,dt+\partial_x(u_t^2)\,dt+\sqrt{2}\,A^{\theta/2}\,dW_t
-\end{equation}
-with cylindrical Brownian motion $W$ on that subspace. Write $\mu$ for spatial white noise with zero mean mode and covariance the identity there. The terminology of controlled solutions comes from \cite[Definitions 1 and 2]{GJ}. We state our precise conventions for the spectral cutoff, the noise normalization and the sign and initial value of the reversed drift.
+Fix $1/2<\theta<3/4$. Let $\mathbb T=\mathbb R/(L\mathbb Z)$ with $L=2\pi$ and use Lebesgue measure $dx$.
+Write $A=-\partial_x^2$ off constants, with powers defined spectrally. The formal equation is
+\[
+ du_t=-A^\theta u_t\,dt+\partial_x(u_t^2)\,dt+\sqrt2\,A^{\theta/2}\,dW_t ,
+\]
+where $W$ is cylindrical Brownian motion on the real mean-zero subspace of $L^2(dx)$. Write $\mu$ for centered white noise on this subspace, with identity covariance and zero constant mode. Write $\Pi_m$ for projection to $0<|k|\le m$.
 
-A stationary controlled solution on $[0,T]$ is a law on $C([0,T],\mathcal S'(\mathbb T))$ with marginal $\mu$ at every time, subject to the following conditions. For each smooth mean-zero real test $f$, with $\Pi_m$ retaining $0<|k|\le m$,
-\begin{equation}\label{eq:drift}
- B_t(f)=\lim_{m\to\infty}\int_0^t
-       \langle\partial_x((\Pi_m u_s)^2),f\rangle\,ds
-\end{equation}
-exists in probability uniformly in time. The drift $B$ has a continuous distribution-valued version starting at zero with zero quadratic variation after testing. In the natural forward filtration
-\begin{equation}\label{eq:noises}
+Gubinelli and Jara \cite[Definitions 1--2 and Theorem 1]{GJ} obtained existence in the controlled formulation for $\theta>1/2$. The estimate behind this lower threshold sums the high-frequency contributions to the time integral of the quadratic term. Uniqueness requires more. Gubinelli and Perkowski \cite[Section 5.2]{GP} discuss uniqueness above $3/4$. In the cylinder martingale formulation of Gr\"afner \cite[Theorems 3.38--3.39]{G}, the uniqueness result includes the critical exponent. Below it, for $a=0$ and constant $\beta$ in that notation, a Markov solution is obtained along a subsequence. The issue here is whether there is only one possible stationary law.
+
+We impose the controlled conditions of the stationary uniqueness question \cite{Q}, in the terminology of \cite{GJ}. At every time the marginal is $\mu$. For every smooth real mean-zero test $f$, the limit
+\[
+ B_t(f)=\lim_{m\to\infty}\int_0^t\langle \partial_x((\Pi_m u_s)^2),f\rangle\,ds
+\]
+exists in probability uniformly in time on each finite horizon. The process $B$ has a continuous distribution-valued version starting at zero and has zero quadratic variation after testing. In the natural filtration of $u$,
+\[
  M_t(f)=u_t(f)-u_0(f)+\int_0^t u_s(A^\theta f)\,ds-B_t(f)
-\end{equation}
-is a continuous martingale with quadratic variation $2t\|A^{\theta/2}f\|_{L^2(dx)}^2$. The same martingale condition holds in the reverse natural filtration for
-$\widehat u_t=u_{T-t}$ and $\widehat B_t=-(B_T-B_{T-t})$.
+\]
+is a continuous martingale with $[M(f)]_t=2t\|A^{\theta/2}f\|_{L^2(dx)}^2$. Require the same martingale condition for $u_{T-t}$ and $-(B_T-B_{T-t})$ in reverse time. Brackets use convergence in probability uniformly on compact times along deterministic partitions with mesh tending to zero.
 
-\begin{theorem}\label{thm:main}
-For every $1/2<\theta<3/4$ and every finite $T>0$ there are two distinct stationary controlled solution laws of \eqref{eq:spde}. In each law the distribution of every time window contained in $[0,T]$ depends only on its length.
+\begin{theorem}\label{main}
+For every $1/2<\theta<3/4$ there are two stationary time-homogeneous Markov laws of the slope satisfying these conditions. Their restrictions to $C([0,T],\mathcal S'(\mathbb T))$ are different for every $0<T<\infty$.
 \end{theorem}
 
-No Markov property or selection by a specified approximation is required here. We do not prove nonuniqueness among Markov solutions or among limits of a single approximation procedure. Neither endpoint is included.
+Here Markov means that for $s,t\ge0$ the conditional expectation of a bounded Borel function $f(u_{s+t})$ given the entire slope history through $s$ is $P_t f(u_s)$, for a transition semigroup for that law defined modulo $\mu$. Times here are deterministic. No extra variable is part of the state. The assertion concerns the stationary law. It imposes no Feller property, prescription from exceptional points or selection by a fixed approximation.
 
-\subsection{Relation to previous work}
-Gubinelli and Jara \cite[Theorem 1]{GJ} established existence in their controlled formulation for $\theta>1/2$. Their use of the forward and backward equations to control time integrals is central to Section~\ref{sec:approx}. Gubinelli and Perkowski \cite[Section 5.2]{GP} described how their uniqueness argument extends to the fractional case above $3/4$. In the cylinder martingale formulation of Gr\"afner \cite[Theorems 3.38 and 3.39]{G}, the uniqueness result includes the critical value, and below it a Markov solution is obtained along a subsequence for $a=0$ and constant $\beta$ in that notation. Our question concerns all laws satisfying \eqref{eq:drift}--\eqref{eq:noises} and the reverse condition.
+This gives a negative answer to AIM Problem 999 \cite{Q} over its entire range. The problem asks for uniqueness among all stationary controlled solutions with these time-reversal and cutoff conditions. It imposes no Markov assumption.
 
-For periodic KPZ, Dunlap, Gu and Komorowski \cite[Corollaries 2.2 and 2.3 and Section 4]{DGK} used an averaged exponential weight of Brownian bridges, its overlap for two copies with a shared bridge and a planar wedge of angle $2\pi/3$ to study height fluctuations. These are the probabilistic ingredients behind Sections~\ref{sec:bridge} and~\ref{sec:cone}. We need a generator identity for a function of the slope, with a cutoff error small enough to control its time integral under the fractional dynamics. The wedge estimate then gives strong convergence of the fractional gradients, while the added classical viscosity leaves positive variance.
+\paragraph{Two ways in which uniqueness can fail.}
+The first version of this paper gave two laws on $[0,T]$ that agree on every window of length at most $T/2$ and differ on the whole interval. We prove this result in Theorem~\ref{windows}. Such a pair cannot consist of two stationary time-homogeneous Markov laws. Agreement for short lags gives equality of their transition operators on $L^2(\mu)$ at these lags, hence at all times by composition. Iterated conditioning then determines every finite-dimensional distribution. Thus Theorem~\ref{main} requires a change visible at arbitrarily small lags.
 
-In the inviscid setting on the line, Gr\"afner, Gubinelli and Perkowski \cite[Section 4.3]{GGP} relate nonuniqueness of a weak resolvent equation to dissipation for the KPZ fixed point. They also discuss proposed constructions of distinct stationary Markov laws for the inviscid current \cite[p.~6 and references 43 and 44]{GGP}. Here the fractional dissipation and the driving noise remain present. The extra variance must be recovered inside the slope filtration after subtracting the martingales prescribed by \eqref{eq:noises}. Section~\ref{sec:extra} proves this by passing second moments and mixed brackets to the limit. Section~\ref{sec:join} uses the resulting martingale twice, in opposite time directions.
+\paragraph{Changing a transition.}
+For the inviscid KPZ problem on the line, Gr\"afner, Gubinelli and Perkowski \cite[Section 4.3]{GGP} relate nonuniqueness of a weak resolvent equation to anomalous dissipation. The draft \cite{S}, cited there as reference 43, proposes coupling forward and backward randomness in separated spatial regions and iterating short-time laws. We couple observations on adjacent time intervals. The fractional dissipation is present throughout, and both driving brackets must be preserved.
 
-\subsection{Conventions}
-All path limits of quadratic variation use deterministic partitions with mesh tending to zero and convergence in probability uniformly in time. We may complete filtrations for stochastic calculus and take measurable versions at deterministic times for natural-filtration identities. We use the measure and Fourier facts in \cite{A}, the Gaussian and stochastic calculus of \cite[Chapters 1, 3, 8, 11, 14 and Appendix A]{E} and compactness for probability laws as in \cite{EM}. In particular we use continuous martingale brackets, with the isometry and covariation rules in \cite[Theorems 14.10, 14.11, 14.13, 14.16 and 14.18]{E}. All stochastic integrals are It\^o integrals. We localize at increasing absolute levels when needed. An integrable running supremum allows removal of the stops in the martingale identities by dominated convergence. On a finite horizon processes may be stopped at the horizon, or standard Brownian motions continued by independent increments for the Brownian characterization. Constants may depend on $\theta,T$, the circle length, fixed tests and the indicated moment and regularity exponents. Dependence on either approximation parameter will be indicated.
+The observations come from the maximum of the sum of the height and an independent Brownian bridge, averaged over the bridge. Under a reference Markov law, the increments of this observable contain a martingale orthogonal to every driving coordinate. Its conditional variance per unit time converges in $L^2(\mu)$ to a function positive at almost every initial slope. The key estimate uses four copies of the bridge and the Brownian capture theorem of Ratzkin and Treibergs \cite{RT}. Sections~\ref{base}--\ref{ref} give this construction.
 
-\section{Stationary approximations}\label{sec:approx}
+Given the slope at the midpoint of an interval of length $2h$, the past and future are independent. We correlate the two stopped martingale observations while preserving each half-path law. Orthogonality keeps the driving martingales unchanged under this change of measure. We iterate the resulting transition and take $h$ to zero in Section~\ref{cells}. A change on one short interval could disappear on iteration. In Section~\ref{res} a discounted sum of powers of the transition detects a difference for a fixed pair of slope observables, uniformly for small $h$.
 
-We need a reference solution and one property of its two-time law. If two sets of initial and final states have positive white-noise measure, a path of the reference solution has positive probability of visiting them in that order at any prescribed positive time lag. We prove a quantitative version before taking limits.
+\section{Analytic and probabilistic estimates}\label{base}
 
-\subsection{Gaussian norms}
-Write $L=2\pi$ and use Lebesgue measure on the circle. The real modes $e_i$ come in pairs
-$\sqrt{2/L}\cos(kx),\sqrt{2/L}\sin(kx)$, $k\ge1$, with frequency $k_i=k$.
-We write $u_i=u(e_i)$. For convolutions we use complex modes $e^{ikx}/\sqrt L$ and coefficients $\widehat u(k)$ with $\widehat u(-k)=\overline{\widehat u(k)}$.
-The mean-zero Sobolev space $H^b_0$ has squared norm $\sum_i k_i^{2b}|u_i|^2$.
-Under $\mu$ the $u_i$ are independent standard Gaussians. The product construction gives this law and independent copies. Parseval gives the covariance under smooth testing, and $\mu(H^{-5}_0)=1$ by summability in expectation.
-We work on the Polish space $C([0,T],H^{-5}_0)$, which embeds continuously in the distribution path space by rapid Fourier decay of tests, uniformly on bounded families of tests. Coordinates at a countable dense set of times generate the Borel field, since they determine distances to a countable dense family of paths. Thus they also distinguish the laws in the larger space.
+Two operations on paths will recur. We shall let a viscosity vanish, and we shall change the law on short time intervals. In both cases the nonlinear term must still be recoverable from the slope by the same Fourier cutoffs. The estimate for this passage is \eqref{qtail} below.
 
-For a smooth cylinder function $H$ of the real coordinates, let $\partial_i$ denote coordinate differentiation and set
+\subsection{Gaussian space}
+Use the real orthonormal modes $\sqrt{2/L}\cos(kx),\sqrt{2/L}\sin(kx)$, indexed by $i$ with frequency $k_i=k\ge1$. Denote them by $e_i$, put $u_i=u(e_i)$ and write $M_i=M(e_i)$. The $u_i$ under $\mu$ are independent standard normals. For the complex estimates use $\widehat w(k)=L^{-1/2}\int e^{-ikx}w(x)\,dx$ with basis $e^{ikx}/\sqrt L$, extended by duality. Thus for real white noise $\widehat u(-k)=\overline{\widehat u(k)}$ and $\E_\mu[\widehat u(k)\widehat u(j)]=\one_{\{j=-k\}}$ for nonzero indices. Write $H^s_0$ for the real mean-zero space with squared norm $\sum_i k_i^{2s}|u_i|^2$. We work on $H^{-5}_0$ and its continuous path space. White noise takes values there by summability in expectation. These spaces are Polish by weighted sequence completeness and piecewise linear approximation of paths, also for locally uniform convergence on unbounded time intervals. Coordinates at dense times generate the path Borel field by recovering distances to a countable dense set. They also separate the laws on distribution paths, since the inclusion is continuous by rapid decay of smooth Fourier coefficients. Conversely each bounded Borel state test here can be represented on distributions using the coordinate sequence, with a default where the weighted sum of squares diverges. We may complete filtrations in stochastic calculus. All fixed-time identities restrict to natural filtrations using measurable versions.
+
+Write $\HH=L^2(\mu)$ with real inner product $(\cdot,\cdot)$ and norm $\|\cdot\|$. Bounds may depend on $L,\theta$, the fixed time horizon, exponents and fixed tests. Constants in estimates uniform in cutoffs, viscosity or time step are independent of those parameters unless a parameter is fixed explicitly. On smooth cylinder functions set
 \[
- S_b H=\sum_i k_i^{2b}(\partial_i^2 H-u_i\partial_i H),\qquad
- D_bH=(k_i^b\partial_i H)_i,\qquad
- \cE_b(H)=\E_\mu|D_bH|^2.
+ S_b=\sum_i k_i^{2b}(\partial_i^2-u_i\partial_i),\qquad
+ D_b H=(k_i^b\partial_i H)_i,\qquad
+ \cE_b(H)=\E_\mu |D_bH|^2 .
 \]
-These sums are finite. We write $D=D_0$ and identify the gradient with its real Fourier series when convenient.
-Gaussian integration by parts gives $\E_\mu H S_b H=-\cE_b(H)$ for functions and derivatives of polynomial growth.
-Let $H_\alpha$ be the normalized product Hermites, indexed by finitely supported multi-indices. For centered $g\in L^2(\mu)$ define
-\[
- d_b(\alpha)=\sum_i k_i^{2b}\alpha_i,\qquad
- \|g\|_{-1,b}^2=\sum_{\alpha\ne0}\frac{|\E_\mu g H_\alpha|^2}{d_b(\alpha)}.
-\]
-This last norm is on functions of the random field. The spatial norms will always carry an $H^b_0$ or $L^2(dx)$ label.
-
-We recall the elementary identities
-\begin{equation}\label{eq:form}
- S_b H_\alpha=-d_b(\alpha)H_\alpha,\quad
- \cE_b(H)=\sum_\alpha d_b(\alpha)|\E_\mu H H_\alpha|^2,\quad
- \|g\|_{-1,b}=\sup_{\cE_b(P)\le1}|\E_\mu gP|,
+We use $b\ge0$, $S=S_\theta$, $D=D_0$, $\cE=\cE_\theta$. Normalized product Hermites $H_\alpha$ for finitely supported nonnegative multi-indices give
+\begin{equation}\label{herm}
+ -S_b H_\alpha=d_b(\alpha)H_\alpha,\quad d_b(\alpha)=\sum_i k_i^{2b}\alpha_i,\qquad
+ \cE_b(H)=\sum_\alpha d_b(\alpha)|(H,H_\alpha)|^2 .
 \end{equation}
-where $P$ runs over polynomial cylinders. Indeed, the generating function
-$e^{tx-t^2/2}=\sum_{m\ge0} h_m(x)t^m/m!$ gives $\E h_m h_l=m!\,\mathbf 1_{m=l}$ under a standard normal. Differentiation gives $h_m'=m h_{m-1}$, $xh_m-h'_m=h_{m+1}$ and the eigenvalue identity.
-In finite dimension a function orthogonal to polynomials has zero Fourier transform after multiplication by the Gaussian density, by expanding the exponential in the integral. The expansion is absolutely integrable by Cauchy--Schwarz and Gaussian tails. To see uniqueness, periodize this integrable density on any cube. Its Fourier coefficients vanish, hence it integrates to zero against continuous periodic functions by convolution with products of the kernels
+For centered $q$, put
 \[
- \mathcal K_m(x)=m^{-1}\Big|\sum_{j=0}^{m-1} e^{ijx}\Big|^2
+ \|q\|_{-1}^2=\sum_{\alpha\ne0}|(q,H_\alpha)|^2/d_\theta(\alpha).
 \]
-rescaled to the cube. These have average one and converge uniformly to zero off any neighborhood of the origin. Approximation of rectangle indicators shows the periodization vanishes. The absolute integral on the cube is therefore bounded by that outside, which tends to zero on expanding cubes. This proves completeness. Bounded smooth cylinder tests approximate bounded measurable functions in any finite $L^p$ for a given state law, preserving the range interval. One first approximates coordinate half-line indicators by smooth ramps, then uses finite Boolean operations, monotone classes and level approximations. The same argument applies to path coordinates and proves completeness for the infinite Gaussian product.
+We use the completion of centered polynomials for this norm, identified with the weighted square summable Hermite coefficients off the constant. Pairings with polynomials then mean coefficient duality. For a limit $F$ of polynomials in $\|\cdot\|^2+\cE(\cdot)$, $SF$ denotes the corresponding coefficient limit in this completion. Thus $\|SF\|_{-1}^2=\cE(F)$, and $D_\theta F$ denotes the limit of weighted gradients. The dual formula is $\|q\|_{-1}=\sup_{\cE(H)\le1}|(q,H)|$ on polynomial tests, by finite weighted Cauchy--Schwarz and truncation. Bounded sets in the norm $(\|\cdot\|^2+\cE)^{1/2}$ have compact closure in $\HH$. Indeed only finitely many $\alpha$ have $d_\theta(\alpha)\le R$ for any $R<\infty$, and the squared tail is at most $\cE/R$.
 
-Moving a derivative onto a normalized Hermite by Gaussian integration by parts raises the corresponding index with factor $\sqrt{\alpha_i+1}$. Parseval gives the energy identity in \eqref{eq:form}, including for smooth cylinders with polynomial growth of all derivatives. In particular $\operatorname{Var}_\mu H\le\cE_\theta(H)$, and finite Hermite sums approximate such $H$ in $L^2$ and in energy. The dual formula follows by Cauchy--Schwarz and testing with finite sums with coefficients divided by $d_b(\alpha)$.
+\paragraph{Hermite expansion.}
+The generating function $\exp(tx-t^2/2)$ gives orthogonal one-variable Hermites with squared norms $m!$ in degree $m$ before normalization, derivative lowering with normalized factor $\sqrt m$, and the eigenvalue identity. Orthogonality of a finite-dimensional Gaussian $L^2$ function to polynomials forces the Fourier transform of the function times the Gaussian density to vanish by expansion, justified by all linear exponential moments. Periodize this integrable density on each expanding cube. All its Fourier coefficients vanish, so it integrates to zero against continuous periodic tests by convolution with products of rescaled Fej\'er kernels. These are positive approximate identities by the geometric series formula. Rectangle approximation gives zero periodization, so the absolute integral inside a cube is bounded by that outside. This proves completeness. Finite-coordinate tests are dense in the infinite product by cylinder approximation. More generally bounded measurable state or path tests can be approximated in any finite $L^p$ for a fixed law by bounded continuous cylinders with the same range interval, by smoothing coordinate half-lines from the correct side, Boolean operations, monotone classes and simple functions. Gaussian integration by parts (the boundary terms vanish by Gaussian decay) against each normalized Hermite raises the index under the adjoint derivative. Parseval gives \eqref{herm}, including for smooth cylinders with derivatives and function of polynomial growth. In particular polynomial truncations approximate these functions jointly in norm and energy.
 
-\subsection{Two-time positivity}
-For $0<\nu\le1$ and frequencies at most $n$, write
+\paragraph{Basic tools.}
+We use the integration, $L^p$ and Fourier results in \cite[Chapters 3--5, 7, 8, 11--12]{A} and the continuous martingale calculus in \cite[Chapters 1, 3, 8, 11, 14 and Appendix A]{E}. The stochastic integrands before taking limits are continuous and adapted. Localization at increasing levels suffices, with square integrability from expected brackets or the indicated moment bounds. On finite horizons we can append independent Brownian increments for the Brownian characterization.
+Independent sequences may be constructed by the countable-time case of \cite[Theorem 0.3]{M} with a constant probability kernel. Standard normals give uniforms by their distribution function and independent Brownian paths by \cite[Theorem 1.14]{E}, concatenating independent unit intervals. For a scalar centered Gaussian of variance $v>0$ the two-sided tail at $x>0$ is at most $2e^{-x^2/(2v)}$ by completing the square in the exponential moment with parameters $\pm x/v$. Tightness gives subsequential weak convergence on the Polish path spaces by \cite[Theorem 1.15]{M}. For random variables in a complete separable normed space, an $L^p$ Cauchy sequence, $1\le p<\infty$, has a subsequence with summable $L^p$ successive differences. Their norms sum in $L^p$ and almost surely, giving the limit in both senses for that subsequence and in $L^p$ for the full sequence. Integrals of continuous $\HH$-valued functions on compact intervals are norm limits of Riemann sums.
+
+In passing expectations to a weak limit we use bounded continuous tests. A continuous unbounded observable with a uniform $p$-moment bound for some $p>1$ can be clipped at level $R$. The limit has the same moment bound by bounded truncation and monotone convergence, and both errors are $O(R^{1-p})$. For approximations of a finite real vector in mean distance it suffices to test bounded Lipschitz functions, since the error is bounded by the Lipschitz constant times that distance. These tests determine measures by distance ramps for open sets. They also give convergence against bounded continuous functions on a tight family, by uniform approximation on compact sets. Use a finite net and the minimum of upper cones $f(x_i)+C|x-x_i|$, clipped to the range bound, choosing the slope large by uniform continuity and then the net fine. In our uses the coordinates are tight by their moment bounds.
+
+\subsection{Approximations}
+On $u=\Pi_n u$, take the stationary diffusion with generator
 \[
- a_i=k_i^{2\theta}+\nu k_i^2,\qquad
- G_n H(u)=\langle \Pi_n\partial_x(u^2),D H(u)\rangle,\qquad
- \mathcal L_{\nu,n}=S_\theta+\nu S_1+G_n.
+ S+\nu S_1+G_n,\qquad
+ G_n H=\langle\Pi_n\partial_x(u^2),D H\rangle,\qquad
+ a_i=k_i^{2\theta}+\nu k_i^2,\quad 0<\nu\le1 .
 \]
-Here $u=\Pi_nu$. The diffusion starts from $\mu_n$, the projection of $\mu$, and has drift $(-a_i u_i)_i+\Pi_n\partial_x(u^2)$. Its Brownian drivers are independent of each other and of the initial field, with noise coefficients $\sqrt{2a_i}$. Outside the truncation we set the coordinates to zero.
-
-\begin{lemma}\label{lem:positive}
-The diffusion is global and stationary. Time reversal changes $G_n$ to $-G_n$, and the path law is invariant under time reversal followed by negation.
-For $0\le f,g\le1$ with $m=\E_{\mu_n} f>0$ and $d=\E_{\mu_n}g>0$,
-\begin{equation}\label{eq:positive}
- \E[g(u_0) f(u_t)]\ge d\exp\left(-\frac{\log(4/m)+2/(mt)}{d}\right),\qquad t>0 .
+Here the gradient in the pairing is identified with its real Fourier polynomial. Use initial law $\mu_n=(\Pi_n)_*\mu$ independent of the Brownian motions. The drift is $(-a_i u_i)_i+\Pi_n\partial_x(u^2)$. The martingale coordinates have independent drivers with coefficients $\sqrt{2a_i}$.
+Time reversal changes $G_n$ to $-G_n$, and the law is invariant under time reversal combined with negation. Denote its transition by $P_t^{\nu,n}$. Then
+\begin{equation}\label{diss}
+ 2\int_0^t\cE(P_s^{\nu,n}f)\,ds\le
+ \|f\|^2-\|P_t^{\nu,n}f\|^2
 \end{equation}
-Every weak limit of these path laws as $n\to\infty$, $\nu\to0$ satisfies the same estimate with $\mu$ in place of $\mu_n$.
-\end{lemma}
+on the finite Gaussian space, identified with the functions of the retained modes.
 
-\begin{proof}
-The nonlinear drift is tangent to spheres since $\int u\partial_x(u^2)\,dx=0$. Its divergence is $-\int u\partial_x\sum_i e_i^2\,dx=0$ by the sine-cosine pairing. Multiplying it by a smooth radial cutoff equal to one up to radius $R$ and zero beyond $2R$ preserves both identities. It is then also divergence free for the Gaussian density.
+Here is a justification of these facts. The nonlinear vector field is tangent to spheres by periodic integration of $u\partial_x(u^2)$. Its divergence is $-\int u\,\partial_x\sum_{k_i\le n}e_i^2\,dx=0$. These properties persist under a smooth radial cutoff at radius $R$, zero beyond $2R$. With the cutoff the drift is globally Lipschitz, with bounded derivatives through order three. Subtracting the additive Brownian paths gives an integral equation. Picard iteration with factorial bounds gives global existence, uniqueness and the Markov property by restarting with independent increments. For smooth bounded tests with bounded derivatives the semigroups have continuous bounded first and second spatial derivatives on bounded time intervals. In fact the variations for drift $b$ satisfy $\dot J=Db(X)J$ and $\dot K=Db(X)K+D^2b(X)[J,J]$, starting at the identity and zero. The same iterative bounds give convergence of difference quotients, with Taylor errors bounded by a constant times the step. It\^o's formula for a short increment applied to the evolved test gives the backward equation, using also evolution up to $t-\delta$ for the left derivative. The generator has at most linear growth on these tests, and the integral equation gives finite supremum moments.
 
-For clarity, the cut-off semigroups $P_t^\pm$ with the two signs of this drift are adjoints. Subtracting the additive Brownian path gives an integral equation with a globally Lipschitz drift $b$. The Picard bound $(Ct)^j/j!$ times the first difference gives existence and uniqueness on bounded time intervals. Independent increments give the Markov property. For bounded smooth tests with bounded derivatives the semigroups have continuous bounded spatial derivatives through order two on compact time intervals. Indeed the first and second variations satisfy
-\[
- J_t=I+\int_0^t Db(X_s)J_s\,ds,\qquad
- K_t=\int_0^t\big(Db(X_s)K_s+D^2 b(X_s)[J_s,J_s]\big)\,ds .
-\]
-The same iteration bounds them uniformly. Bounded derivatives of $b$ through order three give convergence of the difference quotients by these integral equations, with errors of order the step size. This justifies differentiation under expectation. Applying It\^o's formula to a small time increment acting on $P_t^\pm f$ gives the backward equation for each sign. The left derivative follows by using $P_{t-\delta}^\pm f$ for an increment $\delta$. The generators applied to these tests have at most linear growth, and the solutions have finite supremum moments by the integral equation and Brownian maximal bounds.
-Consequently Gaussian integration by parts gives
-\[
- \frac{d}{ds}\int P_s^+ f\,P_{t-s}^- g\,d\mu_n=0.
-\]
-Taking a constant test gives invariance. Moving successive transitions in a finite-dimensional expectation to their adjoints proves time reversal. Smooth approximation extends the identities to bounded measurable tests.
+Under the Gaussian density the cut-off nonlinear drift is divergence free. Thus differentiating $(P_s^+ f,P_{t-s}^-g)$, where the signs refer to that drift, gives zero. Constants give invariance and moving successive transitions to their adjoints gives reversal. Differentiating $\|P_s^+f\|^2$ gives $-2(\cE+\nu\cE_1)(P_s^+f)$.
+Until exit at $\tau_R$ the cutoffs agree and $\E|u_{t\wedge\tau_R}|^2\le\E|u_0|^2+2t\sum_i a_i$. This bounds the exit probability by division by $R^2$. Removing the cutoff yields the global stationary law, the adjoint identity and strong convergence of the transitions on bounded tests in Gaussian $L^2$ by the coupling up to exit. Finite Hermite sums in the energy bound and then increasing truncation prove \eqref{diss}, with extension to all $L^2$ tests by contraction. Negation exchanges the two signs since the nonlinear vector field is even.
 
-Up to first exit at $\tau_R$ the cutoffs agree by uniqueness, and It\^o's formula gives
-$\E|u_{t\wedge\tau_R}|^2\le \E|u_0|^2+2t\sum_i a_i$.
-Division by $R^2$ bounds the exit probability, so the equations are global and inherit the stationary adjoint laws. Negation exchanges the signs since the nonlinear vector field is even. In either direction one recovers each noise increment from the slope increment by subtracting the integrated drift. The recovered martingales thus remain martingales on restricting to the natural filtration.
+\subsection{Uniform path bounds and stability}\label{path}
 
-To prove \eqref{eq:positive}, first retain the radial cutoff and take smooth tests as above. Put $v=(P_t^+ f+\varepsilon)/(1+\varepsilon)$ for $0<\varepsilon\le1$, and $z=-\E_{\mu_n}\log v$. Since $0<v\le1$ and $\E_{\mu_n}v\ge m$, the set $v\ge m/4$ has measure at least $m/2$. Applying the generator to $\log v$ and integrating under the invariant law gives
-\[
- z'=-\E_{\mu_n}\sum_i a_i|\partial_i\log v|^2
- \le-\operatorname{Var}_{\mu_n}(\log v)
- \le-\frac m2(z-\log(4/m))_+^2.
-\]
-Integrate the derivative of the reciprocal excess while it is positive. Since $z$ is nonincreasing, $z(t)\le\log(4/m)+2/(mt)$. Jensen under $g\,d\mu_n/d$ and $\log v\le0$ give $\E_{\mu_n}gv\ge d\exp(-z/d)$. Send $\varepsilon$ to zero and $R$ to infinity. For weak limits first use fixed smooth cylinder tests, for which both means eventually equal their $\mu$-means. Approximation in $L^1$ with values in $[0,1]$ proves the measurable case, both before and after taking the limit.
-\end{proof}
+Let $\I q(t)=\int_0^t q(u_s)\,ds$ for cylinder integrands. On the finite diffusions, and also on any of the laws below satisfying both controlled equations and the Gaussian marginals on a finite interval, we have for centered polynomials $q$
+\begin{equation}\label{ito}
+ \left\|\sup_{s\le v\le t}\left|\int_s^v q(u_r)\,dr\right|\right\|_{L^2}
+ \le C\sqrt{t-s}\,\|q\|_{-1}.
+\end{equation}
+For a linear combination of $u_i u_j-\delta_{ij}$ the left norm may be $L^p$, $2\le p<\infty$, with $C_p$. In finite dimension one restricts the polynomials and norms to the retained coordinates. In particular the finite $L^2$ estimate extends to any centered $L^2$ integrand by polynomial approximation and stationarity. In the limit \eqref{ito} defines $\I q$ for completed integrands, by uniform-in-time $L^2$ convergence.
 
-\subsection{The integrated currents}\label{sec:currents}
+To prove this, write $S_a=S+\nu S_1$ on the approximations and $S_a=S$, $a_i=k_i^{2\theta}$ in the limit. For a polynomial $H$, adding the two directional formulae gives
+\begin{equation}\label{twosided}
+ 2\int_s^t S_aH(u_r)\,dr=-(M_H^+[s,t]+M_H^-[s,t]),
+\end{equation}
+where $M_H^\pm$ are the sums of the integrals of $\partial_i H$ against the coordinate driving martingales in the respective directions. Their bracket densities are $2\sum_i a_i|\partial_i H|^2$ by polarization and the bracket rule. For the controlled equations one can obtain \eqref{twosided} without differentiating $B$. On a partition take left endpoints in each direction. The sum from the slope increments is
+$-\sum\Delta(\nabla H)\cdot\Delta u$, converging to $-2\int_s^t\sum_i a_i\partial_i^2H\,dr$. Indeed $u$ on these coordinates has the driving brackets by Cauchy--Schwarz and zero tested quadratic variations of the other terms. Continuous Hessian weights follow by step approximation and tight sums of squared increments, and the Taylor remainder vanishes by continuity. The terms from $B$ sum to $\sum\Delta(\nabla H)\cdot\Delta B$, tending to zero by the same inequality. The linear terms give $2\int_s^t\sum a_i u_i\partial_iH\,dr$. This proves \eqref{twosided}, also simultaneously at all endpoints using continuity.
 
-Along with the drift we keep its spatial primitive's missing constant mode. Define, for any slope $w$,
+Choose $S_a H=q$ by \eqref{herm}. The mean weighted gradient square with weights $a_i$ is the negative norm square with denominator $d_\theta+\nu d_1$ or $d_\theta$, at most $\|q\|_{-1}^2$. Apply Doob's inequality, paying at most twice the reversed maximal norm for variable starting times. For a centered quadratic the gradients are linear Gaussian at each time. Minkowski in $L^{p/2}$ bounds the $L^p$ norm of the square root of each bracket by a constant times its $L^2$ norm. Apply the martingale maximal inequality \cite[Theorem 14.24]{E}. We also need the consequence for a controlled law with $\mu$ marginals, arbitrary $r\in\HH$ and $t>0$,
+\begin{equation}\label{endpoint}
+ |\E r(u_0)\I q(t)|
+ \le \tfrac12\|r(u_0)-r(u_t)\|_{L^2}\sqrt{2t}\,\|q\|_{-1}.
+\end{equation}
+Indeed the forward martingale pairs to zero with $r(u_0)$, and the reverse one with $r(u_t)$. Subtract these two endpoint tests on the reverse term and use its isometry. The estimate extends by completion.
+
+Put
 \[
  b_m(w)=\partial_x((\Pi_m w)^2),\qquad
- J_m(w)=\frac{1}{L}\big(\|\Pi_m w\|_{L^2(dx)}^2-2m\big).
+ J_m(w)=L^{-1}(\|\Pi_m w\|_{L^2(dx)}^2-2m).
 \]
-Thus $J_m$ is the centered spatial average of the square. We write $\mathcal I g(t)=\int_0^t g(u_s)\,ds$ for time integration along the path in question.
-
-\begin{lemma}\label{lem:currents}
-The approximating laws are tight on $C([0,T],H^{-5}_0)$. Every subsequential limit as $n\to\infty$, $\nu\to0$ is a stationary controlled solution, invariant under sign and time reversal together. On that law $\mathcal I b_m\to B$ and $\mathcal I J_m\to J$ in $L^p$ of the uniform norm with values in $H^{-4}_0$ and $\mathbb R$, respectively, for every $2\le p<\infty$. In addition, for each centered polynomial cylinder $g$,
-\begin{equation}\label{eq:trick}
- \left\|\sup_{s\le v\le t}\left|\int_s^v g(u_q)\,dq\right|\right\|_{L^2}
- \le C\sqrt{t-s}\,\|g\|_{-1,\theta}.
+We state the current estimates on the full Gaussian space. When applied on the $n$-mode process we use $0\le m<m'\le n$, so the centering in $J_m$ is exactly $2m$ before division by $L$. For $k\ne0$ the complex coefficient of $b_m$ is $ik/\sqrt L$ times the sum of $\widehat w(p)\widehat w(q)$ over $p+q=k$ with both moduli in $[1,m]$. These centered quadratics are eigenvectors of $-S$ with eigenvalues $|p|^{2\theta}+|q|^{2\theta}$, orthogonal for distinct unordered pairs by Gaussian pairing with conjugates. The complex negative norm here is obtained by summing the squared real and imaginary norms before taking a square root. At each value of the maximum modulus there are at most four ordered pairs. Thus, for $m'>m\ge0$, setting both currents at zero cutoff equal to zero, we have
+\begin{equation}\label{qtail}
+ \|\widehat b_{m'}(k)-\widehat b_m(k)\|_{-1}^2
+ \le C_\theta k^2 (1+m)^{1-2\theta},\qquad
+ \|J_{m'}-J_m\|_{-1}^2\le C_\theta (1+m)^{1-2\theta}.
 \end{equation}
-On each finite approximation this holds for all centered $g\in L^2(\mu_n)$ with the same constant.
-\end{lemma}
+The second estimate follows from summing centered squares. Write $J$ for the limit of $J_m$ in this negative norm. The ordinary $L^p(\mu)$ bounds at cutoff $m$ are $C_p(1+|k|)\sqrt m$ for either current, with $k=0$ for $J_m$. Indeed in an even moment the Gaussian pairings, obtained by integration by parts, have no internal pairs after centering. The graph on quadratic factors is a union of cycles of length at least two. One frequency fixes the others along its cycle by the prescribed vertex sums and edge negations, giving at most $2m$ choices per cycle and at most half as many cycles as factors. Increasing the even order covers other finite moments.
 
-\begin{proof}
-We give the forward and backward estimate of \cite{GJ} in our normalization. Put $S=S_\theta+\nu S_1$. Add the forward and backward It\^o formulae for a polynomial $H$ on $[s,v]$. The endpoint differences and the two nonlinear terms cancel. Hence $2\int_s^v S H(u_q)\,dq$ is minus the sum of the two martingale increments. Each bracket has density $2\sum_i a_i|\partial_iH|^2$ in its direction of time. The backward increments with variable starting time cost at most twice the running maximum measured from the reverse end of $[s,t]$. Apply Doob's inequality and take $S H=g$ for centered polynomial $g$. The expected weighted gradient square of this inverse equals the sum in $\|g\|_{-1,\theta}^2$ with denominator $d_\theta+\nu d_1$ in place of $d_\theta$. This proves \eqref{eq:trick}. Polynomial approximation suffices for $L^2$ integrands since the error on the left is bounded by $(t-s)$ times its $L^2(\mu_n)$ norm.
-
-For linear combinations of $u_i u_j-\delta_{ij}$, the same estimate holds with $L^p$ on the left and a constant $C_p$. Indeed, the gradient of $H$ is then linear Gaussian. Minkowski's inequality in $L^{p/2}$ for the sum and time integral bounds the $L^p$ norm of the square root of the bracket by $C_p$ times its $L^2$ norm. Apply the martingale maximal inequality \cite[Theorem 14.24]{E}. These finite-dimensional formulae use only polynomial moments of the stationary marginals.
-
-For $k\ne0$,
+For a segment of length $d\le1$, split a current at $m=\lceil d^{-1/(2\theta)}\rceil$, using only the low part for a smaller cutoff. The ordinary moment bound below $m$ and \eqref{ito}--\eqref{qtail} above it give the increment estimate
 \[
- \widehat b_m(k)=\frac{ik}{\sqrt L}
- \sum_{\substack{p+q=k\\0<|p|,|q|\le m}}\widehat u(p)\widehat u(q).
+ C_p(1+|k|)(d\sqrt m+\sqrt d\,m^{1/2-\theta})
+ \le C'_p(1+|k|)d^{1-1/(4\theta)} .
 \]
-Each centered product has $-S_\theta$ eigenvalue $|p|^{2\theta}+|q|^{2\theta}$. Gaussian pairing shows orthogonality of distinct unordered pairs in complex $L^2(\mu)$. Counting both orders and including the possible repeated index costs a constant. For $m'>m$,
-\begin{equation}\label{eq:currenttail}
- \|\widehat b_{m'}(k)-\widehat b_m(k)\|_{-1,\theta}^2
- \le C k^2\!\!\!\!\sum_{\substack{p+q=k,\ p q\ne0\\\max(|p|,|q|)>m}}
- \frac{1}{|p|^{2\theta}+|q|^{2\theta}}
- \le C_\theta k^2(1+m)^{1-2\theta}.
-\end{equation}
-There are at most four ordered pairs for each value of the maximum. For $J_{m'}-J_m$ the same bound holds with $k^2$ replaced by one, by summing the centered diagonal terms. Here and below we can set $b_0=J_0=0$.
+In the finite equations the drift is $\Pi_n b_n$ and frequencies outside the cutoff are zero. By the linear drift, $a_i\le 2 k_i^2$, Gaussian marginals and Brownian increments, the slope coefficients have $L^p$ increments at most $C_p(1+k^2)\sqrt d$. These estimates apply as well to controlled solutions by passage in the sharp cutoffs. Polarization and the Brownian characterization \cite[Theorem 11.2]{E} give the Brownian increment bound there.
 
-The ordinary $L^p(\mu)$ norms of the two currents at cutoff $m$ are at most $C_p(1+|k|)\sqrt m$, using $k=0$ for $J_m$. To see this for an even moment of order $p$, expand the moment with conjugates and pair the Gaussian variables. Repeated Gaussian integration by parts gives the pairing rule, with internal pairs canceled by centering. Each quadratic factor has two incident edges, so the graph is a union of cycles of length at least two. One frequency fixes every frequency in its cycle by the prescribed sums at vertices and opposite signs at paired ends. This leaves at most $2m$ choices per cycle and at most $p/2$ cycles. General finite moments follow by increasing the even order.
+Sum the squared estimates with weight $|k|^{-8}$ by Minkowski in $L^{p/2}$. The resulting bounds in $H^{-4}_0$ have the same time exponents. For an increment bound $C|t-s|^\beta$ in $L^p$, adjacent dyadic maxima at level $j$ have $L^p$ norm at most $C_T2^{-j(\beta-1/p)}$ by summing $p$th powers. Weight by $2^{j\alpha}$ and sum for $0<\alpha<\beta-1/p$. This bounds the $\alpha$-H\"older seminorm up to a constant by joining dyadic times with at most two increments per finer level, and gives a continuous extension. The initial Gaussian norms are bounded in moments. Bounded H\"older balls with values in $H^{-4}_0$ are precompact in $C([0,T],H^{-5}_0)$ by finite-dimensional equicontinuity and the reciprocal cutoff tail. Thus the slopes are tight. The same argument with increasing integer horizons and summably small exceptional probabilities gives tightness on $C([0,\infty),H^{-5}_0)$ whenever the laws are built there.
 
-For a time increment $\delta\le1$ split the current at $m=\lceil \delta^{-1/(2\theta)}\rceil$. Use the ordinary bound below $m$ and \eqref{eq:trick}--\eqref{eq:currenttail} above it. If the full cutoff is smaller, only the first bound is needed. The integrated increment has $L^p$ norm at most
-\begin{equation}\label{eq:time}
- C_p(1+|k|)\big(\delta\sqrt m+\sqrt\delta\,m^{1/2-\theta}\big)
- \le C'_p(1+|k|)\delta^{1-1/(4\theta)} .
-\end{equation}
-The slope equation, $a_i\le 2k_i^2$, stationarity and the Brownian increment estimate now give
-\begin{equation}\label{eq:slope}
- \|\widehat u_t(k)-\widehat u_s(k)\|_{L^p}
- \le C_{p,T}(1+k^2)|t-s|^{1/2}.
-\end{equation}
-All bounds on time increments extend to larger increments with constants depending on $T$.
+Every weak limit of the finite laws as $\nu\to0$, $n\to\infty$ has marginal $\mu$ and solves the controlled equations. The same closure conclusion holds for any tight sequence of the controlled laws above. Indeed fixed polynomial time integrals are continuous on paths. By \eqref{ito}--\eqref{qtail}, the differences of the integrated currents above cutoff $m$ have $L^p$ uniform norm bounded by $C_{p,T}(1+m)^{1/2-\theta}$ in $H^{-4}_0$ or $\mathbb R$, respectively. Pass at fixed cutoffs by truncating norm powers. This gives continuous adapted limits $B$ and $\I J$ and comparison with moving cutoffs on the approximations, including the output projection since $\Pi_n b_m=b_m$ for $n\ge2m$. The drift has H\"older order greater than $1/2$ by the time bound and large $p$. Its tested quadratic variation vanishes.
 
-Summing the squares with weight $|k|^{-8}$ in $L^{p/2}$ gives both time estimates in $H^{-4}_0$. We use the following elementary continuity argument several times. For increments bounded in $L^p$ by $C|t-s|^\beta$, the maximum adjacent increment at dyadic level $j$ has $L^p$ norm at most $C'2^{-j(\beta-1/p)}$ by summing $p$th powers. Weight these maxima by $2^{j\alpha}$ and sum. For $0<\alpha<\beta-1/p$ the sum has finite $p$th moment and bounds the $\alpha$-H\"older seminorm up to a constant, by joining two dyadic times with at most two increments at each finer scale. This also gives a continuous extension from dyadic times. The initial $H^{-4}_0$ norms have bounded moments. Bounded H\"older sets in that space are relatively compact in $C([0,T],H^{-5}_0)$ by finite-dimensional equicontinuity and a uniform tail bound of order the reciprocal cutoff. This proves tightness.
+Finally, in identities for each coordinate martingale and the products compensated by $2a_i\delta_{ij}t$, replace the drifts by fixed cutoffs at uniformly vanishing $L^2$ error, also replacing $a_i$ by $k_i^{2\theta}$ for fixed $i$ in the limit. Cauchy--Schwarz controls product errors. The fixed functionals have bounded higher moments by Gaussian marginals, so truncation gives weak passage against bounded continuous past cylinders. Remove the cutoff and extend the past tests by density. This gives the prescribed natural martingales and brackets. The backward argument uses the reversed drift with its negative sign and the same estimates. Smooth tests follow by rapid Fourier decay and Doob's inequality on martingale tails. The procedure proves joint weak convergence at finitely many times with the slope for these martingales and any fixed collection of the integrated currents. The estimates apply without any Markov property in this passage.
 
-Take a weakly convergent subsequence by \cite[Theorem 1.15]{EM}. Its marginals are $\mu$, and stationarity and the sign-time symmetry pass to the limit. For fixed $m'>m$, estimates \eqref{eq:trick} and \eqref{eq:currenttail} give a bound $C_{p,T}(1+m)^{1/2-\theta}$ on the two integrated differences in the norms of the lemma. Pass this bound to the limit by truncating the nonnegative powers of continuous path functionals. This gives both claimed limits and, by \eqref{eq:time} with large $p$, a version of $B$ of H\"older exponent greater than $1/2$. In particular each test has zero quadratic variation. The same bounds compare the moving currents of the approximations to fixed $m$, since $\Pi_n b_m=b_m$ for $n\ge 2m$. The estimate \eqref{eq:trick} also passes for every fixed centered polynomial.
+\section{A square-integrable density of excess energy}\label{bridge}
 
-Finally let $M_i^{\nu,n}$ be the increment of $u_i$ plus $a_i\mathcal I u_i$ minus the $i$th component of $\mathcal I(\Pi_n b_n)$ for $k_i\le n$. Write $M_i=M(e_i)$ on the limit law. The martingales $M_i^{\nu,n}$ and the products
-$M_i^{\nu,n}M_j^{\nu,n}-2a_i\delta_{ij}t$ satisfy the conditional identities against bounded continuous past cylinders. Replace the integrated currents by fixed cutoffs, at errors tending to zero in $L^2$ uniformly for large $n$. Cauchy--Schwarz bounds the product errors in $L^1$. At fixed cutoff, all finite moments are bounded by the marginal moments and time integration, so truncation permits passage under weak convergence. Removing the cutoff and approximating past tests yields continuous natural martingales $M_i$ with
-\begin{equation}\label{eq:brackets}
- [M_i,M_j]_t=2 k_i^{2\theta}\delta_{ij}t .
-\end{equation}
-For smooth tests the sums converge by rapid Fourier decay, with martingale convergence also in $L^2$ of the supremum by \eqref{eq:brackets} and Doob's inequality. The normalized coordinates are Brownian motions jointly in each finite set by L\'evy's characterization. Since $b_m$ is even, the forward martingale on the negated reversed path is the negative of the required backward martingale. This proves both directional conditions.
-\end{proof}
+We next construct a slope observable whose fluctuations retain a contribution from the vanishing viscosity. Before taking the limit, its derivative with respect to the height is an average of spatial probability densities. A perturbation of the slope acts through its primitive. We first estimate the second moment of the spatial integral of the square of this average, weighted by the viscosity.
 
-\section{A corrector for the mean current}\label{sec:bridge}
-
-The viscosity $\nu$ affects the noise in every approximation. To measure its effect on a functional of the slope, we use a second, independent white noise $v$. A cancellation between the generators acting on the two copies will leave precisely the centered mean current $J_n$, up to a truncation error.
-
-\subsection{Two random primitives}
-Let $h_u=\partial_x^{-1}u$ be the zero-average primitive and write $h_{u,n}=h_{\Pi_n u}$. Under $\mu$, the truncated primitives converge in all finite moments of the uniform norm to a continuous field. Indeed, the variance of an increment at distance $r$ is bounded by
-$C\sum_{k\ge1}\min(r^2,k^{-2})\le C'r$.
-The dyadic argument in Lemma~\ref{lem:currents} gives uniform moments of every H\"older order $\alpha<1/2$. At finitely many grid points the partial sums are Cauchy by the convergent variance series. Choosing a fine grid first proves convergence in the uniform norm.
-
-The supremum has all linear exponential moments, uniformly in $n$, also for a sum of two independent copies. After rescaling to unit length, require every dyadic increment at level $j$ to be at most $R2^{-j/4}$ in absolute value. For $R\ge1$ the failure probability is at most
-$\sum_{j\ge0}2^{j+1}\exp(-c R^2 2^{j/2})\le C\exp(-c' R^2)$
-by Gaussian tails, factoring out half the first exponent. On success the oscillation and hence the supremum are bounded by $C R$ by zero average.
-The covariance of $h_u(x)-h_u(0)$ and $h_u(y)-h_u(0)$ on $[0,L]$ is the inner product of the two interval indicators projected off constants, namely $\min(x,y)-xy/L$. Thus the pinned increments form a Brownian bridge, with the law of $W_x-xW_L/L$ for a standard Brownian motion $W$. The same holds at any cyclic starting point by rotation of each sine-cosine pair.
-
-Set $z_n=h_{u,n}+h_{v,n}$ and $z=h_u+h_v$. For continuous $w$ put
+Let $h_u=\partial_x^{-1}u$ be the zero-average primitive and $h_{u,n}=h_{\Pi_nu}$. With $v$ an independent copy of $u$ under $\mu$, set $z=h_u+h_v$, $z_n=h_{u,n}+h_{v,n}$. For a continuous $w$ define
 \[
- \Phi_\nu(w)=\nu\log\left(\frac1L\int e^{w(x)/\nu}\,dx\right),\qquad
- p_\nu(w,x)=\frac{e^{w(x)/\nu}}{\int e^{w(y)/\nu}\,dy}.
+ p_\nu(w,x)=\frac{e^{w(x)/\nu}}{\int_{\mathbb T} e^{w(y)/\nu}\,dy},
+ \qquad K_\nu(u,x)=\E_v p_\nu(z,x),\qquad
+ d_\nu(u)=\nu\int_{\mathbb T}K_\nu(u,x)^2\,dx .
 \]
-Our functional and the associated random probability density are
-\[
- F_{\nu,n}(u)=\E_v\Phi_\nu(z_n),\qquad K_{\nu,n}(u,x)=\E_v p_\nu(z_n,x).
-\]
-We omit $n$ for the expressions with $z$. The functional $\Phi_\nu$ lies between the extrema and is 1-Lipschitz in the uniform norm. Its first differential averages the direction against $p_\nu$. Its second is the covariance of the two directions under that density divided by $\nu$. Repeated differentiation of the quotient gives bounded higher differentials on bounded directions for fixed $\nu$. In particular, $F_{\nu,n}$ is smooth with at most linear growth and bounded derivatives of positive order. The primitive of $e_i$ is the other member of its pair up to a sign and the factor $1/k_i$. Thus
-\begin{equation}\label{eq:gradient}
- \partial_i F_{\nu,n}=\int K_{\nu,n}h_{e_i}\,dx\quad (k_i\le n),\qquad
- \cE_b(F_{\nu,n})=\E_\mu\sum_{k_i\le n} k_i^{2b-2}|\langle K_{\nu,n},e_i\rangle|^2 .
-\end{equation}
-All other derivatives of first order vanish. At fixed $\nu$, $F_{\nu,n}\to F_\nu$ in every finite $L^p(\mu)$ and $K_{\nu,n}\to K_\nu$ in the same norms with values in $C(\mathbb T)$. This follows from continuity and $p_\nu(w,x)\le L^{-1} e^{2\|w\|_\infty/\nu}$ with the exponential moment bound above. By Parseval, the gradient vectors $D_b F_{\nu,n}$ converge in $L^2(\mu;\ell^2)$ for $b\le1$. We denote these limits by $D_b F_\nu$.
+The averaged bridge weight occurs in the study of periodic KPZ by Dunlap, Gu and Komorowski \cite[Corollaries 2.2--2.3]{DGK}. Here we need the second moment of the spatial overlap $d_\nu$. It will control the fourth moment of the martingale in Proposition~\ref{N}.
 
-\subsection{The generator difference}
+The primitive partial sums converge in all finite moments of the uniform norm. Indeed their increment variances at distance $r$ are at most $C\sum_{k\ge1}\min(r^2,k^{-2})\le C'r$. The dyadic argument in Section~\ref{path} gives uniform H\"older moments at each exponent below $1/2$. Cauchy convergence at points by summable variances and then approximation by a fine grid prove the assertion. There are uniform linear exponential moments of the supremum, also for $z_n,z$. After rescaling the interval to length one the probability of some dyadic increment exceeding $R2^{-j/4}$ in absolute value at any level $j$ is bounded by $\sum_{j\ge0}2^{j+1}e^{-cR^2 2^{j/2}}\le Ce^{-c'R^2}$ for $R\ge1$. On the complement the oscillation, hence by zero average the supremum norm, is at most $CR$. By Parseval the covariance of $h_u(x)-h_u(0)$ and $h_u(y)-h_u(0)$ is the inner product of projected interval indicators, $\min(x,y)-xy/L$. Thus these increments form a Brownian bridge. This holds at every cyclic starting point by Gaussian rotation of the sine-cosine pairs.
 
-\begin{lemma}\label{lem:residual}
-On the $n$-mode space one has
-\begin{equation}\label{eq:id}
- (\nu S_1+G_n)F_{\nu,n}=-J_n+R_{\nu,n},\qquad
- \lim_{n\to\infty}\|R_{\nu,n}\|_{-1,\theta}=0\quad\text{for fixed }\nu>0 .
-\end{equation}
-Moreover,
-\begin{equation}\label{eq:energy}
- \nu \E_\mu\|K_\nu-1/L\|_{L^2(dx)}^2
- =\frac1{2L}\E\int p_\nu(z,x) z(x)\,dx
- \ \longrightarrow\ c_*=\frac1{2L}\E\max_x z(x)>0
- \qquad(\nu\downarrow0).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Apply $\nu S_1+G_n$ to $\Phi_\nu(z_n)$ first in $u$ and then in $v$. Both traces agree because the two primitive maps agree. Abbreviate $u_n=\Pi_nu$, $v_n=\Pi_nv$ and $p=p_\nu(z_n,\cdot)$. In the $u$ generator the remaining terms give
-\begin{align*}
- \int p\big(\nu h_{u,n}''+\Pi_n(u_n^2)\big)\,dx
- &=-\int p\,v_n u_n\,dx-\frac1L\int u_n^2\,dx-\int (Q_n p)u_n^2\,dx ,
-\end{align*}
-where $Q_n$ projects to $|k|>n$. Indeed $p'=p(u_n+v_n)/\nu$, and the projection of the square removes its constant and tail. Subtract the expression for $v$ and average in $v$. Its generator integrates to zero by Gaussian invariance, so \eqref{eq:id} holds with
-\[
- R_{\nu,n}=-\E_v\int(Q_n p)(u_n-v_n)(u_n+v_n)\,dx .
-\]
-
-Write $Z=u_n+v_n$. The derivative $\partial_{u_i}-\partial_{v_i}$ annihilates both $Z$ and $p$. Gaussian integration by parts in the difference therefore gives, for polynomials $H$ of $u$,
-\[
- \E H R_{\nu,n}=-\sum_{k_i\le n}\E\left[\partial_iH\int(Q_n p) Z e_i\,dx\right] .
-\]
-This also proves centering. For $1-\theta<\alpha<1/2$ the bound $[p]_\alpha\le\nu^{-1}\|p\|_\infty[z_n]_\alpha$ gives moments of the H\"older seminorm uniform in $n$. Average the squared $L^2(dx)$ translation difference over $0\le r\le2\pi/n$. Its weight at frequency $j$ is $2(1-\sin(2\pi j/n)/(2\pi j/n))$, bounded below by a positive constant for $|j|>n$. Thus
-$\E\|Q_n p\|_{L^2(dx)}^4\le C_{\nu,\alpha}n^{-4\alpha}$.
-Only input frequencies of $Z$ above $n-k_i$ can contribute to the tail of $Z e_i$. The squared norm of that part of $Z$ has second moment at most $Ck_i^2$, by summing the Gaussian squares. Cauchy--Schwarz gives
-\[
- \E\left|\int(Q_n p) Z e_i\,dx\right|^2\le C_{\nu,\alpha} k_i n^{-2\alpha}.
-\]
-By weighted Cauchy--Schwarz and \eqref{eq:form},
-$\|R_{\nu,n}\|_{-1,\theta}^2\le C_{\nu,\alpha}n^{-2\alpha}\sum_{k=1}^n k^{1-2\theta}
- \le C'_{\nu,\alpha}n^{2-2\theta-2\alpha}$, which tends to zero.
-
-Pair \eqref{eq:id} with $F_{\nu,n}$. Skew symmetry of $G_n$ gives
-\[
- \nu\cE_1(F_{\nu,n})
- =\E J_n F_{\nu,n}-\E R_{\nu,n} F_{\nu,n}
- =\frac1{2L}\E\int p z_n\,dx-\E R_{\nu,n} F_{\nu,n}.
-\]
-The last equality uses $\E (u_i^2-1)F_{\nu,n}=\E u_i\partial_i F_{\nu,n}$ and exchangeability of $u,v$. The remainder pairing vanishes in the limit by \eqref{eq:form}, \eqref{eq:gradient} and the fixed-$\nu$ estimate just proved. Send $n$ to infinity. Parseval removes the constant $1/L$ from $K_\nu$, giving the equality in \eqref{eq:energy}.
-
-For continuous $w$, the $p_\nu$-mass where $w$ is more than $\eta$ below its maximum is bounded by $Le^{-\eta/(2\nu)}$ divided by the positive length of the set within $\eta/2$ of its maximum. This comparison also gives $\Phi_\nu(w)\to\max w$. The supremum bound supplies domination. Since $z$ has zero average and a nondegenerate Fourier coefficient, its maximum is positive almost surely.
-\end{proof}
-
-\section{Convergence of the fractional gradients}\label{sec:cone}
-
-The positive limit in \eqref{eq:energy} comes from frequencies that escape any fixed cutoff. We next show that the fractional part of the gradient has a strong limit. The relevant estimate concerns two samples from $K_\nu(u,\cdot)$ with the same $u$. This brings in the correlated Brownian bridges and the wedge of angle $2\pi/3$ used for periodic KPZ in \cite[Section 4]{DGK}.
-
-\subsection{Mass on short intervals}
-
-Let $W=(W_1,W_2)$ be a Brownian motion with covariance per unit time
-$\Sigma=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$.
-For $a>0$ and $0<q<3/2$ we will use
-\begin{equation}\label{eq:wedge}
- \mathbb P\{W_i(s)\le b,\ i=1,2,\ 0\le s\le a\}\le C_{a,q} b^q,\qquad 0<b\le1 .
-\end{equation}
-To prove this, write $W=(\sqrt2\,U,U/\sqrt2+\sqrt{3/2}\,V)$ for independent standard motions. The two half-plane normals in the $(U,V)$ plane make angle $\pi/3$. The allowed wedge has angle $2\pi/3$, with the starting point on the bisector at distance proportional to $b$ from the vertex.
-
-Use polar coordinates $(\rho,\varphi)$ around the vertex and bisector of the enlarged wedge with threshold $2b$. For $q<q'<3/2$, the function $\rho^{q'}\cos(q'\varphi)$ is harmonic by differentiation and lies between $c\rho^{q'}$ and $\rho^{q'}$ on this wedge, with $c>0$. Take $0<\delta<1-q/q'$ and $R=b^\delta$. For small $b$ the initial radius is less than $R$. Stop on reaching radius $R$, on either component of $W$ reaching $3b/2$, or at time $a$, whichever comes first. Until this stop the path stays in a compact annular sector inside the enlarged wedge, away from the vertex. One can multiply the harmonic function by smooth radial and angular cutoffs equal to one there, supported away from zero and the negative ray. It\^o's formula gives a martingale up to the stop, with bounded gradient for fixed $b$. Nonnegativity bounds the probability of reaching $R$ before the other stops by $C(b/R)^{q'}$.
-
-On the event in \eqref{eq:wedge} the intermediate threshold $3b/2$ cannot be reached. Staying inside radius $R$ through time $a$ costs at most $p_0^{\lfloor a/R^2\rfloor}$ where $p_0=\mathbb P(|U(1)|\le2)<1$, by testing increments of length $R^2$. The two bounds give \eqref{eq:wedge} for small $b$. Increasing the constant covers the rest.
-
-\begin{lemma}\label{lem:pair}
-For any circular interval $I$ of length $0<r\le1$, and every $\epsilon>0$,
-\begin{equation}\label{eq:pair}
- \E_\mu\left(\int_I K_\nu(u,x)\,dx\right)^2\le C_\epsilon r^{3/2-\epsilon}
- \qquad (0<\nu\le\sqrt r).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Use two independent copies $v^{(1)},v^{(2)}$ of $v$, independent of the common $u$. The left side is the expected product of the $p_\nu$-masses of $I$ for $z^{(i)}=h_u+h_{v^{(i)}}$. Subtract the value at the starting point of $I$ from each path and start the spatial parameter there. This does not change the masses. The two centered paths together have the law of a bridge with covariance matrix $\Sigma$ per unit time before pinning.
-
-View its first and last pieces of length $a=L/4$ inward from the endpoints. Their joint density relative to two independent copies of $W$ is bounded. In fact, if $x,y$ are their inward values at time $a$ and $g_s$ is the Gaussian density of covariance $s\Sigma$, the density is
-\[
- \frac{g_{L-2a}(y-x)}{g_L(0)} .
-\]
-On finite grids this follows by multiplying the increment densities and dividing by the endpoint density, using symmetry on the last piece. Conditional on endpoint zero the path has the bridge law, since subtracting the linear interpolation removes its covariance with the endpoint. The Gaussian densities are continuous in the prescribed endpoint. Continuous paths and the generating grids give the assertion for the two pieces.
-
-Fix a small $\eta\in(0,1/2)$ and set $b=r^{1/2-\eta}$. Except on an event of probability $O_D(r^D)$ for each $D>0$, both paths have oscillation at most $b$ at distances at most $r$, by the moments of the H\"older seminorm of order $1/2-\eta/2$. On this good event, if either pinned maximum exceeds $3b$, its mass on $I$ is at most $e^{-b/\nu}$. Indeed its value is at most $b$ on $I$ and exceeds $2b$ on an interval of length $r$ next to the maximizer. This bound decays faster than any power of $r$ since $\nu\le\sqrt r$. In the remaining case the two inward pieces each have both coordinates below or equal to $3b$. By the bounded density and \eqref{eq:wedge} the probability is $O(b^{2q})$. Take $q$ sufficiently close to $3/2$ and then $\eta$ sufficiently small to obtain \eqref{eq:pair}, enlarging the constant for $r$ bounded away from zero.
-\end{proof}
-
-\subsection{A Fourier estimate and the choice of cutoffs}
-
-\begin{lemma}\label{lem:shell}
-For $m\ge1$ integral and $0<\nu\le1$,
-\begin{equation}\label{eq:shell}
- \E_\mu\sum_{m\le |k|\le2m}|\widehat K_\nu(k)|^2\le C_\epsilon m^{1/2+\epsilon}
- \qquad(\epsilon>0).
-\end{equation}
-\end{lemma}
-\begin{proof}
-For $m>\nu^{-2}$, Parseval and \eqref{eq:energy} bound the sum in expectation by $C(1+\nu^{-1})\le C'\sqrt m$. Otherwise, for $1/m\le r\le1$, write $d$ for circular distance. Then
-\[
- \E_\mu\iint_{d(x,y)\le r} K_\nu(u,x)K_\nu(u,y)\,dx\,dy
- \le C_\epsilon r^{1/2-\epsilon}.
-\]
-Indeed one can cover all such pairs by the squares of $O(1/r)$ overlapping intervals of length $3r$, using \eqref{eq:pair} when $3r\le1$ and mass one otherwise.
-
-Integrate $\mathcal K_{4m}(x-y)$ from Section~\ref{sec:approx} against these two measures. Its Fourier weights $1-|k|/(4m)$ for $|k|<4m$ are at least $1/2$ on the desired shell and all weights are nonnegative. The integral therefore dominates $L/2$ times the shell sum. The geometric series and the chord bound for sine on $[0,\pi/2]$ give an upper bound $C m(1+m d)^{-2}$ on the kernel. The ball of radius $1/m$ contributes $O(m^{1/2+\epsilon})$ in expectation. Successive annuli up to distance one cost at most this times $C2^{-2j}2^{j(1/2-\epsilon)}$ at outer radius $2^j/m$, using mass one at a last radius above one. Larger distances cost $O(1/m)$. This proves the estimate for small $\epsilon$ and hence for all $\epsilon>0$.
-\end{proof}
-
-The field $z$ almost surely has a unique maximizer $x_*$. For completeness, fix all coordinates except one $u_i$. The maximum as a function of this coefficient is a maximum of affine functions of slopes $h_{e_i}(x)$. Every maximizing slope at a smaller argument is at most every maximizing slope at a larger argument, by adding the two maximizing inequalities. Thus only countably many arguments admit two different maximizing slopes, since the open intervals between extreme slopes are disjoint and contain distinct rationals. Existence of a maximizing pair with slope difference at least $1/j$ is a closed condition under uniform convergence, by compactness. Since the Gaussian law of $u_i$ has no atoms, Fubini excludes distinct maximizing slopes almost surely. Apply this to the first sine-cosine pair, whose primitives separate circle points. One obtains a measurable $x_*$ by taking the limit of first maximizers on finer grids.
-
-Define, up to $\mu$-null sets,
-\[
- F(u)=\E_v\max_x z(x),\qquad g_i(u)=\E_v h_{e_i}(x_*),\qquad
- D_\theta F=(k_i^\theta g_i)_i,\qquad \cE_\theta(F)=\E_\mu|D_\theta F|^2 .
-\]
-The concentration comparison in Lemma~\ref{lem:residual} gives $F_\nu\to F$ in all finite $L^p(\mu)$ and convergence of each component of $D F_\nu$ to $g_i$ in $L^2(\mu)$, since $|h_{e_i}|\le C/k_i$. For the fractional energy, multiply \eqref{eq:shell} by $C m^{2\theta-2}$ as in \eqref{eq:gradient}. The resulting bound has exponent
-\[
- 2\theta-\tfrac32+\epsilon<0
-\]
-for a suitable $\epsilon>0$. The dyadic tails therefore tend to zero uniformly. Fatou's lemma bounds the limit tail as well, so $D_\theta F_\nu\to D_\theta F$ strongly in $L^2(\mu;\ell^2)$.
-
-Set $\nu_j=1/j$. Choose strictly increasing $n_j$ so that at $\nu_j$ the residual norm, the difference of the finite and infinite classical energies multiplied by $\nu_j$, and the differences of the functions and fractional gradients in their $L^2$ norms are each less than $1/j$. This uses only estimates at fixed viscosity. Write $F_j=F_{\nu_j,n_j}$ and $R_j=R_{\nu_j,n_j}$. Along a subsequence giving a path limit in Lemma~\ref{lem:currents} we have
-\begin{equation}\label{eq:diag}
- \begin{gathered}
- F_j\longrightarrow F\quad\text{in }L^2(\mu),\qquad
- D_\theta F_j\longrightarrow D_\theta F\quad\text{in }L^2(\mu;\ell^2),\\
- \nu_j\cE_1(F_j)\longrightarrow c_*,\qquad
- \|R_j\|_{-1,\theta}\longrightarrow0 .
- \end{gathered}
-\end{equation}
-There are real polynomial cylinders $P_l$ converging to $F$ in the first two norms jointly, by finite Hermite approximation of the smooth $F_j$ in \eqref{eq:form}.
-
-\section{A martingale observable in the slope}\label{sec:extra}
-
-Let $\mathbb P_0$ be the limiting path law selected in \eqref{eq:diag} on $[0,T]$. We refer to this law and its restrictions as the reference law. All statements in this section concerning $u$ are under this law unless an approximation is specified.
-
-\begin{proposition}\label{prop:extra}
-There is a continuous square integrable martingale $N$ in the natural filtration of the slope such that
-\begin{equation}\label{eq:N}
- N_0=0,\qquad [N,M(f)]=0\ \text{for every test } f,\qquad
- \E N_t^2=2t c_* .
-\end{equation}
-Its increments can be recovered from the corresponding segments of the slope.
+\begin{proposition}\label{four}
+One has $\sup_{0<\nu\le1}\|d_\nu\|<\infty$ in $\HH$.
 \end{proposition}
 
-\subsection{The martingale before projection}
+\subsection{Two and four simultaneous barriers}
 
-By \eqref{eq:form} the identity
-$\|S_\theta H\|_{-1,\theta}^2=\cE_\theta(H)$ holds for polynomial cylinders and, by Gaussian integration by parts against each Hermite, for smooth finite cylinders of polynomial growth with derivatives of polynomial growth. Thus
+Let $W_i=B_i-B_0$, $1\le i\le4$, where $B_0,\ldots,B_4$ are independent standard one-dimensional Brownian motions starting at zero. The covariance per unit time is $\Sigma_{ij}=1+\delta_{ij}$. Set
 \[
- C_t=\lim_{l\to\infty}\int_0^t S_\theta P_l(u_q)\,dq
+ \Psi(t)=\PP\left\{\max_{1\le i\le4}\sup_{s\le t} W_i(s)<1\right\},
+ \qquad A_0=\int_0^\infty\Psi(t)\,dt<\infty .
 \]
-exists in $L^2$ of the uniform norm by \eqref{eq:trick}. The distance between two integrals is at most $C\sqrt T\|D_\theta(P_l-P_{l'})\|_{L^2(\mu;\ell^2)}$. On the finite laws the same estimate holds for $F_j-P_l$ once $n_j$ includes all modes of $P_l$. By \eqref{eq:diag} this error tends to zero on taking first the upper limit in $j$ and then $l\to\infty$. Also $\mathcal I R_j$ tends to zero in $L^2$ of the uniform norm.
+Finiteness is exactly the theorem of Ratzkin and Treibergs \cite[Theorem 1]{RT}. The prey is $1+B_0$ and the predators are $B_1,\ldots,B_4$, all starting one unit behind. The expectation of the first capture time is the tail integral by Tonelli. We need only this finiteness, without any numerical value of the cone eigenvalue. In particular
+\begin{equation}\label{tailpsi}
+ t\Psi(t)\le A_0,\qquad \int_0^\infty t\Psi(t)^2\,dt\le A_0^2
+\end{equation}
+by monotonicity. A common non-strict barrier $b>0$ over length $t$ costs at most $\Psi(t/(4b^2))$ by enlarging it to $2b$ and Brownian scaling.
 
-Let $u^j$ and $M_i^j$ denote the approximating slope and martingales. With $\mathcal I$ along this slope, set
+For any two components the bound, without a loss in the exponent, is
+\begin{equation}\label{pairbar}
+ \PP(S_t(b))\le C(b/\sqrt t)^{3/2},\qquad
+ S_t(b)=\left\{\sup_{s\le t}\max(W_1(s),W_2(s))\le b\right\}.
+\end{equation}
+Indeed write the pair as $(\sqrt2 U,U/\sqrt2+\sqrt{3/2}V)$ for independent standard motions. The two normals have angle $\pi/3$. After translation the allowed wedge has angle $2\pi/3$ and start on its bisector at distance $Cb$ from the vertex. In polar coordinates about the bisector the function $H(\rho,\varphi)=\rho^{3/2}\cos(3\varphi/2)$ is nonnegative harmonic inside, vanishes at the edges and dominates $c\,\mathrm{dist}(\cdot,\partial\mathrm{wedge})^{3/2}$ by the elementary sine bound. With a strict barrier, the expectation of $H$ at time one on survival is at most $Cb^{3/2}$ by stopping inside compact subdomains and Fatou's lemma. Indeed every surviving path is eventually inside the exhausting stopped regions throughout the unit interval. On survival with $H<\eta$ at time one, the endpoint lies in a strip of width $C\eta^{2/3}$ about one of two lines. Conditional on time $1/2$ this costs at most $C'\eta^{2/3}$ by the one-dimensional Gaussian density. Thus the strict survival function $s(b)$ at time one satisfies
 \[
- Y^j_t=F_j(u^j_t)-F_j(u^j_0)+\mathcal I J_{n_j}(t)
-          -\mathcal I S_\theta F_j(t)-\mathcal I R_j(t).
+ s(b)\le C b^{3/2}/\eta+C'\eta^{2/3}s(\sqrt2 b).
 \]
-By It\^o's formula and \eqref{eq:id}, this is the continuous martingale
-$\sum_i\int_0^t \partial_i F_j(u_q^j)\,dM_i^j(q)$.
-Consequently
+Take $\eta$ so small that $C'\eta^{2/3}2^{3/4}<1$ and iterate, using $s\le1$ for the last term. Enlarge the barrier by a factor two and scale to get \eqref{pairbar}.
+
+For every finite $p\ge1$ we also have
+\begin{equation}\label{endpointmoment}
+ \E\left[\one_{S_t(b)}(1+|W(t)|/\sqrt t)^p\right]\le C_p(b/\sqrt t)^{3/2}
+\end{equation}
+with the full four-component endpoint. Split the displacement into increments on $[2^{-j-1}t,2^{-j}t]$, $j\ge0$. If $|W(t)|>z\sqrt t$ with $z\ge1$, some increment exceeds $c z2^{-j/4}\sqrt t$ in norm, choosing $c$ with sum of the weights equal to one. That increment is independent of survival through the start of its interval. The joint tail with $S_t(b)$ is at most
+\[
+ C(b/\sqrt t)^{3/2}\sum_{j\ge0}2^{3(j+1)/4}\exp(-c'z^2 2^{j/2}).
+\]
+Integrating this tail proves \eqref{endpointmoment}.
+
+\subsection{Two anchors}
+
+For $0\le r\le L/2$, take anchors $a_1=a_2=0$, $a_3=a_4=r$ on the circle. Set $l=L/8$, $I=[-l,r+l]$, and use the increments of $W$ on this interval, taking its starting value at the left endpoint to be zero. Consider
+\[
+ E_r(b)=\{W_i(s)-W_i(a_i)\le b\ \text{for all }s\in I,\ 1\le i\le4\}.
+\]
+The key integrated estimate is
+\begin{equation}\label{anchor}
+ \int_0^{L/2}\PP(E_r(b))\,dr\le C b^6\qquad(b>0).
+\end{equation}
+We give details to keep the two distinct spatial scales in this estimate.
+
+Suppose $r>0$ and let $t=r/8$. Use the four disjoint arms $[-t,0]$, $[0,t]$, $[r-t,r]$, $[r,r+t]$, each oriented outwards from its anchor. The event forces the corresponding pair below $b$ on each arm, as increments from that anchor. Let $D$ be the intersection of these four conditions. Denote by $Z$ the sum of the norms of the four full vector displacements and the displacement across the gap $[t,r-t]$, divided by $\sqrt r$. By independent increments, including reversal of the left arms, and \eqref{endpointmoment},
+\begin{equation}\label{fourarms}
+ \E[\one_D(1+Z)^p]\le C_p\min(1,(b/\sqrt r)^6)
+\end{equation}
+for any fixed $p\ge1$. Indeed $1+Z$ is bounded by a product of one plus each normalized norm, and the gap has bounded Gaussian moments. The trivial bound uses unrestricted Gaussian moments.
+
+The two exterior intervals, viewed outwards from $-t,r+t$, each have length at least $l/2$. They are independent of each other and of all the middle increments. For every component the distance from the exterior starting value to its allowed upper height is at most $b+\sqrt r\, Z$, by telescoping the intervening displacements. Conditional on the middle increments the probability of the two exterior conditions is bounded by
+$\Psi(c/(b+\sqrt r\, Z)^2)^2$ for a fixed $c>0$. Group $Z$ by $j\le Z<j+1$ and use \eqref{fourarms}. Writing $a_j=c'/(j+2)^2$ with a sufficiently small fixed $c'>0$, this yields
+\[
+ \PP(E_r(b))\le C_p\sum_{j\ge0}(1+j)^{-p}
+ \min(1,b^6/r^3)\,\Psi\big(a_j/\max(b^2,r)\big)^2.
+\]
+For $r\le b^2$ the integral of a summand without its weight is at most $b^2\Psi(a_j/b^2)^2\le A_0^2 b^6/a_j^2$. Above $b^2$, substitute $s=a_j/r$ and use \eqref{tailpsi} to get at most $b^6a_j^{-2}\int_0^\infty s\Psi(s)^2\,ds$. Taking $p>5$ proves \eqref{anchor}. The value at $r=0$ has no effect.
+
+\subsection{From barriers to exponential weights}
+
+\begin{proof}[Proof of Proposition~\ref{four}]
+Use four independent copies $v_i$ with common $u$ and write $z_i=h_u+h_{v_i}$. By independence conditional on $u$, Tonelli and translation invariance, $\E_\mu d_\nu^2$ equals
+\[
+ 2L\nu^2\int_0^{L/2}\E\prod_{i=1}^4 p_\nu(z_i,a_i)\,dr .
+\]
+The factor two uses interchange of the two anchors. It suffices to consider $\delta=\nu^2\le L/16$, since the exponential moment bound treats viscosities bounded below. The four fields $z_i(x)-z_i(x_0)$, pinned at the same origin $x_0$ on the circle, together are a Gaussian bridge with covariance per unit length $\Sigma$ before pinning. On $I'=[-l-\delta,r+l+\delta]$ increments have bounded density relative to the corresponding Brownian increments, uniformly in $r,\nu$. Indeed the remaining length is at least $L/8$. With $g_s$ the Gaussian density of covariance $s\Sigma$, the density ratio is $g_{L-|I'|}(-W(I'))/g_L(0)$ where $W(I')$ denotes the total displacement. This follows by multiplying increment densities on finite grids and conditioning the total increment to be zero, which gives the pinned law by subtracting the linear interpolation. Continuity gives the path statement. We will only use lower bounds on the normalizing integrals from subintervals in $I'$, so we can estimate the resulting upper bounds under Brownian increments.
+
+We spell out a uniform bound for one possible denominator factor. Orient the Brownian interval from either end, taking displacements relative to that end. The reversed displacements again have the same Brownian law. Let $\tau$ be a bounded stopping time in this orientation leaving at least length $\delta$, and for one component $i$ set
+\[
+ A_{\tau,i}=\delta^{-1}\int_0^\delta(W_i(\tau+s)-W_i(\tau))\,ds
+\]
+in the oriented parameter. Then for any $b>0$,
+\begin{equation}\label{averagetilt}
+ \E\left[\one_{E_r(b)}e^{-4 A_{\tau,i}/\nu}\right]
+ \le C\PP(E_r(b+C\nu)).
+\end{equation}
+To see this, condition through $\tau$. The subsequent vector increments are fresh Brownian increments by \cite[Theorem 1.26]{E} applied to the five independent Brownian drivers in the chosen orientation, continued independently past the interval if needed. This use of the strong Markov property involves only Brownian motion in space. The average is centered Gaussian with variance $2\delta/3$. Its covariance with any subsequent component displacement, including after the averaging interval, has absolute value at most $2\delta$. Exponential weighting by $-4/\nu$ multiplies the total mass by $\exp(16\delta/(3\nu^2))$ and translates every subsequent component by at most $8\delta/\nu=8\nu$. This is the Gaussian exponential formula by completing the square for finite linear combinations, extended to the average by Gaussian $L^2$ convergence and to paths by generating grids. The past stays fixed. Restoring the original orientation, any difference relative to an anchor changes by at most $16\nu$. This proves \eqref{averagetilt}, since an event true for the translated path requires the relaxed barriers on the original path. The argument works also when the event involves values on both sides of $\tau$.
+
+Partition the paths according to the integer $n\ge0$ for which
+\[
+ n\nu\le \max_i\max_{s\in I}\big(W_i(s)-W_i(a_i)\big)<(n+1)\nu.
+\]
+There are at most eight choices of a component and a direction from its anchor in which level $n\nu$ is reached. Bound the contribution by summing over these choices. For each choice take $\tau$ to be the first such hit at or after the selected anchor in the indicated orientation, capped at the end of $I$ in that orientation. For $n=0$ set $\tau$ equal to the anchor time. This is a stopping time even on paths without a hit. On the selected event the hit value is the anchor value plus $n\nu$, and an interval of length $\delta$ remains in $I'$. For each other component use its deterministic anchor as the start of an averaging interval of length $\delta$ in the positive direction. Jensen's inequality on these four intervals bounds the product of normalized densities at the anchors by
+\[
+ \delta^{-4}e^{-n}\prod_{i=1}^4 e^{-A_{\tau_i,i}/\nu}.
+\]
+Each quantity in this bound is unchanged by adding constants to the fields. Retain just the constraint $E_r((n+1)\nu)$ after this estimate. H\"older's inequality with exponents four and \eqref{averagetilt} bound its expectation, including the constraint, by
+$C\delta^{-4}e^{-n}\PP(E_r((n+1+C)\nu))$.
+The bounded bridge density already discussed costs only a fixed factor. Integrating by \eqref{anchor} yields
+\[
+ \E_\mu d_\nu^2\le C \nu^2\delta^{-4}
+ \sum_{n\ge0}e^{-n}\big((n+1+C)\nu\big)^6\le C' .
+\]
+This is the asserted uniform estimate.
+\end{proof}
+
+\begin{lemma}\label{positive}
+If $d_{\nu_j}\rightharpoonup d$ weakly in $\HH$ and $(d,1)>0$, then $d>0$ $\mu$-almost everywhere.
+\end{lemma}
+\begin{proof}
+The weak limit is nonnegative by testing indicators. For a finite-coordinate vector $a$ translate the two independent auxiliary white noises in the formula for $d_\nu(u+a)$ by $a$. With the product of the two positive densities at the same point as integrand, the new weight is $\exp(\langle a,v_1+v_2\rangle-|a|^2)$. Cauchy--Schwarz with the two opposite shifts gives
+\[
+ d_\nu(u)\le e^{|a|^2}\sqrt{d_\nu(u+a)d_\nu(u-a)}.
+\]
+Integrate over any Borel set and apply Cauchy--Schwarz again. Each shifted integral passes to the limit by weak convergence, since the shifted indicator times the Gaussian density ratio lies in $\HH$. Thus $d(u+a)=0$ implies $d(u)=0$ almost surely, and conversely by the negative shift and Gaussian equivalence. The event $D=\{d=0\}$ has invariant indicator almost surely for each finite-coordinate translation. For any fixed initial group of modes integrate this invariance over an independent nondegenerate Gaussian translation on the group. Fubini and the everywhere positive joint density of the original and translated finite vectors show that for almost every tail the indicator is constant almost everywhere in the finite group. Thus $D$ is independent of every finite initial group and hence of itself by cylinder density. Its probability is zero since the mean is positive.
+\end{proof}
+
+\section{A functional with two different gradient scales}\label{functional}
+
+Define
+\[
+ \Phi_\nu(w)=\nu\log\left(L^{-1}\int e^{w(x)/\nu}\,dx\right),\qquad
+ F_{\nu,n}(u)=\E_v\Phi_\nu(z_n),\qquad K_{\nu,n}=\E_v p_\nu(z_n,\cdot).
+\]
+Omit $n$ for the expressions with $z$. Put $F(u)=\E_v\max_x z(x)$. We compare the gradient with Fourier weights $k_i^\theta$ to the gradient with weights $\sqrt\nu\, k_i$. The former converges strongly. The latter vanishes in each fixed coordinate, yet its expected squared norm stays positive in the limit.
+
+\subsection{The identity at fixed viscosity}
+The log average is 1-Lipschitz in the uniform norm and lies between the extrema. Differentiation gives the average of a direction under $p_\nu$ and the covariance of two directions divided by $\nu$ for the first and second differentials. Repeated differentiation of these bounded averages gives bounded derivatives in bounded directions at every fixed order and viscosity. In particular $F_{\nu,n}$ is smooth of at most linear growth with bounded derivatives of positive order. As $h_{e_i}$ is the other member of the sine-cosine pair up to sign and a factor $1/k_i$,
+\begin{equation}\label{Kder}
+ \partial_i F_{\nu,n}=\int K_{\nu,n}h_{e_i}\,dx\quad(k_i\le n),\qquad
+ |D_b F_{\nu,n}|^2=\sum_{k_i\le n} k_i^{2b-2}|\langle K_{\nu,n},e_i\rangle|^2 .
+\end{equation}
+Other first derivatives vanish. At fixed $\nu$, convergence of the primitives and the bound $p_\nu(w,x)\le L^{-1}e^{2\|w\|_\infty/\nu}$ imply convergence in every finite $L^p(\mu)$ of the functions and of the densities in uniform norm. In particular the weighted gradients converge through $b=1$ by Parseval, and $\nu|D_1F_{\nu,n}|^2$ converges in $\HH$ to $d_\nu-\nu/L$.
+
+Use the generators $\nu S_1+G_n$ on $\Phi_\nu(z_n)$ separately in $u$ and $v$. Their second-order terms are identical. In the $u$ action the remaining terms, with $p=p_\nu(z_n,\cdot)$, $u_n=\Pi_nu$, $v_n=\Pi_nv$ and $Q_n$ the projection to $|k|>n$, are
+\[
+ \int p(\nu h_{u,n}''+\Pi_n(u_n^2))\,dx
+ =-\int p u_n v_n\,dx-L^{-1}\int u_n^2\,dx-\int (Q_n p)u_n^2\,dx .
+\]
+This follows by integration by parts using $p'=p(u_n+v_n)/\nu$. Subtract the $v$ action and average over $v$. Its generator has mean zero by Gaussian integration by parts. The mixed terms cancel, giving
+\begin{equation}\label{correct}
+ (\nu S_1+G_n)F_{\nu,n}=-J_n+R_{\nu,n},\qquad
+ R_{\nu,n}=-\E_v\int(Q_n p)(u_n-v_n)(u_n+v_n)\,dx .
+\end{equation}
+
+At fixed $\nu$, $\|R_{\nu,n}\|_{-1}\to0$. Indeed $\partial_{u_i}-\partial_{v_i}$ kills $p$ and $Z=u_n+v_n$, so for all polynomial tests $H$,
+\[
+ \E H R_{\nu,n}=-\sum_{k_i\le n}\E\left[\partial_i H\int (Q_n p) Z e_i\,dx\right].
+\]
+This proves centering as well. Choose $1-\theta<\alpha<1/2$. Uniform moments of $[p]_\alpha$ follow from $[p]_\alpha\le\nu^{-1}\|p\|_\infty[z_n]_\alpha$. Averaging squared $L^2(dx)$ translation differences over $0\le r\le 2\pi/n$ gives Fourier weights $2(1-\sin(2\pi k/n)/(2\pi k/n))$, bounded below away from zero for $|k|>n$. Therefore $\E\|Q_np\|_{L^2(dx)}^4\le C_{\nu,\alpha}n^{-4\alpha}$. Only modes of $Z$ above $n-k_i$ contribute to the tail of $Ze_i$, and their squared norm has second moment at most $Ck_i^2$ by Gaussian moments. Thus $\E|\int(Q_np)Ze_i\,dx|^2\le C_{\nu,\alpha}k_i n^{-2\alpha}$. Weighted Cauchy--Schwarz in the dual formula bounds the squared negative norm by $C_{\nu,\alpha}n^{-2\alpha}\sum_{k=1}^n k^{1-2\theta}\le C'_{\nu,\alpha} n^{2-2\theta-2\alpha}$.
+
+Pair \eqref{correct} with $F_{\nu,n}$. Skew symmetry of $G_n$ and $\E[(u_i^2-1)H]=\E[u_i\partial_i H]$ give
+\[
+ \nu\cE_1(F_{\nu,n})=\frac1{2L}\E\int p z_n\,dx-\E R_{\nu,n} F_{\nu,n},
+\]
+where exchangeability gives the factor $1/2$. The error vanishes at fixed viscosity by the preceding estimate and \eqref{Kder}. Hence
+\begin{equation}\label{cstar}
+ \E_\mu d_\nu-\nu/L
+ =\frac1{2L}\E\int p_\nu(z,x)z(x)\,dx
+ \longrightarrow c_*=\frac1{2L}\E\max_x z(x)>0.
+\end{equation}
+For any continuous $w$, the mass where $w$ lies more than $\eta$ below its maximum is at most $Le^{-\eta/(2\nu)}$ divided by the positive length of the set within $\eta/2$ of that maximum. This also proves $\Phi_\nu(w)\to\max w$. Domination comes from the primitive supremum moments. The maximum of $z$ is positive almost surely since its average vanishes and it has a nondegenerate coefficient.
+
+\subsection{Fractional convergence}
+We give the dyadic summation for the gradient, where the strict upper bound on $\theta$ enters. For a circular interval $D$ of length $0<r\le1$,
+\begin{equation}\label{short}
+ \E_\mu\left(\int_D K_\nu(u,x)\,dx\right)^2\le C_\epsilon r^{3/2-\epsilon}
+ \quad\text{if }0<\nu\le\sqrt r,\quad \epsilon>0.
+\end{equation}
+Let $x_0$ be the initial endpoint of $D$. For two independent replicas $v_i$ and the common $u$, put $z_i=h_u+h_{v_i}$ and pin both fields by subtracting $z_i(x_0)$. Their covariance matrix per unit length before pinning is the two-component submatrix of $\Sigma$. Follow the two arcs $x_0\pm t$, $0\le t\le L/4$. Before conditioning on closure, the Brownian increments on the disjoint arcs are independent. The bridge has bounded density relative to these two copies of the correlated motion. At the two endpoints $x,y$ the density ratio is $g_{L/2}(y-x)/g_L(0)$ with the two-dimensional Gaussian densities, by the same bridge calculation as before. For small $\eta>0$, put $b=r^{1/2-\eta}$. Except on an event of probability at most $C_m r^m$ for each prescribed $m>0$, the oscillations at distances at most $r$ are at most $b$, by taking sufficiently high moments at H\"older exponent $1/2-\eta/2$. If a pinned maximum exceeds $3b$, its mass on the interval is at most $e^{-b/\nu}$ by comparison to a length $r$ interval by the maximum. Otherwise the two components on both arcs stay below $3b$, at cost $Cb^3$ by \eqref{pairbar}. Taking $3\eta<\epsilon$ gives \eqref{short}.
+
+For integral $m\ge1$, we obtain
+\begin{equation}\label{band}
+ \E\sum_{m\le |k|\le 2m}|\widehat K_\nu(k)|^2\le C_\epsilon m^{1/2+\epsilon}.
+\end{equation}
+For $m>\nu^{-2}$ use \eqref{cstar} and Parseval. Otherwise cover pairs at circular distance $\le r$, $1/m\le r\le1$, by squares of $O(1/r)$ intervals of length $3r$. The expected mass under $K_\nu(x)K_\nu(y)\,dx\,dy$ is bounded by $C_\epsilon r^{1/2-\epsilon}$ by \eqref{short}, using mass one for $3r>1$. Integrate $(4m)^{-1}|\sum_{j=0}^{4m-1}e^{ij(x-y)}|^2$ against the two measures. Fourier weights $1-|k|/(4m)$ on $|k|<4m$ dominate half the shell indicator, giving a lower bound of $L/2$ times the shell sum. The kernel is at most $Cm(1+m\,\mathrm{dist}(x,y))^{-2}$ by geometric summation. The ball of radius $1/m$ and successive annuli up to distance one give at most $C_\epsilon m^{1/2+\epsilon}(1+\sum_{j\ge1}2^{-2j}2^{j(1/2-\epsilon)})$, and larger distances cost $O(1/m)$.
+
+Almost surely $z$ has a unique maximizer. Conditional on all but one coordinate $u_i$, its maximum as a function of $u_i$ is the upper envelope of lines with slopes $h_{e_i}(x)$. All maximizing slopes at a smaller argument are at most all such slopes at a larger argument by adding the two maximizing inequalities. Non-singleton slope intervals are therefore countable by inserting distinct rationals. The exceptional set is measurable, since having a maximizing pair separated in slope by at least $1/j$ is closed in the continuous field by compactness. The Gaussian coefficient has no atoms, and the first two mode primitives separate points on the circle. This proves the claim by Fubini. The maximizing point is measurable by grid approximation. Thus each coordinate derivative in \eqref{Kder} after $n\to\infty$ has an $L^2(\mu)$ limit as $\nu\to0$ by concentration and the bound $C/k_i$. The energy in the band is bounded by $C m^{2\theta-2}$ times \eqref{band}. The exponent $2\theta-3/2+\epsilon$ is negative for a suitable $\epsilon>0$. Dyadic summation and finite-coordinate convergence give strong convergence of the weighted gradients. The functional itself converges to $F$ in every finite $L^p(\mu)$ by domination.
+
+\subsection{A single sequence}
+By Proposition~\ref{four} take $\nu_j\downarrow0$ with $d_{\nu_j}\rightharpoonup d$ in $\HH$. Here and below a bounded sequence in $\HH$ has a weakly converging subsequence by diagonal extraction on the countable Hermite basis and the bound on finite squared sums. By \eqref{cstar} and Lemma~\ref{positive},
+\begin{equation}\label{dpos}
+ d>0\quad\mu\text{-almost surely},\qquad (d,1)=c_*.
+\end{equation}
+For each $j$ choose $n_j$ strictly increasing so the residual norm and the errors from the fixed-$\nu_j$ limits of the function, weighted fractional gradient and pointwise classical energy multiplied by $\nu_j$ are all less than $1/j$ in the indicated norms. With subscripts $j$ for this pair of parameters we have
+\begin{equation}\label{diag}
+ \begin{gathered}
+ F_j\to F\text{ in }\HH,\qquad D_\theta F_j\to D_\theta F\text{ in }L^2(\mu;\ell^2),
+ \qquad \|R_j\|_{-1}\to0,\\
+ d_j:=\nu_j|D_1 F_j|^2\rightharpoonup d\text{ in }\HH,\qquad
+ \sup_j\|d_j\|<\infty .
+ \end{gathered}
+\end{equation}
+The limiting gradient is indeed the closed gradient of $F$ since by \eqref{herm} we can approximate each $F_j$ by a polynomial cylinder in both norms. Fix such a resulting sequence $p_l\to F$ in norm and energy. Recall that $J_l=L^{-1}(\|\Pi_l u\|_{L^2(dx)}^2-2l)$ tends to $J$ by \eqref{qtail}. Define
+\begin{equation}\label{q}
+ q=SF-J,\qquad q_l=S p_l-J_l,\qquad \|q_l-q\|_{-1}\longrightarrow0 .
+\end{equation}
+
+\section{The reference Markov law and its extra martingale}\label{ref}
+
+We now follow the sequence \eqref{diag}. Compactness of the transition operators will let us condition on the current slope. This conditioning matters because the variance we need depends on the slope at the start of a short interval.
+
+\subsection{Strong convergence of the reference transitions}
+We give the compactness argument to ensure the Markov property for the particular sequence \eqref{diag}. Let $P^j_t$ be the approximating transition preceded on its input function by Gaussian conditional projection to the retained coordinates. We identify its output with a function on the whole space. Then $P^j_0$ is that projection, $P^j_t$ is a contraction, and $(P^j_t)^*=\U P^j_t\U$ where $\U f(u)=f(-u)$ by reversal with negation. Inequality \eqref{diss} holds with the full norm on its right. For every fixed polynomial $f$ and all sufficiently large $j$,
+\[
+ \|P^j_{t+a}f-P^j_tf\|\le\|P^j_a f-f\|
+ \le \|f(u^j_a)-f(u^j_0)\|_{L^2}\le C_f\sqrt a\qquad(0\le a\le1).
+\]
+The last bound follows by the coordinate estimates of Section~\ref{path}, H\"older's inequality and Gaussian moments. Uniform continuity for each fixed $f\in\HH$ follows by approximation.
+
+Fix $t$ and a small $\eta>0$. By \eqref{diss} some $s_j\in[t,t+\eta]$ satisfies $\cE(P^j_{s_j} f)\le \|f\|^2/\eta$. Thus $P_t^j f$ lies within a distance tending to zero with $\eta$ of a precompact set, uniformly in the tail of $j$. This gives total boundedness for each fixed time. Extracting on rational times and a countable dense set of tests yields strong convergence to $P_t$ for all $f$, locally uniformly in $t$. To see the uniformity, cover each bounded interval by finitely many small neighborhoods of rational times. Equicontinuity controls deviations from these centers and contractivity controls replacing a test by a member of the dense family. The limit is a strongly continuous contraction semigroup with $P_0=\Id$, preserving constants, positivity and $\mu$. The semigroup law follows by contraction in each product, and the adjoints converge strongly by the sign identity. By finite Hermite sums and monotone convergence,
+\begin{equation}\label{de}
+ 2\int_0^t\cE(P_s f)\,ds\le\|f\|^2-\|P_t f\|^2 .
+\end{equation}
+
+Extract a path limit as in Section~\ref{path}, on all compact horizons at once. Its finite-dimensional distributions are given by the successive transitions $P_t$ with initial law $\mu$. Indeed use first bounded continuous tests of fixed finitely many modes, so that projections of the states do not affect the tests for large $j$. Nested products of transitions and multiplication by these bounded tests pass by strong convergence and contraction. Cylinder approximation then gives the conditional identity for bounded Borel functions against all bounded past tests. For the latter use the generating path coordinates and a monotone class. Transition kernels, if desired, are obtained by conditioning the two-time laws on their first coordinate as in Section~\ref{cells}. This proves stationarity and the Markov property on slopes. Negated reversal on every finite interval also passes from the finite laws. Write $\E_0$ for expectation on this reference law.
+
+\subsection{An extra conditional variance}
+
+\begin{proposition}\label{N}
+On the reference law there is a continuous square integrable natural martingale $N$, starting at zero, with $[N,M_i]=0$ for every $i$. At each deterministic time,
+\begin{equation}\label{NF}
+ F(u_t)-F(u_0)=\I q(t)+U_t+N_t,\qquad
+ U_t=\lim_{l\to\infty}\sum_i\int_0^t\partial_i p_l(u_s)\,dM_i(s)
+\end{equation}
+where the limit is in $L^2$ of the uniform norm on compact horizons. For $t>0$,
+\begin{equation}\label{cond}
+ \E_0[N_t^2\mid u_0]=2\int_0^t (P_s d)(u_0)\,ds,\qquad
+ \E_0|N_t|^4\le C t^2 .
+\end{equation}
+In particular, $t^{-1}\E_0[N_t^2\mid u_0]\to 2d(u_0)$ in $L^2$ as $t\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+By the isometry and Doob's inequality the partial approximations $U^{(l)}$ of the stochastic integral in \eqref{NF}, with integrand $\nabla p_l$, are Cauchy in $L^2$ of the supremum norm, with terminal second moment of the difference $2t\cE(p_l-p_{l'})$. They use only the slope path by left sums for the integrals. Also $\I q$ is continuous and adapted by \eqref{ito}, and
+\begin{equation}\label{small}
+ \|\I q(t)\|_{L^2}=o(\sqrt t).
+\end{equation}
+In fact apply \eqref{ito} to $q-q_l$ and the bound $t\|q_l\|$ to the fixed polynomial before letting $l\to\infty$.
+
+In each finite equation split the drivers as
+\[
+ M_i^j(t)=\sqrt2 k_i^\theta W_i^j(t)+\sqrt{2\nu_j}\,k_i \widetilde W_i^j(t)
+\]
+for mutually independent standard Brownian motions independent of the initial state. Define the martingale driven by the viscosity noise
+\[
+ Z_t^j=\sum_{k_i\le n_j}\int_0^t\sqrt{2\nu_j}\,k_i\partial_iF_j(u_s^j)\,d\widetilde W_i^j(s).
+\]
+Its bracket is $2\int_0^t d_j(u_s^j)\,ds$. Hence by \eqref{diag}, stationarity, the martingale maximal inequality and Cauchy--Schwarz in time,
+\begin{equation}\label{fourth}
+ \E|Z_t^j-Z_s^j|^4\le C(t-s)^2 .
+\end{equation}
+We will identify its joint limit with the slope by an approximation on slope paths. No observability of the split drivers at finite $j$ is required.
+
+By \eqref{correct} and It\^o's formula,
+\[
+ F_j(u_t^j)-F_j(u_0^j)-\I(SF_j-J_{n_j}+R_j)(t)
+ = Z_t^j+\sum_i\int_0^t\sqrt2 k_i^\theta\partial_i F_j(u_s^j)\,dW_i^j(s).
+\]
+Here $\I$ is evaluated on the finite process. At fixed $l$ and for $j$ sufficiently large, use the observable
+\[
+ V_l^j(t)=p_l(u_t^j)-p_l(u_0^j)-\I q_l(t)
+              -\sum_i\int_0^t \partial_i p_l(u_s^j)\,dM_i^j(s).
+\]
+Subtracting gives the estimate
 \begin{align*}
- \E (Y^j_t)^2&=2t\big(\cE_\theta(F_j)+\nu_j\cE_1(F_j)\big),\\
- [Y^j,M_i^j]_t&=2a_i\int_0^t\partial_i F_j(u^j_q)\,dq .
+ \|Z_t^j-V_l^j(t)\|_{L^2}
+ &\le 2\|F_j-p_l\|+
+ C\sqrt t\left(\sqrt{\cE(F_j-p_l)}+\|J_{n_j}-J_l\|_{-1}
+                      +\|R_j\|_{-1}\right)\\
+ &\hspace{1cm}+\sqrt{2t\nu_j\cE_1(p_l)} .
 \end{align*}
-The compensated products are true martingales by localization and integrability of their running suprema, using Doob's inequality and Cauchy--Schwarz. For fixed $i$ the expected supremum error in replacing the bracket by $2k_i^{2\theta}\mathcal I\partial_i P_l$ is at most
+Indeed the $S$-term uses \eqref{ito} and \eqref{herm}, and the stochastic integrals use the isometry. Its upper limit in $j$ tends to zero with $l\to\infty$. This is an endpoint estimate, sufficient for each finite list of times.
+
+For fixed $l$, the variables $V_l^j$ converge jointly at finitely many times with the slope and any fixed coordinate martingales to their reference versions $V_l$. To see this, first replace stochastic integrals by left sums on deterministic partitions including those times. The $L^2$ errors go to zero uniformly in sufficiently large $j$, since polynomial integrands have mean squared increments bounded by $C_l|s-r|$ by the coordinate bounds and Gaussian moments, and the finitely many rates are bounded. Apply the same argument on the reference law, with the joint convergence of Section~\ref{path} for each fixed partition. Now $V_l(t)$ tends in $L^2$ to the random variable
 \[
- 2T\big(k_i^{2\theta}\|\partial_i(F_j-P_l)\|_{L^2(\mu)}
-      +\nu_j k_i^2\|\partial_i F_j\|_{L^2(\mu)}\big).
+ N_t=F(u_t)-F(u_0)-\I q(t)-U_t .
 \]
-Its iterated upper limit is zero.
+Testing the approximations by bounded Lipschitz functions and using the displayed errors gives the asserted joint convergence of $Z^j$ to $N$ at deterministic times. In particular \eqref{fourth} gives the same fourth moment bound in the limit by truncation. The dyadic continuity argument at exponent below $1/4$ gives a continuous version, agreeing at every deterministic time by the increment bound. It is adapted since the approximants on the limiting law are adapted and we can approach each positive time from below. All needed path versions can be chosen Borel by subsequences of the defining sums on countably many times and continuous extension.
 
-On the reference law, at deterministic times, define
+The martingale identities for $Z^j$ pass against bounded continuous slope past tests by uniform integrability from \eqref{fourth}. The same applies to products with $M_i^j$ since the latter have bounded fourth moments for fixed $i$. Their mixed brackets equal $2\nu_j k_i^2\I(\partial_i F_j)$, tending to zero in $L^1$ by \eqref{diag}. Thus $N M_i$ is a martingale and $[N,M_i]=0$. The products before passage are true compensated martingales by localization with integrable running suprema. Cylinder approximation extends the identities to the natural past. The same orthogonality holds for smooth tests by the $L^2$ approximation of the driving martingales and for stopped $N$ by the stopped bracket rule.
+
+Finally for any bounded continuous cylinder $b$ of the initial slope, at large $j$,
 \[
- Y_t=F(u_t)-F(u_0)+J_t-C_t .
+ \E[b(u_0^j)(Z_t^j)^2]
+   =2\int_0^t ((P_s^j)^*b,d_j)\,ds
+   \longrightarrow 2\int_0^t (b,P_s d)\,ds .
 \]
-We first verify that $Y$ has a continuous adapted version. The only term requiring attention is $F(u_t)$. By \eqref{eq:slope} and passage on finite coordinates, the $L^p$ norm of the temporal $1/4$-H\"older seminorm of the $k$th slope coefficient is at most $C_{p,T}(1+k^2)$ for $p>4$, by the dyadic argument of Lemma~\ref{lem:currents}. For a dyadic block $m\le|k|<2m$ of the primitive, summing with weight $1/|k|$ gives a bound $C_{p,T}m^2$ for this seminorm uniform in space. Summing the temporal suprema of the slope coefficients using their initial values and these seminorms gives $C_{p,T}m^3$ for the spatial Lipschitz constant of the block uniform in time.
+The equality uses the square identity in the enlarged finite filtration. The absolute error on the right, before multiplication by two, is bounded by
+\[
+ t\sup_j\|d_j\|\sup_{s\le t}\|((P_s^j)^*-P_s^*)b\|
+ +\left|\left(\int_0^t P_s^*b\,ds,d_j-d\right)\right|.
+\]
+The terms vanish by locally uniform strong convergence of the adjoints and weak convergence of $d_j$, respectively. This does not require strong convergence of the finite conditional variances. The left side converges to $\E_0[b(u_0)N_t^2]$ by \eqref{fourth}. The two proposed conditional moments belong to $\HH$, by the fourth moment bound on the left and contraction on the right, using a Borel representative of the norm integral. This proves \eqref{cond} by density in $\HH$. Strong continuity at zero gives the last claim.
+\end{proof}
 
-On a grid of steps at most $m^{-16}$ in time and $m^{-5}$ in space, with at most $C_Tm^{21}$ points, the $L^p$ norm of the maximum absolute block value is at most $C_{p,T}m^{-1/2+21/p}$ by the one-time Gaussian variance bound. The two interpolation errors have $L^p$ norms $O(m^{-2})$. Take $p>84$. The dyadic suprema are summable in expectation and hence almost surely. This gives a continuous primitive with the correct fixed-time values by Section~\ref{sec:bridge}. The averaged maximum is 1-Lipschitz on these primitives. All versions can be obtained from the path coordinates, taking subsequences for uniform $L^2$ limits. Completion at fixed times does not affect the conditional identities.
+\section{Perturbing a short transition}\label{cells}
 
-We claim that $Y$ is a continuous square integrable natural martingale and
-\begin{equation}\label{eq:Y}
- \E Y_t^2=2t(\cE_\theta(F)+c_*),\qquad
- [Y,M_i]_t=2k_i^{2\theta}\int_0^t g_i(u_q)\,dq.
+We divide a path of length $2h$ into two intervals of length $h$. We read the extra martingale away from their common endpoint in both directions. Stopping it gives a bounded change of density, and its conditional variance determines how strongly that change affects the transition.
+
+\subsection{The stopped observation}
+Fix $K>0$ for now. For a reference piece of length $h>0$, let $\sigma_h$ be the first time $|N|$ reaches $K\sqrt h$, capped at $h$. Put
+\[
+ Z_h=N_{\sigma_h}/(K\sqrt h),\qquad
+ T_h f(u_0)=\E_0[Z_h f(u_h)\mid u_0].
+\]
+Here $Z_h$ is bounded by one and conditionally centered. It is a function of this piece alone. In particular for all $f\in\HH$,
+\begin{equation}\label{Tnorm}
+ \|T_h f\|^2\le\|f\|^2-\|P_h f\|^2
 \end{equation}
-Indeed, at any finite list of times replace $Y^j_t$ by
+by subtracting $P_h f(u_0)$ in the conditional expectation. Define
 \[
- P_l(u^j_t)-P_l(u^j_0)+\mathcal I(J_l-S_\theta P_l)(t).
+ e_h(u_0)=h^{-1}\E_0[N_{\sigma_h}^2\mid u_0],\qquad
+ a_h(u_0)=h^{-1}\E_0[N_h^2\mid u_0].
 \]
-The $L^2$ errors vanish in the order $j\to\infty$, $l\to\infty$ by \eqref{eq:diag} at both endpoints, Lemma~\ref{lem:currents} and the estimates at the start of this section. On the reference law the same expressions converge to $Y_t$ in $L^2$. Replace $M_i^j$ by the corresponding expression with $b_l$ and $k_i^{2\theta}$ as in Lemma~\ref{lem:currents}. Products and squares then have vanishing $L^1$ errors by Cauchy--Schwarz and bounded second moments.
+Optional stopping and the conditional square identity give $0\le e_h\le a_h$. Proposition~\ref{N} gives $a_h\to2d$ in $\HH$. Moreover
+\begin{equation}\label{stoperr}
+ \|a_h-e_h\|_{L^1(\mu)}\le C/K^2 .
+\end{equation}
+Indeed the expected loss is at most $h^{-1}\E_0[N_h^2\one_{\{\sup_{s\le h}|N_s|\ge K\sqrt h\}}]$. The probability of this event is at most $C/K^4$ by Doob in $L^4$ and \eqref{cond}. Apply Cauchy--Schwarz.
 
-At fixed $l$ the replacement expressions are continuous path functionals with uniformly bounded moments of all finite orders by the marginal laws and integration in time. Truncation thus permits weak passage for their expectations against bounded continuous past cylinders. For the compensator of the product use the bracket error above and $L^2(\mu)$ convergence of $\partial_iP_l$ to $g_i$, taking a Borel version in the time integral. This passes the martingale and compensated product identities, extended by bounded past approximation. Uniqueness of the continuous covariation gives the second identity of \eqref{eq:Y}. Passing the unconditional second moment by \eqref{eq:diag} gives the first. The square identity here concerns the expectation alone.
+By conditional centering, orthogonality of the stopped $N$ to $U$ and optional stopping,
+\begin{equation}\label{signal}
+ \left\|\frac{T_h F}{\sqrt h}-\frac{e_h}{K}\right\|
+ \le h^{-1/2}\|\I q(h)\|_{L^2}\longrightarrow 0 .
+\end{equation}
+In fact subtract $F(u_0)$ in $T_h F$ and use \eqref{NF}. The $U$ product has zero conditional expectation by the covariation rule at each $l$ and then by $L^2$ convergence. The $N$ product gives $\E_0[N_{\sigma_h}^2\mid u_0]$. The last bound is \eqref{small}.
 
-\subsection{Removing the prescribed noises}
+Recall that $(\U g)(u)=g(-u)$. We can fix a finite $K$ and a constant $\gamma>0$ so that
+\begin{equation}\label{overlap}
+ \liminf_{h\downarrow0} h^{-1}(\U T_h F,T_h F)\ge\gamma.
+\end{equation}
+Indeed by \eqref{dpos} there is $b>0$ such that the set where both $d(u)$ and $d(-u)$ exceed $2b$ has probability greater than $3/4$. For all sufficiently small $h$, both $a_h(u)$ and $a_h(-u)$ exceed $2b$ on a subset of measure greater than $2/3$. Choose $K$ large so the two exceptional events where $a_h-e_h>b$ for the respective signs have total measure less than $1/6$, by \eqref{stoperr} and invariance of $\mu$ under negation. Then $(\U e_h,e_h)\ge b^2/2$. The $e_h$ are bounded in $\HH$ for small $h$ since $e_h\le a_h$. Apply \eqref{signal}. The two signs here are essential because the first half-cell is read backwards.
 
-Set
+\subsection{Cell laws and their products}
+Let $\delta=2h$, and use a reference path of length $\delta$. Set $Z^+$ equal to the observation $Z_h$ on the second half, and $Z^-$ equal to that same rule on the negated reversed first half. Stationarity and sign-time symmetry give the required laws on both pieces. Past and future are independent given $u_h$ by the Markov property, first for finite past and future tests by successive conditioning and then for path tests. In particular the two variables are conditionally independent and both conditionally centered given $u_h$.
+
+For $|\lambda|<1$ tilt the reference cell by
+\begin{equation}\label{tilt}
+ 1+\lambda Z^- Z^+.
+\end{equation}
+Both half-path laws remain unchanged by conditional centering. In the forward direction the density martingale is one up to $h$ and then one plus $\lambda Z^-$ times the normalized stopped martingale on the second half. This follows by conditioning on the middle state and using independence of the earlier past given that state. In the reverse direction the same formula holds with the roles exchanged, the earlier part of the original path now read with the negated-slope rule. To see the sign, the forward driving coordinate on the negated reverse path equals the negative of the required backward coordinate, since the square is even. For example, on the second half let $X_s$ denote its adapted normalized stopped observation at elapsed time $s$ and $Y_s$ a tested driving increment there. For $D=X,Y,XY$, a bounded first-half test $A$ and a bounded second-half past test $B$ through $r\le s$, the reference law gives
 \[
- U_l(t)=\sum_i\int_0^t\partial_i P_l(u_q)\,dM_i(q),\qquad
- N_t=Y_t-\lim_{l\to\infty} U_l(t).
+ \E_0[A B(D_s-D_r)]=\E_0[\E_0(A\mid u_h)B(D_s-D_r)]=0 .
 \]
-By \eqref{eq:brackets} each finite sum is a continuous natural martingale with second moment $2t\cE_\theta(P_l)$. Applying this to differences and using Doob's inequality proves convergence in $L^2$ of the uniform norm. Since $[U_l,M_i]=2 k_i^{2\theta}\mathcal I\partial_i P_l$, passage in the compensated product identities using \eqref{eq:Y} makes $NM_i$ a martingale. Hence $[N,M_i]=0$, and likewise $[N,M(f)]=0$ by the smooth-test convergence of Lemma~\ref{lem:currents}. In addition, the bracket rule for stochastic integrals, polarization of the isometry and stationarity give
+For the product use orthogonality and localization with integrable supremum. This proves the required identities after adjoining the first half, by a monotone class. The same argument applies on the other side under negated reversal. Thus each density process is continuous and orthogonal to the prescribed coordinate martingales in its own direction. Its product with any tested driving martingale is a true martingale by localization, bounded density and Doob's inequality. Conditional expectation of the terminal density times that martingale first at the later and then at the earlier time proves the required martingale identities under the tilt. Brackets and drift properties persist under bounded absolute continuity.
+
+The one-cell transition $K_h^\lambda$ on slope states, from initial to final time, satisfies
+\begin{equation}\label{cell}
+ (g,K_h^\lambda f)=(g,P_{\delta} f)+\lambda(\U T_h\U g,T_h f)
+ \qquad(f,g\in\HH).
+\end{equation}
+Indeed, given the middle state $u_h=v$, the first half expectation with $Z^-$ and $g(u_0)$ is $(T_h\U g)(-v)$, and the second with $Z^+$ and $f(u_{2h})$ is $T_h f(v)$. The kernel preserves $\mu$. By the density lower bound and the unchanged one-time laws, $K_h^\lambda$ is a convex combination of $P_\delta$ with weight $1-|\lambda|$ and another invariant Markov contraction with weight $|\lambda|$ (use the nonnegative endpoint tilt with coefficient $\operatorname{sgn}\lambda$ if $\lambda\ne0$). Consequently
+\begin{equation}\label{dom}
+ \|f\|^2-\|K_h^\lambda f\|^2\ge
+ (1-|\lambda|)(\|f\|^2-\|P_\delta f\|^2).
+\end{equation}
+
+Start at $\mu$ and concatenate these tilted cells by conditional independence at each seam given the common slope. The endpoint chain has transition $K_h^\lambda$. For clarity, one can sample a conditional path on our Polish space by refining countable Borel partitions of diameters at most $2^{-j}$ obtained from ball covers. Choose one representative in each nonempty partition element. Conditional probabilities given the state have Borel versions by \cite[Appendix A]{E}. They are consistent on this countable tree off one null set by conditional monotone convergence. Recursively partition a unit interval by the corresponding masses inside each parent. An independent uniform variable avoiding the countably many endpoints selects a Cauchy sequence of representatives. The limit is measurable by distances to a dense set, with a default on exceptions. For bounded Lipschitz tests the conditional identity follows by the diameter error, then for Borel tests by ramps for open sets and monotone classes. The specified endpoint agrees almost surely by the joint distribution. A sequence of independent uniforms thus implements the construction on the half-line.
+
+For finitely many cells the forward construction can be sampled in reverse using the conditional law given the terminal state of each cell. This follows for products of bounded cell tests by disintegrating one cell against its terminal state and then iterating, using the common marginal $\mu$. Thus a martingale increment inside a cell keeps its defining identities in either direction after adjoining the preceding cells in that direction. For products of a test in the cell past and an earlier test, average the earlier test conditionally on the joining state and use the within-cell property. A monotone class gives all past tests. Increments spanning seams split into a finite sum on each compact interval at fixed $h$. Spectral limits concatenate by adding errors, and brackets concatenate by continuity since only finitely many partition increments cross seams. Restricting to subintervals preserves both directions since the driving increments are functions of the segment and the conditioning past shrinks. Thus the path bounds and stability of Section~\ref{path} hold with constants independent of $h$. This uniformity uses the controlled equations on the entire joined path. It does not use any uniform bound on products of the densities \eqref{tilt}.
+
+\subsection{The Markov limit of the cells}\label{celllimit}
+
+Fix $|\lambda|<1$. For each $h$ set $\mathsf K=K_h^\lambda$ in this subsection only, with the stopping threshold already fixed in \eqref{overlap}. Write
 \[
- \E Y_t U_l(t)=2t\,\E_\mu\sum_i k_i^{2\theta}\partial_i P_l\, g_i
- \longrightarrow 2t\cE_\theta(F).
+ Q^h_t=\mathsf K^{\lfloor t/\delta\rfloor}.
 \]
-Expanding the square now gives \eqref{eq:N}. The positive term from the classical viscosity has survived the subtraction of all the prescribed slope martingales.
+For any fixed $f\in\HH$, $\|\mathsf K^m f-f\|\le\omega_f(m\delta)$ for $m\delta\le1$ with a nondecreasing modulus tending to zero at zero, uniformly in $h$. Indeed use the conditional expectation of $f(u_{m\delta})-f(u_0)$ along the joined path, the coordinate bounds of Section~\ref{path} for polynomial tests and contraction for the approximation. Hence
+\begin{equation}\label{cont}
+ \|Q^h_t f-Q^h_s f\|\le\omega_f(|t-s|+\delta)\qquad(|t-s|+\delta\le1).
+\end{equation}
 
-\subsection{Recovery from a path segment}\label{sec:local}
+We verify pointwise strong precompactness as $h\downarrow0$. Fix $t\ge0$ and $0<\eta<1/2$. For $m_0=\lfloor t/\delta\rfloor$, among $m_0\le m<m_0+\lceil\eta/\delta\rceil$ there is an $m$ with
+\[
+ \|\mathsf K^m f\|^2-\|\mathsf K^{m+1} f\|^2\le \delta\|f\|^2/\eta
+\]
+by telescoping. Put $w_h=\mathsf K^m f$. From \eqref{dom} and \eqref{de}, with $C_\eta$ depending also on the fixed $\lambda,f$,
+\[
+ 2\int_0^\delta\cE(P_s w_h)\,ds
+ \le\|w_h\|^2-\|P_\delta w_h\|^2\le C_\eta\delta .
+\]
+Choose $s_h\le\delta$ with $\cE(P_{s_h} w_h)\le C_\eta+1$. On a subsequence from any given sequence $h\downarrow0$, $P_{s_h}w_h$ converges strongly by the compactness after \eqref{herm}. The $w_h$ have the same weak limit, since for fixed tests $P_{s_h}^*=\U P_{s_h}\U$ converges strongly to the identity and $\|w_h\|\le\|f\|$. Their norms converge to the norm of that limit by the last display and contractivity at the intermediate time. Expanding squared distances gives strong convergence of $w_h$. Since $\|Q^h_t f-w_h\|\le\omega_f(\eta+\delta)$, taking $\eta$ arbitrarily small gives total boundedness along the given sequence. In particular this proof does not assume uniform strong continuity on a moving sequence of inputs.
 
-For $0\le a\le b\le T$ write $N^+[a,b]=N_b-N_a$. Its approximants are
+Diagonal extraction and \eqref{cont} give strong convergence on all fixed inputs, locally uniformly in $t$, to a strongly continuous $\mu$-invariant Markov contraction semigroup $Q_t$. Indeed $\lfloor(t+s)/\delta\rfloor$ differs from the sum of the two floors by at most one, with error on $f$ bounded by $\omega_f(\delta)$. Products then pass by contraction. Positivity and preservation of constants and of the integral pass by strong convergence.
+
+By Section~\ref{path} extract further so that the joined paths converge weakly on compact horizons and the limit solves both controlled equations. At fixed finitely many times, replace the times by the preceding grid points. For bounded smooth cylinder tests with bounded derivatives the expectation error on products tends to zero by the coordinate estimate. On the grid the nested expectations use only powers of $\mathsf K$ and bounded multiplications. The transition lags are the differences of the two time floors, causing at most a one-step discrepancy. Strong convergence and \eqref{cont} thus pass each nested expression to the corresponding one for $Q_t$. As for the reference law, extension from cylinder tests gives stationarity and the full Markov property in the slope filtration. In particular there is no phase variable in the limiting state.
+
+\section{The perturbation survives composition}\label{res}
+
+A difference on a single cell could disappear in powers of the transition. We test the sums of all powers with an exponential discount. Keep $\delta=2h$, set $z=e^{-\delta}$ in this section, and let
+\[
+ R_h^\lambda=\delta(\Id-zK_h^\lambda)^{-1},\quad
+ R_h^0=\delta(\Id-zP_\delta)^{-1},\quad
+ \mathfrak a_h(g,f)=\delta^{-1}(g,(\Id-zP_\delta)f),\quad
+ |f|_h^2=\mathfrak a_h(f,f).
+\]
+The inverses exist by the norm-convergent geometric series. For $0<\delta\le1$,
+\begin{equation}\label{norm}
+ |f|_h^2=\frac{1-z}{\delta}\|f\|^2+
+ \frac{z}{2\delta}\E_0(f(u_\delta)-f(u_0))^2\ge (1-e^{-1})\|f\|^2.
+\end{equation}
+This norm comes from the symmetric part and is invariant under $\U$ since $P_\delta^*=\U P_\delta\U$. Define the bilinear perturbation
+\[
+ \mathfrak b_h(g,f)=\frac z\delta(\U T_h\U g,T_h f).
+\]
+From \eqref{Tnorm} and contraction,
+\[
+ \|T_h f\|^2\le\|f\|^2-\|P_{2h} f\|^2
+ \le 2(f,(\Id-P_\delta)f).
+\]
+The last inequality follows by expanding $\|f-P_\delta f\|^2\ge0$. Therefore
+\begin{equation}\label{bounded}
+ |\mathfrak b_h(g,f)|\le 2|g|_h |f|_h .
+\end{equation}
+We will only perturb by small fixed positive $\lambda$. By \eqref{overlap},
+\begin{equation}\label{leading}
+ \liminf_{h\downarrow0}\mathfrak b_h(\U F,F)\ge\gamma/2>0 .
+\end{equation}
+
+\subsection{Testing the resolvent on a fixed right-hand side}
+The function $F$ need not be in the $L^2$ generator domain. By \eqref{q}, $q_l=S p_l-J_l$ is a polynomial approximation of $q=SF-J$ in $\|\cdot\|_{-1}$. Define fixed $L^2$ right-hand sides
+\[
+ f_l=F-q_l,\qquad w_h^l=R_h^0 f_l .
+\]
+We claim
+\begin{equation}\label{approx}
+ \sup_{0<2h\le1}|F|_h<\infty,\qquad
+ \lim_{l\to\infty}\limsup_{h\downarrow0}|w_h^l-F|_h=0 .
+\end{equation}
+The first bound follows from \eqref{NF}, \eqref{cond}, \eqref{ito} and the isometry for $U$. For any $r\in\HH$, conditioning \eqref{NF} on the initial state gives
+\[
+ \mathfrak a_h(r,F)
+ =\frac{1-z}{\delta}(r,F)-\frac z\delta \E_0[r(u_0)\I q(\delta)] .
+\]
+By \eqref{endpoint} and \eqref{norm} the cost of replacing $q$ by $q_l$ here is at most
+\[
+ \frac{z}{\sqrt{2\delta}}\,\|r(u_\delta)-r(u_0)\|_{L^2}\|q-q_l\|_{-1}
+ \le\sqrt z\,|r|_h\|q-q_l\|_{-1}.
+\] At fixed $l$ the term $\delta^{-1}\E_0[r(u_0)\I q_l(\delta)]$ equals
+$(r,\delta^{-1}\int_0^\delta P_s q_l\,ds)$, converging to $(r,q_l)$ uniformly over $|r|_h\le1$ by strong continuity and \eqref{norm}. The scalar coefficients converge to one in their respective normalized terms. It follows that
+\[
+ \left|\mathfrak a_h(r,w_h^l-F)\right|
+ \le |r|_h\left(C\|q-q_l\|_{-1}+o_{h\downarrow0,l}(1)\right)
+\]
+where $l$ is fixed in the last term. Use $r=w_h^l-F$ and \eqref{q}. This proves \eqref{approx}.
+
+By \eqref{bounded} the error in replacing $\mathfrak b_h(\U F,F)$ by $\mathfrak b_h(\U w_h^l,w_h^l)$ is at most $2|F-w_h^l|_h(|F|_h+|w_h^l|_h)$. Choose and fix one sufficiently large $l$ so that, with $f=f_l$ and $w=R_h^0 f$, there are constants $\beta>0$ and $C_0<\infty$ such that for all sufficiently small $h$
+\begin{equation}\label{fixed}
+ \mathfrak b_h(\U w,w)\ge\beta,\qquad |w|_h\le C_0 .
+\end{equation}
+This choice precedes the limit of the time mesh and does not depend on its subsequence.
+
+\subsection{A uniform remainder and strict separation}
+Put $w_\lambda=R_h^\lambda f$. By \eqref{cell},
+\[
+ \mathfrak a_h(r,w_\lambda-w)=\lambda\mathfrak b_h(r,w_\lambda)\qquad(r\in\HH).
+\]
+Taking $r=w_\lambda-w$ and using \eqref{bounded}, for $0<\lambda\le1/4$ we obtain
+$|w_\lambda-w|_h\le 2\lambda |w_\lambda|_h\le4\lambda |w|_h$.
+Since $(\Id-zP_\delta)^*\U w=\delta\U f$, taking $r=\U w$ now gives
+\begin{align*}
+ (\U f,(R_h^\lambda-R_h^0)f)
+ &=\lambda\mathfrak b_h(\U w,w_\lambda)\\
+ &\ge \lambda\beta-8\lambda^2 C_0^2 .
+\end{align*}
+Fix $\lambda>0$ small enough that this lower bound is at least $\lambda\beta/2$. It is now independent of the mesh.
+
+Take any convergent subsequence from Section~\ref{celllimit} for that $\lambda$. In $\HH$,
+\[
+ R_h^\lambda f=\delta\sum_{m\ge0}e^{-m\delta}(K_h^\lambda)^m f
+ \longrightarrow \int_0^\infty e^{-t}Q_t f\,dt .
+\]
+Indeed the sum equals $\delta/(1-e^{-\delta})$ times the integral of $e^{-t}Q^h_t f$. Use local uniform strong convergence and the contraction bound on the tail. For $R_h^0 f$ the corresponding limit uses $P_t$. Consequently
+\begin{equation}\label{different}
+ \int_0^\infty e^{-t}(\U f,(Q_t-P_t)f)\,dt\ \ge\ \lambda\beta/2>0 .
+\end{equation}
+Thus the two stationary Markov semigroups differ. If the two path laws agreed on any $[0,T]$, all two-time correlations through $T$ would agree, giving $Q_t=P_t$ in $\HH$ for $0\le t\le T$. For any $s>0$, composition with sufficiently many equal steps $s/m\le T$ would then imply $Q_s=P_s$, contrary to \eqref{different}. This proves Theorem~\ref{main}.
+
+\paragraph{Scope.}
+Both laws use the same sharp spectral drift, the same unit white-noise marginal and the specified forward and reversed driving brackets. All transitions act on the slope alone. The argument does not determine whether distinct limits occur for any prescribed family of Galerkin regularizations. It does not treat either endpoint, or uniqueness under further selection criteria.
+
+\section{Different laws that agree on short windows}\label{sec:join}
+
+There is a second way to couple the two observations. We can separate the intervals on which they are measured and keep the intervening path unchanged in law. This gives the construction of the first version of this paper, now using the reference law of Section~\ref{ref}.
+
+\begin{theorem}\label{windows}
+For every $1/2<\theta<3/4$ and $0<T<\infty$ there are two stationary controlled laws on $[0,T]$ that agree on all windows of length at most $T/2$ and differ on the full interval. One can take the first to be the reference Markov law. The second cannot be time-homogeneous Markov in the slope.
+\end{theorem}
+
+\subsection{Reading the martingale on a segment}\label{sec:local}
+For $0\le a\le b\le T$ let $N^+[a,b]=N_b-N_a$ on the reference law. By \eqref{NF} and \eqref{q} use the approximants
 \begin{equation}\label{eq:V}
- V_l[a,b]=P_l(u_b)-P_l(u_a)+\int_a^b(J_l-S_\theta P_l)(u_q)\,dq
-    -\sum_i\int_a^b\partial_iP_l(u_q)\,dM_i(q).
+ V_l[a,b]=p_l(u_b)-p_l(u_a)-\int_a^b q_l(u_s)\,ds
+ -\sum_i\int_a^b\partial_i p_l(u_s)\,dM_i(s).
 \end{equation}
-For fixed $l$ the last integrals are $L^2$ limits of left sums. Indeed, continuity and uniform fourth moments at each time imply convergence of the step integrands in mean square at each time, and then under the time integral by domination. Apply the isometry. The increments of $M_i$ use the spectral limits on the same segment. Thus each successive limit uses only the segment, with measurable versions by subsequences. The $L^2$ errors of $V_l$ tend to zero uniformly over deterministic segments by the endpoint marginal bounds and the full supremum estimates for integrated terms. This completes Proposition~\ref{prop:extra}.
-
-Define $N^-[a,b]$ by the same rule read from $b$ down to $a$ with slope negated. By sign-time symmetry this gives increments of a continuous martingale in reversed time, orthogonal to all backward noises. For a finite concatenation of reference pieces on which the tested martingales hold, these observables are additive across deterministic joining times. Split the time and stochastic integrals there first, and use the triangle inequality in $L^2$ on passing to the limit. The same convergence and additivity hold under bounded changes of density preserving the tested martingales.
-
-\section{Two stationary laws}\label{sec:join}
-
-The extra martingale allows a bounded change of law. We use the reverse martingale on an early piece and the forward martingale on a late piece. Each terminal value can then modulate the other in the direction in which it is already known. An intervening piece gives a strictly positive probability that both are nonzero.
-
-\subsection{Joining paths at a common state}
-
-Restrictions of a solution retain all the directional conditions. The increments are functions of the restricted path, and the conditioning histories shrink. We join two pieces having the common endpoint marginal $\mu$ by sampling them independently conditional on their common state. We will also use the same construction on longer intervals.
-
-Here are details on the conditioning. In our Polish path space form refining countable Borel partitions of diameters at most $2^{-j}$ by disjointizing countable ball covers. Choose a representative in each nonempty cell. Conditional probabilities of the cells given the state have Borel versions, consistent on this countable tree off one null set. Subdivide a unit interval by these probabilities, recursively inside each parent. For a uniform parameter outside the countably many endpoints the representatives on the selected branch are Cauchy. Their limit is jointly measurable, using distances to a dense set and a default on the exceptional set. The conditional-law identity holds for bounded Lipschitz tests, since the cell errors are at most the Lipschitz constant times $2^{-j}$. Distance ramps for open sets and a monotone class give the identity for Borel tests. The endpoint agrees with the conditioning state almost surely by their joint law. Independent uniforms thus implement the joining.
-
-In forward time a martingale increment on the later piece retains its conditional identities in the presence of the earlier past. Multiply by a bounded later past test and a bounded earlier factor. The latter can be integrated conditionally on the joining state, which is in the later past. A monotone class gives general past events. The same argument in reverse order handles the backward direction. Crossing increments split at the join. Spectral limits concatenate by addition of errors and brackets by continuity, since the single crossing increment of a partition contributes a vanishing error. The tested drifts here remain H\"older of order greater than $1/2$. This works for finitely many pieces and for any martingale on its own piece in the specified direction. For three pieces one can sample the middle first and then the outside pieces independently given the middle, using its respective endpoints. Integrating products of bounded tests with the two conditional kernels shows this gives the same law as sequential joining.
+Their $L^2$ errors tend to zero uniformly over deterministic segments. Indeed the endpoints cost at most $2\|F-p_l\|$, the drift error is bounded by $C\sqrt{T}\|q-q_l\|_{-1}$ by \eqref{ito}, and the stochastic error is bounded by $\sqrt{2T\cE(F-p_l)}$. Left sums and the tested spectral limits use the segment alone. Let $N^-[a,b]$ be the rule on the negated reversal. These increments are additive across deterministic joins of reference pieces, by splitting the integrals and taking the finite sum of errors. For reversed driving coordinates use the negative backward increments as in Section~\ref{cells}. Bounded changes of density preserve these convergence statements.
 
 \subsection{A change of density}
-
-Take $h=T/4$ and join three restrictions of the reference law of lengths $h,2h,h$, in this order. Call the resulting law $Q$. The two outside martingales in their respective elapsed times are
+Let $h=T/4$ and use the reference law $\mathbb Q$ on $[0,T]$. Subscripts on the process $L$ below distinguish it from the circle length. Given its middle piece $[h,3h]$, the outer pieces are independent with respective conditional laws given $u_h$ and $u_{3h}$. This follows by the Markov property at the two ends and disintegration as in Section~\ref{cells}. Use
 \[
  L_v=N^-[h-v,h],\qquad R_v=N^+[3h,3h+v],\qquad 0\le v\le h .
 \]
-Here the subscript on $L_v$ distinguishes the process from the circle length. Stop each at its first absolute value one or at time $h$. Write $L^s,R^s$ for the stopped martingales and $Y'=L_h^s$, $X=R_h^s$. They remain orthogonal to the prescribed noises in the respective directions. Each terminal value is bounded by one, has mean zero conditional on the starting state in its own direction and has positive second moment. Indeed a hit gives absolute value one, and if hits have probability zero the second moment is $2h c_*$ by \eqref{eq:N}.
-
-Let $b(v)=\E_Q[(Y')^2\mid u_h=v]$ and $d(v)=\E_Q[X^2\mid u_{3h}=v]$. Conditional independence and Lemma~\ref{lem:positive} applied to the middle piece yield
+Stop each process at absolute value one or at time $h$, whichever comes first. Denote the stopped processes by $L^{\rm st},R^{\rm st}$ and their terminal values by $Y',X$, respectively. They are bounded by one, conditionally centered at their own starting states and orthogonal to the prescribed martingales in their directions. In fact each stopped terminal second moment conditional on its starting state is positive almost everywhere. For $R$ the unstopped moment has this property by \eqref{cond}. For any positive-measure state set $D$,
+\[
+ ( \one_D,P_s d)=(P_s^*\one_D,d)>0
+\]
+since $P_s^*\one_D\ge0$ has integral $\mu(D)$ and $d>0$ almost surely. Integrate in $s$ over $[0,h]$. For $L$ use negated reversal. If the stopped terminal value were zero almost surely on an event determined by the starting state, there could be no hit there, and the unstopped one would also vanish there. Thus, with $b_1(u_h)=\E_{\mathbb Q}[(Y')^2\mid u_h]$ and $b_2(u_{3h})=\E_{\mathbb Q}[X^2\mid u_{3h}]$, conditional independence gives
 \begin{equation}\label{eq:both}
- \E_Q(Y'X)^2=\E_Q[b(u_h)d(u_{3h})]>0 .
+ \E_{\mathbb Q}[(Y'X)^2]=\E_{\mathbb Q}[b_1(u_h)b_2(u_{3h})]>0 .
 \end{equation}
 For $|\lambda|<1$ define
 \[
- dQ_\lambda=(1+\lambda Y'X)\,dQ .
+ d\mathbb Q_\lambda=(1+\lambda Y'X)\,d\mathbb Q .
 \]
 The joint law of the left and middle pieces is unchanged, since the missing terminal value has zero conditional mean. Likewise the joint law of the middle and right pieces is unchanged. In particular this is a probability and preserves all single-time marginals.
 
-In the forward filtration the density process equals one through $3h$ and thereafter equals $1+\lambda Y' R^s_{t-3h}$. In the reverse filtration it is one through the right and middle pieces and then equals $1+\lambda X L^s_{h-t}$ at original time $0\le t\le h$. These identities follow from conditional joining and the stopped martingale property. Each density process is a continuous bounded martingale orthogonal to the coordinate martingales in its direction. Its product with each tested driving martingale is therefore a martingale, with integrable supremum by Doob's inequality. Conditioning the terminal density first at the later and then at the earlier of two times in that direction proves the required martingale identities under $Q_\lambda$. Quadratic variations and spectral limits persist by bounded absolute continuity.
+In the forward filtration the density process equals one through $3h$ and thereafter equals $1+\lambda Y' R^{\rm st}_{t-3h}$. In the reverse filtration it is one through the right and middle pieces and then equals $1+\lambda X L^{\rm st}_{h-t}$ at original time $0\le t\le h$. These identities follow from conditional joining and the stopped martingale property. Each density process is a continuous bounded martingale orthogonal to the coordinate martingales in its direction. Its product with each tested driving martingale is therefore a martingale, with integrable supremum by Doob's inequality. Conditioning the terminal density first at the later and then at the earlier of two times in that direction proves the required martingale identities under $\mathbb Q_\lambda$. Quadratic variations and spectral limits persist by bounded absolute continuity.
 
-Thus $Q_0$ and $Q_{1/2}$ already satisfy the controlled-solution conditions and have different expectations of the slope statistic $Y'X$ by \eqref{eq:both}. To obtain stationarity of the entire path law we still have to remove the distinguished joining times without losing the difference.
+Thus $\mathbb Q_0$ and $\mathbb Q_{1/2}$ already satisfy the controlled-solution conditions and have different expectations of the slope statistic $Y'X$ by \eqref{eq:both}. To obtain stationarity of the entire path law we still have to remove the distinguished joining times without losing the difference.
 
 \subsection{A uniform time shift}
 
-Join two blocks of length $T$ and law $Q_\lambda$ by the same conditional construction. Observe the path on $[s,s+T]$ for an independent uniform $s\in[0,T]$, identifying this interval with $[0,T]$. Denote its law by $\mathbb P_\lambda^{\rm av}$.
+Join two blocks of length $T$ and law $\mathbb Q_\lambda$ by the same conditional construction. Observe the path on $[s,s+T]$ for an independent uniform $s\in[0,T]$, identifying this interval with $[0,T]$. Denote its law by $\mathbb P_\lambda^{\rm av}$.
 
 For each deterministic $s$ the verification on restricted joined pieces applies. The spectral errors are controlled by a fixed finite sum of uniform errors on the unshifted pieces. The continuous drift and its tested regularity follow by restriction of the additive drifts. Martingale identities integrate over $s$ against bounded past tests, using the same observables obtained by the fixed spectral cutoffs. Tested driving increments have uniformly bounded second moments by their deterministic brackets. The resulting law is stationary. Indeed, for a subwindow of length $d_0\le T$, its law at starting time $t$ in the two-block path repeats at $t+T$ whenever both fit. Then the first lies in the first block and the second in the second block. Averaging the starting time over any interval of length $T$ in $[0,2T-d_0]$ gives the same law.
+
+At zero tilt, conditional joining exactly recovers the reference law by the Markov property. Every subwindow of length at most $2h$ within a block misses at least one of the two outer interiors. Its law therefore remains unchanged. If it crosses the join, its two fragments have their original joint laws with the common state, and conditional joining gives the same conclusion.
 
 \subsection{Distinguishing the shifted laws}\label{sec:stat}
 
@@ -514,76 +719,80 @@ In the observed coordinates use the statistic
 \begin{equation}\label{eq:stat}
  N^-[0,h]\,N^+[3h,T] .
 \end{equation}
-We detail why this is one integrable function of the observed path for both laws, without access to the phase $s$. Compute the two increments by \eqref{eq:V}, with negation and reversal on the first interval. For fixed $l$, the $M_i$ increments are determined in probability by the same spectral cutoffs on the observed path, and the left sums converge in probability under either law. On the half-half mixture of the laws, take subsequences with errors below $2^{-j}$ except on events of summable probabilities. This gives common Borel versions almost surely. They agree with the segment sums for almost every phase by convergence in probability for each fixed phase and integration in $s$, or by the same subsequences on the joint space.
+We show that this is one integrable function of the observed path for both laws, without access to the phase $s$. Compute the two increments by \eqref{eq:V}, with negation and reversal on the first interval. For fixed $l$, the $M_i$ increments are determined in probability by the same spectral cutoffs on the observed path, and the left sums converge in probability under either law. On the half-half mixture of the laws, take subsequences with errors below $2^{-j}$ except on events of summable probabilities. This gives common Borel versions almost surely. They agree with the segment sums for almost every phase by convergence in probability for each fixed phase and integration in $s$, or by the same subsequences on the joint space.
 
 For the outer limit in $l$ the $L^2$ errors of the sums over pieces go to zero uniformly in $s$. There are uniformly finitely many pieces, each reference piece has its original marginal, and the error on any of its subintervals is bounded as in Section~\ref{sec:local}. The products converge in $L^1$ by Cauchy--Schwarz. Thus we may compare expectations using the sum rule at fixed phase, then integrate. This argument uses no martingale property of the extra observable across the changes of law.
 
 Fix $0<\lambda<1$ and subtract the expectation at zero from that at $\lambda$ before averaging.
 If $h\le s\le3h$, the suffix of the first block lies in its middle and right pieces and the prefix of the second in its left and middle pieces. Both joint laws with the common state are unchanged. The difference is zero by conditional joining.
 
-If $0\le s<h$, the intervals used in \eqref{eq:stat} are $[s,h+s]$ and $[3h+s,T+s]$. The initial fragment of the next block has zero conditional forward mean at the join by its unchanged left law. The comparison therefore reduces to multiplying the first-block product by $\lambda Y'X$ under $Q$. The middle fragment of the first interval drops out by the zero conditional mean of $Y'$ given the middle and right. The difference is
+If $0\le s<h$, the intervals used in \eqref{eq:stat} are $[s,h+s]$ and $[3h+s,T+s]$. The initial fragment of the next block has zero conditional forward mean at the join by its unchanged left law. The comparison therefore reduces to multiplying the first-block product by $\lambda Y'X$ under $\mathbb Q$. The middle fragment of the first interval drops out by the zero conditional mean of $Y'$ given the middle and right. The difference is
 \begin{equation}\label{eq:early}
- \lambda\,\E_Q\left[
-   \E_Q(L_{h-s}Y'\mid u_h)\,
-   \E_Q((R_h-R_s)X\mid u_{3h})\right] .
+ \lambda\,\E_{\mathbb Q}\left[
+   \E_{\mathbb Q}(L_{h-s}Y'\mid u_h)\,
+   \E_{\mathbb Q}((R_h-R_s)X\mid u_{3h})\right] .
 \end{equation}
 If $3h<s<T$, put $a=T-s$. Relative to the start of block two the intervals are $[-a,h-a]$ and $[3h-a,T-a]$. The ending fragment of block one drops out by its unchanged right law and zero backward mean conditional on the join. The middle fragment in block two drops out by the zero conditional mean of $X$ given the left and middle. The difference is
 \begin{equation}\label{eq:late}
- \lambda\,\E_Q\left[
-   \E_Q((L_h-L_a)Y'\mid u_h)\,
-   \E_Q(R_{h-a}X\mid u_{3h})\right] .
+ \lambda\,\E_{\mathbb Q}\left[
+   \E_{\mathbb Q}((L_h-L_a)Y'\mid u_h)\,
+   \E_{\mathbb Q}(R_{h-a}X\mid u_{3h})\right] .
 \end{equation}
 
-Every conditional factor in \eqref{eq:early} and \eqref{eq:late} is nonnegative. Indeed for a continuous square integrable martingale $D$ starting at zero and its stopped version $D^s$ with terminal value $Z$, conditioning at each time and using $[D,D^s]=[D^s,D^s]$ gives
+Every conditional factor in \eqref{eq:early} and \eqref{eq:late} is nonnegative. Indeed for a continuous square integrable martingale $D$ starting at zero and its stopped version $D^{\rm st}$ with terminal value $Z$, conditioning at each time and using $[D,D^{\rm st}]=[D^{\rm st},D^{\rm st}]$ gives
 \[
  \E[(D_v-D_w)Z\mid\mathcal F_0]
- =\E\big[[D^s,D^s]_v-[D^s,D^s]_w\mid\mathcal F_0\big]\ge0
+ =\E\big[[D^{\rm st},D^{\rm st}]_v-[D^{\rm st},D^{\rm st}]_w\mid\mathcal F_0\big]\ge0
  \qquad (0\le w\le v\le h).
 \]
-This uses the compensated product identity, or polarization of the square identity. As $s\downarrow0$, \eqref{eq:early} tends to $\lambda\,\E_Q b(u_h)d(u_{3h})>0$ by \eqref{eq:both}, $L^2$ continuity of the martingales with square integrable suprema, boundedness of the stopped values and conditional Jensen. The averaged difference is strictly positive. Taking $\lambda=1/2$ and zero proves Theorem~\ref{thm:main} on the stated distribution path space.
+This uses the compensated product identity, or polarization of the square identity. At $s=0$, optional stopping gives $\E_{\mathbb Q}[L_hY'\mid u_h]=\E_{\mathbb Q}[(Y')^2\mid u_h]=b_1(u_h)$ and $\E_{\mathbb Q}[R_hX\mid u_{3h}]=\E_{\mathbb Q}[X^2\mid u_{3h}]=b_2(u_{3h})$. As $s\downarrow0$, \eqref{eq:early} tends to $\lambda\,\E_{\mathbb Q} b_1(u_h)b_2(u_{3h})>0$ by \eqref{eq:both}, $L^2$ continuity of the martingales with square integrable suprema, boundedness of the stopped values and conditional Jensen. The averaged difference is strictly positive. Taking $\lambda=1/2$ and zero thus distinguishes the two laws. Time-homogeneous Markov laws agreeing through $2h$ have the same transitions through $T$ by composition, and hence the same law. This proves Theorem~\ref{windows}.
 
 \paragraph{AI disclosure.}
-An AI system developed the mathematical argument, drafted this manuscript and checked the proof.
+Under the author's direction, an AI system developed the mathematical argument, drafted the manuscript and carried out internal proof checks.
 
-\begin{thebibliography}{GGP}
+\begin{thebibliography}{DGK}
 
-\bibitem[A]{A}
-S.~Axler, \emph{Measure, Integration \& Real Analysis},
-Graduate Texts in Mathematics 282, Springer.
-\href{https://measure.axler.net/MIRA.pdf}{Author's edition}, December 14, 2026.
+\bibitem[A]{A} S.~Axler, \emph{Measure, Integration \& Real Analysis}, Springer, GTM 282,
+\href{https://measure.axler.net/MIRA.pdf}{author edition}, December 14, 2026.
 
-\bibitem[DGK]{DGK}
-A.~Dunlap, Y.~Gu and T.~Komorowski,
+\bibitem[DGK]{DGK} A.~Dunlap, Y.~Gu and T.~Komorowski,
 \emph{Fluctuation exponents of the KPZ equation on a large torus},
 \href{https://arxiv.org/abs/2111.03650v2}{arXiv:2111.03650v2}, 2022.
 
-\bibitem[E1]{E}
-A.~Eberle, \emph{Stochastic Analysis},
-\href{https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/IntroStoAn1819/StochasticAnalysisComplete.pdf}{lecture notes}, University of Bonn, February 20, 2016.
+\bibitem[E]{E} A.~Eberle, \emph{Stochastic Analysis},
+\href{https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/IntroStoAn1819/StochasticAnalysisComplete.pdf}{Bonn lecture notes}, February 20, 2016.
 
-\bibitem[E2]{EM}
-A.~Eberle, \emph{Markov Processes},
-\href{https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/MarkovProcesses1920/MarkovProcesses1920.pdf}{lecture notes}, University of Bonn, July 7, 2020.
+\bibitem[M]{M} A.~Eberle, \emph{Markov Processes},
+\href{https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/MarkovProcesses1920/MarkovProcesses1920.pdf}{Bonn lecture notes}, July 7, 2020.
 
-\bibitem[G]{G}
-L.~J.~Gr\"afner, \emph{Critical and supercritical singular S(P)DEs: A probabilistic approach},
-\href{https://refubium.fu-berlin.de/handle/fub188/49538}{doctoral dissertation}, Freie Universit\"at Berlin, 2025.
+\bibitem[G]{G} L.~Gr\"afner,
+\href{https://refubium.fu-berlin.de/handle/fub188/49538}{\emph{Critical and supercritical singular S(P)DEs: A probabilistic approach}},
+Ph.D. thesis, Freie Universit\"at Berlin, 2025.
 
-\bibitem[GGP]{GGP}
-L.~Gr\"afner, M.~Gubinelli and N.~Perkowski,
+\bibitem[GGP]{GGP} L.~Gr\"afner, M.~Gubinelli and N.~Perkowski,
 \emph{The infinitesimal generator of the KPZ fixed point},
 \href{https://arxiv.org/abs/2612.39570v1}{arXiv:2612.39570v1}, 2026.
 
-\bibitem[GJ]{GJ}
-M.~Gubinelli and M.~Jara,
+\bibitem[GJ]{GJ} M.~Gubinelli and M.~Jara,
 \emph{Regularization by noise and stochastic Burgers equations},
 \href{https://arxiv.org/abs/1208.6551v2}{arXiv:1208.6551v2}, 2013.
 
-\bibitem[GP]{GP}
-M.~Gubinelli and N.~Perkowski,
+\bibitem[GP]{GP} M.~Gubinelli and N.~Perkowski,
 \emph{The infinitesimal generator of the stochastic Burgers equation},
-\emph{Probab. Theory Relat. Fields} \textbf{178} (2020), 1067--1124.
+Probab. Theory Relat. Fields \textbf{178} (2020), 1067--1124.
 \href{https://doi.org/10.1007/s00440-020-00996-5}{doi:10.1007/s00440-020-00996-5}.
+
+\bibitem[Q]{Q}
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/999-uniqueness-for-stationary-fractional-stochastic-burgers-below-the-critical-threshold.md}{AIM Problem 999, \emph{Uniqueness for stationary fractional stochastic Burgers below the critical threshold}}, revision b2ec0fac.
+
+\bibitem[RT]{RT} J.~Ratzkin and A.~Treibergs,
+\emph{A capture problem in Brownian motion and eigenvalues of spherical domains},
+Trans. Amer. Math. Soc. \textbf{361} (2009), 391--405.
+\href{https://doi.org/10.1090/S0002-9947-08-04505-4}{doi:10.1090/S0002-9947-08-04505-4}.
+Theorem 1 in \href{https://arxiv.org/abs/math/0505274v1}{arXiv:math/0505274v1}.
+
+\bibitem[S]{S} \href{https://github.com/mgubi/math-well/blob/main/kpz-fixed-point/kpz-markov.tm}{\emph{Nonuniqueness of Markov solutions for the inviscid KPZ current}}.
+AI-generated research draft made public by M.~Gubinelli, December 17, 2026.
 
 \end{thebibliography}
 \end{document}
