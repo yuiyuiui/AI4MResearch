@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-217 problems · 218 papers · 2 Lean 4 proofs
+218 problems · 219 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -35,6 +35,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Global exact controllability to trajectories for heat equations with polynomial reactions of odd degree and positive leading coefficient](papers/odd-polynomial-heat-trajectory-control/) | [2026-12-27](papers/odd-polynomial-heat-trajectory-control/#public-record) | 6.3 Astra | — | Posted |
 | [Injectivity of the geodesic ray transform with attenuation of finite angular degree](papers/finite-angular-attenuation/) · AIM 062 | [2026-12-26](papers/finite-angular-attenuation/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/288) |
 | [The non-Abelian ray transform for simple Gaussian thermostats](papers/non-abelian-ray-transform-gaussian-thermostats/) · AIM 070 | [2026-12-26](papers/non-abelian-ray-transform-gaussian-thermostats/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/286) |
 | [Injectivity of the broken ray transform with two smooth convex obstacles](papers/two-convex-obstacles-broken-rays/) · AIM 060 | [2026-12-26](papers/two-convex-obstacles-broken-rays/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/284) |
