@@ -1,0 +1,1741 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!43!black,citecolor=blue!43!black,urlcolor=blue!43!black]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={Global exact controllability to trajectories for the three-dimensional Boussinesq system by a localized heat source},pdfauthor={Kaiwen Jin},pdfsubject={Control of incompressible viscous flow by buoyancy},pdfkeywords={Boussinesq system, no-slip boundary, heat control, controllability to trajectories}}
+\title{Global exact controllability to trajectories for the three-dimensional Boussinesq system by a localized heat source}
+\author{Kaiwen Jin\\[2pt]\small\href{mailto:yui.ui.siki@gmail.com}{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the three-dimensional viscous Boussinesq system in a bounded connected smooth vessel with no slip and zero temperature on the wall.
+From arbitrary finite-energy data, a single signed square-integrable heat source in any nonempty open subset can steer the velocity and temperature to the endpoint of any prescribed controlled energy solution in any positive time.
+The viscosity and thermal diffusivity are independent.
+We construct one energy solution that agrees with the given solution on a final time interval.
+This yields exact null controllability and, together with a density argument, approximate controllability in the energy norm.
+For large changes we transport the velocity and temperature around the same loop.
+For exact agreement we combine oscillations at different frequencies to suppress their linear response while preserving the quadratic force they generate.
+In a ball a rotational mode gives a square-root lower bound on the cost of small null controls.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 93B05, 35Q35, 35Q30, 93C20.\\
+\textbf{Keywords.} Boussinesq equations, controllability to trajectories, localized heat source, no-slip boundary, boundary layers.
+
+
+\section{Introduction}
+
+Can heating and cooling in a small part of a vessel bring a viscous fluid to a prescribed state of motion and temperature?
+In the Boussinesq equations, temperature acts on the fluid through a force with a fixed direction.
+The flow in turn transports the temperature.
+Even when the heat source can act throughout a ball, the linearization at rest leaves a rotational velocity mode unaffected.
+We show that the nonlinearity allows a single interior heat source to steer both fields exactly to any prescribed solution in any positive time.
+
+\subsection{The system and its energy solutions}
+
+Let \(\Omega\) be a bounded connected open subset of \(\mathbb R^3\) with \(C^\infty\) boundary and let \(\omega\subseteq\Omega\) be any nonempty open set.
+Fix \(T>0\) and write \(Q=(0,T)\times\Omega\), \(Q_\omega=(0,T)\times\omega\).
+The viscosity \(\nu>0\) and thermal diffusivity \(\kappa>0\) are independent.
+We consider
+\begin{equation}\label{eq:system}
+\begin{cases}
+ v_t-\nu\Delta v+(v\cdot\nabla)v+\nabla p=\theta e_3,\quad
+ \operatorname{div}v=0 &\text{in } Q,\\
+ \theta_t-\kappa\Delta\theta+v\cdot\nabla\theta=\mathbf 1_\omega h &\text{in } Q,\\
+ v=0,\quad\theta=0 &\text{on }(0,T)\times\partial\Omega,\\
+ (v,\theta)(0)=(v_0,\theta_0)&\text{in }\Omega .
+\end{cases}
+\end{equation}
+Here \(e_3=(0,0,1)\) is fixed, \(v\) is the velocity and \(\theta\) is the temperature deviation.
+The single control \(h\in L^2(Q_\omega;\mathbb R)\) may take either sign.
+It is extended by zero to the rest of the vessel.
+There is no boundary or mechanical control.
+
+Use real spaces
+\[
+ \mathcal V=\{\phi\in C_c^\infty(\Omega;\mathbb R^3):\operatorname{div}\phi=0\},
+ \qquad H=\overline{\mathcal V}^{\,L^2},\quad
+ V=H\cap H_0^1(\Omega)^3,\quad X=H\times L^2(\Omega)
+\]
+and the norm \(\|(v,\theta)\|_X^2=\|v\|_2^2+\|\theta\|_2^2\).
+The subscript \(2\) denotes the spatial \(L^2\) norm.
+For \(z_0=(v_0,\theta_0)\in X\) denote by \(\mathcal S_T(z_0,h)\) the following class of energy solutions on the whole interval.
+We require
+\[
+ z=(v,\theta)\in C_{\rm w}([0,T];X)\cap L^\infty(0,T;X)
+ \cap L^2(0,T;V\times H_0^1(\Omega)).
+\]
+The equations hold in distributions with \(p\in\mathcal D'(Q)\), the transports being \(\operatorname{div}(v\otimes v)\) and \(\operatorname{div}(\theta v)\).
+Both wall conditions hold in the trace sense for almost every time.
+The weakly continuous representative takes the initial value \(z_0\) and is used at every specified time.
+For \(s=0\) and for almost every \(s\in(0,T)\), both inequalities
+\begin{equation}\label{eq:energy}
+\begin{aligned}
+ \tfrac12\|v(t)\|_2^2+\nu\int_s^t\|\nabla v\|_2^2\,dr
+ &\le \tfrac12\|v(s)\|_2^2+\int_s^t\!\int_\Omega\theta v_3\,dx\,dr,\\
+ \tfrac12\|\theta(t)\|_2^2+\kappa\int_s^t\|\nabla\theta\|_2^2\,dr
+ &\le \tfrac12\|\theta(s)\|_2^2+\int_s^t\!\int_\omega h\theta\,dx\,dr
+\end{aligned}
+\end{equation}
+must hold for every \(t\in[s,T]\).
+Here \(v_3=v\cdot e_3\).
+
+\subsection{Main result}
+
+A reference is fixed by specifying its initial pair, its heat source, and one particular energy solution for those data.
+In particular the reference may use a nonzero heat source all the way to the terminal time.
+
+\begin{theorem}[Global exact controllability to trajectories]\label{thm:main}
+For every \(\Omega,\omega,T,\nu,\kappa\) as above, let \(z_0,\bar z_0\in X\), \(\bar h\in L^2(Q_\omega)\) and \(\bar z\in\mathcal S_T(\bar z_0,\bar h)\) be given.
+There exist \(h\in L^2(Q_\omega)\) and \(z\in\mathcal S_T(z_0,h)\) such that
+\[
+ v(T)=\bar v(T)\quad\text{in }H,\qquad
+ \theta(T)=\bar\theta(T)\quad\text{in }L^2(\Omega).
+\]
+\end{theorem}
+
+The construction gives agreement on a final interval of positive length.
+It places no regularity condition on the reference at time \(T\).
+In three dimensions the assertion concerns the existence of one controlled solution.
+It makes no uniqueness assertion for weak solutions.
+
+\begin{corollary}[Null controllability]\label{cor:null}
+Under the same geometric and parameter assumptions, for every \(z_0\in X\) there are \(h\in L^2(Q_\omega)\) and \(z\in\mathcal S_T(z_0,h)\) with \(z(T)=0\) in \(X\).
+\end{corollary}
+
+\begin{corollary}[Approximate controllability]\label{cor:dense}
+Under the same assumptions, for every \(z_0,z_1\in X\) and \(\varepsilon>0\) there are \(h\in L^2(Q_\omega)\) and \(z\in\mathcal S_T(z_0,h)\) with \(\|z(T)-z_1\|_X<\varepsilon\).
+\end{corollary}
+
+The zero solution is a reference.
+For the second corollary one also needs density of the set of reference endpoints at the fixed time \(T\).
+We prove this by constructing references that wait at rest and move during a final short interval.
+In particular, we do not assert exact reachability of every pair in \(X\).
+
+\subsection{Related work}
+
+For the Boussinesq system with homogeneous Dirichlet data, Guerrero \cite[Theorem~1]{Guerrero} obtained local exact controllability to regular trajectories with distributed controls in both equations.
+Carre\~no \cite[Theorem~1.1]{Carreno} treated a class of trajectories with zero velocity using \(N-1\) scalar controls in dimension \(N\in\{2,3\}\).
+Hern\'andez-Santamar\'ia \cite[Theorem~1.1]{HS} gave a spectral approach to local null controllability with this number of controls.
+In dimension three these arrangements allow a force in one velocity component in addition to the heat source.
+Chaves-Silva, Fern\'andez-Cara, Le Balc'h, Machado and Souza \cite{Chaves} obtained global controllability to trajectories with boundary actuation on both fields, Navier slip with friction and a Robin thermal condition.
+
+With heating and cooling alone, Nersesyan and Rissel \cite[Theorem~1.2]{NR} proved global approximate controllability for zero-mean data on the two-dimensional torus with control in a horizontal strip.
+Rissel \cite{Rissel} obtained approximate controllability by a thermal control in a thin strip of a planar periodic channel with slip and homogeneous Neumann temperature data. A difficulty at a no-slip wall is that a bounded smooth velocity cannot carry particles arbitrarily close to the wall into a fixed interior ball in a given time.
+We need to transport only the support of a prescribed compact increment.
+We then have to realize that transport while both fields vanish at the wall.
+
+For the three-dimensional Navier--Stokes equations, Coron and Lissy \cite[Theorem~1]{CL} established local null controllability with an interior force in one direction.
+The vector-force problem with no slip and large data was studied in \cite{Jin}.
+Huang, Liu and Zhuo \cite[Theorems~1 and~2]{HLZ} constructed short-time transfers with no slip and obtained approximate and null controllability for forces in one direction.
+Liao, L\"u, Wang and Zhang \cite[Theorem~1.3]{LLWZ} obtained exact controllability to free trajectories with a smooth force in a prescribed direction.
+We use the oscillatory constructions of these two preprints.
+The temperature in \eqref{eq:system} continues to evolve during such a construction, even outside the control region. A velocity endpoint alone gives no information about its thermal counterpart.
+
+\subsection{How heat changes the velocity}
+
+Suppose one adds a vertical force \(qe_3\) in the momentum equation, supported where the heater acts.
+Replacing the temperature by \(\theta+q\) removes the force at the cost of adding \(q_t-\kappa\Delta q+v\cdot\nabla q\) to the heat source.
+Thus one needs a sufficiently regular vertical force, vanishing at the joining times, and simultaneous control of the underlying temperature.
+The problem divides into two parts.
+
+For large changes we transport fluid particles around a loop visiting the actuator.
+Under this motion the velocity, modulo a gradient, is transported as a covector, whereas the temperature is transported as a scalar.
+The same oscillating fields generate the required drift in both equations.
+The largest velocity near the wall is tangent to the parallel surfaces.
+Since the temperature vanishes on the wall, its derivative in this direction gains one power of the distance to the wall.
+
+For exact agreement we work on a short regular interval of the prescribed reference. A linear control acting on both equations tells us which vector force to realize as a quadratic mean of vertical oscillations.
+The linear response to those oscillations can be larger than this mean.
+We make several copies at different frequencies and choose their coefficients to cancel the slowly decaying part of that response.
+The diagonal quadratic terms retain the prescribed mean because the squares of the coefficients sum to one.
+This construction avoids taking higher time derivatives of the given heat source.
+
+Section~\ref{sec:reduce} combines the two parts, proved in Sections~\ref{sec:transfer} and~\ref{sec:obs}--\ref{sec:local}.
+Section~\ref{sec:price} shows how a rotational mode in the ball forces a square-root lower bound on the cost of small null controls and compares this bound with the cost of the construction.
+
+
+
+\section{Reduction to two controllability estimates}\label{sec:reduce}
+
+We first give the argument that passes from short intervals of regularity to the prescribed weak endpoint.
+It uses two propositions.
+The first allows arbitrarily large changes in the state, with a small error in energy.
+The second removes a small error exactly, but requires one spatial derivative.
+The time between the two operations allows us to change norms.
+
+\subsection{Scaling and notation}\label{sec:scale}
+
+Except in Section~\ref{sec:price}, normalize by \(s=\nu t,\ u=v/\nu,\ \Theta=\theta/\nu^2,\ p'=p/\nu^2,\ h'=h/\nu^3,\ k=\kappa/\nu\).
+Momentum and heat equations divide by \(\nu^2,\nu^3\), and the integral energy inequalities by \(\nu^2,\nu^4\), respectively.
+This identifies the required classes on horizon \(\nu T\), and a normalized tolerance \(\varepsilon/\max(\nu,\nu^2)\) suffices.
+Relabel time, horizon and input.
+Viscosity is now one and \(k>0\) arbitrary.
+
+Use the \(L^2\) Helmholtz projection \(P\) onto \(H\), \(A=-P\Delta\) on \(V\cap H^2\), \(D=-\Delta\) on \(H_0^1\cap H^2\), and \(\mathcal V_1=V\times H_0^1\) with norm \((\|\nabla v\|_2^2+\|\nabla\theta\|_2^2)^{1/2}\).
+The space \(E(I)\) denotes the strong class \(C(\bar I;H^1)\cap L^2(I;H^2)\cap H^1(I;L^2)\) for each component with the indicated divergence and trace conditions, with sum norm.
+For intermediate paths with prescribed nonzero trace use the same ambient sum norm and impose their stated trace in place of zero.
+Single component uses are understood by context.
+All \(L^p\) spaces use Lebesgue measure in space and time and the induced surface measure on walls.
+Unsubscripted scalar products are spatial \(L^2\) pairings, with complex conjugation in the second slot when used on complex fields.
+We extend bilinear differential expressions complex bilinearly and write any conjugation explicitly.
+Gradients, traces and time derivatives of nonsmooth functions have the Sobolev or distributional meaning appropriate to their stated spaces.
+Space-time norms list time first.
+Constants may depend on fixed data but are uniform in each indicated limit.
+Write \((D_x b)_{ij}=\partial_j b_i,\ (b\otimes c)_{ij}=b_i c_j\) and use row divergence.
+All pressures are single-valued.
+Complex modes encode real parts, and period averages divide by \(2\pi\).
+
+\subsection{Testing, traces and pressure}\label{sec:spaces}
+
+A field in \(L^2(\Omega)^3\) belongs to \(H\) exactly when its zero extension is distributionally solenoidal on \(\mathbb R^3\).
+Necessity is by closure.
+For sufficiency take a smooth compactly supported vector field equal to the inward normal in a collar, and its time-\(s\) flow \(\Psi_s\) for small \(s>0\).
+By compactness and the signed distance equation the image of the closure lies strictly inside.
+For the zero extension \(b\) use the field at \(\Psi_s(x)\) with value \(D\Psi_s(x)b(x)/\det D\Psi_s(x)\).
+Pairing with a gradient, change of variables turns this into the original field paired with the gradient of the composed test.
+The pushforward tends to \(b\) in \(L^2\) by approximation by smooth functions and uniform operator bounds.
+Convolving with a mollifier of smaller radius than the new distance to the wall proves sufficiency.
+For \(b\in H_0^1\) the zero extension is in \(H^1\), the same bounds hold in \(H^1\) by the chain rule and uniform \(C^2\) convergence to identity, and the approximation is in \(H^1\).
+In particular \(\mathcal V\) is dense in \(V\) for the gradient norm.
+This argument allows holes and multiple boundary components.
+
+The characterization also gives \(H=(\nabla H^1)^\perp\).
+Extend a scalar \(H^1\) test to a neighborhood by reflection in a finite boundary atlas with partition of unity, then approximate smoothly.
+The gradient range is closed by Poincaré on mean-zero functions, which follows by contradiction from compactness and connectedness.
+Thus \(P b=b-\nabla p\), where \(\int p=0,\ \int\nabla p\cdot\nabla q=\int b\cdot\nabla q\) for all \(q\in H^1\).
+Smooth data give smooth \(p\) by Neumann regularity.
+
+For a vector residual \(F\in\mathcal D'(Q)^3\) annihilating all solenoidal compact smooth space-time tests, a pressure with \(\nabla p=F\) can be constructed directly.
+Fix a unit-integral spatial test \(\chi\).
+For any scalar space-time test \(f\), solve \(\operatorname{div}b=f-\chi\int_\Omega f(t,y)\,dy\) by compactly supported smooth fields.
+On a fixed compact support use finitely many interior boxes joined by chains of overlapping interior boxes to the box of \(\chi\), choosing \(\chi\) in one box. A partition of unity splits the right side.
+Send the spatial integral of each piece to its parent along a spanning tree by subtracting the integral times a fixed unit bump in the intersection and adding it to the parent.
+Every piece now has zero mean.
+In a box subtract a unit bump in the first variable times the integral in that variable, integrate the difference in that variable, and treat the product remainder in the second and then third variables.
+The final integral is zero.
+All maps are continuous on the fixed test support, preserve time support and commute with time differentiation.
+Define \(\langle p,f\rangle=-\langle F,b\rangle\).
+Independence of the choice of \(b\) follows by solenoidal annihilation, giving linearity, distributional continuity and the stated gradient.
+For the momentum equation choose the sign of \(F\) to move the nonpressure terms to the other side.
+This also proves pressure recovery at joins without a choice of gauges on separate segments.
+
+For an arbitrary admissible solution its equations first hold on spatial tests times smooth temporal cutoffs.
+Interpolation between \(L^\infty L^2\) and \(L^2L^6\) gives \(L^{8/3}L^4\).
+The resulting \(L^{4/3}L^2\) flux bounds and the preceding density extend them to the gradient spaces.
+The projected distributional derivatives therefore lie in \(L^{4/3}\mathcal V_1'\).
+Pairings against fixed gradient-space functions are absolutely continuous by the scalar fundamental theorem and the prescribed representatives.
+Testing against a strong trajectory follows by spectral truncation, then smoothing finitely many time coefficients.
+The strong test converges in \(C\mathcal V_1\) and its derivative in \(L^2 X\).
+This yields the integration by parts formula including arbitrary time endpoints.
+No weak solution has been used as its own strong test.
+
+On \(V\) and \(H_0^1\) the gradient inner product is complete by Poincaré.
+The solution of the weak Poisson problem for each \(L^2\) datum is given by Hilbert representation.
+For the Neumann problems below use the same representation on mean-zero \(H^1\), with the boundary functional bounded by the trace estimate.
+For the Dirichlet problems the corresponding inverse on \(H\) or \(L^2\) is positive, compact and self-adjoint by the symmetric form and Rellich, injective by density.
+Spectral decomposition gives the bases and the gradient identities by testing the form on eigenvectors.
+If \(Ae_j=\lambda_j e_j\) for an orthonormal eigenbasis of \(H\), then \(e_j/\sqrt{\lambda_j}\) are orthonormal in \(V\) for the gradient inner product.
+The same holds for \(D\) and \(H_0^1\).
+Orthogonality there to all of them implies vanishing of all \(L^2\) coefficients, hence completeness.
+The elliptic estimates for the Stokes and scalar problems \cite[Lemma~4.2]{Novotny}, \cite[Theorem~21.20 and Remarks~21.21--22]{Guermond} identify the domains for right sides in \(L^2\).
+Here we use the zero Dirichlet estimates with right side in \(H^j\), giving velocity or scalar in \(H^{j+2}\), and the Neumann estimate with compatible data in \(H^{j+1}(\partial\Omega)\) and potentials of zero mean.
+All boundaries are smooth.
+In the velocity case solve the stationary Stokes problem with zero divergence.
+Its velocity is the unique form solution by testing against \(V\).
+Conversely integration by parts puts every \(V\cap H^2\) field in the domain with operator \(-P\Delta\).
+On these domains the \(H^2\) norm is bounded by the positive operator norm.
+The \(H^3\) estimate uses the \emph{unprojected} \(H^1\) right side of the elliptic equation.
+No zero boundary condition on that force is needed.
+
+For time traces, the finite-mode gradient-energy identity controls the supremum of a squared spectral tail by its initial squared gradient plus twice the product of its \(L^2 X\) time-derivative and positive-operator norms.
+With no initial trace given, choose an averaged start and integrate in both directions.
+This proves continuity and bounded time evaluation for \(E\).
+For energy-space linear equations use the Hilbert triple formula \cite[Theorems~6.41--6.42]{Hunter}.
+
+We will repeatedly estimate boundary layers in the dual of \(V\) or \(H^1_0\).
+Write \(r=\operatorname{dist}(x,\partial\Omega)\).
+For scalar and vector tests with zero trace,
+\[
+\|w/r\|_2\le C\|\nabla w\|_2 .
+\]
+Indeed, integration by parts against \(-\partial_r(1/r)\) on the half-line gives the estimate with constant two there.
+In a smooth collar the Jacobians are uniformly comparable to one.
+Apply the half-line estimate to a cutoff and use Poincar\'e away from the wall.
+In particular a source bounded by \(A_0e^{-c r/\delta}\) costs at most \(C A_0\delta^{3/2}\) in the dual norm, by placing the factor \(r\) on the source.
+
+\subsection{Energy solutions and regular intervals}\label{sec:evol}
+
+For intermediate constructions we use the auxiliary equations
+\begin{equation}\label{eq:aux}
+\begin{aligned}
+ u_t-\Delta u+u\cdot\nabla u+\nabla p&=\Theta e_3+g,\qquad \operatorname{div}u=0,\\
+ \Theta_t-k\Delta\Theta+u\cdot\nabla\Theta&=j .
+\end{aligned}
+\end{equation}
+Both fields have zero trace unless a comparison field is explicitly assigned a different trace.
+Here \(g,j\) are square integrable on the whole cylinder.
+The work of \(g\) is included in the velocity inequality.
+\begin{lemma}\label{lem:evolution}
+For any datum in \(X\), \eqref{eq:aux} admits an energy solution satisfying the two work inequalities.
+Data in \(\mathcal V_1\) give a unique strong solution for a positive time.
+Strong solutions are stable in \(E\) under sufficiently small \(\mathcal V_1\) perturbations of their data and \(L^2\) perturbations of the forcing on their interval of existence.
+For \(g=0\), every open subinterval of the interval of definition of a prescribed energy solution contains a closed interval of positive length on which it is strong, with velocity in \(L^\infty H^2\cap L^2H^3\) and velocity derivative in \(L^2H^1\).
+For \(g=j=0\) this interval can be chosen smooth up to the wall.
+\end{lemma}
+\begin{proof}
+
+Use Dirichlet Stokes and scalar spectral Galerkin approximation from projected data.
+Each advection term cancels separately by integration by parts.
+The two energy identities give squared \(L^\infty X\) and \(L^2\mathcal V_1\) bounds on finite intervals by a constant times squared initial norm plus squared \(L^2 L^2\) source norms, by Young and Gronwall.
+This prevents finite-dimensional breakdown.
+The derivatives are bounded in \(L^{4/3}\mathcal V_1'\) since interpolation to \(L^{8/3}L^4\) puts each flux in \(L^{4/3}L^2\), and spectral projection contracts the gradient norm.
+Each mode is equicontinuous in time by the exponent \(4/3>1\).
+Extract on the rational times and the endpoints for each mode, then use a finite fine time net to get uniform convergence of each coefficient.
+The squared integrated \(L^2\) tail is bounded by the gradient integral divided by the next eigenvalue.
+The uniform \(X\) bound gives an \(X\)-valued limit and convergence against every \(X\) test uniformly in time by finite truncation.
+This limit is weakly continuous.
+The integrated tail estimate gives strong space-time \(L^2\) convergence, and a subsequence with summable squared errors then converges strongly at almost every time.
+The fluxes pass in \(L^1\) and weakly in \(L^{4/3}L^2\), allowing spectral approximation of tests in the variational formulation.
+Initial convergence is strong.
+From zero and each point of the common full-measure set of strong convergence, pass the identities to inequalities up to every later time by weak lower semicontinuity and convergence of both work terms.
+Pressure recovery uses the construction in Section~\ref{sec:spaces}.
+
+The linear strong estimate
+\[
+\|w\|_{E(I)}\le C(\|w(t_0)\|_{\mathcal V_1}+\|w_t+\operatorname{diag}(A,kD)w\|_{L^2X})
+\]
+follows by testing with the positive operators and elliptic regularity.
+The spectral identity for the gradient energy of finite tails also gives continuity in \(H^1\) by passage to the limit.
+For a fixed background \((U,B)\in E\), the linearized transports on \((w,\xi)\) obey bounds \(\|w\|_6\|\nabla B\|_3,\ \|U\|_\infty\|\nabla\xi\|_2\), and similarly in momentum.
+Squared coefficients are integrable.
+Galerkin and Gronwall give the linearized estimate uniformly on subintervals.
+Fixed smooth first- or zeroth-order terms preserve it.
+Smooth tangential boundary data can be subtracted using the divergence-free extension constructed in Section~\ref{sec:wall}.
+For the nonlinear terms use
+\[
+\|w\cdot\nabla \xi\|_{L^2L^2}\le C |I|^{1/4}\|w\|_{C H^1}\|\xi\|_{C H^1}^{1/2}\|\xi\|_{L^2 H^2}^{1/2}.
+\]
+The linear solution map followed by contraction on a ball of twice the linear bound gives short-time strong existence, continuation under bounded \(C H^1\) norm with finite \(L^2\) sources, and stability about a fixed strong path under small changes of data, \(L^2\) sources or linear terms \(E\to L^2X\).
+For stability, use the linearization on the whole interval and a small difference ball.
+Strong solutions satisfy both energy identities at every pair of times.
+
+For smooth coefficients and sources the solutions are smooth up to the wall away from the initial time.
+Here are details of the bootstrap used also on rough references.
+The time derivative starts in \(L^2 X\).
+On a smaller positive-time interval it is in \(L^\infty X\cap L^2\mathcal V_1\) by energy for the linearized equation from an averaged time, and then in \(E\) by the strong estimate started at a time of finite gradient.
+First use time differences with translated coefficients bounded uniformly in \(E\), then weak compactness.
+Each higher time derivative follows by repeating this argument since products of the lower derivatives with one spatial derivative are in \(L^2L^2\).
+At each order the first elliptic step uses the \(L^{3/2}\) bound on \(H^1\) convection, giving \(W^{2,3/2}\), hence all finite \(L^p\) and gradients in \(L^3\).
+This gives \(L^2\) forcing and \(H^2\) regularity.
+Equivalently, since the fields already belong to \(H^2\) at almost every time, the uniform \(H^2\) step follows by absorbing \(C\|w\|_{H^1}\|\xi\|_{H^1}^{1/2}\|\xi\|_{H^2}^{1/2}\) for each product in the elliptic estimate.
+The differentiated bounds are on compact subintervals and allow this at every required order.
+Further elliptic iterations use the product rule.
+Time cutoffs can start before the segment of interest.
+
+For \(g=0\), on any open subinterval of a prescribed admissible trajectory take a time of both restart inequalities and finite \(\mathcal V_1\) norm.
+For a short subsequent interval it equals the strong solution from there with the original heat control.
+Indeed testing weak equations against strong states and adding the relative energies bounds the convection terms by
+\(\|U\|_\infty\|w\|_2\|\nabla w\|_2+\|B\|_\infty\|w\|_2\|\nabla\xi\|_2\)
+after integration by parts in the two difference fluxes.
+Here \(U,B\) denote the strong state and \(w,\xi\) the differences from it.
+In particular, when the two states have the same sources, and \(s\) is an admissible starting time, Young's inequality gives
+\begin{equation}\label{eq:relative}
+ \|(w,\xi)(t)\|_X^2+
+ c_k\int_s^t\|(w,\xi)\|_{\mathcal V_1}^2
+ \le \|(w,\xi)(s)\|_X^2+
+ C_k\int_s^t (1+\|U\|_\infty^2+\|B\|_\infty^2)\|(w,\xi)\|_X^2 .
+\end{equation}
+ Spectral and time approximation in \(E\) justify the tests since weak fluxes are in \(L^{4/3}L^2\) and strong gradients in \(C L^2\).
+With the buoyancy difference bounded by \(\|w\|_2\|\xi\|_2\), Gronwall gives equality at every time.
+On compact interior intervals there,
+\begin{equation}\label{eq:B1}
+U\in L^\infty H^2\cap L^2H^3,\qquad U_t\in L^2H^1,\qquad B\in E.
+\end{equation}
+Indeed the differentiated velocity equation has source \(B_t e_3\in L^2L^2\).
+The time difference argument gives \(U_t\in E\) locally without differentiating the heat control.
+Bootstrap velocity through \(H^2\) as above, then use \(B\in C H^1\) to get \(H^3\) in \(L^2\) time.
+
+\end{proof}
+
+\subsection{A temperature perturbation and its physical source}\label{sec:lift}
+
+Suppose that a strong solution of \eqref{eq:aux} has \(g=e_3q\), with \(j\) supported in the actuator.
+Assume \(q\) is supported in a fixed compact subset of \(\omega\) in space and vanishes at both ends of the interval.
+It suffices to have \(q\in C H_0^1\) and \(q_t,\Delta q,\nabla q\) bounded.
+Put
+
+\begin{equation}\label{eq:B2}
+v=u,\quad \theta=\Theta+q,\quad
+       h=j+q_t-k\Delta q+u\cdot\nabla q .
+\end{equation}
+
+Adding the two temperature equations gives \eqref{eq:system} in normalized variables.
+The term \(u\cdot\nabla q\) belongs to \(L^2\) even with just the energy bound on \(u\).
+Thus \(h\) is one signed heat source, with support in the actuator.
+The two endpoint pairs are unchanged, and both physical energy identities hold.
+Once the auxiliary solution is chosen, \eqref{eq:B2} prescribes an ordinary function of space and time.
+
+Join at identical \(X\) traces, using a next segment with both inequalities from its initial time.
+Add each inequality separately across the join.
+The left segment includes its final time for every allowed start. A finite union of exceptional start sets is null.
+Weak continuity and cancellation of the time traces give the global scalar and solenoidal equations, then de Rham gives a global pressure.
+The countably many corrections used in Section~\ref{sec:iteration} will first be joined into a single strong solution.
+
+\subsection{The two control propositions}\label{sec:two}
+
+Fix an open ball \(B_0\Subset\omega\).
+The first proposition concerns a state \((b,\beta)\) attained at an interior time of a smooth solution with zero control.
+This condition supplies boundary compatibility at the start of the construction.
+\begin{proposition}[Short-time approximation]\label{prop:transfer}
+For any \(c\in\mathcal V\), \(d\in C_c^\infty(\Omega)\), \(t_0>0\) and \(\eta>0\), there exist \(0<\tau<t_0\), a heat source supported in \((0,\tau)\times B_0\) and a strong solution from \((b,\beta)\) such that
+\[
+\|(v,\theta)(\tau)-(b+c,\beta+d)\|_X<\eta.
+\]
+\end{proposition}
+The duration may depend on the increments.
+The second proposition uses a fixed time interval.
+Write \((U,B)\) for a prescribed strong solution of \eqref{eq:system} with normalized coefficients, under the given \(L^2\) control \(\bar h\).
+\begin{proposition}[Local exact control]\label{prop:local}
+Suppose that \eqref{eq:B1} holds on a closed interval \(I=[a,b]\), \(a<b\).
+There is a number \(\eta_I>0\) such that every initial pair within \(\eta_I\) of \((U,B)(a)\) in \(\mathcal V_1\) admits a strong trajectory agreeing with \((U,B)\) from some time strictly before \(b\) to \(b\).
+The heat source is \(\bar h\) plus an \(L^2\) change supported in \(I\times B_0\).
+\end{proposition}
+We prove Proposition~\ref{prop:transfer} in Section~\ref{sec:transfer} and Proposition~\ref{prop:local} in Sections~\ref{sec:obs} and~\ref{sec:local}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from the two propositions]
+We first show how to reach rest in any time \(S>0\).
+Evolve with zero control to a smooth time before \(S/4\), using Lemma~\ref{lem:evolution}.
+At that time approximate the negative of the current state by compact smooth increments, solenoidal in velocity.
+Proposition~\ref{prop:transfer} gives an arbitrarily small \(X\) norm before \(S/3\).
+Continue with a free energy solution.
+The two energy inequalities and Gronwall make the integrated squared gradient on \((S/3,S/2)\) arbitrarily small.
+At a common restart time in this interval the \(\mathcal V_1\) norm is therefore arbitrarily small as well.
+Strong stability about zero gives a small \(\mathcal V_1\) state at \(S/2\).
+Apply Proposition~\ref{prop:local} about zero on \([S/2,S]\).
+
+Now choose a regular interval \([a,b]\Subset(0,T)\) for the prescribed reference, with a slightly larger strong interval around it, as in Lemma~\ref{lem:evolution}.
+Reach rest by \(a/2\).
+Starting from rest, use Proposition~\ref{prop:transfer} with increments approximating \(\bar z(a)\) and duration \(\tau<a/2\).
+By autonomy we can wait at rest to \(a-\tau\).
+This gives an arbitrarily small \(X\) difference at \(a\).
+
+Let \(m=(a+b)/2\).
+Starting at \(a\), take an energy solution with the prescribed heat source.
+Inequality~\eqref{eq:relative} gives arbitrarily small difference in \(L^\infty(a,m;X)\cap L^2(a,m;\mathcal V_1)\).
+Choose a common restart time in \((a,m)\) with small gradient difference and continue strongly up to \(m\).
+The stability constants on subintervals are bounded by those from the fixed larger interval.
+We can thus meet the threshold of Proposition~\ref{prop:local} on \([m,b]\).
+It gives exact agreement before \(b\).
+During the interval of agreement choose a time at which both energy inequalities of the given reference restart.
+Continue with that very reference, including any subsequent singular times.
+The joining argument in Section~\ref{sec:lift} gives the required solution and preserves its prescribed terminal representative.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:null}]
+Take the reference state and its control identically zero in Theorem~\ref{thm:main}.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:dense}]
+It suffices to produce a reference ending within \(\varepsilon\) of the target.
+In normalized variables, approximate the target in \(X\) within one third of the adjusted tolerance by compact smooth increments with solenoidal velocity.
+From rest, use Proposition~\ref{prop:transfer} with error less than another third and duration \(\tau<T\).
+Waiting at rest until \(T-\tau\) produces the desired reference.
+Theorem~\ref{thm:main} gives its exact endpoint from the given initial state.
+\end{proof}
+
+\section{Changing both components in a short time}\label{sec:transfer}
+
+We prove Proposition~\ref{prop:transfer}.
+In the auxiliary equations \eqref{eq:aux}, first permit a full vector input.
+We will arrange that both a covector and a scalar are transported around the same loop.
+The final two steps replace the full vector input by one parallel to \(e_3\) and absorb it into the temperature by \eqref{eq:B2}.
+
+The construction of the velocity field follows Huang, Liu and Zhuo \cite[Sections~3--6 and~8]{HLZ}.
+We use their spatial approximation theorem.
+We give the wall and stability estimates for the coupled equations since the temperature is transported by the full, rapidly oscillating velocity, and its error appears in the momentum equation.
+
+\subsection{A loop through the control ball}\label{sec:loop}
+
+Write \(R(a,Z)=(D_xa-D_xa^\top)Z,\ A_Z a=P R(a,Z),\ L_Z f=Z\cdot\nabla f\).
+Thus \(A_Z\) is the Lie derivative of covectors modulo gradients and \(L_Z\) that of scalars.
+In particular
+\([A_Y,A_Z]=A_{[Y,Z]},\ [L_Y,L_Z]=L_{[Y,Z]}\)
+for the bracket \(Y\cdot\nabla Z-Z\cdot\nabla Y\).
+This follows by expanding the derivatives and using \(R(a,Z)=Z\cdot\nabla a+D_x Z^\top a-\nabla(Z\cdot a)\), where the transposes are of Jacobians.
+In fact replacing \(a\) by \(a+\nabla p\) leaves \(R(a,Z)\) unchanged, so the intermediate projection in a product of two \(A_Z\)'s may be dropped.
+
+Fix the increments \(c,d\) of Proposition~\ref{prop:transfer}.
+On the time interval \([0,1]\) choose a smooth divergence-free drift \(X_0(\sigma,x)\), a finite sum of temporal bumps times divergences of compactly supported skew tensors, with flow \(\Phi_\sigma\) returning to the identity and taking every point in the union of the two increment supports through \(B_0\).
+Join any one label to the ball by a polygonal path in \(\Omega\).
+For a segment of displacement \(q\), cut off the tensor \((q\otimes x-x\otimes q)/2\) inside \(\Omega\), leaving it unchanged on a tube about the segment.
+Its divergence equals \(q\) there.
+Multiply by a temporal bump of integral one to move a neighborhood of the label along the segment.
+Pause the flow with these particles inside the ball, then retrace the path by reversing the velocity and the order of the segments.
+By compactness finitely many of the neighborhoods cover the two supports, and we concatenate the corresponding loops.
+If the union is empty take both increments and both auxiliary inputs zero.
+Take a smooth nonnegative cutoff in time and labels supported where \(\Phi_\sigma(x)\in B_0\), with strictly positive time integral near the union.
+Normalize the cutoff to have time integral one there and denote it by \(\alpha(\sigma,x)\).
+Set
+\[
+F(\sigma,\Phi_\sigma(x))=\alpha(\sigma,x)(D\Phi_\sigma(x))^{-\top}c(x),\qquad
+ J_s(\sigma,\Phi_\sigma(x))=\alpha(\sigma,x)d(x),
+\]
+extending the products by zero off that neighborhood.
+This gives a vector \(F\) and scalar \(J_s\) compactly supported in \((0,1)\times B_0\) with
+\[
+\int_0^1 D\Phi_\sigma^\top F(\sigma,\Phi_\sigma)\,d\sigma=c,\qquad
+ \int_0^1 J_s(\sigma,\Phi_\sigma)\,d\sigma=d.
+\]
+The desired velocity is obtained by transporting a covector.
+Invert the pullbacks of \(b,\beta\) plus the partial integrals, applying \(P\) to the velocity.
+In detail, write \(D\Phi_\sigma^\top\widetilde v(\sigma,\Phi_\sigma)=b+\int_0^\sigma D\Phi_q^\top F(q,\Phi_q)\,dq\) and use the scalar formula without the matrix.
+Differentiation along the flow gives \(\widetilde v_\sigma+D_x\widetilde v X_0+(D_x X_0)^\top\widetilde v=F\) at the moving point.
+Replacing \(\widetilde v\) by \(P\widetilde v\) changes the time derivative by a gradient and leaves the antisymmetric spatial derivative unchanged.
+This gives smooth \(v,\gamma\) satisfying
+\[
+v_\sigma+A_{X_0}v=PF,\quad \gamma_\sigma+L_{X_0}\gamma=J_s,
+ \qquad (v,\gamma)(1)=(b+c,\beta+d).
+\]
+The scalar stays zero on the wall since the drift and source are interior.
+
+\subsection{Viscous evolution along the prescribed drift}\label{sec:slow}
+
+For \(\tau>0,\ \sigma=t/\tau\), put \(M_0=X_0/\tau,\ f=F/\tau,\ j=J_s/\tau\).
+The slow system with drift \(M\) is
+\begin{equation}\label{eq:G1}
+P\big(a_t-\Delta a+R(a,a+M)-f-Ce_3\big)=0,\qquad
+ C_t-k\Delta C+(a+M)\cdot\nabla C=j.
+\end{equation}
+In this section \(C\) as a dependent variable denotes the slow temperature.
+Initially use \(M=M_0\), zero traces and data \((b,\beta)\).
+Denote the solution by \(a_0,C_0\).
+The scalar energy gives \(\sup\|C_0\|_2\le\|\beta\|_2+\int_0^1\|J_s\|_2\) independently of \(\tau\) on every existence interval.
+
+To compare \(a_0\) with \(v\), we adapt \cite[Lemma~7]{HLZ}.
+The projection used in defining \(v\) gives zero normal trace but may create a tangential trace.
+Put \(l=\sqrt\tau\).
+In an interior collar of the wall disjoint from the spatial supports of the drift and inputs, let \(r\) be distance, \(N=\nabla r,\ y\) the nearest boundary point, and \(\chi\) a smooth collar cutoff equal to one near zero.
+Extend tangent vectors constantly along normals.
+For \(h=-v|_{\partial\Omega}\) put
+\[
+\begin{gathered}V_0(\sigma,y,z)=\int_0^\sigma {\rm erfc}\left(\frac{z}{2\sqrt{\sigma-s}}\right)h_s(s,y)\,ds,\\
+ \mathcal T w=\operatorname{div}(w\otimes N-N\otimes w),\quad
+ L=l\mathcal T\left(\chi\int_0^{r/l} V_0(\sigma,y,z)\,dz\right).\end{gathered}
+\]
+Here \({\rm erfc}(x)=2\pi^{-1/2}\int_x^\infty e^{-s^2}ds\).
+Differentiation gives the half-line heat equation, boundary value \(h\), and Gaussian decay with any fixed number of derivatives by moving time derivatives to \(h\), zero near the initial time. \(L\) is solenoidal with trace \(h\).
+Its leading term is \(\chi V_0\), with \(O(l)\) remainder even under \(\partial_\sigma\) or up to two scaled spatial derivatives.
+Thus \(\|L\|_2=O(l^{1/2})\), \(\|(\partial_\sigma-l^2\Delta)L\|_\infty=O(l)\) by \(|\nabla r|=1\).
+The comparison \(v+L\) has \(L^\infty\) norm \(O(1)\) and gradient \(O(l^{-1})\).
+Since \(A_{X_0} L=0\), its residual in the scaled momentum equation is \(O(l)\) in \(L^\infty L^2\), including \(l^2 C_0 e_3\).
+
+Write \(w=a_0-v-L,\ x=\|w\|_2,\ y_1=\|\nabla w\|_2\).
+Test the difference by \(Aw+l^{-2}w\).
+The drift equals
+\([X_0,w]+P((D_xX_0+D_xX_0^\top)w)\).
+The bracket belongs to \(V\) for \(w\in D(A)\) and its gradient paired with \(\nabla w\) costs \(O(y_1^2)\) since \(X_0\cdot\nabla|\nabla w|^2\) integrates to zero.
+The other term against \(Aw\) costs \(C x\|Aw\|_2\), and the drift against \(w\) costs \(C x^2\).
+The linearized convection before its \(l^2\) factor costs \(C(y_1+x/l)\) in \(L^2\), and against \(w\) costs \(Cx^2/l\).
+The remaining convection tested by \(Aw\) is bounded by \(C\|w\|_3\|Aw\|_2^2\).
+Young gives, for small \(\|w\|_3\),
+\[
+\partial_\sigma(y_1^2+l^{-2}x^2)+c_* l^2\|Aw\|_2^2
+ \le C(1+y_1^2+l^{-2}x^2).
+\]
+Zero initial error gives \(y_1+x/l=O(1)\), closing the bootstrap since \(\|w\|_3^2\le C x y_1\).
+For fixed scales, bounded strong velocity controls continuation of the scalar by
+\begin{equation}\label{eq:G2}
+\frac{d}{dt}\|\nabla C\|_2^2+k\|\Delta C\|_2^2
+ \le C_k(\|j\|_2^2+\|a+M\|_\infty^2\|\nabla C\|_2^2).
+\end{equation}
+The velocity estimate includes the \(L^2 H^2\) integral.
+Thus both reach the end.
+In scaled time \(C_0-\gamma\) is transported by \(X_0+l^2a_0\) and forced by \(l^2(k\Delta\gamma-a_0\cdot\nabla\gamma)\), so its supremum \(L^2\) error is \(O(l^2)\).
+This proves joint endpoint convergence as \(\tau\downarrow0\).
+
+\subsection{Interior forcing and the no-slip condition}\label{sec:wall}
+
+The prescribed drift has compact support in the vessel, but it can be far from the ball.
+We recall precisely which drifts can be generated from the ball with small boundary traces.
+In what follows \(s\) is an angle of period \(2\pi\), \(H_m\) denotes the coefficient of \(e^{ims}\), and \(\langle\cdot\rangle\) is the mean in \(s\).
+
+Fix the preceding \(\tau\).
+As \(M_0\) is a finite sum of time test functions times divergences of compact smooth skew tensors, it satisfies \cite[(3.2)]{HLZ}.
+By \cite[Proposition~8]{HLZ}, for every \(\rho>0\) there are smooth local \(J,Z\), supported inside \((0,\tau)\times B_0\), \(J\) solenoidal, \(Z\) mean zero and a finite trigonometric polynomial in fast angle \(s\) on frequencies \(\pm4^n\).
+For \(H=PZ,\ K_s=H,\ \langle K\rangle=0\),
+\[
+M=J+\tfrac12\langle[K,H]\rangle,\quad
+ \|M-M_0\|_{C_t C_x^1}<\rho,\quad
+ \sum_{m>0}\|\operatorname{Tr}H_m\|_{C_t^1 C_x^8}^2/m<\rho^2 .
+\]
+The bracket is divergence free and tangent.
+Fix the approximants at this accuracy before choosing the new time scale.
+Use \(s=t/\epsilon^2,\ \xi=r/\epsilon\), writing \([F]_\epsilon(t,x)=F(t,t/\epsilon^2,x)\) for bulk profiles and evaluating layer profiles also at \(\xi=r/\epsilon\).
+Define
+\[
+\ell=J+\epsilon^{-1}[Z]_\epsilon,\qquad
+ g(u)=f+(\partial_t-\Delta)\ell+R(\ell,u).
+\]
+This vector source is local.
+For fixed \(\epsilon\) it is affine with smooth coefficients in the unknown with no derivatives on it.
+The auxiliary velocity satisfies
+\[
+P{\cal N}(u)=P(\Theta e_3),\qquad
+ {\cal N}(u)=(\partial_t-\Delta)(u-\ell)+R(u-\ell,u)-f .
+\]
+
+\paragraph{Bulk cancellation.}
+We adapt the velocity comparison of \cite[Proposition~11]{HLZ}.
+Take \(a\) smooth, divergence free and tangent to the wall.
+We will determine its tangential trace by solving a boundary layer equation.
+The extra smooth bulk term \(Ce_3\) is subtracted on both sides when computing the residual.
+It is never used as a local vector control.
+
+Throughout this construction use \(r=\operatorname{dist}(x,\partial\Omega)\) everywhere for bounds and differentiate this function only in the smooth collar.
+Extend layer residuals by zero past the collar.
+Write \(h=\operatorname{Tr}H,\ V=-\sum_{m\ne0}h_m e^{ims-\sqrt{im}\xi}\) with positive real part of the root.
+Let \(G_F\) be the gradient of a harmonic function with inward derivative \(-\operatorname{div}_\Sigma\int_0^\infty F\,d\xi\), where \(\Sigma=\partial\Omega\), \(\operatorname{div}_\Sigma\) is the surface divergence and \(\nabla^\Sigma\) denotes covariant differentiation.
+Its datum has zero integral.
+Set \(G=J+G_V\).
+With \(E_l b=\mathcal T(r\chi(r/l)b(y))\), a smooth solenoidal lift of a tangential trace, and \(\partial_s^{-1}\) the zero-mean primitive, put
+\begin{equation}\label{eq:G3}
+\begin{split}
+ F_l&=V+\epsilon W,\quad
+ z=H+\epsilon(a+J+G_{F_l})
+ -\epsilon^2\big(A_K+\epsilon\partial_s^{-1}(A_{G-M}-A_H A_K)\big)a,\\
+ L&=\epsilon\mathcal T\Big(\chi\int_\infty^{r/\epsilon} F_l\,d\xi\Big)
+ -E_\epsilon\operatorname{Tr}\Big(z+\epsilon\mathcal T\Big(\chi\int_\infty^{r/\epsilon} F_l\,d\xi\Big)\Big),\\
+ U_\epsilon&=\epsilon^{-1}[z+L]_\epsilon .
+\end{split}
+\end{equation}
+The layer symbol \(V\) is distinguished by its arguments from the energy space \(V\).
+Here \(W\) is tangential and decays exponentially with the fixed derivatives used.
+The normal traces cancel by the Neumann datum, so the lift has tangential argument.
+The whole field is solenoidal and no slip.
+In fact the normal component in direction \(N\) from the first term of \(L\) at zero is \(+\epsilon\operatorname{div}_\Sigma\int_0^\infty F_l\,d\xi\), since the integral in that term runs from infinity to zero.
+In the bulk the gradients \(H-Z\) and \(G_{F_l}\) contribute neither to the projected heat operator nor to the first slot of \(R\).
+Subtract the slow momentum expression.
+The added terms through order one are \((\epsilon^{-1}A_H+A_{G-M}-A_H A_K)a\) and their negatives from the fast derivative.
+Indeed \(\langle A_H A_K\rangle=A_{J-M}\) by averaging \(\partial_s(A_K^2)\) and the commutator.
+The remaining bulk error is \(O_*(\epsilon)\) with fixed smooth norms. A star permits dependence on the fixed fast profiles.
+
+\paragraph{The mean trace of the layer.}
+Use physical derivatives on evaluated profiles.
+In the collar \(\ell=0\), so the convective term there is ordinary transport modulo a gradient.
+Adding \(L/\epsilon\) to \(z/\epsilon\) changes the momentum residual, up to a gradient, by \(\epsilon^{-2}R_l\) where
+\[
+ R_l=\epsilon(\partial_t-\Delta)_{\rm phys} L+D_x L(z+L)+D_x z L .
+\]
+Remove the normal component by setting
+\[
+ T_\epsilon(a,W)=R_l-\epsilon\nabla\int_\infty^\xi R_l(t,s,y,\epsilon q)\cdot N(y)\,dq .
+\]
+Here the last argument of \(R_l\) is physical depth, and the gradient is in physical space.
+Indeed, the normal derivative of the primitive including the factor \(\epsilon\) is \(R_l\cdot N\).
+Write \(R_0=\lim_{\epsilon\to0}T_\epsilon(0,0)\) at fixed \(t,s,y,\xi\), and \(\mathcal H=\partial_s-\partial_{\xi\xi}\).
+We claim that this limit exists and that whenever \(\operatorname{Tr}a=-W(0)\),
+\[
+ T_\epsilon(a,W)=R_0+\mathcal H W+O_*(\epsilon e^{-c_*\xi}).
+\]
+Indeed \(L=V+\epsilon(W+\text{a mean-zero linear profile in }V)+O_*(\epsilon^2 e^{-c_*\xi})\) from the lift and the upper limit in \eqref{eq:G3}.
+The potential order \(\epsilon^{-1}\) heat term vanishes by the half-line equation.
+Curvature contributes \(-(\Delta r)\partial_\xi V\) at order one.
+The tangential leading velocity is \(h+V\).
+Its normal component divided by \(\epsilon\) is \(-\int_0^\xi\operatorname{div}_\Sigma(h+V)dq+O_*(\epsilon(\xi+\xi^2))\) by solenoidality and zero trace.
+Multiplication by a normally differentiated layer absorbs the polynomial factor.
+These expansions follow also with fixed profile derivatives by Taylor expansion in \(r\).
+All order-zero terms apart from \(\mathcal H W\) are thus independent of \(a,W\).
+The normal primitive in \(T_\epsilon\) removes their normal components and changes the tangential components only by \(O_*(\epsilon e^{-c_*\xi})\).
+The only potentially nonzero mean of \(R_0\) is therefore
+\[
+\langle R_0\rangle=\Big\langle
+ \nabla^\Sigma_{h+V}V+\nabla^\Sigma_V h
+ -V_\xi\int_0^\xi\operatorname{div}_\Sigma(h+V)\,dq
+ \Big\rangle .
+\]
+Solve \((\partial_s-\partial_{\xi\xi})W=-R_0\) with decaying mean \(\int_\xi^\infty(q-\xi)\langle R_0(q)\rangle\,dq\) and zero trace on nonzero modes, using the odd reflection Green kernel \(e^{-\sqrt{im}|\xi|}/(2\sqrt{im})\).
+The trace is independent of \(s\).
+Only opposite frequencies enter the mean.
+Rescaling \(\xi\) by \(1/\sqrt{|m|}\) cancels the normal derivative against the primitive, leaving \(1/|m|\) from the first moment.
+Consequently \(\|W(0)\|_{C_t^1 C_y^3}\le C\rho^2\).
+
+\paragraph{A second wall correction.}
+Now solve \eqref{eq:G1} with drift \(M\), trace \(-W(0)\) on \(a\), scalar trace zero and the original data.
+Subtracting the lift \(-E_1 W(0)\) reduces this to a small perturbation of the fixed strong slow system, by the \(C^1\) drift bound and Section~\ref{sec:evol}.
+Thus \((a,C)\to(a_0,C_0)\) in \(E\) as \(\rho\to0\).
+The data lie inside a smooth free coupled segment and all changes vanish near the start, giving smoothness on the closed interval.
+
+Fix such a \(\rho\). To gain a second power of \(\epsilon\), put
+\[
+ D_\epsilon(a,W)=T_\epsilon(a,W)-R_0-\mathcal H W,\qquad
+ \mathcal H\,\delta W=-D_\epsilon(a,W).
+\]
+Solve this half-line equation with the same decaying mean prescription and zero trace on the nonzero modes.
+The right side has a fixed finite set of frequencies and is \(O_*(\epsilon e^{-c_*\xi})\).
+The kernel above gives this bound for \(\delta W\) as well, with a possibly smaller \(c_*\), also for the fixed derivatives needed here.
+Set \(\delta a=-E_1\delta W(0)\), so the new pair still satisfies the trace relation.
+By \(\mathcal H W=-R_0\) and the equation for \(\delta W\),
+\[
+ T_\epsilon(a+\delta a,W+\delta W)
+ = D_\epsilon(a+\delta a,W+\delta W)-D_\epsilon(a,W).
+\]
+To estimate the difference, restrict \(D_\epsilon\) to the line
+\((a,W)+\lambda(\delta a,\delta W)/\epsilon\).
+Its values at \(\lambda=0,\pm1\) are \(O_*(\epsilon e^{-c_*\xi})\) since these profiles are bounded and compatible.
+The restriction is a polynomial of degree at most two by \eqref{eq:G3} and the formula for \(R_l\).
+Both nonconstant coefficients have the same bound, so changing \(\lambda\) from zero to \(\epsilon\) costs \(O_*(\epsilon^2 e^{-c_*\xi})\).
+Multiplication by \(\epsilon^{-2}\) leaves a physical wall residual bounded by \(C_* e^{-c_*\xi}\).
+The change to the slow velocity costs \(O_*(\epsilon)\) in its equation.
+All corrections vanish near time endpoints.
+It follows, with \(V'\) the dual of the velocity gradient space, that
+\begin{equation}\label{eq:G4}
+\begin{split}
+ &\|P({\cal N}(U_\epsilon)-Ce_3)\|_{L^\infty H}=O_*(\epsilon^{1/2}),\qquad
+ \|P({\cal N}(U_\epsilon)-Ce_3)\|_{L^\infty V'}=O_*(\epsilon),\\
+ &U_\epsilon=\epsilon^{-1}[H]_\epsilon+[G]_\epsilon+d_\epsilon,\quad
+ d_\epsilon=a+\epsilon^{-1}\chi[V]_\epsilon+O_*(\epsilon+e^{-c_*r/\epsilon}),\\
+ &\|r(d_\epsilon-a)\|_\infty\le C\rho+C_*\epsilon,\quad
+ \|d_\epsilon\|_\infty+\|rD_xd_\epsilon\|_\infty\le C_*/\epsilon .
+\end{split}
+\end{equation}
+For the dual estimate pair a wall residual against a test divided by \(r\) and use Hardy.
+For the weighted bound use Cauchy--Schwarz in the trace sum and \(\sup_{\xi>0}\sum_{n\ge0}(2^n\xi)^2e^{-\sqrt2\,2^n\xi}<\infty\), splitting at \(2^n\xi=1\).
+The trace expansion in \eqref{eq:G4} is important for the scalar.
+
+\subsection{The transported temperature and the error equation}\label{sec:coupling}
+
+An estimate on \(r(d_\epsilon-a)\) alone would lose the small factor required in the scalar equation.
+We use the direction of the singular term in \eqref{eq:G4}.
+The trace of \(C\) is zero, and the leading layer is tangent to the surfaces parallel to the wall.
+
+Let \(\eta_\epsilon\) be zero for \(r<\epsilon\), one past \(2\epsilon\), with first and second derivatives bounded by \(C/\epsilon,C/\epsilon^2\).
+Take
+\begin{equation}\label{eq:G5}
+C_\epsilon=C-\epsilon[L_K C]_\epsilon-
+ \epsilon^2\eta_\epsilon
+ [\partial_s^{-1}(L_{G-M}-L_H L_K)C]_\epsilon .
+\end{equation}
+The primitive exists by the scalar commutator and \(\langle G\rangle=J\).
+The first correction vanishes on the wall by tangency of \(K\) and zero trace of \(C\).
+The second is cut off because \(G\) need not be tangent.
+The gradient is uniformly bounded for the fixed profiles.
+The fast derivatives cancel \(\epsilon^{-1}L_H C\) and \((L_{G-M}-L_H L_K)C\) except for a bounded strip error from the cutoff.
+Differentiating the cutoff twice in diffusion is also bounded there.
+In \eqref{eq:G4}, \(V\) is tangent to every parallel surface, so \(|V\cdot\nabla C|\le C_* r e^{-c_* r/\epsilon}\).
+Its interaction with the gradient of the corrections costs \(O_*(e^{-c_*r/\epsilon})\).
+The other smooth errors cost \(O_*(\epsilon)\).
+Therefore
+\[
+|(\partial_t-k\Delta+L_{U_\epsilon})C_\epsilon-j|
+ \le C_*(\epsilon+e^{-c_*r/\epsilon}), \qquad
+ \|\text{same residual}\|_{L^\infty H^{-1}}\le C_*\epsilon.
+\]
+A bounded strip term is absorbed by increasing the exponential prefactor.
+Both comparisons agree with the slow states near the two time endpoints.
+
+Take the actual auxiliary solution \(u,\Theta\) with vector law \(g(u)\) and source \(j\), on its interval of strong existence.
+Write \(w=u-U_\epsilon,\ \eta=\Theta-C_\epsilon\).
+Scalar energy, with drift \(u\) and source including \(-w\cdot\nabla C_\epsilon\), gives on every prefix
+\begin{equation}\label{eq:G6}
+\sup_{[0,t]}\|\eta\|_2^2+\int_0^t\|\nabla\eta\|_2^2
+ \le C_*\left(\epsilon^2+\int_0^t\|w\|_2^2\right).
+\end{equation}
+
+\paragraph{Averaging the velocity energy.}
+We adapt the averaging argument of \cite[Lemma~12]{HLZ} to include the error in buoyancy.
+Suppress evaluation subscripts on \(H,K,G\).
+Since \(U_\epsilon-\ell-d_\epsilon\) is a gradient, the difference equation is
+\[
+w_t+Aw+\epsilon^{-1} A_H w+A_G w+
+ P\operatorname{div}(w\otimes w+w\otimes d_\epsilon+d_\epsilon\otimes w)=S .
+\]
+Here \(S=P((\Theta-C)e_3)-P({\cal N}(U_\epsilon)-Ce_3)\) has \(L^2V'\) norm at most \(C_*(\epsilon+\|\eta\|_{L^2L^2})\), and \(L^2 H\) norm at most \(C_*(\sqrt\epsilon+\|\eta\|_{L^2L^2})\).
+On a prefix where \(\|w\|_{L^\infty L^3}\) is less than a fixed sufficiently small constant put
+\[
+M_t=\epsilon+\sup_{[0,t]}\|w\|_2+\|w\|_{L^2 V}+\|\eta\|_{L^2L^2}.
+\]
+The Stokes estimate gives \(\|w\|_E\le C_*\epsilon^{-1} M_t\).
+Indeed use \eqref{eq:G4}, Hardy on \(w/r\) and absorb the term \(C\|w\|_{L^\infty L^3}\|w\|_{L^2 H^2}\).
+All terms but \(w_t,\epsilon^{-1}A_H w\) have \(L^2V'\) norm \(O_*(M_t)\) since \(\|w\otimes w\|_2\le\|w\|_3\|w\|_6\).
+
+For \(0\le b'\le2\pi\), translate \(w\) by \(\epsilon^2 b'\) to \(w^{b'}\) on the common interval \([0,t-2\pi\epsilon^2]\) (empty if necessary), and shift profiles by \(b'\) in angle only.
+The derivative bound gives \(\|w^{b'}-w\|_{L^2 H}\le C_*\epsilon M_t\).
+Integrate the equation over the translation, freezing slow time and replacing translated \(w\) by \(w\) in the fast term.
+Since \(\|A_H z\|_{V'}\le C_*\|z\|_2\) by integration by parts,
+\[
+w^{b'}-w=-\epsilon A_{K^{b'}-K}w+e_{b'},\quad
+ \|e_{b'}\|_{L^2V'}\le C_*\epsilon^2M_t,\qquad
+ \|e_{b'}\|_{L^2H}\le C_*\epsilon M_t.
+\]
+To pair \(e_{b'}\) with \(B_{H^{b'}}w\), \(B_Z=D_x Z+D_x Z^\top\), project the latter by \(P\) and truncate to finitely many Stokes modes.
+For any fixed \(\zeta>0\) the discarded \(L^2 H\) norm is at most \(\zeta M_t\) for sufficiently high truncation, uniformly in phases, by Rellich on the image of the spatial \(V\) unit ball and compactness of the smooth multiplier family.
+The retained \(L^2 V\) norm is at most \(C_{*,\zeta}M_t\).
+Thus the integrated pairing is \(o_*(\epsilon)M_t^2\) uniformly in prefixes.
+
+We have \((A_Z w,w)=\tfrac12(B_Zw,w)\) by integration by parts for solenoidal \(Z\), since \(w\) vanishes on the wall.
+Translate, average in \(b'\), and expand the two factors of \(w^{b'}\).
+End strips and slow profile shifts cost \(O_*(\epsilon M_t^2)\) after division by \(\epsilon\), and so does the quadratic increment by the \(L^2 H\) bound.
+The mean-zero terms disappear, leaving
+\[
+\int_0^t ((\epsilon^{-1}A_H+A_G)w,w)
+ =\int_0^t\big((A_J w,w)-\langle(A_K w,B_Hw)\rangle\big)+o_*(1)M_t^2
+ =\int_0^t(A_M w,w)+o_*(1)M_t^2 .
+\]
+For the last equality polarize the identity with \(w,A_Kw\) for smooth solenoidal tangent fields and tangent \(H\).
+The result is \((A_H A_K w,w)+(A_Hw,A_Kw)\), the latter having zero mean by \(\partial_s\|A_Kw\|_2^2\).
+The commutator gives \(A_{J-M}\) on averaging.
+Density extends this quadratic identity to \(V\).
+
+In the energy equation the effective drift now costs \(C_*\|w\|_2^2\).
+The term using \(d_\epsilon-a\) costs \((C\rho+C_*\epsilon)\|\nabla w\|_2^2\) by Hardy, and the smooth \(a\) term costs \(C_*\|w\|_2\|\nabla w\|_2\).
+Choose \(\rho\) small first and then \(\epsilon\) small.
+Take prefix suprema, absorb the small multiple of \(M_t^2\) on the velocity terms and use Young on \(S\).
+This and \eqref{eq:G6} give by Gronwall
+\[
+\sup(\|w\|_2+\|\eta\|_2)+\|\nabla w\|_{L^2 L^2}+\|\nabla\eta\|_{L^2 L^2}\le C_*\epsilon.
+\]
+Thus \(\|w\|_E\le C_*\) and \(\sup\|w\|_3^2\le C_*\epsilon\), so the smallness condition cannot fail for the first time.
+For fixed \(\epsilon\), \eqref{eq:G2} with the actual velocity and no extra drift gives scalar continuation as well.
+The vector law evaluated on this strong solution is a smooth local force by Section~\ref{sec:evol}.
+The actual endpoint approaches \((a,C)(\tau)\) in \(X\).
+
+\subsection{From vector forces to vertical forces}\label{sec:vertical}
+
+Fix a smooth coupled path \(u,C\) with compactly supported smooth sources \(g,j\) in the ball cylinder.
+We use the following two operations with \(j\) unchanged.
+They concern the auxiliary equations, still with the background buoyancy in momentum.
+
+\paragraph{A second oscillation scale.} Let \(Z\) be a real, mean-zero angular polynomial on a fixed finite spectrum with coefficients vertical and smooth of fixed compact support in the cylinder, uniformly smooth in slow variables as \(\delta\downarrow0\).
+Write \(\epsilon=\delta^2,\ s=t/\delta^4,\ H=PZ,\ K_s=H,\ \langle K\rangle=0\).
+Build \(V\) from the trace of the unscaled \(H\) as in Section~\ref{sec:wall}, and let \(G=G_V\) be its harmonic gradient, with \(J=0\).
+Take
+\begin{equation}\label{eq:G7}
+g_\delta=g+\delta^{-1}(\partial_t-\Delta)[Z]_\epsilon+
+       \delta^{-2}\langle R(H,H)\rangle+\langle R(H,G)\rangle.
+\end{equation}
+Both averages are local since \(D_x H-D_xH^\top=D_x Z-D_x Z^\top\).
+Then the strong coupled solution with \(g_\delta,j\) from the same data exists throughout for small \(\delta\) and converges at the endpoint in \(X\).
+
+We follow \cite[Lemma~18]{HLZ}, keeping the scalar equation throughout.
+In \eqref{eq:G3} take
+\[
+F_l=\delta V+\epsilon W,\quad a=u-E_1 W(0),\quad
+ z=\delta H+\epsilon(a+G_{F_l})+\epsilon^2 b_1 ,
+\]
+with \(b_1\) the mean-zero primitive of
+\[
+-P(R(H,H)-\langle R(H,H)\rangle)
+ -\delta P(R(H,u)+R(u,H))
+ -\delta^2 P(R(H,G)-\langle R(H,G)\rangle).
+\]
+Keep the formula for \(L\) and the division by \(\epsilon\) in \(U_\epsilon\) from \eqref{eq:G3}.
+Let \(T_{\epsilon,\delta}\) denote the tangential residual \(T_\epsilon\) of Section~\ref{sec:wall} with these new \(F_l,z\), before multiplying by \(\epsilon^{-2}\).
+Use just one half-line solve,
+\[
+ (\partial_s-\partial_{\xi\xi})W=-T_{\epsilon,\delta}(u,0),
+\]
+with decaying mean and zero trace on the nonzero modes.
+The source is \(O_*(\delta e^{-c_*\xi})\), its mean \(O_*(\delta^2 e^{-c_*\xi})\) by the mean formula and \(\epsilon=\delta^2\).
+Thus \(W=O_*(\delta e^{-c_*\xi})\) and \(W(0)=O_*(\delta^2)\).
+The polynomial remainder estimate in Section~\ref{sec:wall} leaves \(O_*(\epsilon\delta e^{-c_*\xi})\) before multiplying by \(\epsilon^{-2}\), hence \(O_*(1)\) in \(L^2\) and \(O_*(\delta^2)\) in \(V'\).
+The bulk velocity is \(\delta^{-1}H+a+\delta G+\epsilon G_W+\delta^2 b_1\).
+After subtracting \eqref{eq:G7}, the fast derivative of \(\delta^2 b_1\) cancels the centered orders \(\delta^{-2},\delta^{-1},1\).
+The remaining bulk defect is \(O_*(\delta)\) since replacing \(u\) by \(a\) costs \(O_*(\delta^2)\) before multiplication by \(\delta^{-1}\).
+Again \(Ce_3\) cancels with the original path equation.
+Thus the velocity comparison is \(u+\delta^{-1}H+D_\delta\), identical to \(u\) at both ends, with
+\[
+\|rD_\delta\|_\infty\le C_*\delta,\quad
+ \|D_\delta\|_\infty+\|r D_xD_\delta\|_\infty\le C_*/\delta .
+\]
+Its physical momentum residual relative to \(Ce_3\) has bounds \(O_*(1)\) in \(L^\infty H\) and \(O_*(\delta)\) in \(L^\infty V'\).
+
+Use scalar comparison \(C-\delta^3[L_K C]_\epsilon\), of zero trace and bounded gradient.
+Its fast derivative cancels \(\delta^{-1}L_H C\), with other smooth errors \(O_*(\delta^2)\) or smaller.
+The \(D_\delta\) term costs \(O_*(\delta)\) in \(H^{-1}\) by pairing against a test divided by \(r\).
+Thus \eqref{eq:G6} holds with \(\delta\) replacing \(\epsilon\).
+In the velocity difference equation the large convection is now the usual linearized convection.
+Use \(M_t\) as in Section~\ref{sec:coupling} with \(\delta\) in place of \(\epsilon\).
+On the same small-\(L^3\) bootstrap one has \(\|w\|_E\le C_*\delta^{-1}M_t\) by the comparison bounds and Hardy.
+Translation by up to \(2\pi\delta^4\) changes \(w\) by \(O_*(\delta^3 M_t)\) in \(L^2H\).
+Thus the integrated energy strain from \(\delta^{-1}H\) is \(O_*(\delta^2 M_t^2)\) by averaging since \(H\) has zero mean.
+The \(D_\delta\) term is absorbed by Hardy.
+The remaining energy, continuation and endpoint estimates follow as in Section~\ref{sec:coupling} with error \(O_*(\delta)\).
+This proves the claimed endpoint convergence.
+
+\paragraph{Horizontal rigid motions.}
+To use \eqref{eq:G7}, we need the range of its two quadratic means.
+Consider the space \(\mathfrak t\) of horizontal rigid motions \(K=a+b e_3\times x,\ a_3=0\) tangent to the vessel. A nonzero translation cannot be tangent on a bounded domain by maximizing its linear function on the closure.
+Thus this space is zero or spanned by a rotation about a vertical axis.
+
+For any open wall patch there exist real \(H=P(e_3 f)\), \(f\in C_c^\infty(B_0)\), with unit \(L^2\) trace arbitrarily concentrated there, by \cite[Lemma~19]{HLZ}.
+To see this, the functional induced on \(f\) by a continuous trace annihilator is harmonic since \(P(e_3\Delta f)=e_3\Delta f-\nabla\partial_3 f\) has zero trace.
+Interior harmonic continuation identifies the closures for ball and vessel sources.
+Approach a chosen wall point \(y\) with nonnegative unit-mass bumps in the vessel.
+For their Neumann potentials \(p\) with \(H=e_3 f-\nabla p\), the weak formula \(\int\nabla p\cdot\nabla q=\int f\partial_3 q\) and the Neumann \(W^{2,4}\) estimate give uniformly bounded mean-zero \(p\) in \(L^{4/3}\) by duality.
+Away from \(y\) they are bounded in \(C^1\) by local boundary regularity. A bounded subsequence of surface gradients in \(L^2\) would bound the traces of \(p\) in \(L^2\) by surface Poincaré with an anchor away from \(y\) on each component.
+Take \(q=a^2/|x-y-aw|\) for \(w\cdot n(y)>0,\ w_3\ne0\), \(n\) outward, \(a>0\) small.
+Its boundary gradient tends to zero in \(L^2\) by dominated convergence since the pole is exterior at distance at least \(c a\).
+Yet at each fixed \(a\) the pairing \(\int_\Sigma p\partial_n q\) tends to \(\partial_3 q(y)=w_3/|w|^3\).
+Contradiction.
+Normalize the divergent surface gradients to conclude.
+
+In space-time \(L^2\) of the ball cylinder consider the cone
+\[
+e_3 q+\nabla p-\sum_i R(H_i,H_i),\qquad H_i=P(e_3 f_i)
+\]
+for compact smooth real inputs. A nonpositive polar \(v\) has \(v_3=\operatorname{div}v=0\).
+Taking \(f_i=\Delta\phi\) gives \(\langle E,W\otimes W\rangle\le0\) for \(E=\operatorname{sym}D_xv,\ W=(e_3\Delta-\nabla\partial_3)\phi\).
+For unit \(b\) with \(0<|b_3|<1\), take unit \(\xi\) parallel to \(e_3-b_3b\) and \(\phi=-N^{-2}\alpha e^{iN\xi\cdot x}\) with real compact amplitude.
+Add real and imaginary tests.
+Factoring out the phase gives leading vector \(\alpha b_3 b\), imaginary term of order \(1/N\) and real term of order \(1/N^2\), so the sum of squares is \(\alpha^2 b_3^2 b\otimes b+O_{C^1}(N^{-2})\).
+Thus \(\langle E,\alpha^2\rangle\) is negative semidefinite by continuity in \(b\), and zero by its trace.
+Polarizing gives \(E=0\).
+Since \(\partial_i\partial_j v_k=\partial_i E_{jk}+\partial_j E_{ik}-\partial_k E_{ij}\), at almost every time \(v\) is horizontal rigid on the ball.
+
+Extend each such rigid field \(K\) to the vessel.
+Localizing in time at common Lebesgue points of its coefficients gives
+\[
+0\le (K,R(H,H))=-\tfrac12\int_\Sigma(K\cdot n)|\operatorname{Tr} H|^2 .
+\]
+
+This uses skew symmetry of \(D_x K\), tangency of \(H\), and locality of \(R(H,H)\).
+The concentration result and zero integral of \(K\cdot n\) imply tangency.
+Separation now puts every smooth \(g\) annihilating \(\mathfrak t\) at every time in the cone closure.
+Approximate by one fixed cone element, absorbing the gradient into pressure.
+Strong stability applies.
+Number the real inputs of this cone element \(f_1,\ldots,f_d\).
+Use \eqref{eq:G7} with \(Z=\sqrt2\delta\sum_{m=1}^d e_3 f_m\sin(ms)\) to cancel the negative stresses.
+Here the last mean is \(O_*(\delta^2)\) and may be omitted, since the same residual estimates allow an \(O_*(\delta)\) change.
+This gives smooth vertical inputs.
+
+\paragraph{The axial moment.}
+If a vertical rotation \(K\) spans \(\mathfrak t\), choose \(H_1=P(e_3 f_1)\) having a non-invariant trace \(h_1\) by concentration on a patch disjoint from a rotation of itself.
+Put \(f_2=K\cdot\nabla f_1\).
+Differentiation of the rotated Neumann problem gives \(h_2=\nabla_\Sigma(K\cdot h_1)\ne0\). A constant orbit derivative would integrate to zero on each closed orbit.
+Since \(G\) is a harmonic gradient,
+\[
+ R(H,G)=\operatorname{div}(H\otimes G+G\otimes H)-\nabla(H\cdot G).
+\]
+The skew matrix \(D_xK\) annihilates the symmetric tensor in the interior, and \(K,H\) are tangent at the wall.
+For frequencies \(\pm1\) this gives
+\[
+(K,R(H,G))=\int_\Sigma(K\cdot h)G\cdot n
+ =2^{-1/2}\mathcal B(h,\partial_s h),\quad
+ \mathcal B(a,b)=\int_\Sigma(K\cdot a)\operatorname{div}_\Sigma b .
+\]
+Indeed \(1/\sqrt{\pm i}=(1\mp i)/\sqrt2\) gives the outward flux \(G\cdot n=-2^{-1/2}\operatorname{div}_\Sigma(h-\partial_s h)\).
+On surface gradients \(\mathcal B\) is skew since differentiation along the rotation is skew-adjoint and commutes with the surface Laplacian.
+Also \(\mathcal B(h_1,h_2)=-\|h_2\|_2^2\).
+Rescale \(f_2\) so that \(2^{-1/2}\mathcal B(h_1,h_2)=1\).
+Use \(Z=e_3(\chi(t) f_1\cos s+m(t)f_2\sin s)\), \(m(t)=-(K,g(t))\), with temporal cutoff one on its support.
+The last mean in \eqref{eq:G7} has moment \(m(t)\), and the preceding mean has zero moment.
+Thus \eqref{eq:G7} now annihilates \(\mathfrak t\).
+Fix a sufficiently small \(\delta\) in this operation before applying the cone argument to that fixed new path.
+No derivative bound uniform over the two operations is required.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:transfer}]
+
+One can in particular approach rest from \((b,\beta)\) since \((-b,-\beta)\) is approximable in \(X\) by the specified compact increments by the definition of \(H\) and scalar density.
+For prescribed tolerance choose \(\tau\) below the given time bound by Section~\ref{sec:slow}, then \(\rho\) by Section~\ref{sec:wall}, then \(\epsilon\) by Section~\ref{sec:coupling}.
+Allocate a positive fraction of the tolerance to each approximation including the finitely many changes to the vector control.
+Keep the scalar input \(j\) fixed during the changes in Section~\ref{sec:vertical}.
+Apply \eqref{eq:B2} with the resulting smooth compact vertical input.
+The actual physical pair at both ends equals the auxiliary pair.
+Thus from the smooth free data \((b,\beta)\) the endpoint is arbitrarily close in \(X\) to \((b+c,\beta+d)\), where \(c\) is any compact smooth solenoidal increment and \(d\) any compact smooth scalar increment.
+Only a single localized heat input remains.
+
+\end{proof}
+
+\section{Linearized control along a given trajectory}\label{sec:obs}
+
+We turn to Proposition~\ref{prop:local}.
+Throughout Sections~\ref{sec:obs} and~\ref{sec:local}, \((U,B)\) is the given reference on a closed interval satisfying \eqref{eq:B1}, so \(U\in L^\infty H^2\cap L^2H^3\), \(U_t\in L^2H^1\) and \(B\in E\).
+Constants are uniform on its subintervals of length at most one.
+They may depend on the domain, \(k\), the interior sets used and the bounds in \eqref{eq:B1}.
+In these sections \(h\) denotes an interval length and \(\bar h\) the prescribed heat control.
+
+We first allow all three components of a vector input as well as heat.
+We need an approximate linear control with bounds on its derivatives and a quantitative estimate on the free evolution after the control stops.
+The latter will allow us to suppress a large linear response while retaining its quadratic effect.
+
+\subsection{The adjoint and its regularity away from the terminal time}\label{sec:adj}
+
+Let \({\cal L}\) be the linearized operator on \((z,\vartheta)\) with the homogeneous wall conditions,
+\[
+\begin{split}
+ z_t-\Delta z+U\cdot\nabla z+z\cdot\nabla U+\nabla p-\vartheta e_3&=f,\\
+ \vartheta_t-k\Delta\vartheta+U\cdot\nabla\vartheta+z\cdot\nabla B&=j,\qquad\operatorname{div}z=0.
+ \end{split}
+\]
+Its adjoint on \((\phi,\psi)\), up to pressure, is
+\begin{equation}\label{eq:L1}
+-\phi_t-\Delta\phi-(D_x\phi+D_x\phi^\top)U+\nabla\pi-B\nabla\psi=F,\qquad
+ -\psi_t-k\Delta\psi-U\cdot\nabla\psi-\phi_3=J .
+\end{equation}
+These signs follow by integrating by parts against the divergence-free increment.
+Here \(D_x\phi^\top=(D_x\phi)^\top\).
+Each system with zero boundary admits the energy bound in \(L^\infty X\cap L^2\mathcal V_1\) for data in \(X\) and sources in \(L^2\mathcal V_1'\).
+For example \(|(B\nabla\psi,\phi)|\le\|B\|_6\|\nabla\psi\|_2\|\phi\|_3\) is absorbed up to \(C\|B\|_6^4\|\phi\|_2^2\), using two Young inequalities.
+Use the transpose for the forward term.
+The remaining first-order terms have bounded velocity coefficient after integration by parts.
+The strong estimate in Section~\ref{sec:evol} applies to the forward system.
+In the adjoint use \(\|B\nabla\psi\|_2\le C\|B\|_6\|\nabla\psi\|_2^{1/2}\|\psi\|_{H^2}^{1/2}\), absorbing an arbitrarily small multiple of \(\|\psi\|_{H^2}^2\) after squaring.
+Consequently an energy solution of a homogeneous system gains an \(E\) estimate after a time gap \(d_0>0\) in its evolution direction, with cost \(C(1+d_0^{-1/2})\), by choosing a time of small gradient in the gap.
+Spectral approximation gives existence and the energy estimate gives uniqueness.
+
+\paragraph{A differentiated estimate.} We need an extra derivative of the adjoint only after a positive time gap or multiplication by a time weight.
+Reverse time for this paragraph.
+Write \(Z\) for an adjoint solution starting from zero with forcing \(F_Z\) vanishing initially, and assume \(Z\) vanishes near the start or to all orders there.
+Suppose that
+\[
+\|Z\|_E+\|F_Z\|_{L^2H^1\cap H^1L^2}\le L .
+\]
+Then, for \(W=Z_t\),
+\begin{equation}\label{eq:L2}
+\|W\|_{L^\infty X\cap L^2\mathcal V_1}
+ +\|W_t\|_{L^2\mathcal V_1'}+
+ \|Z\|_{L^\infty H^2\cap L^2H^3}\le C L .
+\end{equation}
+In fact \(\|F_Z\|_{C L^2}\le L\) by integration from zero.
+Differentiate the equations.
+Terms containing \(U_t\) times spatial gradients of \(Z\) are bounded in \(\mathcal V_1'\) by \(C L\|U_t\|_6\).
+At a fixed time the scalar elliptic equation gives \(\|Z_\psi\|_{H^2}\le C(\|W_\psi\|_2+L)\).
+Thus \(B_t\nabla Z_\psi\) has dual norm at most \(C\|B_t\|_2(\|W_\psi\|_2+L)\), by \(L^2\cdot L^3\subset L^{6/5}\).
+Apply the preceding energy argument to \(W\), using \(\|B_t\|_2^2\) as an integrable Gronwall coefficient.
+Its equation now bounds \(W_t\) in the indicated dual.
+The scalar elliptic bound is uniform in time, and the Stokes estimate gives the same \(H^2\) bound for velocity because \(B\in L^\infty L^6\).
+Finally \(B\nabla Z_\psi\in L^2 H^1\) with bound \(C L\) by \(\nabla B\in L^2 L^6,\ B\in L^2L^\infty,\ \nabla Z_\psi\in L^\infty L^3\).
+The terms with \(U\) obey the same estimates.
+Elliptic \(H^3\) estimates prove \eqref{eq:L2}.
+These differentiations can first be made on smooth coefficients and smooth interior-time solutions.
+Time mollification after reflection, and spatial smoothing by bounded Sobolev extensions followed by convolution, give smooth coefficients with uniform \eqref{eq:B1} bounds and strong convergence in \(L^2 H^2\).
+The adjoint estimate uses neither the reference equations nor the divergence of approximating coefficients, since the operator is kept in form \eqref{eq:L1}.
+Energy stability gives convergence by pairing coefficient differences in \(L^2 L^\infty\) times fixed solution gradients in \(L^2L^2\), tested against the difference in \(L^\infty X\).
+Weak compactness on any smaller interval gives the estimates.
+Equivalently for the weighted estimates below one can first use smooth coefficients and smooth terminal data and pass the final inequality by this stability.
+
+For a homogeneous adjoint with terminal datum of norm one and gap at least \(c h\) from that terminal time, a smooth time cutoff rising from zero inside the gap gives \eqref{eq:L2} at cost \(C h^{-C}\) for \(0<h\le1\).
+Indeed the forcing is the cutoff derivative times the original solution, already in \(E\) after half the gap.
+In particular, for \(0<\beta<1/2\),
+\begin{equation}\label{eq:L3}
+\|\nabla(\phi,\psi)\|_{L^2 C^{0,\beta}}+
+ \|\partial_t(\phi,\psi)\|_{L^2 H^1}+
+ \|(\phi,\psi)\|_{L^\infty H^2}\le C_\beta h^{-C_\beta}.
+\end{equation}
+In using regularity for smooth approximations no compatibility at the terminal data is needed inside the gap.
+
+\subsection{Observation of velocity and temperature in an interior ball}\label{sec:carleman}
+
+For a homogeneous adjoint we shall bound the initial \(X\) norm by the space-time \(L^2\) norm of both components on the observation ball.
+The difficulty is the factor \(B\) multiplying \(\nabla\psi\) in \eqref{eq:L1}.
+We know that \(B\in L^\infty L^6\), and we will use stronger weights on the scalar equation to compensate for this spatial exponent.
+
+Take a subinterval of length \(0<l\le1\), translated to \([0,l]\).
+Fix nested balls \(O_1\Subset O_2\Subset O\Subset B_0\).
+Choose \(O\) small enough to allow nested enclosing boxes compactly in the ball.
+Choose the weight of Guerrero \cite[Section~2, (16), p.~33]{Guerrero}, with the critical points in \(O_1\), \(\eta_0>0\) inside, zero at the wall, \(M=\max\eta_0\), \(m>4\), and fixed large \(\lambda\).
+Put
+\[
+\begin{gathered}s=C_0 l^4,\quad q=s/[t(l-t)]^4,\quad
+ A_0=e^{5\lambda m M/4}-e^{\lambda(mM+\eta_0)},\\
+ E_w=e^{-qA_0},\quad b=\min A_0,\quad a=\max A_0 .\end{gathered}
+\]
+Here the required weight exists for every such ball.
+Start with smooth distance to the wall in a collar, interpolated to a positive constant farther inside.
+Away from a thinner collar perturb by a small linear function times a cutoff, equal to one outside the collar.
+In the transition the gradient stays nonzero, and one can choose the perturbation to make every remaining critical point nondegenerate.
+Indeed the critical values of the gradient map on this compact interior set have measure zero.
+Cover the set by cubes of side \(d\).
+In any cube meeting the rank-deficient locus the image of that locus lies within \(C d^2\) of a disk of radius \(C d\) in a proper affine subspace, by Taylor at such a point.
+The total three-dimensional volume of these neighborhoods is \(O(d)\). A regular choice of the negative slope is therefore possible, with arbitrarily small amplitude preserving positivity.
+The resulting critical set is compact and discrete, hence finite.
+Move these points into \(O_1\) by successive interior diffeomorphisms along paths avoiding the other finitely many points, using localized translations as in Section~\ref{sec:loop}.
+Compose the function with the inverse map.
+This gives the weight without imposing a geometric condition on the ball.
+
+The ratio \(b/a\) tends to one as \(\lambda\) grows.
+Choose \(b>2a/3\).
+Define
+\[
+I(Y)=\iint E_w^2(q^{-1}(|Y_t|^2+|\Delta Y|^2)+q|\nabla Y|^2+q^3|Y|^2).
+\]
+For fixed \(\lambda\) this is equivalent to the norm of \cite[(16) and the following display]{Guerrero}.
+All costs of this equivalence may depend on \(\lambda\).
+In this section \(C_0\) can be increased after fixing \(\lambda\).
+Then \(\min q=256 C_0 l^{-4},\ |q'|\le C q^{5/4},\ |q''|\le C q^{3/2}\), with uniform constants for \(C_0\ge1\).
+
+The scalar estimate from \cite[(18)--(20)]{Guerrero} is
+\begin{equation}\label{eq:L4}
+I(Y)\le C\left(\iint E_w^2|-Y_t-k\Delta Y|^2+\iint_{O_1} E_w^2 q^3 |Y|^2\right)
+\end{equation}
+for zero wall data.
+The spatial subscript denotes integration over that region for the full time interval.
+Use \cite[(20)]{Guerrero} with background fields and vector unknown zero.
+Changing time to \(kt\) uses interval \(kl\) and parameter \(k^8s\) to keep \(q\) unchanged.
+The lower bound \(s\ge C(l^7+l^8)\), including its rescaled version, is met by increasing \(C_0\) depending on \(k\).
+To include all weighted second spatial derivatives on the left, apply elliptic regularity to \(E_wY\) and use \(|D_x^j E_w|\le C q^j E_w\) for \(j=1,2\).
+
+\paragraph{Absorption of the two couplings.}
+For a solution of the homogeneous system \eqref{eq:L1} apply \cite[(30)]{Guerrero} to the velocity with the scalar unknown and both background fields in that estimate set to zero.
+Use right sides \(g_1=(D_x\phi+D_x\phi^\top)U+B\nabla\psi,\ g_2=-\phi_3\).
+These are in \(L^2\) for terminal data in \(\mathcal V_1\) by Section~\ref{sec:adj}.
+Before replacing the weights by equivalent norms, the drift part costs at most \(C\|U\|_\infty^2 s\iint E_w^2 \xi|\nabla\phi|^2\), where \(\xi=e^{\lambda(m M+\eta_0)}/[t(l-t)]^4\).
+The left side includes \(s\lambda^2\iint E_w^2 \xi|\nabla\phi|^2\) with the constant of \cite[(30)]{Guerrero} independent of \(\lambda\).
+Increase \(\lambda\) once to absorb, then use the equivalent norms.
+We obtain
+\begin{equation}\label{eq:L5}
+I(\phi)\le C\left(\iint_{O_2}E_w^2 q^2|\pi|^2+
+ \iint_{O_1}E_w^2q^3|\phi|^2+
+ \iint E_w^2(q |B\nabla\psi|^2+|\phi|^2)\right).
+\end{equation}
+The pressure has mean zero on \(O_2\) at each time as in \cite[p.~39]{Guerrero}.
+Here \(s\ge C(l^4+l^8)\) suffices.
+
+Apply \eqref{eq:L4} to \(q\psi\), first cutting off near the time endpoints and then passing to the limit.
+Errors from time cutoffs of width \(\delta\) with derivative \(O(1/\delta)\) go to zero by exponential decay against powers of \(q\) for fixed \(l\).
+The \(U\) term and the time derivative \(q'\psi\) are absorbed by the \(q^3|\nabla\psi|^2\) and \(q^5|\psi|^2\) weights.
+This gives
+\[
+J_*= \iint E_w^2\{q(|\psi_t|^2+|D_x^2\psi|^2)+q^3|\nabla\psi|^2+q^5|\psi|^2\}
+ \le C\left(\iint E_w^2q^2|\phi|^2+\iint_{O_1} E_w^2q^5|\psi|^2\right).
+\]
+Spatial Hölder, \(L^3\) interpolation for \(E_w\nabla\psi\) and Young give
+\[
+\iint q E_w^2|B\nabla\psi|^2
+ \le C\|B\|_{L^\infty L^6}^2\iint E_w^2(q^2|\nabla\psi|^2+|D_x^2\psi|^2)
+ \le C J_*/\min q .
+\]
+The global terms therefore absorb into \(L^2:=I(\phi)+J_*\).
+
+\paragraph{The local pressure term.}
+Choose \(c>a\) such that \(2c/3<b\).
+For \(Z=e^{-cq}(\phi,\psi)\), the left norm controls \(\|Z\|_E\) and the \(L^2H^1\cap H^1 L^2\) norm of its forcing \(\pm c q'e^{-cq}(\phi,\psi)\) by \(C L\), using \(q',q''\), exponential slack, the elliptic estimate, and the gradient energy identity.
+Both temporal traces vanish.
+Apply \eqref{eq:L2}, first for smooth approximations. \(W=Z_t\) also has zero traces, by the estimates with any intermediate \(a<c'<c\) and the extra exponential.
+Thus after zero extension
+\[
+\|Z\|_{L^2H^3}+\|Z\|_{H^{3/2}(\mathbb R;L^2)}\le C L.
+\]
+Indeed \(\int|\sigma|\|\widehat W(\sigma)\|_X^2 d\sigma\le\|W\|_{L^2\mathcal V_1}\|W_t\|_{L^2\mathcal V_1'}\) by the Hilbert triple and unitary Fourier transform with phase \(e^{-it\sigma}\), before any spatial cutoff.
+
+Let \(O_*=\|(\phi,\psi)\|_{L^2((0,l)\times O)}\).
+On each strip \(n\le q\le n+1\), cut off smoothly in \(q\) on \([n-1,n+2]\) and in space inside \(O\), identically one on \(O_2\).
+The unweighted localized pair has \(L^2\) norm at most \(O_*\), and \(L^2H^3\cap H^{3/2}_t L^2\) norm at most \(C(1+n)^C e^{cn} L\).
+The latter follows by multiplying \(Z\) by these cutoffs times \(e^{cq}\), costing at most two time derivatives of the multiplier.
+Interpolating in time and space separately gives \(H^1_t L^2\cap L^2H^2\) norm at most
+\(C(1+n)^C e^{2cn/3} O_*^{1/3} L^{2/3}\).
+This controls \(\nabla\pi\) on \(O_2\) by \eqref{eq:L1}, including \(B\nabla\psi\) by \(L^\infty L^6\) times \(L^2L^3\).
+Use Poincaré on \(O_2\) and sum the squared bounds with weight \(q^2 e^{-2bq}\).
+The sum converges since \(2c/3<b\).
+It follows that \(L^2\le C(O_*^2+O_*^{2/3}L^{4/3})\), hence \(L\le C O_*\).
+On the middle third \(q\le C l^{-4}\).
+Backward energy then gives
+\begin{equation}\label{eq:L6}
+\|(\phi,\psi)(0)\|_X\le e^{C l^{-4}} O_* .
+\end{equation}
+The bounds are independent of the smooth approximations and terminal tests.
+Section~\ref{sec:adj} gives passage to rough coefficients and density extends this to terminal data in \(X\).
+
+\subsection{A smooth approximate control and a decay estimate}\label{sec:linearcontrol}
+
+Fix an initial difference of \(\mathcal V_1\) norm at most \(r\).
+On \([0,h]\) with \(h\le1\), evolve freely by the linearized equation to \(h/3\).
+Apply \eqref{eq:L6} on \([h/3,h/2]\).
+Define on observed adjoints the functional equal to minus the pairing of that state with the adjoint at \(h/3\).
+The bound gives a well-defined extension by Hahn--Banach, represented in \(L^2(O)\) in space-time.
+The adjoint identity gives exact zero at \(h/2\), hence thereafter.
+Write \(D_h=\exp(C h^{-4})\), allowing a larger \(C\) finitely often.
+The extended control pair \(f,j\) satisfies \(\|(f,j)\|_{L^2}\le D_h r\).
+Smooth both by space-time convolution of radius \(0<\sigma<c_*h\) inside a fixed larger box compact in the ball, getting \(f_\sigma,j_\sigma\) supported in \([h/4,3h/5]\), with each fixed \(C^m\) bound \(D_h r\sigma^{-N_m}\) by differentiation of the kernel.
+At \(t_*=7h/8\) the linear endpoint from these smoothed controls has \(X\) norm \(\le D_h r\sigma\).
+Indeed move convolution to the adjoint with terminal norm one, using \eqref{eq:L3} for translation error in \(L^2\) on the control support.
+
+\paragraph{Decay after the control stops.} Let \(S\) be the homogeneous forward map from \(3h/4\) to \(t_*\).
+For each \(m\ge1\) there is a subspace of input codimension at most \(m\) on which
+\begin{equation}\label{eq:L7}
+\|Sx\|_X\le \|x\|_X \exp(C h-c_1 h m^{2/3}).
+\end{equation}
+To prove it, \(S\) is compact by smoothing and Rellich.
+Follow \(m\) orthonormal initial states.
+Until their images become dependent, the logarithmic derivative of the square root of the Gram determinant equals the sum of energy rates \((\partial_t z_i,z_i)\) for instantaneous orthonormal combinations, with the coefficients frozen when applying the generator.
+This follows by differentiating the determinant and using the inverse square root of the Gram matrix.
+On positive gaps strong regularity justifies the formula, and continuity at the initial time follows from the energy solution.
+Dependence, once attained, persists by uniqueness.
+The sum is bounded by \(C m-c\sum\|z_i\|_{\mathcal V_1}^2\) from the energy estimate.
+For the gradient sum, extend all four components by zero to a fixed cube.
+Project onto componentwise constants on each of \(N^3\) equal subcubes.
+The squared projected norms sum to at most \(4N^3\) by orthonormality.
+By the scaled Poincaré inequality on each subcube, the squared error of each field is at most \(C N^{-2}\) times its squared gradient norm.
+Taking \(N=\lfloor(m/8)^{1/3}\rfloor\) for \(m\ge8\) leaves at least \(m/2\) total squared error, hence gradient sum at least \(c m^{5/3}\).
+For \(m<8\) use Poincaré.
+Integrate and take the first \(m\) right singular directions of \(S\).
+Their volume is the product of their singular values and at least the \(m\)-th singular value to power \(m\).
+This proves \eqref{eq:L7} on the complement, including the finite-rank case.
+
+The estimate \eqref{eq:L7} concerns the actual evolution along the prescribed trajectory.
+The subspace of slowly decaying right singular directions may vary with the interval.
+Only its dimension enters the construction below.
+
+\section{Local exact control by a heat source}\label{sec:local}
+
+The linear control \((f_\sigma,j_\sigma)\) of Section~\ref{sec:linearcontrol} acts on every equation.
+We have to replace \(f_\sigma\) by a scalar vertical force without losing the accuracy at \(t_*=7h/8\).
+We use oscillations whose quadratic means supply the missing components.
+Their linear response can be much larger than the discrepancy being corrected.
+
+For the geometry of the oscillations and the wall corrections we use the ideas of Liao, L\"u, Wang and Zhang \cite[Sections~4, 10, 12 and 13]{LLWZ}.
+Repeated integrations by parts against a smooth adjoint would require more time derivatives than \eqref{eq:B1} supplies.
+Instead we construct several families, each with the same required mean force.
+We can then cancel the part of the linear response that decays slowly in \eqref{eq:L7}.
+The mixed terms between families have distinct frequencies, and their estimates require only one time derivative of the adjoint gradient.
+
+\subsection{Quadratic means of vertical oscillations}\label{sec:encode}
+
+Consider a translated interval \([0,h]\) of length at most one.
+Start with difference norm at most \(0<r<1\) in \(\mathcal V_1\).
+Use the smoothed full controls \((f_\sigma,j_\sigma)\) of Section~\ref{sec:linearcontrol}.
+Fix nested boxes compact in the ball \(B_0\) containing their supports in space.
+Their enlargement leaves a collar disjoint from all boxes.
+Let \(0<\delta\ll1,\ \lambda=\delta^4\).
+We first build one family with a fixed number of distinct frequencies in \([1,2]\) for each of two time scales.
+They need not be integers.
+Averages below mean the diagonal constant terms of quadratic products, so cross terms of unequal positive frequencies are excluded.
+An exterior mode, i.e. a mode that can extend beyond the box through the pressure, is
+\[
+a=\Re(Ae^{int/\delta^2}),\qquad A=P(e_3 H)=e_3 H+\nabla\varphi,\quad \Delta\varphi=-\partial_3 H,\quad \partial_n\varphi=0 .
+\]
+Here \(H\) is a possibly complex scalar compactly supported in the control cylinder, \(n\) in the exponential denotes a frequency and \(\partial_n\) denotes the outward derivative.
+Fix mean-zero Neumann potentials.
+Write \(\mu=(in)^{1/2}\) with positive real part.
+Define the harmonic gradient \(B_A\) by its outward normal component \(-\Delta_\Sigma\varphi/\mu\), where \(\Sigma\) denotes the wall.
+Its corresponding real mode is \(b=\Re(B_A e^{int/\delta^2})\).
+Use
+\[
+F_0(A)=\tfrac12\Re R(A,\bar A),\qquad F_1(A)=\tfrac12\Re R(A,\overline{B_A}).
+\]
+Recall \(R(a,b)=(D_xa-D_xa^\top)b\).
+These fields vanish off the box.
+Modulo gradients they are the divergences of the constant parts of \(a\otimes a\) and \(a\otimes b+b\otimes a\), since \(B_A\) is a gradient.
+For compact modes use real \(P_j=P(e_3 H_j)\) compactly supported with their potentials in the box, with velocities \(P_j\cos(n_j t/\lambda^2)\).
+
+The geometric assertion we need is that the modes can be chosen so that
+\begin{equation}\label{eq:R1}
+f_\sigma+\sum_{\rm ext}(F_0(A)+\delta F_1(A))+\sum_{\rm comp} F_0(P_j)+\nabla p_c=e_3 F+E_c .
+\end{equation}
+The scalar \(F\), pressure correction, remainder and all inputs \(H\) are compactly supported in one fixed box and \([h/6,2h/3]\).
+For any fixed finite derivative list needed below take a common
+\[
+B_* = D_h (r/\delta)^{1/2}\sigma^{-N_0},\qquad D_h=\exp(C h^{-4}).
+\]
+Exterior fields, potentials and harmonic companions have the indicated slow space and time derivatives bounded by \(B_*\).
+Compact modes and their inputs cost an additional \(\delta^{-j}\) for \(j\) spatial derivatives. \(F,E_c\) are bounded in the same fixed smooth norms by \(B_*^2,\ B_*^2\delta^2\), respectively.
+Only finitely many derivatives are needed, for example inputs, exterior fields and profiles through eight slow derivatives and \(F\) through two.
+The constants are uniform in all choices of frequencies in \([1,2]\).
+
+\paragraph{Eliminating the rigid moments.}
+Let \(\mathcal K\) denote all horizontal rigid motions, and \(m(f)(K)=\int_\Omega K\cdot f\).
+For every \(K\in\mathcal K\),
+\[
+m(F_0)(K)=-\tfrac14\int_\Sigma|\nabla_\Sigma\varphi|^2 K\cdot n .
+\]
+Indeed, for solenoidal \(a\) tangent on the wall and a harmonic gradient \(b\), the identity
+\[
+R(a,b)=\operatorname{div}(a\otimes b+b\otimes a)-\nabla(a\cdot b)
+\]
+shows the mixed moment for tangent \(K\) is \(\int_\Sigma(K\cdot a)(b\cdot n)\), since \(D_xK\) is skew.
+For the pure term \(R(a,a)=\operatorname{div}(a\otimes a)-\frac12\nabla |a|^2\), the boundary integral is \(-\frac12\int_\Sigma (K\cdot n)|a|^2\) for every rigid \(K\).
+Apply this separately to real and imaginary parts and average.
+For \(K\) outside the tangent subspace \(\mathfrak t\), the normal component has both signs.
+Concentration from Section~\ref{sec:vertical} supplies both signs of this functional using real amplitudes in a smaller box.
+By compactness of the unit sphere in a complement, finitely many suffice.
+Separation implies their convex hull contains a relative neighborhood of zero in the annihilator of \(\mathfrak t\).
+
+If \(K_*\) generates a vertical rotational symmetry, integration by parts yields
+\[
+m(F_1)(K_*)=-\tfrac12\Re\left(\mu^{-1}\int_\Sigma\Delta_\Sigma\varphi\, K_*\bar\varphi\right),
+\]
+where \(K_*\) acts by tangential differentiation.
+The integral is imaginary by commutation with the surface Laplacian and skew symmetry.
+Thus real amplitudes have zero such moment.
+As in Section~\ref{sec:vertical} choose a real potential \(p\) with \(\nabla_\Sigma K_*p\ne0\).
+The potential \(K_*p\) is realized by differentiating the rotation of its input at zero, still compact in the same box.
+For \(\varphi=p+iK_*p\) the integral is \(-2i\|\nabla_\Sigma K_*p\|_2^2\), giving positive moment, with opposite sign for the conjugate.
+Normalize to moments \(+1,-1\) at any two of the chosen frequencies.
+The normalizing factors are uniformly bounded.
+For \(m_*=m(f_\sigma)(K_*)\) take the two amplitudes multiplied by
+\[
+(r/\delta)^{1/2}(\chi(t)\mp m_*/(4r))
+\]
+with cutoff one on the support of \(m_*\).
+The signed sum of the two squared factors, multiplied by \(\delta\), equals \(-\chi m_*=-m_*\).
+Omit this pair if \(\mathfrak t=0\).
+
+For the fixed real exterior family the vectors \(m(F_0+\delta F_1)\) stay in the annihilator and span it with uniformly bounded right inverse for small \(\delta\), by continuity of a nonsingular minor.
+They have a positive dependence with coefficients bounded below.
+At zero use interiority of the convex hull to offset a small positive sum of all vectors, and correct the resulting relation for small \(\delta\) with the right inverse.
+Divide the force left after the axial correction by \(r/\delta\).
+Solve for coefficients canceling its moments and add a sufficiently large multiple of the positive dependence so that the radicands are at least one.
+Take square roots times a cutoff equal to one on the support of the remaining moments, then restore the amplitude \((r/\delta)^{1/2}\).
+This cancels all three moments.
+The use of nested temporal cutoffs leaves strict room inside the specified support interval.
+
+\paragraph{Compact oscillations for the remaining force.}
+With the final amplitudes of all exterior modes, including the axial pair when present, set
+\[
+ g=\frac{\delta}{r}\left(f_\sigma+\sum_{\rm ext}\big(F_0(A)+\delta F_1(A)\big)\right).
+\]
+Its horizontal components have zero total integrals and zero axial torque.
+Complete \(f'=-2g'\) by \(f_3\) so \(f\) is orthogonal to all rigid motions, temporarily using primes for the horizontal pair.
+Use a linear combination of \(-\partial_i\zeta\), \(i=1,2\), for a unit-integral spatial bump, so \(\int f_3=0,\ \int x_i f_3=\int x_3 f_i\). A compact smooth symmetric tensor \(M\) with \(\operatorname{div}M=f\) exists by the following explicit construction. A zero-integral compact function is the divergence of a compact vector on a larger box, by successively subtracting its integral in one coordinate times a unit bump in that coordinate and integrating the difference in that coordinate.
+The final product remainder is zero.
+Solve \(\partial_k R_{ik}=f_i\) this way.
+The rotation conditions give zero integrals of \(R_{ji}-R_{ij}\).
+Solve \(\partial_k H_{ijk}=R_{ji}-R_{ij}\) with \(H_{ijk}=-H_{jik}\).
+Put
+\[
+T_{ijk}=(H_{ijk}+H_{kij}-H_{jki})/2,\qquad M_{ij}=R_{ij}+\partial_k T_{ijk}.
+\]
+Since \(T_{ijk}=-T_{ikj}\) and \(T_{ijk}-T_{jik}=H_{ijk}\), \(M\) is symmetric and \(\partial_j M_{ij}=\partial_jR_{ij}=f_i\).
+
+Simultaneously rotate the three coordinate unit vectors and the six \((e_i\pm e_j)/\sqrt2,\ i<j\), avoiding zero third components, then change individual signs to have \((u_l)_3<0\).
+Their squares span symmetric tensors and sum to \(3I\).
+Express \(M=\sum m_l u_l\otimes u_l\) by a fixed linear right inverse.
+With a smooth space-time cutoff \(\chi_0\) equal to one near this support and \(C_0\ge1+2\max\|m_l\|_\infty\), the amplitudes \(\alpha_l=\chi_0\sqrt{C_0+m_l}\) give sum of squares \(M+3 C_0\chi_0^2 I\).
+For each \(u\) take \((\xi_3\xi',-|\xi'|^2)=u\) by choosing \(|\xi'|=\sqrt{-u_3}\) and adjusting \(\xi_3\) and direction.
+Set
+\[
+\zeta=\delta^2\alpha_l e^{i\xi\cdot x/\delta},\qquad
+ P_l=(-\nabla'\partial_3\zeta,\Delta'\zeta)
+ = e_3\Delta\zeta-\nabla\partial_3\zeta .
+\]
+Use real and imaginary parts as separate modes.
+After factoring out the phase, the terms are \(\alpha_l u\), purely imaginary order \(\delta\), and real order \(\delta^2\).
+The two tensor squares add with exact phase cancellation and no linear error.
+Hence the divergence of the sum divided by two cancels the horizontal part of \(g\) modulo gradients up to a smooth \(O(\delta^2)\) remainder.
+The vertical term is \(g_3+f_3/2\).
+Restore the force factor \(r/\delta\) and corresponding square roots.
+This proves \eqref{eq:R1}.
+All asserted bounds follow by product differentiation since the only large spatial phase cancels in the paired squares.
+The normalized initial \(f_\sigma/r\) has finitely many bounds \(D_h\sigma^{-N}\), the right inverses and primitives are bounded at fixed orders and the added constants for square roots can be taken polynomial in these bounds.
+No time differentiation of a pointwise maximum is used.
+
+\subsection{Linear response near the wall}\label{sec:response}
+
+In one such family let \(H_e,H_c\) denote the sums of actual real scalar inputs including their temporal phases.
+Define
+\[
+q_{\rm fast}=(\partial_t-\Delta)(H_e+H_c).
+\]
+Let \(Y\) be the linearized coupled response to \((e_3 q_{\rm fast},0)\) from zero.
+Write \(a,b,a_c\) for sums of exterior, harmonic and compact velocities.
+In \eqref{eq:R2} the \(X\) norm on differences of auxiliary fields denotes the ambient product \(L^2\) norm.
+For the moment use \(d(x)\) for distance to the wall.
+There is a tangential layer with a small normal component \(L_\delta\) such that, for \(Z=a+\delta b+L_\delta+a_c\),
+\begin{equation}\label{eq:R2}
+\|Y-(Z,0)\|_{L^2X}\le C B_*\delta^{3/2},\qquad
+ \|Y\|_{L^\infty X}+\|Z\|_\infty\le C B_* ,
+ \quad |L_\delta|+\delta^{-1}|L_\delta\cdot n|\le C B_*e^{-c d/\delta}.
+\end{equation}
+The fields \(Z,L_\delta\) vanish off the temporal support of the profiles.
+The actual response \(Y\) can have a tail.
+
+\paragraph{Compensating the normal flux.}
+Put \(N=-n,\ x=y+dN(y),\ J=\det D_\Sigma(y+dN),\ P_d=J^{-1}D_\Sigma(y+dN)\) on tangent spaces with \(d\) fixed.
+For a decaying tangent mode \(D_0(t,y,z),\ z=d/\delta\), including its temporal phase, use
+\[
+\begin{gathered}QD_0(z)=\int_z^\infty\operatorname{div}_\Sigma D_0(s)\,ds,\qquad
+ \mathcal L_\delta D_0=P_d D_0^\delta+\delta J^{-1}N QD_0^\delta,\\
+ \mathcal B D_0=\nabla b_0,\quad \partial_N b_0=-QD_0(0),\quad\Delta b_0=0 .\end{gathered}
+\]
+The superscript truncates by a collar cutoff \(\chi(\delta z)\) and adds a scalar unit-integral bump in \(1<z<2\) times \(\int(1-\chi(\delta s))D_0(s)\,ds\).
+This preserves the trace and integral with exponentially small errors in the profile expansion.
+The divergence formula \(J^{-1}(\operatorname{div}_\Sigma D_0^\delta+\partial_z QD_0^\delta)\) gives zero.
+Thus \(\mathcal L_\delta D_0+\delta\mathcal B D_0\) has no normal trace.
+Take
+\[
+D_0=-\Re(\nabla_\Sigma\varphi\, e^{int/\delta^2-\mu z}).
+\]
+Then \(L_\delta\) is the sum of \(\mathcal L_\delta D_0\), and \(b\) the sum of \(\mathcal B D_0\), with exactly the above outward sign.
+In the next display \(D_0,D_1\) denote complex coefficients with the phase factored out.
+For each frequency use the half-line problem
+\[
+(in-\partial_{zz})D_1=(2\partial_dP_0+\partial_d(\log J)|_0 I)\partial_z D_0,\qquad
+ D_1(0)=-(\mathcal B D_0)_{\tan}.
+\]
+The determinant defining \(J\) uses oriented tangent bases identified along the normals.
+In expressions such as \(QD_0^\delta\), apply \(Q\) to the truncated profile before evaluating at \(d/\delta\).
+Here \(\partial_dP_0\) means the derivative of \(P_d\) at zero.
+Use the decaying Dirichlet kernel from Section~\ref{sec:wall} and the homogeneous exponential.
+Reinsert the phase and take real parts.
+Set \(D_2=-\gamma(z)(\mathcal B D_1)_{\tan}|_\Sigma\), with smooth compact \(\gamma(0)=1,\ \int_0^\infty\gamma=0\).
+Add to \(Z\) the sum of
+\[
+\delta \mathcal L_\delta D_1+\delta^2(\mathcal B D_1+\mathcal L_\delta D_2)
+\]
+to obtain \(\widetilde Z\).
+The added field costs \(C B_*\delta^{3/2}\) in \(L^\infty L^2\).
+The trace now vanishes and divergence is zero.
+Modulo gradients the outer heat operator gives precisely \(e_3 q_{\rm fast}\).
+For the layer, in Cartesian components \(\Delta=\partial_{dd}+\partial_d\log J\,\partial_d+\Delta_{\Sigma_d}\).
+Terms of order \(\delta^{-2}\) vanish by the mode equation.
+Those of order \(\delta^{-1}\) are
+\[
+-(2\partial_dP_0+\partial_d(\log J)|_0 I)\partial_zD_0
+ +(in-\partial_{zz})D_1+N(in-\partial_{zz})QD_0=0 .
+\]
+The coefficient changes \(O(\delta z)\), slow derivatives and remaining terms leave a residual bounded by \(C B_*e^{-c d/\delta}\), of \(L^2V'\) norm \(O(B_*\delta^{3/2})\) by Hardy.
+The profiles and their bounded derivatives are uniform on the compact frequency interval.
+
+\paragraph{Interaction with the prescribed solution.}
+Subtract \((\widetilde Z,0)\) from \(Y\).
+The residual besides this diffusion error consists of
+\[
+\operatorname{div}(U\otimes\widetilde Z+\widetilde Z\otimes U),\qquad
+ \operatorname{div}(B\widetilde Z)
+\]
+up to sign.
+Their norms are \(O(B_*)\) in \(L^2\mathcal V_1'\), so energy gives the asserted uniform \(L^\infty X\) bound.
+Terms with a decaying layer cost \(O(B_*\delta^{3/2})\) in this dual norm.
+Indeed a zero-trace \(w\in H^2\) has \(\|w(\cdot,d)\|_{L^2(\Sigma)}\le C d\|w\|_{H^2}\) by integrating its normal derivative, bounded uniformly on parallel surfaces by the one-dimensional \(H^1\) estimate in the collar.
+Use \(U,B\in L^2H^2\).
+The outer harmonic terms of size \(\delta^2\) are harmless.
+
+For the remaining outer modes bound the response in \(L^2 X\) by duality against solutions of \eqref{eq:L1} with zero terminal data and \(L^2 X\) forcing of norm one, which have bounded \(E\) norm by Section~\ref{sec:adj}.
+Integrate once in time against a phase of frequency \(n/\delta^2\) or \(n/\lambda^2\).
+Derivatives on the adjoint are estimated in \(L^2X\) by writing the transport before integration by parts in space.
+There the \(L^2 L^2\) bound is \(C B_*\) for exterior terms and \(C B_*\delta^{-1}\) for compact terms, including one spatial derivative.
+When the time derivative falls on the reference, keep the divergence form and use \(U_t,B_t\in L^2L^2\) against the adjoint gradient, with bounded mode amplitudes.
+Derivatives on slow amplitudes have the same bounds.
+All endpoint terms vanish.
+These integrations are justified by time mollification or the product rule between \(L^2H^1\cap H^1L^2\) functions with weak spatial differentiation transferred as indicated.
+Thus the resulting errors are \(C B_*(\delta^2+\lambda^2\delta^{-1})\).
+Together these estimates give \eqref{eq:R2}.
+
+\subsection{Cancellation of the slowly decaying linear response}\label{sec:copies}
+
+Choose
+\[
+m=\lceil C_* h^{-3/2}(1+|\log r|)^{3/2}\rceil,\qquad M=m+1
+\]
+so the restriction in \eqref{eq:L7} has norm at most \(r^2\).
+Construct \(M\) copies of Sections~\ref{sec:encode} and~\ref{sec:response} for the same \(f_\sigma\), all with distinct frequencies in each band, spacing at least \(c/M\) within each band by using an equally spaced grid.
+Use a fixed upper bound for the number of modes per copy.
+The two bands are separated in actual frequency by at least \(c/\lambda^2\) for small \(\delta\).
+The compact subset containing the controls and all constants in Sections~\ref{sec:encode} and~\ref{sec:response} are common to the copies.
+Although the exterior torque depends on frequency, Section~\ref{sec:encode} renormalizes it separately in each copy.
+
+Let \(Y_i\) be the linear responses of Section~\ref{sec:response}.
+By solving at most \(m\) real homogeneous linear equations on \(M\) variables, choose \(\sum_i c_i^2=1\) such that \(Y=\sum_i c_iY_i\) at \(3h/4\) lies in the subspace of \eqref{eq:L7}.
+This is the actual evolution with the rough coefficients.
+There is no fast forcing past \(2h/3\).
+Hence
+\[
+\|Y(t_*)\|_X\le C r^2\sqrt M B_* .
+\]
+Take the \emph{auxiliary} vertical and scalar inputs in the difference equation to be
+\begin{equation}\label{eq:R3}
+q=\sum_i c_i q_{{\rm fast},i}+\sum_i c_i^2 F_i,\qquad j=j_\sigma.
+\end{equation}
+The substitution \eqref{eq:B2} uses the total auxiliary temperature \(B+\vartheta\), total velocity \(U+z\), and heat input \(\bar h+j\) before adding the terms in \(q\).
+The diagonal means of the individual families now enter with weights \(c_i^2\).
+Each copy encodes the same \(f_\sigma\) in \eqref{eq:R1}, hence their combined coefficient is one.
+This step only needs finite-dimensional linear dependence, with no lower bound on any particular coefficient.
+
+\subsection{The error after one interval}\label{sec:nonlinear}
+
+Constants below allow a factor \(P_*=D_h(1+|\log r|)^C\), enlarged a fixed finite number of times.
+Such factors absorb all fixed powers of \(M\) and \(h^{-1}\).
+Put
+\[
+B_{\rm amp}=(r/\delta)^{1/2}\sigma^{-N_0},\qquad
+ L_0=P_* B_{\rm amp}\delta^{-26}
+\]
+with the constant in \(L_0\) sufficiently large.
+Assume \(L_0\) is small.
+The \(C^2\) norm of \(q\) and \(L^2\) norm of \(j\) are at most \(L_0\).
+Indeed the largest time frequency is \(2\delta^{-8}\), at most three time derivatives cost \(\delta^{-24}\), and compact spatial derivatives cost at most \(\delta^{-1}\) each.
+All constants from Section~\ref{sec:encode} are included.
+The true auxiliary perturbation \(y=(z,\vartheta)\) solves \({\cal L}y=(e_3 q,j)-(\operatorname{div}(z\otimes z),\operatorname{div}(\vartheta z))\) from the given data.
+Strong stability and the linear estimate of Section~\ref{sec:evol} give
+\[
+\|y\|_{E}\le C L_0,\qquad
+ \|y-Y\|_{E}\le C(L_0^2+P_* B_{\rm amp}^2+r+D_h r)\le C' L_0^2 .
+\]
+The latter follows by the strong linear estimate on the data, slow controls and quadratic terms.
+With \(Z=\sum c_i Z_i\) from \eqref{eq:R2}, we get
+\begin{equation}\label{eq:R4}
+\|y-(Z,0)\|_{L^2 X}\le P_* B_{\rm amp}\delta^{3/2}+C L_0^2,\quad
+ \|y\|_{L^\infty X}+\|Z\|_\infty\le P_* B_{\rm amp}+C L_0^2 .
+\end{equation}
+On \([2h/3,h]\) there is no forcing of the perturbation and \(Z=0\).
+Average \eqref{eq:R4} to start with small \(X\) error between \(2h/3\) and \(17h/24\), then use energy and gradient averaging before \(3h/4\).
+Here energy is the relative energy with the given reference, so its constant is uniform.
+Strong stability from that time gives
+\begin{equation}\label{eq:R5}
+\sup_{[3h/4,h]}\|y\|_{\mathcal V_1}
+ \le P_*( B_{\rm amp}\delta^{3/2}+ L_0^2) .
+\end{equation}
+This uses smallness of the right side, enforced below.
+
+\paragraph{Pairing with the adjoint.}
+Take an adjoint \((\phi,\psi)\) homogeneous with unit \(X\) terminal norm at \(t_*=7h/8\).
+Let \(\mathcal M\) be the weighted sum with coefficients \(c_i^2\) of the constant parts of \(a\otimes a+\delta(a\otimes b+b\otimes a)\) and \(a_c\otimes a_c\) within each copy.
+Since \(\sum_i c_i^2=1\), summing \eqref{eq:R1} with these weights gives, modulo gradients,
+\[
+ e_3\sum_i c_i^2 F_i-f_\sigma=\operatorname{div}\mathcal M-\sum_i c_i^2 E_{c,i}.
+\]
+The omitted gradients pair to zero with \(\phi\).
+Relative to the smoothed linear controlled trajectory of Section~\ref{sec:linearcontrol}, the additional terminal pairing is
+\begin{equation}\label{eq:R6}
+\begin{split}
+ &(Y(t_*),(\phi,\psi)(t_*))_X
+ -\iint\sum_i c_i^2 E_{c,i}\cdot\phi\\
+ &\qquad+\iint (z\otimes z-\mathcal M):D_x\phi+\iint \vartheta z\cdot\nabla\psi . 
+ \end{split}
+\end{equation}
+All integrals end at \(t_*\).
+In particular the mean tensor has the minus sign from moving its divergence to the adjoint.
+The smoothed linear endpoint is bounded by \(D_h r\sigma\).
+The first line costs \(P_*(r^2 B_{\rm amp}+B_{\rm amp}^2\delta^2)\).
+
+On \([3h/4,t_*]\) the second line costs \(P_*( B_{\rm amp}^2\delta^3+ L_0^4)\) by \eqref{eq:R5}, \(H^1\hookrightarrow L^4\) and the energy estimate for the adjoint.
+On the earlier interval replace \(y\) by \((Z,0)\).
+By \eqref{eq:L3}, the adjoint gradients are in \(L^2 L^\infty\) with polynomial cost.
+Use the \(L^2 X\) difference in \eqref{eq:R4} times the supremum norms there, obtaining cost at most
+\(P_*(B_{\rm amp}^2\delta^{3/2}+L_0^3)\).
+This estimate includes the entire mixed temperature flux.
+
+\paragraph{Boundary terms and distinct frequencies.}
+For a product containing a layer use \eqref{eq:L3} with \(\beta=1/4\).
+In the collar no compact mode occurs.
+Every tangential derivative of the adjoint vanishes at the wall, so at distance \(d\) it is bounded by \(d^\beta\|\nabla\phi\|_{C^{0,\beta}}\).
+The differentiating velocity, if taken in its normal component, gains a factor \(O(d+\delta)\) by tangency of \(a\), the factor \(\delta\) on \(b\), and the normal bound in \eqref{eq:R2}.
+The other factors are bounded by \(P_* B_{\rm amp}\) with at least one \(e^{-c d/\delta}\).
+Integration in \(d\) and time costs \(P_* B_{\rm amp}^2\delta^{1+\beta}\).
+This is the gain beyond the torque order.
+
+For outer products discard \(\delta^2 b\otimes b\) at cost \(P_*B_{\rm amp}^2\delta^2\).
+After subtracting \(\mathcal M\) every remaining mode has nonzero temporal frequency of absolute size \(\ge c/(M\delta^2)\).
+Integrate by parts once in time.
+Endpoint terms vanish by support, the adjoint gradient derivative is in \(L^2 L^2\) by \eqref{eq:L3}, and slow coefficient derivatives have no compact spatial cost since the spatial exponential is independent of time.
+This costs \(P_* B_{\rm amp}^2\delta^2\), including the number and spacing of the modes.
+No integration of a linear oscillation against high time derivatives of an adjoint is needed.
+
+Take the supremum over terminal tests and use relative energy and gradient averaging on \([t_*,h]\) as for \eqref{eq:R5}.
+We obtain
+\begin{equation}\label{eq:R7}
+\|y(h)\|_{\mathcal V_1}\le P_*\left(r\sigma+r^2 B_{\rm amp}+
+             B_{\rm amp}^2\delta^{5/4}+ L_0^3\right).
+\end{equation}
+
+\paragraph{Choice of the scales.}
+All estimates of powers of \(r\) are uniform over the subinterval.
+To make this explicit put
+\[
+\alpha=1/1024,\qquad p=\alpha/[64(N_0+1)],\qquad
+ \delta=r^\alpha,\qquad \sigma=c_* h r^p/2 .
+\]
+Then \(B_{\rm amp}\le C h^{-N_0}r^{1/2-\alpha/2-N_0 p}\) and \(L_0\le P_* r^{1/2-26.5\alpha-N_0p}\).
+The latter exponent is greater than \(7/16\).
+The exponent of \(B_{\rm amp}^2\delta^{5/4}\) is \(1+\alpha/4-2N_0p>1+2p\).
+The cubic exponent is greater than \(21/16\).
+Absorb each fixed polynomial in \(|\log r|\) using a loss of at most \(p/2\) in the final powers.
+Thus for a sufficiently large common \(C\) and \(e^{C h^{-4}}r^{1/8}\le1\),
+\begin{equation}\label{eq:R8}
+\|q\|_{C^2}+\|j\|_2+\|y\|_E\le e^{C h^{-4}} r^{3/8},\qquad
+ \|y(h)\|_{\mathcal V_1}\le e^{C h^{-4}} r^{1+p/2}.
+\end{equation}
+Here the \(j\) norm is space-time \(L^2\).
+Increasing \(C\) enforces all smallness requirements, including \(\delta\) small, uniformly.
+Zero error may instead be left zero.
+
+\subsection{Exact agreement in finite time}\label{sec:iteration}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:local}]
+
+Take lengths \(h_i=c/(i+1)^2\le1\) with sum strictly smaller than the available duration.
+Put \(S_i=S_0(1+p/4)^i,\ r_i=e^{-S_i}\), taking \(S_0\) large enough for \(C h_i^{-4}\le \min(p/4,1/16) S_i\) for all \(i\).
+Such a choice exists since geometric growth dominates any fixed polynomial.
+Equation \eqref{eq:R8} maps error at most \(r_i\) to error at most \(r_{i+1}\), with summable norms of \(q_i,j_i,y_i\).
+Each \(q_i\) vanishes near its joins and is supported in a common compact subset of the ball in space.
+Thus the glued \(q\), extended by zero beyond accumulation, is \(C^2\) by convergence of the series of zero extensions.
+The heat input difference \(j\) is in \(L^2\).
+The perturbations join with identical traces, converge to zero in \(\mathcal V_1\) at accumulation and have summable strong norms.
+Integration by parts over partial unions cancels every intermediate trace and gives the distributional derivative on the full interval by the trace limit.
+Extend the perturbation by zero.
+Applying \eqref{eq:B2} to the total state on this interval gives
+\[
+h_{\rm phys}=\bar h+j+q_t-k\Delta q+(U+z)\cdot\nabla q .
+\]
+This is in \(L^2\) and localized.
+The two energy identities hold in the strong class.
+The reference input has never been differentiated.
+
+\end{proof}
+
+\section{The cost near zero}\label{sec:price}
+
+For fixed \(\Omega,\omega,T,\nu,\kappa\) let \(\mathcal C(z_0)\) be the infimum of \(\|h\|_{L^2(Q_\omega)}\) over controls admitting a trajectory from \(z_0\) to rest.
+We return to the original units.
+In a ball the linearization has a component which heat cannot affect directly.
+On this component the first possible contribution is quadratic in velocity.
+\begin{proposition}\label{prop:cost}
+In the unit ball there are a field \(W\in V\) with \(\|W\|_2=1\) and a constant \(c>0\) such that
+\(\mathcal C((aW,0))\ge c\sqrt a\) for all sufficiently small \(a>0\), even if \(\omega=\Omega\).
+On every domain of Theorem~\ref{thm:main}, for every \(0<\zeta<1/8\) there are \(C_\zeta,a_\zeta>0\) such that
+\[
+\mathcal C(z_0)\le C_\zeta \|z_0\|_X^{1/2-\zeta}
+ \qquad\text{if }\ \|z_0\|_X\le a_\zeta .
+\]
+\end{proposition}
+\begin{proof}
+
+Take the unit ball in \(\mathbb R^3\) with \emph{any} open actuator.
+Choose a root \(\lambda\in(\pi,3\pi/2)\) of \(\sin\lambda-\lambda\cos\lambda=0\) by opposite endpoint signs.
+Set
+\[
+F(s)=(\sin s-s\cos s)/s^3,\qquad
+ W(x)=C F(\lambda |x|)(-x_2,x_1,0),
+ \qquad \|W\|_2=1,\quad C>0 .
+\]
+The even power series gives \(F(0)=1/3\).
+Differentiating gives \(F''+4F'/s+F=0\).
+The Laplacian on a radial function times a linear coordinate has the radial derivative coefficient \(4/|x|\) in dimension three.
+Thus \(W\) is smooth, solenoidal, no slip, \(-\Delta W=\lambda^2W\), and \(W_3=0\).
+Section~\ref{sec:spaces} gives \(W\in V\).
+
+For \emph{any} admissible solution from \((aW,0)\), \(a>0\), testing the momentum equation against \(W\) and using the continuous representative gives
+\[
+(v(T),W)=a e^{-\nu\lambda^2T}+
+ \int_0^T e^{-\nu\lambda^2(T-s)}
+       \int_\Omega (v\otimes v):D_x W\,dx\,ds .
+\]
+There is no direct buoyancy pairing.
+At the zero linearization the second term disappears.
+This rules out linear null controllability even with whole-vessel heat.
+
+Write \(M=\sup_t\|v(t)\|_2,\ L=\sup_t\|\theta(t)\|_2,\ H_c=\|h\|_{L^2(Q_\omega)}\).
+The two inequalities from zero imply \(L^2\le2\sqrt T H_c L,\ M^2\le a^2+2TLM\), hence \(M\le a+4T^{3/2}H_c\), also when either norm vanishes.
+If \(v(T)=0\) the previous identity implies \(a e^{-\nu\lambda^2T}\le T\|D_xW\|_\infty M^2\), with the matrix norm Frobenius.
+Consequently
+\[
+H_c\ge \frac{(T\|D_xW\|_\infty)^{-1/2}e^{-\nu\lambda^2 T/2}\sqrt a-a}{4T^{3/2}} .
+\]
+In particular the cost is at least \(c(T,\nu)\sqrt a\) for small positive \(a\), for every allowed trajectory.
+
+For the upper bound let \(a=\|z_0\|_X>0\) and first use the normalization of Section~\ref{sec:scale}.
+Evolve freely and start at a good time with gradient norm \(O(a)\) by averaging on the first quarter and use small strong stability until halfway.
+Apply the construction of Section~\ref{sec:local} about zero on the remaining half.
+With the choice \(\delta=r^\alpha\) following \eqref{eq:R7}, the bound for \(L_0\) is \(P_* r^{1/2-26.5\alpha-N_0p}\).
+Decrease \(\alpha>0\) if necessary until \(26.5\alpha+N_0p<\zeta/4\), keeping \(p=\alpha/(64(N_0+1))\).
+This preserves the strict gains in \eqref{eq:R7}.
+Absorb logarithms at a cost less than \(\min(p/2,\zeta/4)\).
+The first bound in \eqref{eq:R8} can now have exponent \(1/2-\zeta/2\).
+In Section~\ref{sec:iteration} choose \(S_0=-\log(Ca)\) for the initial gradient bound and \(a\) small enough that \(C h_i^{-4}\le \min(\zeta/2,p/4,1/16) S_i\) at every step.
+The resulting \(e^{-(1/2-\zeta) S_i}\) sum is bounded by a constant times its first term since \(S_i\) grows geometrically.
+The physical lift costs at most a fixed multiple of this sum because the velocity is bounded in \(L^\infty L^2\) and the added temperature profiles are controlled in \(C^2\).
+Scaling back affects only the constant.
+
+\end{proof}
+Thus on the indicated line of data in the ball the two powers can be brought arbitrarily close.
+The constants in the upper estimate depend on \(\zeta\).
+The argument leaves open whether \(\mathcal C((aW,0))=O(\sqrt a)\).
+
+
+\section*{Use of artificial intelligence}
+Under the author's direction, OpenAI Codex developed the mathematical argument, drafted the manuscript and checked the proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem{Carreno}
+N.~Carre\~no,
+Local controllability of the \(N\)-dimensional Boussinesq system with \(N-1\) scalar controls in an arbitrary control domain,
+\emph{Math.
+Control Relat.
+Fields} \textbf{2} (2012), 361--382.
+\href{https://arxiv.org/abs/1201.1871v2}{arXiv:1201.1871v2}.
+
+\bibitem{Chaves}
+F.~W.~Chaves-Silva, E.~Fern\'andez-Cara, K.~Le Balc'h, J.~L.~F.~Machado and D.~A.~Souza,
+\href{https://doi.org/10.1137/21M1425566}{Global controllability of the Boussinesq system with Navier-slip-with-friction and Robin boundary conditions},
+\emph{SIAM J.
+Control Optim.} \textbf{61} (2023), 484--510.
+
+\bibitem{CL}
+J.-M.~Coron and P.~Lissy,
+Local null controllability of the three-dimensional Navier--Stokes system with a distributed control having two vanishing components,
+\href{https://arxiv.org/abs/1211.2102v2}{arXiv:1211.2102v2} (2013).
+
+\bibitem{Guermond}
+J.-L.~Guermond (instructor), \href{https://people.tamu.edu/~guermond/M661_FALL_2015/chap21.pdf}{Scalar second-order elliptic PDEs},
+Math~661 lecture notes, Texas A\&M University, Fall 2015, Chapter~21.
+
+\bibitem{Guerrero}
+S.~Guerrero,
+\href{https://doi.org/10.1016/j.anihpc.2005.01.002}{Local exact controllability to the trajectories of the Boussinesq system},
+\emph{Ann.
+Inst. H.
+Poincar\'e C Anal.
+Non Lin\'eaire} \textbf{23} (2006), 29--61.
+
+\bibitem{HS}
+V.~Hern\'andez-Santamar\'ia,
+A Lebeau--Robbiano approach to the controllability of the Boussinesq system with a reduced number of controls,
+\href{https://arxiv.org/abs/2608.12815v1}{arXiv:2608.12815v1} (2026).
+
+\bibitem{HLZ}
+F.~Huang, Z.~Liu and Y.~Zhuo,
+Global controllability of the Navier--Stokes equations with no-slip walls,
+\href{https://arxiv.org/abs/2612.21185v1}{arXiv:2612.21185v1} (2026).
+
+\bibitem{Hunter}
+J.~K.~Hunter,
+\href{https://math.ucdavis.edu/~hunter/pdes/pde_notes.pdf}{Notes on Partial Differential Equations},
+University of California, Davis, 2014.
+
+\bibitem{Jin}
+K.~Jin, Small-time null controllability of the no-slip Navier--Stokes equations by an interior force,
+\href{https://hexagonmath.org/2612.06683v1}{Hexagon 2612.06683v1} (2026).
+
+\bibitem{LLWZ}
+J.~Liao, Q.~L\"u, Y.~Wang and P.~Zhang,
+Small time global controllability of Navier--Stokes equations,
+\href{https://arxiv.org/abs/2612.24492v1}{arXiv:2612.24492v1} (2026).
+
+\bibitem{NR}
+V.~Nersesyan and M.~Rissel,
+\href{https://doi.org/10.1007/s00205-025-02128-6}{Global controllability of Boussinesq flows by using only a temperature control},
+\emph{Arch. Ration. Mech. Anal.} \textbf{249} (2025), article~58.
+\href{https://arxiv.org/abs/2404.09903v4}{arXiv:2404.09903v4}.
+
+\bibitem{Novotny}
+A.~Novotn\'y,
+\href{https://dml.cz/handle/10338.dmlcz/118834}{Some remarks to the compactness of steady compressible isentropic Navier--Stokes equations via the decomposition method},
+\emph{Comment.
+Math.
+Univ.
+Carolin.} \textbf{37} (1996), 305--342.
+
+\bibitem{Rissel}
+M.~Rissel,
+\href{https://doi.org/10.1137/25M1746276}{Approximate controllability of Boussinesq channel flows only through the temperature},
+\emph{SIAM J.
+Control Optim.} \textbf{64} (2026), 59--75.
+
+\end{thebibliography}
+\end{document}
+
