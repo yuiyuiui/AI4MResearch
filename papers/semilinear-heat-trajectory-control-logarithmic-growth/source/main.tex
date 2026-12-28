@@ -5,7 +5,7 @@
 \usepackage{amsmath,amsthm,mathtools}
 \usepackage{newtxmath,microtype}
 \usepackage[hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
-\hypersetup{pdfauthor={Kaiwen Jin},pdftitle={Global exact controllability to trajectories for semilinear heat equations under subcritical logarithmic growth}}
+\hypersetup{pdfauthor={Kaiwen Jin},pdftitle={Global exact controllability to trajectories for semilinear heat equations at critical logarithmic growth}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -13,17 +13,17 @@
 \allowdisplaybreaks[2]
 \raggedbottom
 \begin{document}
-\title{Global exact controllability to trajectories for semilinear heat equations under subcritical logarithmic growth}
+\title{Global exact controllability to trajectories for semilinear heat equations at critical logarithmic growth}
 \author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
-\date{December 25, 2026}
+\date{December 28, 2026}
 \maketitle
 
 \begin{abstract}
-For the Dirichlet heat equation with a locally Lipschitz reaction \(f(s)=o(|s|\log^2(2+|s|))\), we prove that every \(L^2\) initial state can be steered to the endpoint of any bounded controlled trajectory in any positive time. The controls are bounded and act in an arbitrary nonempty open subset of a smooth bounded connected domain. We impose no sign condition or growth bound on the derivative of \(f\). On an interval, comparison of ordered heat kernels gives an observation cost exponential in the square root of the potential bound. In higher dimensions we approximate a prescribed local increment beyond the control region to arbitrary uniform accuracy, then use local exact control. A change of spatial coordinates lets us correct a large oscillation while keeping the argument of the reaction fixed.
+We prove global exact controllability to bounded trajectories for the Dirichlet heat equation on a smooth bounded connected domain. The reaction is locally Lipschitz and satisfies
+\( |f(s)|=O(|s|\log^2(2+|s|)) \) at infinity. The constant is arbitrary. In any space dimension, a bounded control on any nonempty open subset steers an arbitrary \(L^2\) initial state to the prescribed endpoint in any positive time. We first show how to add a smooth function just beyond a ball where we can act, to arbitrary accuracy in arbitrarily short time. Parabolic scaling makes the growth coefficient small on that ball. On an interval we compare heat determinants over two different time scales. In higher dimensions we move a rapidly oscillating solution across the boundary of the ball and solve the correction equation on both sides of the moving surface.
 \end{abstract}
 
 \section{Introduction}
-
 Can a source acting in a small part of a domain steer a reaction--diffusion equation to a prescribed trajectory in arbitrarily short time? For a superlinear reaction the control may have to prevent blow-up long before it brings the solution to the desired state. We consider the Dirichlet problem
 \begin{equation}\label{eq:heat}
 \begin{cases}
@@ -33,11 +33,6 @@ Can a source acting in a small part of a domain steer a reaction--diffusion equa
 \end{cases}
 \end{equation}
 Here \(\Omega\) is a bounded connected smooth domain in \(\mathbb R^d\), \(d\ge1\), and \(\omega\) is any nonempty open subset of \(\Omega\). The states and controls are real, and \(u\) is essentially bounded. We impose no sign constraint and no bound on its size in advance.
-
-Fernández-Cara and Zuazua \cite[(1.6)]{FCZ} asked to reach at time \(T\) the endpoint of any bounded solution of the same system. This formulation includes control to zero when \(f(0)=0\). In \cite[Theorems 1.1 and 1.2]{FCZ} they proved controllability for \(f(s)=o(|s|\log^{3/2}|s|)\), under their local solvability hypothesis (1.3), and exhibited examples with growth \(|s|\log^p|s|\), \(p>2\), for which controllability fails. We write the reaction on the right of \eqref{eq:heat}, reversing the sign convention in \cite{FCZ,LB20,LB26}.
-
-The difference between the two exponents matters even for simple nonlinearities. Consider bounded initial data and \(1<p<2\). For \(f(s)=\pm|s|\log^p(1+|s|)\), the results of Le Balc'h \cite[Theorems 2.2 and 2.5, Section 7]{LB20} give control to a nonpositive state for the plus sign and a nonnegative state for the minus sign in any positive time, and control to zero in sufficiently large time for both signs. For \(f(s)=Ks\log^p(2+|s|)\) with any real \(K\), Le Balc'h \cite[Theorem 1.1]{LB26} proved global control to zero in \emph{every} positive time. The extension in \cite[Section 6.2]{LB26} allows a differentiable profile in the logarithmic variable with a derivative bound, up to a lower order term. We ask what follows from a bound on the values of \(f\) alone, even when \(f\) oscillates rapidly or has unrelated behavior on the two half-lines.
-
 We use the energy space
 \[
  \mathcal W_T=\{y\in C([0,T];L^2(\Omega))\cap L^2(0,T;H^1_0(\Omega)):
@@ -46,35 +41,48 @@ We use the energy space
 The time derivative is distributional and \(H^{-1}\) is the dual of \(H^1_0\) with \(L^2\) pivot. The equation holds in this dual space almost everywhere in time, with tests in \(H^1_0(\Omega)\). We extend the control by zero in space and take endpoint values in \(L^2\).
 
 \begin{theorem}\label{th:main}
-Let \(d\ge1\), let \(\Omega\subset\mathbb R^d\) be a smooth bounded connected domain and let \(\omega\subset\Omega\) be nonempty and open. Let \(f:\mathbb R\to\mathbb R\) be locally Lipschitz and satisfy
+Let \(d\ge1\), let \(\Omega\subset\mathbb R^d\) be a smooth bounded connected domain and let \(\omega\subseteq\Omega\) be nonempty and open. Let \(f:\mathbb R\to\mathbb R\) be locally Lipschitz and satisfy
 \begin{equation}\label{eq:growth}
-             \lim_{|s|\to\infty}\frac{|f(s)|}{|s|\log^2(2+|s|)}=0 .
+  \Lambda(f):=\limsup_{|s|\to\infty}\frac{|f(s)|}{|s|\log^2(2+|s|)}<\infty .
 \end{equation}
 Let \(T>0\), \(y_0\in L^2(\Omega)\), and let \(\bar y\in\mathcal W_T\cap L^\infty(Q)\) solve \eqref{eq:heat} with some initial value \(\bar y_0\in L^2(\Omega)\) and control \(\bar u\in L^\infty((0,T)\times\omega)\). There exist \(u\in L^\infty((0,T)\times\omega)\) and a solution \(y\in\mathcal W_T\) of \eqref{eq:heat} on the whole interval such that
 \[
-                            y(T)=\bar y(T)\quad\text{in }L^2(\Omega).
+                            y(0)=y_0,\qquad y(T)=\bar y(T)\quad\text{in }L^2(\Omega).
 \]
 In particular, if \(f(0)=0\), any \(L^2\) initial state can be driven to zero in any positive time.
 \end{theorem}
 
 For a bounded reference in \(C([0,T];L^2)\cap L^2(0,T;H^1_0)\) with bounded control, the equation itself gives the time derivative required in \(\mathcal W_T\), since \(f(\bar y)\) is bounded.
 
-The hypothesis includes, for example, \(|s|\log^2(2+|s|)/\log(3+\log(2+|s|))\), which grows faster than every \(|s|\log^p(2+|s|)\) with fixed \(p<2\). We make no assertion at growth comparable to \(|s|\log^2|s|\).
+The coefficient in \eqref{eq:growth} can be arbitrarily large. For example, the theorem applies to \(K s\log^2(2+|s|)\) for every real \(K\), and to the same function multiplied by \(\sin(e^{s^2})\). The control bound may depend on all the data. The solution from a general \(L^2\) datum need not be bounded down to time zero.
 
-\paragraph{Two ways to use the growth bound.}
-Suppose for a moment that the initial state is bounded. If the difference from the reference is restricted to size \(R\), the corresponding secant of \(f\) is bounded by \(M_R=o(\log^2 R)\). In the linearization argument of \cite[Sections 3 and 6]{FCZ}, a factor \(\exp(C M_R^{2/3})\) in the linear control estimate can already exceed \(R\). A factor \(\exp(C\sqrt{M_R})\) would leave room to remove the restriction.
+\subsection{The logarithmic threshold}
 
-On an interval we prove precisely the needed estimate for a general real bounded space-time potential. Observation from measurable sets is known for a fixed potential bound \cite{WZ,Zhu}. In the time-independent case Zhu and Zhuge \cite[Corollary 1.6]{ZZ} obtain an \(L^2\) observation inequality on an interval with a square-root term in the exponent. Their time-dependent estimate \cite[Theorem 1.1]{ZZ} involves derivatives of the potential. Our secant may depend measurably on both space and time, and we use \(L^1\) observation on an open subinterval to obtain bounded controls.
+Fernández-Cara and Zuazua \cite[(1.6)]{FCZ} formulated the problem of reaching at time \(T\) the endpoint of any bounded solution of the same system. This formulation includes control to zero when \(f(0)=0\). In \cite[Theorems 1.1 and 1.2]{FCZ} they proved controllability for \(f(s)=o(|s|\log^{3/2}|s|)\), under their local solvability hypothesis (1.3), and exhibited examples with growth \(|s|\log^p|s|\), \(p>2\), for which controllability fails. We write the reaction on the right of \eqref{eq:heat}, reversing the sign convention in \cite{FCZ,LB20,LB26}.
 
-The key is to compare determinants for the evolution of initial data with determinants for heat entering at different times from one endpoint. All actual controls remain internal. For a different problem involving an endpoint control, Lü and Wang \cite[Theorem 1.2]{LW} have obtained exact control to trajectories for the one-dimensional cubic source.
+The difference between the two exponents matters even for simple nonlinearities. Consider bounded initial data and \(1<p<2\). For \(f(s)=\pm|s|\log^p(1+|s|)\), the results of Le Balc'h \cite[Theorems 2.2 and 2.5, Section 7]{LB20} give control to a nonpositive state for the plus sign and a nonnegative state for the minus sign in any positive time, and control to zero in sufficiently large time for both signs. For \(f(s)=Ks\log^p(2+|s|)\) with any real \(K\), Le Balc'h \cite[Theorem 1.1]{LB26} proved global control to zero in \emph{every} positive time. The extension in \cite[Section 6.2]{LB26} allows a differentiable profile in the logarithmic variable with a derivative bound, up to a lower order term.
 
-In dimension at least two we work directly with the nonlinear equation. The main step is to approximate the sum of the state and a smooth increment to arbitrary accuracy in the uniform norm. The increment can be supported in a ball slightly larger than the one where we act. We expand a thin tube around a fixed sphere of codimension two, or a point in dimension two, and then shrink it back. A rapidly oscillating field in the normal plane has amplitude of order \(e^{cs}\) at angular frequency \(s\). In the scaled equation the reaction divided by this amplitude is \(o(s^2)/s^2\). A comparable estimate for the derivative of the reaction need not hold. We therefore vary the spatial coordinates in which the field is prescribed. This keeps the reaction at a known argument while we solve the equation and match the normal derivative to the exterior solution.
+The earlier version of this work \cite[Theorem 1]{LT} assumed \(\Lambda(f)=0\). This article supersedes that version. We retain the observation theorem on an interval \cite[Theorem 3]{LT} and the use of a moving oscillation in higher dimensions. We give their proofs here and explain how to obtain arbitrary accuracy when the normalized reaction stays of fixed size.
 
-Section~\ref{sec:steer} gives the common reduction. Section~\ref{sec:interval} proves the interval estimate. Section~\ref{sec:add} explains how local additions yield exact control in higher dimensions. Sections~\ref{sec:tube}--\ref{sec:glue} construct the additions.
+\subsection{From a small ball to the prescribed trajectory}
+
+Consider a ball of radius \(l\) inside the control region. Suppose that, from any continuous state vanishing at the boundary, we can add a smooth function supported in a slightly larger ball, up to any prescribed uniform error and in arbitrarily short time. A finite sequence of such additions can move the region of action along a path. The key is to prove this property on the unit ball under a bound \(\Lambda(f)<\kappa_d\) that depends only on dimension. Indeed, in the rescaled equation the reaction is \(l^2 f\), and
+\[
+                         \Lambda(l^2 f)=l^2\Lambda(f).
+\]
+We can therefore fix the radius along the path before choosing the time and error of any addition. Sections~\ref{sec:steer} and~\ref{sec:add} show how to start from \(L^2\), propagate the additions and make the last correction exactly by linear control near the reference.
+
+\paragraph{One space dimension.}
+For a state bounded by \(R\), a secant of the reaction against a bounded reference can be as large as a constant times \(\log^2 R\). Even an observation cost of order \(\exp(C\sqrt M)\) for a potential of size \(M\) can then exceed \(R\). We need to control the constant in this exponent.
+
+Observation from measurable sets is known for a fixed potential bound \cite{WZ,Zhu}. In the time-independent case Zhu and Zhuge \cite[Corollary 1.6]{ZZ} obtain an \(L^2\) observation inequality on an interval with a square-root term in the exponent. Their time-dependent estimate \cite[Theorem 1.1]{ZZ} involves derivatives of the potential. Our secant may depend measurably on both space and time, and we use \(L^1\) observation on an open subinterval to obtain bounded controls.
+
+In Section~\ref{sec:interval} we compare determinants for evolution from initial data with determinants for heat entering later from an endpoint. We first derive the global observation estimate. For the local addition we restart the evolution on a smaller interval for a much shorter time. This makes the effect of the new boundary exponentially small. The earlier evolution has already suppressed the large singular indices. Comparing the two time scales gives enough room to bound both the control and the error in the uniform norm. All controls here act in the interior. For the one-dimensional cubic source, Lü and Wang \cite[Theorem 1.2]{LW} obtained exact control to trajectories with a boundary control.
+
+\paragraph{Two or more space dimensions.}
+The principal oscillation in Sections~\ref{sec:tube} and~\ref{sec:principal} grows exponentially towards the inside of a moving tube. Deforming its level sets keeps the argument of \(f\) fixed where the amplitude is large. At the growth rate \eqref{eq:growth}, increasing the frequency need no longer make the scaled reaction tend to zero. We use smallness only to solve an equation in the interior. In Sections~\ref{sec:inverse} and~\ref{sec:nonlinear} we construct a right inverse using two exponential weights, so that the correction solves the homogeneous linear equation on the exterior side exactly. Section~\ref{sec:glue} then gives an arbitrarily small terminal error by comparison in the exterior.
 
 \section{Reaching a bounded trajectory}\label{sec:steer}
-
-We first give a sufficient condition for steering a bounded datum to a given trajectory. It will be used in two ways. On an interval we arrange that condition by shortening the control time as the bound on the potential increases. In higher dimensions we bring the datum close to the trajectory before using the condition with a fixed bound.
 
 Write \(P=\partial_t-\Delta\), \(S_D(t)=e^{t\Delta_D}\) for the Dirichlet semigroup, and \(\mathcal C=C_0(\Omega)\) for continuous functions on \(\overline\Omega\) vanishing on the boundary, with the uniform norm. We recall a few analytic facts in Appendix~\ref{app:analysis}.
 
@@ -95,48 +103,92 @@ The sources are dominated by \(C'(1+t^{-d\gamma/4})H\) in \(L^2((0,t_*)\times\Om
 
 The solution is bounded on the last half of this interval. Whenever the source is bounded on a closed subinterval, the variation-of-constants formula gives continuity in \(\mathcal C\) at every time strictly after its left endpoint. Indeed truncate the Duhamel integral at distance \(\delta>0\) from the evaluation time. The resulting terms are continuous with values in \(\mathcal C\) by positive-time heat smoothing and strong continuity. The discarded part is uniformly bounded by \(\delta\) times the source bound. In particular the reference belongs to \(C([t_*,T];\mathcal C)\) with its given essential bound. Put \(g=y(t_*)\) and \(b=\bar y\).
 
-\subsection{A sufficient bound on the linear control cost}\label{ss:cost}
+\subsection{Secants and bounded controls}\label{ss:cost}
 
-Fix a ball \(O\Subset\omega\). On a subinterval of length \(S\) starting at \(t_a\), subtract the actual reference. In translated time put \(g_b(t,X,r)=f(b(t_a+t,X)+r)-f(b(t_a+t,X))\), and choose
+We give a fixed point argument for two uses. For the last step we will impose zero terminal error. In the one-dimensional construction we will need a small uniform error, with a bound on the control independent of the potential.
+
+Let \(b\) be any bounded controlled solution on an interval of length \(S\), writing its starting time as zero. Write \(B\ge\|b\|_\infty\), \(g_b(t,X,r)=f(b(t,X)+r)-f(b(t,X))\) and
 \[
- M_R=1+\sup_{|b'|\le \|\bar y\|_\infty,\ 0<|r|\le R}
-       |f(b'+r)-f(b')|/|r| .
+ M_R=1+\sup_{|b'|\le B,\ 0<|r|\le R}
+              |f(b'+r)-f(b')|/|r|.
 \]
-It is finite by local Lipschitz continuity, and \(M_R=o(\log^2 R)\) as \(R\to\infty\). Indeed the bounded range has a fixed secant bound, and for large \(|r|\) the shifted ratio divided by \(\log^2(2+|r|)\) is uniformly small by the stated growth.
-
-For real measurable \(|a|\le M_R\), let \(C_{\rm lin}(S,M_R)\) be a common upper bound on the \(L^\infty\) control cost per unit \(L^2\) initial norm for
-\[
- Pz=a z+\mathbf1_O v,\qquad z(0)=z_0,\quad z(S)=0,\quad z|_{\partial\Omega}=0 .
-\]
-
-For fixed \(S,M_R\) such a bound is given by Fernández-Cara and Zuazua \cite[Theorem 3.1]{FCZ}, with potential \(-a\) on the left of their equation.
+The supremum is finite and
+\begin{equation}\label{eq:secant}
+ \limsup_{R\to\infty} M_R/\log^2 R\le\Lambda(f).
+\end{equation}
+Indeed as \(|r|\to\infty\), the ratios \(|b'+r|/|r|\) and
+\(\log(2+|b'+r|)/\log |r|\) tend uniformly to one. On each remaining compact range use a Lipschitz constant. The threshold in \(R\) can depend on \(B\).
 
 \begin{lemma}\label{lem:cap}
-Suppose \(z_0\in L^\infty(\Omega)\) and
+Let \(O\Subset\Omega\) be a nonempty open set, \(z_0\in L^\infty(\Omega)\), \(R,S>0\), \(H,\epsilon\ge0\). Suppose for every measurable real \(|a|\le M_R\) there exists a control with \(\|v\|_\infty\le H\) such that the zero Dirichlet solution of
+\[
+ Pz=a z+\mathbf1_O v,\qquad z(0)=z_0,
+ \qquad\text{satisfies}\qquad \|z(S)\|_\infty\le\epsilon .
+\]
+If
 \begin{equation}\label{eq:H1}
-K:= e^{M_R S}\big(\|z_0\|_\infty+S C_{\rm lin}(S,M_R)\|z_0\|_2\big)< R.
+ K:=e^{M_R S}\big(\|z_0\|_\infty+S H\big)<R,
 \end{equation}
-
-Then a bounded control steers \(b(t_a)+z_0\) to \(b(t_a+S)\) in time \(S\), with the difference from \(b\) bounded by \(K\) throughout.
+the same conclusion holds with \(az\) replaced by \(g_b(t,X,z)\), with \(\|z\|_\infty\le K\).
 \end{lemma}
 \begin{proof}
 By comparison the linear solution for any control with the stated cap is bounded by \(K\). We use a fixed point to replace \(az\) by \(g_b(z)\). To account for a possibly discontinuous quotient at zero, let \(c_R\) be clipping to \([-R,R]\) and set
 \[
  a_\delta(q)=g_b(c_R(q))c_R(q)/(c_R(q)^2+\delta^2),\qquad \delta>0 .
 \]
-For spacetime \(q\in L^2\) this coefficient is bounded by \(M_R\), and the map is continuous into \(L^2\) by the a.e. subsequence criterion and bounded convergence. Let \(\mathcal Z(q)\) consist of all linear solutions with \(a=a_\delta(q)\), the prescribed initial and zero terminal values and controls bounded by \(C_{\rm lin}\|z_0\|_2\). These sets are nonempty and convex. Their union is relatively compact in \(L^2\) by the energy bounds and the compactness argument in Appendix~\ref{app:analysis}. Its closed convex hull \(D\) is compact, since a finite net for the union gives a compact polytope approximating all convex combinations to the same tolerance.
+For spacetime \(q\in L^2\) this coefficient is bounded by \(M_R\), and the map is continuous into \(L^2\) by the a.e. subsequence criterion and bounded convergence. Let \(\mathcal Z(q)\) consist of all linear solutions with \(a=a_\delta(q)\), the prescribed initial value, terminal norm at most \(\epsilon\) in \(L^\infty\) and control norm at most \(H\). These sets are nonempty and convex. Their union is relatively compact in \(L^2\) by the energy bounds and the compactness argument in Appendix~\ref{app:analysis}. Its closed convex hull \(D\) is compact, since a finite net for the union gives a compact polytope approximating all convex combinations to the same tolerance.
 
-The graph on \(D\) is closed. Indeed take strongly convergent inputs and outputs. The controls have a weakly convergent subsequence in \(L^2\) respecting the cap by closed convexity. The coefficient products converge strongly in \(L^2\) by the two strong convergences and uniform bounds. Each time coefficient of the states against a fixed eigenfunction is bounded in \(H^1\) in time and converges uniformly along a subsequence, preserving both traces. Passage in each scalar equation gives the graph closure.
+The graph on \(D\) is closed. Indeed take strongly convergent inputs and outputs. The controls have a weakly convergent subsequence in \(L^2\) respecting the cap by closed convexity. The coefficient products converge strongly in \(L^2\) by the two strong convergences and uniform bounds. Each time coefficient of the states against a fixed eigenfunction is bounded in \(H^1\) in time and converges uniformly along a subsequence, giving weak convergence of both traces in \(L^2\) by the uniform energy bound and density. The terminal cap passes to this limit by testing against signed indicators. Passage in each scalar equation gives the graph closure.
 
 Take finite open \(1/n\)-nets \(q_i\) in \(D\), select \(z_i\in\mathcal Z(q_i)\), and average the \(z_i\) using weights proportional to \((1/n-\|q-q_i\|_2)_+\). This continuous map of \(D\) into the hull of the \(z_i\) has a fixed point there by Brouwer's fixed point theorem. A subsequence of these points tends to some \(q\in D\). All participating \(z_i\) have distances tending uniformly to zero from \(\mathcal Z(q)\), since otherwise compactness gives a contrary limit pair in the closed graph. The set \(\mathcal Z(q)\) is closed and convex, so \(q\in\mathcal Z(q)\).
 
-At that fixed point \eqref{eq:H1} removes clipping, and the defect in replacing \(a_\delta(q)q\) by \(g_b(q)\) is at most \(M_R\delta/2\). Let \(\delta\downarrow0\). The same compactness, trace and control arguments and local Lipschitz continuity give the exact nonlinear solution. Adding the reference and its control steers to it at \(t_a+S\).
+At that fixed point \eqref{eq:H1} removes clipping, and the defect in replacing \(a_\delta(q)q\) by \(g_b(q)\) is at most \(M_R\delta/2\). Let \(\delta\downarrow0\). The same compactness, trace and control arguments and local Lipschitz continuity give the exact nonlinear solution.
 \end{proof}
-In particular, fix \(R=1\) and \(S=(T-t_*)/2\). There is \(\nu>0\), independent of \(t_a\) with \(t_a+S\le T\), such that \(\|z_0\|_\infty<\nu\) implies \eqref{eq:H1}. Once two trajectories meet, we can continue with \(\bar y,\bar u\).
 
-\subsection{The cost on an interval}
+Now take \(O\) a ball compactly contained in \(\omega\), \(R=1\), \(S=(T-t_*)/2\) and \(b\) a translate of the actual reference along any such interval in \([t_*,T]\). Take \(B=\|\bar y\|_\infty\). By Fern\'andez-Cara and Zuazua \cite[Theorem 3.1]{FCZ}, with potential \(-a\) on the left, we may take \(\epsilon=0\) and \(H=C(\Omega,O,S,M_1)\|z_0\|_2\). Thus there is \(\nu>0\), independent of the starting time, such that \(\|z_0\|_\infty<\nu\) implies \eqref{eq:H1}. Adding \(b\) and its control to the resulting difference and control gives exact agreement after time \(S\).
 
-The following estimate replaces the smallness of the datum in dimension one.
+\section{Propagation of local additions}\label{sec:add}
+
+In the next proposition the force replaces \(\mathbf1_\omega u\) in \eqref{eq:heat}. The two constants are independent of the starting state, time and accuracy.
+
+\begin{proposition}\label{prop:add}
+For every \(d\ge1\) there are \(\kappa_d>0\) and \(0<c_d<1/4\) with the following property. Suppose \(\overline{B(0,3)}\subset\Omega\) and \(\Lambda(f)<\kappa_d\). Given \(G\in\mathcal C\), \(F\in C_c^\infty(B(0,1+c_d))\) and \(\delta,\varepsilon>0\), there are \(0<\tau<\delta\), a bounded force supported in a compact subset of \(B(0,1)\) in space, and a bounded energy solution \(y\in C([0,\tau];\mathcal C)\) from \(G\) with
+\[
+                   \|y(\tau)-G-F\|_\infty<\varepsilon .
+\]
+\end{proposition}
+
+We first deduce the theorem. The propagation uses the idea of successive additions from \cite[Section 2]{Jin}. We include the argument for bounded measurable forces.
+\subsection{Propagation along a path}
+
+Call an open set \(U\subset\Omega\) available if for every \(G\in\mathcal C\), \(F\in C_c^\infty(U)\), and every positive time and error allowance, one can reach within that uniform error of \(G+F\) from \(G\) in strictly less than that time by a bounded force in the original actuator and a bounded energy trajectory continuous in \(\mathcal C\). Open subsets inherit this property. Any union has it by covering the compact support, taking a smooth partition of unity there and making finitely many successive additions with summable errors and times. Start each addition from the previous actual output. The initial actuator is available by using \(F/h\) for duration \(h\). The mild equation on a ball of radius \(2+\|G\|_\infty+\|F\|_\infty\) maps that ball into itself and contracts for small \(h\). At the end the free terms tend uniformly to \(G+F\) by strong continuity and the reaction term is \(O(h)\).
+
+An available \(U\) allows us to reproduce to arbitrary terminal accuracy and with arbitrarily small additional time a given bounded trajectory from \(G\in\mathcal C\) of duration \(L\), whose bounded forcing is supported in a compact subset of \(U\) in space. First approximate the force in \(L^p((0,L)\times\Omega)\), \(p>d+2\), by step functions of time with smooth spatial values compactly supported in \(U\). One may approximate in spacetime by smooth functions and then by time sampling. The forward Dirichlet heat convolution maps this norm to the uniform norm by Gaussian domination and Hölder's inequality since \(p>(d+2)/2\). Clip the reaction on a ball exceeding the trajectory bound by two. Gronwall for the mild equation gives uniform convergence of the new trajectories, so clipping is inactive.
+
+For a fixed such step approximation subdivide its constant pieces into steps of length at most \(h\). On a step of length \(\ell\) with spatial force \(W\), use the unforced nonlinear evolution followed by the addition of \(\ell W\). Starting at the exact state the error is at most
+\[
+ \ell \sup_{0\le r\le h}\|S_D(r)W-W\|_\infty+C\ell^2.
+\]
+Indeed the two solutions on the step differ by \(O(\ell)\) before the addition, so the reaction terms in the integrals differ by \(O(\ell^2)\). The free flow with clipping is \(e^{C\ell}\)-Lipschitz. Hence the sum of the step errors multiplied by \(e^{CL}\) tends to zero, and free segments remain below the clipping threshold. With this finite subdivision fixed, replace each formal addition by an available one from the actual current state, choosing their total error much smaller than \(e^{-CL}\) times the desired tolerance and their total duration below the allowance. The same propagation estimate holds on the free segments. On the additions themselves use the actual untruncated trajectories, individually bounded with no common bound needed in advance. The dynamics is autonomous. This proves the reproduction assertion.
+
+For an available ball \(B(c,l)\) take \(\overline{B(c,3l)}\subset\Omega\) and
+\[
+                  l^2 \Lambda(f)<\kappa_d .
+\]
+Under \(X=c+lX'\), \(t=l^2t'\) the domain contains the required closed ball, the normalized reaction is \(l^2 f\), and its limsup is exactly \(l^2\Lambda(f)\). Apply Proposition~\ref{prop:add} with the rescaled datum and increment, the original error tolerance and a time allowance divided by \(l^2\). The physical force is the normalized force divided by \(l^2\), supported compactly in the smaller ball. The energy spaces and continuous trajectories transfer by this fixed change of variables. Reproduction with half of each allowance reserved shows that \(B(c,(1+c_d)l)\) is available.
+
+Starting inside \(\omega\), connect to any interior point by a compact polygonal path in \(\Omega\), possible because the set reachable by polygonal paths and its complement are relatively open. Choose \(l\) small enough for the preceding conditions along the whole path and for the initial ball to lie in \(\omega\). Steps shorter than \(c_d l/2\) put each new ball inside the preceding enlargement. There are finitely many steps for each point. Taking the union shows that \(\Omega\) is available.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} given Proposition~\ref{prop:add}]
+Recall \(g=y(t_*)\), \(b=\bar y\), and the uniform threshold \(\nu\) after Lemma~\ref{lem:cap}.
+
+Approximate \(b(t_*)-g\) by \(F\in C_c^\infty(\Omega)\) within \(\nu/4\) in the uniform norm, by cutoff and mollification. Make the addition with error \(<\nu/4\) in time \(h<(T-t_*)/2\) so small that \(\|b(t_*+h)-b(t_*)\|_\infty<\nu/4\). At this actual time the state is within \(\nu\) of the reference. Apply Lemma~\ref{lem:cap} for the fixed duration and then use the reference itself. The finitely many controls are bounded, and the concatenated weak equation has no jump terms by equality of the \(L^2\) traces. Its source is square integrable by the initial smoothing estimate and subsequent boundedness. The solution has exactly the energy, derivative and endpoint properties of the theorem, with no condition on \(f(0)\). Zero is an admissible reference with zero control when \(f(0)=0\).
+\end{proof}
+
+\section{Observation on an interval}\label{sec:interval}
+
+We need to produce a small terminal error for a difference supported initially just beyond the actuator. We first prove a global observation estimate of independent interest. Its proof also gives the interpolation argument for the local estimate, where the price must be small compared with the gain in the error term.
+
 \begin{theorem}\label{th:obs}
 Let \(J\Subset(0,1)\) be a nonempty open interval. There is a constant \(C_J\) such that for every \(S>0\), \(M\ge0\) and real \(V\) measurable on \((0,S)\times(0,1)\) with \(|V|\le M\), each homogeneous Dirichlet solution of \(u_t-u_{xx}=Vu\) with \(u(0)\in L^2\) satisfies
 \begin{equation}\label{eq:I1}
@@ -144,15 +196,6 @@ Let \(J\Subset(0,1)\) be a nonempty open interval. There is a constant \(C_J\) s
        \int_0^S\int_J|u|.
 \end{equation}
 \end{theorem}
-We prove Theorem~\ref{th:obs} in Section~\ref{sec:interval}. Let us first see why the square root in \eqref{eq:I1} suffices. On a fixed bounded interval we can take
-\[
- C_{\rm lin}(S,M_R)=\exp[C(1+1/S+\sqrt{M_R})].
-\]
-Indeed, let \(\phi\) solve \(-\phi_t-\Delta\phi=a\phi\) with zero Dirichlet condition and arbitrary final value in \(L^2\). Time reversal gives the forward equation with time-reversed potential. By \eqref{eq:I1} the functional sending \(\phi|_{(0,S)\times O}\) to \(-\langle z_0,\phi(0)\rangle\) is well defined and bounded by the stated cost times \(\|z_0\|_2\) for the \(L^1\) norm. Hahn--Banach extension and \(L^1\) duality give \(v\), and the energy pairing gives \(\langle z(S),\phi(S)\rangle=0\) for all \(L^2\) terminal tests. If the interval length is \(l\), scaling to unit length gives potential bound \(l^2 M_R\), duration \(S/l^2\) and fixed powers of \(l\) in the norms. These factors are absorbed in \(C\).
-
-Start at \(t_*\) with \(z_0=g-b(t_*)\), and set \(S=\min((T-t_*)/2,M_R^{-1/2})\). Then \(M_R S\le\sqrt{M_R}\) and \(1/S\le2/(T-t_*)+\sqrt{M_R}\). The left side of \eqref{eq:H1} is bounded by \(C_{z_0,T}\exp(C\sqrt{M_R})=o(R)\), so one finite \(R\) suffices. Following the reference from the meeting time to \(T\) proves Theorem~\ref{th:main} on an interval.
-
-\section{Observation on an interval}\label{sec:interval}
 
 In this section \(u\) denotes the observed solution. We prove \eqref{eq:I1} first for smooth real potentials. The determinant argument for transported sine modes in Zhu \cite[Lemma 3.1]{Zhu} suggests working in the chamber of ordered points. We need a sampling estimate that remains effective when \(M\) is as large as the square of the number of sampling points.
 
@@ -197,11 +240,14 @@ Write \(D(R,A)\) for a minor with row and column sets \(R,A\) in sorted order. I
 \]
 This is the complementary two-row, two-column determinant identity in the sorted matrix. Equivalently, move both new rows and both new columns to the end in their own order and take a Schur complement. The insertion signs on the left have the same product as the two permutations on the right. Thus the ratio of the minor with row \(c\) to the minor with row \(a\) can only increase if one column is replaced by a later column.
 
-Let \(I\Subset J\) be an interval and \(X\) an ordered \(k\)-tuple in \(I\). Write \(X_i(x)\) for the sorted tuple obtained by replacing \(x_i\) by \(x>\sup I\). Starting with any initial tuple \(Z\), replace the initial columns from right to left by a selected list of \(k\) boundary columns, latest first. The last identity bounds the ratio of the two kernel minors by \(D_B(X_i(x))/D_B(X)\), where \(D_B\) uses this list. Multiply across and integrate with the positive weight in \eqref{eq:I3}. Cramer's rule for the evaluation rows, taking absolute values to allow for reordering, gives for each \(v\in E_k\)
+Let \(I\) be an open interval compactly contained in the output interval and \(X\) an ordered \(k\)-tuple in \(I\). Write \(X_i(x)\) for the sorted tuple obtained by replacing \(x_i\) by \(x>\sup I\). Starting with any initial tuple \(Z\), replace the initial columns from right to left by a selected list of \(k\) boundary columns, latest first. The last identity bounds the ratio of the two kernel minors by \(D_B(X_i(x))/D_B(X)\), where \(D_B\) uses this list. Multiply across and integrate with the positive weight in \eqref{eq:I3}. Cramer's rule for the evaluation rows, taking absolute values to allow for reordering, gives for each \(v\in E_k\)
 \begin{equation}\label{eq:I4}
 |v(x)| D_B(X)\le\sum_i |v(x_i)|D_B(X_i(x)).
 \end{equation}
 In particular no lower bound on a small singular value enters this comparison.
+
+
+We will also use \eqref{eq:I3}--\eqref{eq:I4} for an operator which first evolves on a larger bounded interval, restricts to a smaller one and finishes evolving there. In \eqref{eq:I3} use the input chamber for the integral, the output chamber for \(X\). Indeed the composite minors are integrals of products of evolution minors over the smaller intermediate chamber, by expansion and sorting. They are positive, so the singular space argument is unchanged. Take boundary inputs on the smaller interval strictly after this restriction. The pure initial minors are then positive at every positive elapsed time after restriction. The mixed induction starts only when the last selected input begins, avoiding any compatibility condition at the restart. On any other interval, the free sine argument uses the affine rescaling of its spatial coordinate.
 
 \subsection{An integrated determinant lower bound}
 
@@ -217,7 +263,7 @@ Choose \(2N\) increasing equispaced points \(p_i\) in a fixed closed subinterval
 \]
 The traces are \(\psi(N^2(t'-s_i))\) for a common nonzero \(0\le\psi\le1\) smooth and compactly supported in \((0,\beta)\). Their windows are disjoint, with \(t-t_i\) between \(c_I/N\) and \(1/N\) and \(s_1>t_0\). From \(s_i\) to \(t_i\) keep an interval of length \(h\) fixed at \((1-h,1)\). From \(t_i\) to \(t\) translate it left at speed \(N\). Its final center is \(p_i\). Intervals in use are strictly ordered and disjoint since the preceding interval has moved at least \((b-\beta)/N\) by the next start, and thereafter the separation cannot decrease.
 
-In each such interval let \(w_i\) solve the heat equation with constant potential \(-M\), zero data at \(s_i\), the stated right trace during the stationary part, and all other boundary values zero. For the first \(j\) columns, at every time from \(s_j\) onward their chamber determinant dominates \(\prod_{i=1}^j w_i\) on the product of these intervals. Indeed the product is a subsolution for the chamber potential. Its initial value at \(s_j\) is zero, and it vanishes on every product face except during the last injection on the face \(x_j=1\), where the claim follows from the preceding determinant bound by induction. The determinant is nonnegative everywhere else on the boundary by Section~\ref{ss:comparison}. Comparison on each fixed or translating product box proves the claim, including through the change of velocity by continuity.
+In each such interval let \(w_i\) solve the heat equation with constant potential \(-M\), zero data at \(s_i\), the stated right trace during the stationary part, and all other boundary values zero. For the first \(j\) columns, at every time from \(s_j\) onward their chamber determinant dominates \(\prod_{i=1}^j w_i\) on the product of these intervals. Indeed the product is a subsolution for the chamber potential. Its initial value at \(s_j\) is zero, and it vanishes on every product face except during the last injection on the face \(x_j=1\), where the claim follows from the preceding determinant bound by induction. The determinant is nonnegative everywhere else on the boundary by Section~\ref{ss:comparison}. Comparison on each product box (each coordinate may translate independently) proves the claim, including through the change of velocity by continuity.
 
 At \(t_i\) the function \(w_i\) is bounded below by a fixed positive number on the middle third, by scaling space by \(N\), time by \(N^2\), comparison with potential \(-1\) in these variables, and strict positivity for the fixed trace. In moving coordinates \(z\in(0,h)\) its equation is
 \(w_{t'}=w_{zz}-Nw_z-Mw\).
@@ -252,44 +298,135 @@ with \(C'\) independent of \(K\). Fix \(K\) with \(b'\ge a\), multiply by \(e^{-
 
 Approximate any bounded real measurable potential by smooth real ones with the same bound converging a.e. The difference equation with source \((V_n-V)u\to0\) in \(L^2\) gives convergence in \(C_tL^2\), so \eqref{eq:I1} follows in full generality.
 
-\section{Local additions in higher dimensions}\label{sec:add}
 
-Assume from now on that \(d\ge2\). The small-data conclusion of Lemma~\ref{lem:cap} leaves a purely approximate problem. We will use the following local property of the \emph{original} equation, before any subtraction of the reference.
+\subsection{Observation across a short distance}\label{ss:local}
 
-\begin{proposition}\label{prop:add}
-There is \(c_d>0\) with the following property. Suppose \(\overline{B(c,3l/2)}\subset\Omega\). Given \(G\in\mathcal C\), \(F\in C_c^\infty(B(c,(1+c_d)l))\) and \(\delta,\varepsilon>0\), there is \(0<\tau<\delta\) and a bounded force supported in a compact subset of \(B(c,l)\) in space such that the solution starting at \(G\) satisfies
+We now work in a bounded interval \(D_0\) containing \([-1,1]\), with \(D=(-1,1)\). Let \(U_E\) denote evolution with a real potential \(V\) restricted to \(E\), with zero Dirichlet data. The observation and target intervals will be very close to each other, and far from both ends of \(D\).
+
+\begin{lemma}\label{lem:local}
+There are absolute constants \(B>A>100\) for which, with
 \[
- y\in C([0,\tau];\mathcal C),\qquad
- \|y(\tau)-G-F\|_\infty<\varepsilon.
+ a=A^{-2/3},\qquad J=(-.05a,-.03a),\qquad I=(0,a/5),
 \]
-It is a bounded energy solution on the whole interval.
-\end{proposition}
+the following holds for all sufficiently large integers \(n\). Put \(S=B/n\), assume \(|V|\le M=n^2/B\) on \((0,S)\times D_0\), and take \(u(t)=U_{D_0}(t,0)q\), \(q\in L^2(D_0)\). Then for \(S/2\le t\le S\),
+\begin{equation}\label{eq:local}
+ \|u(t)\|_{L^1(I)}
+ \le e^{An/80}\|u(t)\|_{L^1(J)}+e^{-An/10}\|q\|_1.
+\end{equation}
+\end{lemma}
 
-We use the word \emph{addition} for the approximation in Proposition~\ref{prop:add}. The point is that \(F\) may have support outside the ball where the force acts. In Sections~\ref{sec:tube}--\ref{sec:glue} we construct the additions. We give their consequence first, following the propagation by balls used for a cubic reaction in \cite[Section 2]{Jin}. We include the argument for bounded measurable forces.
-
-\subsection{Propagation along a path}
-
-Call an open set \(U\subset\Omega\) available if for every \(G\in\mathcal C\), \(F\in C_c^\infty(U)\), and every positive time and error allowance, one can reach within that uniform error of \(G+F\) from \(G\) in strictly less than that time by a bounded force in the original actuator and a bounded energy trajectory continuous in \(\mathcal C\). Open subsets inherit this property. Any union has it by covering the compact support, taking a smooth partition of unity there and making finitely many successive additions with summable errors and times. Start each addition from the previous actual output. The initial actuator is available by using \(F/h\) for duration \(h\). The mild equation on a ball of radius \(2+\|G\|_\infty+\|F\|_\infty\) maps that ball into itself and contracts for small \(h\). At the end the free terms tend uniformly to \(G+F\) by strong continuity and the reaction term is \(O(h)\).
-
-An available \(U\) allows us to reproduce to arbitrary terminal accuracy and with arbitrarily small additional time a given bounded trajectory from \(G\in\mathcal C\) of duration \(L\), whose bounded forcing is supported in a compact subset of \(U\) in space. First approximate the force in \(L^p((0,L)\times\Omega)\), \(p>d+2\), by step functions of time with smooth spatial values compactly supported in \(U\). One may approximate in spacetime by smooth functions and then by time sampling. The forward Dirichlet heat convolution maps this norm to the uniform norm by Gaussian domination and Hölder's inequality since \(p>(d+2)/2\). Clip the reaction on a ball exceeding the trajectory bound by two. Gronwall for the mild equation gives uniform convergence of the new trajectories, so clipping is inactive.
-
-For a fixed such step approximation subdivide its constant pieces into steps of length at most \(h\). On a step of length \(\ell\) with spatial force \(W\), use the unforced nonlinear evolution followed by the addition of \(\ell W\). Starting at the exact state the error is at most
+\begin{proof}
+Take smooth real potentials first. We choose \(A\) large and then \(B\) sufficiently large depending on \(A\). Set \(\delta=1/(An)\), \(t_0=S/8\), \(\Delta=t-\delta-t_0\ge B/(3n)\). Write \(P_D\) for restriction. We apply the singular space argument to
 \[
- \ell \sup_{0\le r\le h}\|S_D(r)W-W\|_\infty+C\ell^2.
+       K=U_D(t,t-\delta)\,P_D U_{D_0}(t-\delta,t_0).
 \]
-Indeed the two solutions on the step differ by \(O(\ell)\) before the addition, so the reaction terms in the integrals differ by \(O(\ell^2)\). The free flow with clipping is \(e^{C\ell}\)-Lipschitz. Hence the sum of the step errors multiplied by \(e^{CL}\) tends to zero, and free segments remain below the clipping threshold. With this finite subdivision fixed, replace each formal addition by an available one from the actual current state, choosing their total error much smaller than \(e^{-CL}\) times the desired tolerance and their total duration below the allowance. The same propagation estimate holds on the free segments. On the additions themselves use the actual untruncated trajectories, individually bounded with no common bound needed in advance. The dynamics is autonomous. This proves the reproduction assertion.
+The final short evolution on \(D\) serves two purposes. It allows us to inject auxiliary boundary values from a nearby wall, and it introduces only an exponentially small error near the center.
 
-For an available ball \(B(c,l)\) with \(\overline{B(c,3l/2)}\subset\Omega\), Proposition~\ref{prop:add} supplies each addition in the enlarged ball using a force supported compactly in the smaller ball after rescaling \(X=c+lX'\), \(t=l^2t'\). The normalized reaction is \(l^2 f\) and the physical force is the constructed force divided by \(l^2\). By reproduction the enlarged ball \(B(c,(1+c_d)l)\) is available with the original actuator. Starting inside \(\omega\), connect to any interior point by a compact polygonal path in \(\Omega\), possible because the set reachable by polygonal paths and its complement are relatively open. Take \(l\) small enough for the initial ball to lie in \(\omega\) and the required clearance along the path. Steps shorter than \(c_d l/2\) put each new ball inside the preceding enlargement. Thus \(\Omega\) is available.
+\paragraph{Interpolation.}
+For the first \(n\) left singular functions of \(K\) we claim
+\begin{equation}\label{eq:sample}
+ \sup_I |v|\le e^{C_0 A^{1/3}n}\|v\|_{L^1(J)}\qquad(v\in E_n),
+\end{equation}
+with \(C_0\) absolute. Use \(2n\) equally spaced centers \(p_i\) spanning the middle half of \(J\). Put
+\[
+ h=10^{-4}a/n,\qquad b=(1+2a)/\delta,\qquad
+ t_i=t-(1-h/2-p_i)/b .
+\]
+Apply the moving interval construction above, now injecting on \((t_i-h/b,t_i)\) at the right endpoint of \(D\) and then moving left at speed \(b\). Indeed \(1+h/2-p_i<1+2a\), so these windows follow the restart. Consecutive centers differ by more than \(10h\). Use one fixed nonnegative smooth bump of maximum one supported compactly in the unit interval, rescaled to each window and multiplied by \(e^{1/(4\delta)}\).
 
-\begin{proof}[Proof of Theorem~\ref{th:main} for \(d\ge2\) given Proposition~\ref{prop:add}]
-Recall \(g=y(t_*)\), \(b=\bar y\), and the uniform threshold \(\nu\) after Lemma~\ref{lem:cap}.
+Each column on \(I\cup J\) is at most
+\[
+ \exp\big(1/(4\delta)+M\delta-(1-a)^2/(4\delta)\big)
+        \le e^{C A^{1/3} n}.
+\]
+In fact the heat response at distance \(d'\) from a unit step on a half-line is
+\(\operatorname{erfc}(d'/(2\sqrt v))\le e^{-(d')^2/(4v)}\) at elapsed time \(v\). This follows by differentiating the Gaussian tail integral and then translating the integration variable in the tail. Multiply by the amplitude and \(e^{Mv}\) for comparison.
 
-Approximate \(b(t_*)-g\) by \(F\in C_c^\infty(\Omega)\) within \(\nu/4\) in the uniform norm, by cutoff and mollification. Make the addition with error \(<\nu/4\) in time \(h<(T-t_*)/2\) so small that \(\|b(t_*+h)-b(t_*)\|_\infty<\nu/4\). At this actual time the state is within \(\nu\) of the reference. Apply Lemma~\ref{lem:cap} for the fixed duration and then use the reference itself. The finitely many controls are bounded, and the concatenated weak equation has no jump terms by equality of the \(L^2\) traces. Its source is square integrable by the initial smoothing estimate and subsequent boundedness. The solution has exactly the energy, derivative and endpoint properties of the theorem, with no condition on \(f(0)\). Zero is an admissible reference with zero control when \(f(0)=0\).
+In the stationary interval the lower bound at departure on the middle third is \(c_A e^{1/(4\delta)}\), since \(1/(bh)\) is fixed for fixed \(A\) and \(Mh^2\le1\). The drift conjugation and the sine estimate above apply since \((t-t_i)/h^2\to\infty\) uniformly in \(i\). They give the lower bound there at arrival
+\[
+ c'_A\exp\left(\frac1{4\delta}-bh-\frac{b^2(t-t_i)}4
+                        -M\delta-\frac{\pi^2\delta}{h^2}\right)
+ \ge c'_A\exp[-C(1+Aa+1/(Aa^2))n].
+\]
+Here \(b^2(t-t_i)\le (1+2a)(1+a)/\delta\). Both \(Aa\) and \(1/(Aa^2)\) equal \(A^{1/3}\). The maximal integrated ordered minors \(d_j\), now on \(J\), therefore satisfy
+\[
+     d_{2n}\ge e^{-C A^{1/3}n^2},\qquad
+     d_{n-1}\le e^{C A^{1/3}n^2}.
+\]
+The lower bound integrates the product over the middle thirds. Factors such as \((c'_Ah/3)^{2n}\) are absorbed by increasing the threshold for \(n\) after \(A\) is fixed. As before choose \(n\le j\le2n\) with \(d_{j-1}/d_j\le e^{C A^{1/3}n}\). Integrating \eqref{eq:I4} costs at most this ratio times \(j^2\) and the column upper bound. This proves \eqref{eq:sample}. Fix \(A\) with \(C_0 A^{1/3}< A/100\) and \((1-a)^2/4>1/5\).
+
+\paragraph{Decay after restriction.}
+Write \(G_v(r)=(4\pi v)^{-1/2}e^{-r^2/(4v)}\). For ordered \(X\) in \(D\) and \(Z\) in \(D_0\) the kernel of the \(n\)-th exterior power of \(P_D U_{D_0}(t-\delta,t_0)\) is bounded above by
+\[
+                  e^{nM\Delta}\det[G_\Delta(x_i-z_j)] .
+\]
+Indeed the free determinant on the line is nonnegative and dominates the free Dirichlet chamber kernel, by comparison on increasing intervals. The free interval kernels converge to the Gaussian there, as follows from the reflected Gaussian series (or from comparison with the Gaussian boundary values on the expanding walls). Apply chamber comparison with potential at most \(nM\). Squaring and enlarging the ordered input region to the line, we use
+\begin{equation}\label{eq:gram}
+ \int_{z_1<\cdots<z_n}\det[G_\Delta(x_i-z_j)]^2\,dZ
+                 =\det[G_{2\Delta}(x_i-x_j)] .
+\end{equation}
+Expansion on the full product gives \(n!\) times the right side by Gaussian convolution. The square is symmetric and the ordered region removes exactly this factor.
+
+Remove the scalar \((8\pi\Delta)^{-1/2}\) and row and column factors at most one. The remaining matrix has entries \(\exp(x_i x_j/(4\Delta))\). Its norm is at most \(n e^{1/(4\Delta)}\). Keeping \(m=\lfloor n/2\rfloor\) Taylor terms gives a matrix of rank at most \(m\) and error norm at most
+\[
+ n e^{1/(4\Delta)}(C/B)^m
+\]
+by \(m!\ge(m/e)^m\) and \(\Delta\ge B/(3n)\). The last \(n-m\) singular values obey the latter bound by restricting to the kernel of the approximation. Bound the determinant by the product, integrate in the ordered \(X\) region of volume at most \(2^n\), and take the square root for the Hilbert--Schmidt bound. Since the last evolution has exterior power norm at most \(e^{nM\delta}\), this gives
+\[
+ \sigma_n(K)\le\|\wedge^n K\|^{1/n}
+ \le C\Delta^{-1/4}\sqrt n\,
+   \exp\big(n+1/(8\Delta)\big)(C/B)^{m(n-m)/(2n)}
+ \le e^{-2An}
+\]
+by first increasing \(B\), then \(n\). We used \(M(\Delta+\delta)\le n\).
+
+\paragraph{The cost of the artificial walls.}
+Set \(z=u(t_0)\). Gaussian comparison gives
+\(\|z\|_2\le C t_0^{-1/4} e^n\|q\|_1\), and
+\(|u(v,\pm1)|\le C t_0^{-1/2}e^n\|q\|_1\) for \(t-\delta\le v\le t\).
+The difference of \(u(t)|_D\) and \(Kz\) has evolved only for time \(\delta\) from zero initial difference with these wall values. By the two step responses, on \(I\cup J\) it is bounded in absolute value by
+\[
+ C t_0^{-1/2}\exp\big(2n-(1-a)^2 An/4\big)\|q\|_1 .
+\]
+The steps have zero initial \(L^2(D)\) trace. Their squared spatial gradient norm is \(O(v^{-1/2})\) at elapsed time \(v\), so energy comparison permits the corner mismatch. Project \(Kz\) onto \(E_n\). Its complementary part has \(L^2\) norm at most \(e^{-2An}\|z\|_2\). Applying \eqref{eq:sample} and charging both errors on both intervals, even after multiplication by \(e^{An/100}\), proves \eqref{eq:local} for large \(n\). The bounded approximation argument after \eqref{eq:I6} gives the assertion for measurable \(V\).
+\end{proof}
+
+\subsection{Adding an increment on the interval}
+
+\begin{proof}[Proof of Proposition~\ref{prop:add} in dimension one]
+Fix the constants of Lemma~\ref{lem:local} and take \(\kappa_1=1/(2BA^2)\).
+It suffices first to add \(F\in C_c^\infty(I)\) by acting on \(J\) in the translated coordinates of that lemma. Use the free nonlinear solution \(b\) starting at \(G+F\), defined on a fixed short interval by contraction in \(C_t\mathcal C\). Fix an upper bound for it there. For \(S=B/n\) and \(R=e^{An}\), \eqref{eq:secant} gives \(M_R\le n^2/B\) for large \(n\). The difference we wish to control has initial value \(-F\).
+
+For any real potential of size at most \(n^2/B\), let \(u\) be the observed solution in Lemma~\ref{lem:local}. On the last half of the time window,
+\[
+ |(\langle F,u(t)\rangle)'|
+  \le(\|F''\|_\infty+M\|F\|_\infty)\|u(t)\|_{L^1(I)} .
+\]
+Integrate up to \(S\), average the starting time over that half, and use \eqref{eq:local}. Since \(S^{-1}+M=O(n^2)\), for large \(n\)
+\begin{equation}\label{eq:onecost}
+ |\langle F,u(S)\rangle|
+       \le e^{An/40}\int_0^S\int_J|u|
+                       + e^{-An/20}\|q\|_1 .
+\end{equation}
+This estimate holds simultaneously for all those potentials.
+
+For the forward coefficient \(a_1\) of Lemma~\ref{lem:cap}, set \(V(t)=a_1(S-t)\). Extend the real functional on pairs \((u|_{(0,S)\times J},q)\) given by \(\langle F,u(S)\rangle\) by Hahn--Banach with the weighted sum norm on the right of \eqref{eq:onecost}. By \(L^1\) duality its two densities have respective bounds \(e^{An/40}, e^{-An/20}\). Use the first density reversed in time as \(v\). The forward solution from \(-F\) then satisfies
+\[
+ \langle z(S),q\rangle=-\langle F,u(S)\rangle+
+            \int_0^S\int_J v(S-t)u(t),
+\]
+by the polarized energy identity. Hence \(z(S)\) is the negative of the second density. Moreover
+\[
+        e^{M_R S}(\|F\|_\infty+S e^{An/40})<R
+\]
+for large \(n\), since \(M_R S\le n\). Lemma~\ref{lem:cap} gives the true nonlinear difference. Adding \(b\) produces a bounded trajectory from \(G\), continuous into \(\mathcal C\) by the heat formula, with terminal error at most \(e^{-An/20}+\|b(S)-G-F\|_\infty\to0\).
+
+Translate the coordinate origin to \(1-a/10\) in the unit ball. The translated \(J\) has closure inside the ball, and the translated \(I\) straddles its right endpoint. The required closed interval of radius one lies inside \(\Omega\). Reflect at the origin of the ball for its left endpoint. These two patches and the open unit ball cover the enlargement with \(c_1=a/20\). A finite partition of unity, the direct pulse inside the ball and successive additions from the actual states prove the proposition.
 \end{proof}
 
 \section{An oscillation on a moving tube}\label{sec:tube}
 
-We normalize the smaller ball of Proposition~\ref{prop:add} to the unit ball by parabolic scaling. We shall work on a tube whose boundary moves out of this ball and then retreats. The motion lets us change a comparison function while its change is hidden inside the tube. To realize the change by a true solution we must match both the value and the normal derivative on the moving surface. Prescribing both to a parabolic equation on one side alone would give an ill-posed problem. Instead we construct one correction on a strip meeting both sides of the surface and solve a forward problem in the exterior.
+We prove Proposition~\ref{prop:add} for \(d\ge2\) in its normalized geometry. We shall work on a tube whose boundary moves out of this ball and then retreats. The motion lets us change a comparison function while its change is hidden inside the tube. To realize the change by a true solution we must match both the value and the normal derivative on the moving surface. Prescribing both to a parabolic equation on one side alone would give an ill-posed problem. Instead we construct one correction on a strip meeting both sides of the surface and solve a forward problem in the exterior.
 
 \subsection{The region swept by the tube}\label{ss:swept}
 
@@ -306,7 +443,7 @@ The metric is \(d\rho^2+\rho^2d\theta^2+j^2 g_{S^q}\). In \(d=2\) drop \(\xi\) a
 \[
  m(t)=-(D/8)\cos(2\pi t/\tau),\qquad 0\le t\le\tau.
 \]
-Here \(\tau\) is fixed before taking the large integer \(s\). All formulas below involving \(s\to\infty\) allow the starting threshold to depend on \(f,g,\tau\) and all fixed amplitudes. Make \(r,D<1/20\).
+Here \(\tau\) is fixed before taking the large integer angular frequency \(s\). All formulas below involving \(s\to\infty\) allow the starting threshold to depend on \(f,g,\tau\) and all fixed amplitudes. Make \(r,D<1/20\).
 
 It suffices to prove the proposition for smooth increments supported compactly in
 \[
@@ -350,9 +487,9 @@ Where we match the two solutions the principal oscillation on the interface will
 \]
 Thus a change of order one in the state can be produced by moving its level sets by a distance of order \(e^{-L}\). This will allow us to keep the value of the reaction fixed in the new coordinates even when its derivative is large.
 
-The principal field grows like \(e^L\), with a small change of its logarithmic slope. Analytic slow variables control the errors of solving its equation. The perturbation measured in physical units divided by \(A\) is allowed to grow like \(e^{\alpha L}\), \(\alpha=1/4\), for \(L>0\). Quadratic terms after division by \(e^L\) then decay like \(e^{-L/2}\). In the exterior the perturbation decays like \(e^{-\gamma|L|}\) with a fixed small \(\gamma>0\).
+The principal field grows like \(e^L\), with a small change of its logarithmic slope. Analytic slow variables control the errors of solving its equation. The perturbation measured in physical units divided by \(A\) is allowed to grow like \(e^{\alpha L}\), \(\alpha=1/4\), for \(L>0\). Quadratic terms after division by \(e^L\) then decay like \(e^{-L/2}\). In the exterior the perturbation decays like \(e^{-\gamma|L|}\) with \(\gamma=1/10\) as an admissible rate.
 
-The approximate inverse constructed in Section~\ref{sec:inverse} is applied only to forcing on the interior decaying like \(e^{-\gamma L}\). Its small exterior error is handled separately by a forward Dirichlet heat problem. All estimates at the matching surface are in physical variables divided by \(A\). A fixed increment and datum become small in these units by choosing \(A\) large, before choosing \(\tau\) sufficiently short. Only then do we choose the large frequency \(s\).
+The inverse in Section~\ref{sec:inverse} will solve the correction equation exactly with zero right hand side on the exterior. This distinction matters. The interior error at the start of the iteration need only be small enough for a contraction, whereas the terminal error after the pulse must be arbitrarily small. The latter will be estimated entirely on the exterior. A fixed increment and datum become small relative to the amplitude \(A\) by taking \(A\) large. Then we take \(\tau\) short and finally \(s\) large.
 
 \section{The principal oscillation}\label{sec:principal}
 
@@ -378,9 +515,12 @@ The pullback of a spatial derivative \(\partial_{x_i}\), for \((x_1,x_2)=(x,y)\)
 There is no spherical derivative in this computation. The only reaction input is the fixed function
 \begin{equation}\label{eq:D2}
 b_s(L,\Theta)=\frac{f(Ae^L\cos\Theta)}{A s^2 e^L},\qquad
- \mu_s=\sup_{0\le L\le N,\Theta}|b_s(L,\Theta)|=o(1).
+ \mu_s=\sup_{0\le L\le N,\Theta}|b_s(L,\Theta)|,\qquad
+ \limsup_{s\to\infty}\mu_s\le D^2\Lambda(f).
 \end{equation}
-For \eqref{eq:D2}, on a compact amplitude interval the numerator is bounded independently of \(s\). Outside it use the growth bound with an arbitrarily small coefficient and \(\log(2+Ae^N)\le C s\). The displacement affects the factor \(\rho^2\), never the argument of \(f\).
+Indeed for any \(c>\Lambda(f)\) one has
+\(|f(v)|\le C_{c,f}+c|v|\log^2(2+|v|)\). Use \(|v|\le Ae^L\), divide by \(A s^2 e^L\), and note that \(s^{-1}\log(2+Ae^{Ds})\to D\) for every fixed \(A\). This controls both signs, including all the zeros of the oscillation. Put
+\(\epsilon_s=\mu_s+h+h/\tau\). We will require a fixed small upper bound on \(\epsilon_s\). The displacement affects the factor \(\rho^2\), never the argument of \(f\).
 
 Ignoring slow derivatives, drift and reaction, linearization at zero displacement gives
 \begin{equation}\label{eq:D3}
@@ -430,28 +570,29 @@ For detail, the spatial second-order part applied to \(e^L\cos\Theta\), divided 
 
 The time derivative is linear in \(h^2 H_\sigma/\tau\) with bounded coefficients, giving \(O(h/\tau)\) in the Lipschitz bound. The factors \(e^{m(t)}\), \(\cos(\theta+hH_2)\) and \(e^{-hH_1}\) have uniformly bounded \(\mathcal U\) norms from their power series and \eqref{eq:D4}. Also \(1/j\) has such a bound by the geometric series since \(r\) is small. Thus the drift and reaction terms have the bounds in \eqref{eq:D5}, including the differences in their geometric factors.
 
-Choose \(\beta\) large, \(\eta\) small, \(D\) small, then the ball small so the constants in \eqref{eq:D5} after applying \(\mathcal T\Pi\) give a contraction for \(s\) sufficiently large. Solve
+Choose \(\beta\) large, \(\eta\) small with \(\beta\eta\) small, \(D\) small and the ball radius \(b\) small. For sufficiently small \(\epsilon_s\) the following map is a contraction of that ball into itself by \eqref{eq:D5} and the bound on \(\mathcal T\).
 \[
  (\mathbf c,z)=-\mathcal T\Pi(\mathcal R(\mathbf c,z)-\mathcal B(\mathbf c,z)).
 \]
-This gives \(\|(\mathbf c,z)\|_{\mathcal X}=o_s(1)\), \(\Pi\mathcal R=0\). On the diagonal the normalized residual \(\mathcal R|_{\rm diag}\) has \(L^p_{\rm uloc}\) norm \(O(e^{-a_0\eta s/2})\). Indeed each fast \(\Theta\) coefficient function is evaluated at \(Y\) on intervals of bounded length, and the slow Fourier factors have modulus one. Summation is absolute in the indicated norms. Choose \(D\) yet smaller so that
+This gives \(\|(\mathbf c,z)\|_{\mathcal X}\le C\epsilon_s\), \(\Pi\mathcal R=0\). Only indices \(m_*>\eta s\) remain, each with weight at least \(e^{a_0\eta s/2}\). On the diagonal the normalized residual \(\mathcal R|_{\rm diag}\) has \(L^p_{\rm uloc}\) norm \(O(e^{-a_0\eta s/2})\). Indeed each fast \(\Theta\) coefficient function is evaluated at \(Y\) on intervals of bounded length, and the slow Fourier factors have modulus one. Summation is absolute in the indicated norms. Choose \(D\) yet smaller so that
 \begin{equation}\label{eq:D6}
 4D<a_0\eta/2.
 \end{equation}
 The residual in physical amplitude units, even after multiplication by \(e^L\) and by \(e^{L}\) again, is then exponentially small in \(s\). The fast and slow variables on the diagonal are periodic since \(s\) is an integer. Real conjugacy symmetry is respected by projection and inversion.
 
-Let \(H_0\) equal \(H\) times a smooth function of \(L\) that is zero for \(L\le 2\) and one for \(L\ge3\), extended by zero toward the exterior. Since \(\mathbf c(0)=0\), the cutoff creates only \(o_s(1)\) residual in ordinary scaled units there. In particular
+Let \(H_0\) equal \(H\) times a smooth function of \(L\) that is zero for \(L\le 2\) and one for \(L\ge3\), extended by zero toward the exterior. Since \(\mathbf c(0)=0\), the cutoff creates only \(O(\epsilon_s)\) residual in ordinary scaled units there. In particular
 \[
  \|hH_0\|_\infty+\|\nabla H_0\|_\infty+
- \|(\nabla^2 H_0,\partial_w H_0)\|_{L^p_{\rm uloc}}=o_s(1).
+ \|(\nabla^2 H_0,\partial_w H_0)\|_{L^p_{\rm uloc}}\le C\epsilon_s.
 \]
 All slow Fourier coefficient bounds used here hold with a fixed positive radius independent of \(L,s,\tau\), for instance \(a_0/3\). The spatial gradient is in \((L,Y,\Sigma)\). The exterior base displacement is zero. The location of the cutoffs is fixed in the scaled coordinates.
+The estimates on the diagonal also hold for weak derivatives calculated by the displayed pullback rules. Indeed the unknowns have finite slow spectra. Smooth approximation in the fast variables gives convergence in their Sobolev norms and in the sup norms of first derivatives. Translation in each fast period and summation of the absolutely convergent slow expansions give the indicated local bounds on products.
 
 \section{A correction on both sides of the surface}\label{sec:inverse}
 
-The remaining discrepancy includes the data to be matched near \(L=0\). It can depend on all the spatial variables and need not be analytic. We next construct a linear operator taking an interior source to a correction that decays into the exterior. Its permitted growth into the interior is much slower than that of the principal oscillation.
+The correction can grow more slowly than the principal oscillation in the interior. It must decay on the other side of the interface. We arrange both properties by using two exponential weights. For a given weight the conjugated heat operator can have a zero in its Fourier symbol. We choose the weight according to the tangential frequencies, leaving room for their subsequent shifts under multiplication by the coefficients.
 
-The reason for a second weight is visible in the flat operator
+We begin with the flat operator
 \[
  \mathcal H=\partial_w-\partial_L^2-\partial_Y^2-\Delta_\Sigma .
 \]
@@ -465,26 +606,26 @@ On \([-N,N]\) consider a scalar operator \(\mathcal M=\mathcal H+\mathcal D\). T
  d_{ab}(L,\Theta)e^{i(aY/s+b\sigma)},\quad
  \Theta=Y\bmod 2\pi,\quad \sigma=2\pi t/\tau .
 \]
-The allowed derivatives are \(1,\partial_L,\partial_Y,\partial_L^2,\partial_L\partial_Y,\partial_Y^2,\Delta_\Sigma,\partial_w\), with coefficients on the left. Denote by \(\epsilon\) the sum, over all terms and Fourier indices, of the following norms times \(e^{a_1(|a|+|b|)}\), with fixed \(a_1=a_0/4\). For order two and time derivatives use \(L^\infty\) in \((L,\Theta)\), and for order at most one use \(L^p_{\rm uloc}\) there. Extend \(\mathcal D\) by zero beyond the ends. Suppose \(\epsilon\) is small enough, independently of \(s,\tau\). For \(0<\gamma<\alpha=1/4\) and given \(F_*\) supported in \(0\le L\le N\) put
-\[
- \mathcal F=\|e^{\gamma L}F_*\|_{L^p_{\rm uloc}} .
-\]
+The allowed derivatives are \(1,\partial_L,\partial_Y,\partial_L^2,\partial_L\partial_Y,\partial_Y^2,\Delta_\Sigma,\partial_w\), with coefficients on the left. Denote by \(\epsilon\) the sum, over all terms and Fourier indices, of the following norms times \(e^{a_1(|a|+|b|)}\), with fixed \(a_1=a_0/4\). For order two and time derivatives use \(L^\infty\) in \((L,\Theta)\), and for order at most one use \(L^p_{\rm uloc}\) there. Extend \(\mathcal D\) by zero beyond the ends. The assembled coefficients are real. No smoothness in \(L,\Theta\) is imposed.
+
+Take the norms below on \(-N\le L\le N\) with all the tangential variables as above. We use the full line in \(L\) only to construct the inverse. The weights multiply each derivative after differentiation.
+\begin{equation}\label{eq:E2}
+\begin{gathered}
+ \|F\|_F=\|w_F F\|_{L^p_{\rm uloc}},\qquad
+ \|v\|_Z=\sum_{j=0}^2\|w_Z\nabla^j v\|_{L^p_{\rm uloc}}+\|w_Z\partial_w v\|_{L^p_{\rm uloc}},\\
+ w_F(L)=\begin{cases}e^{-L/4}&L<0,\\1&L\ge0,\end{cases}
+ \qquad w_Z(L)=\begin{cases}e^{-L/8}&L<0,\\e^{-L/4}&L\ge0.\end{cases}
+\end{gathered}
+\end{equation}
+Weak derivatives are taken across \(L=0\).
 
 \begin{lemma}\label{lem:strip}
-
-For fixed dimension and \(p\), there exist \(0<\gamma<1/4\) and \(D_0>0\) such that for \(0<D\le D_0\) and sufficiently large \(s\) there is a linear operator \(\mathcal J\) with the following property. Its output \(v=\mathcal J F_*\), defined also for negative \(L\), satisfies
-\begin{equation}\label{eq:E2}
-\begin{split}
- \|e^{-\alpha L}v\|_{W^{2,1}_{p,\rm uloc}(0\le L\le N)}
-   +\|e^{-\gamma L}v\|_{W^{2,1}_{p,\rm uloc}(-N\le L\le0)}
-    &\le C\mathcal F,\qquad \alpha=1/4,\\
- \|e^{\gamma|L|}(\mathcal M v-F_*)\|_{L^p_{\rm uloc}([-N,N])}
-    &\le C(\epsilon+e^{-c s})\mathcal F.
-\end{split}
+For sufficiently small \(\epsilon,D>0\) and sufficiently large \(s\) there is a real linear right inverse on the strip satisfying
+\begin{equation}\label{eq:F2}
+        \mathcal M\mathcal J F=F,\qquad \|\mathcal J F\|_Z\le C\|F\|_F .
 \end{equation}
-The two restrictions of \(v\) are those of one \(W^{2,1}_{p,\rm loc}\) function. In particular the equation has no layer distribution at zero. The constants and upper bound on \(D\) are independent of \(A,\tau\) and the data, for \(s\) large enough depending on them.
+No boundary conditions are imposed at \(\pm N\). The smallness thresholds and \(C\) depend only on \(p,d,a_1\). The threshold on \(s\) can also depend on the fixed geometry and \(\tau\).
 \end{lemma}
-The proof occupies the next three subsections. A tangential frequency separated from zero gives an exponentially decreasing kernel for the flat operator. At low frequencies the normal exponent can approach zero, and we solve in a different space using the permitted interior growth.
 
 \subsection{Tangential multipliers}\label{ss:mult}
 
@@ -500,74 +641,61 @@ The diagonal spectral projector up to frequency \(B\) on a sphere of radius \(R\
 
 For off-diagonal decay use Fourier inversion in the three scaled frequency variables, with cosine in the middle. The other two exponentials translate on circles. The spherical wave cosine has propagation distance at most the absolute wave time, by integrating the local wave energy on shrinking metric balls (the lateral flux is bounded by the energy density). If one of the three scaled distances is large, smoothly cut the corresponding Fourier integration variable at half that distance. The small-time part is zero near the point of evaluation by propagation. For the remaining part integration by parts in the Fourier variables bounds its multiplier in the same weighted supremum by any inverse power of the large distance, by rapid decay of the Fourier transform. This proves \eqref{eq:E1}.
 
-In particular a cut to frequencies \(K,K,K^2\) maps \(L^p_{\rm uloc}\) to bounded tangential functions with values in \(L^p\) on each unit \(L\) interval when \(K\) is fixed. One just sums \eqref{eq:E1} on unit boxes. It also acts boundedly on tangential sup norms with values in any Banach space.
 
-We will use Bernstein bounds for derivatives of a function with tangential frequencies at most \(K,K,K^2\), with values in a Banach space. The circle bounds follow by the same kernel proof for a slightly larger smooth cut. For sphere derivatives take a unit speed great circle. Polynomials of degree at most \(K R\) restrict to trigonometric polynomials of that degree in the angle, giving bounds \(C K\) for first derivatives and \(C K^2\) for covariant second derivatives by polarization. These arguments apply to mixed derivatives by successive application. No derivative estimate at a sharp spectral cutoff is needed.
+We need two variants. Omitting a circle drops its contribution to the exponent and distance. Adding the real variable \(L\) at scale \(K\) gives one extra factor \(K\) and includes \(K|L-L'|\) in the distance, by ordinary Fourier inversion and integration by parts. For \(K\ge1\) all these cuts have uniformly bounded operator norms on \(L^p_{\rm uloc}\). Indeed row and column integrals of the absolute kernel are bounded, by volume growth. Between unit boxes they gain any inverse power of one plus the distance of the centers by using more decay in \eqref{eq:E1}. H\"older against the absolute kernel followed by integration gives the same operator bound on each pair. Sum over a unit cover of bounded overlap, with polynomially many boxes in each ball by the upper volume bound and a uniform lower bound on unit volumes. These observations also apply to a family of cuts bounded in each fixed smooth seminorm.
 
-\subsection{High tangential frequencies}\label{ss:high}
+\subsection{Choosing the exponential weight}
 
-Choose a smooth cutoff \(\Pi_{\mathrm{lo}}\), real and even in each frequency, equal to 1 close to zero and supported on \(|k|,\lambda\le\eta_1,\ |\varpi|\le\eta_1^2\), with small fixed \(\eta_1\). On \(1-\Pi_{\mathrm{lo}}\) use the full-line inverse of \(\mathcal H\) with kernel in \(L\)
+\begin{proof}[Proof of Lemma~\ref{lem:strip}]
+Write \(\zeta,k,\lambda,\varpi\) for the frequencies of \(L,Y,\Sigma,w\) respectively. In particular \(k\in s^{-1}\mathbb Z\), \(\varpi\in (2\pi r^2/(\tau s^2))\mathbb Z\). Omit the sphere when \(q=0\), setting \(\lambda=0\). For \(\beta_1=1/8,\ \beta_2=1/4\), conjugation gives the symbol
 \[
- (1-\Pi_{\mathrm{lo}})\frac{e^{-\Lambda|L-L'|}}{2\Lambda},
- \qquad \Lambda=\sqrt{k^2+\lambda^2+i\varpi},\quad \Re\Lambda>0.
+ P_\beta=\zeta^2+k^2+\lambda^2-\beta^2+i(\varpi-2\beta\zeta)
+ \quad\text{of }e^{-\beta L}\mathcal H e^{\beta L}.
 \]
-
-On dyadic annuli of scale \(K\gtrsim\eta_1\) this symbol in scaled variables has seminorms at most \(C_m K^{-1} e^{-cK|L-L'|}\). This follows from homogeneity and the positive lower bound on \(\Re(\Lambda/K)\) there. Summing \eqref{eq:E1} over the annuli gives a convolution bound from \(e^{-\gamma|L|}L^p_{\rm uloc}\) to itself for \(\gamma\ll\eta_1\).
-
-For this kernel both row and column integrals in the tangential variables are at most \(C K^{-1}e^{-cK|L-L'|}\) by \eqref{eq:E1}. Between unit cells multiply this bound by an arbitrary inverse power of one plus the distance of their centers, since \(K\) is bounded below. Taking a separated unit covering with bounded overlap, the number of cells in a ball grows at most polynomially, by the sphere volume bound and the uniform lower volume of unit balls. Hölder against the absolute kernel followed by integration in the row variable gives the same \(L^p\) operator bound on each pair. Summing the remote cells and integrating in \(L'\) costs \(O(K^{-2})\) with the stated weights. For fixed frequency cuts the pointwise kernel bound and Hölder on each unit tangential cell give the stated supremum with values in the normal \(L^p\) norm. All constants are independent of the total tangential volume. These arguments include the no-sphere convention by omitting that variable.
-
-Thus the solution \(v_H\) satisfies \(\mathcal H v_H=(1-\Pi_{\mathrm{lo}})F_*\) distributionally. The interior parabolic \(W^{2,1}_p\) estimate on nested unit boxes gives the same weighted bound for all required derivatives, since the sphere has uniform local smooth geometry. In coordinates one can freeze the leading coefficients on fixed small boxes and absorb the difference by the constant coefficient heat estimate. Thus the error \(\mathcal D v_H\) has the bound \(C\epsilon\mathcal F\) by parabolic embedding. This part handles arbitrarily rough tangential data.
-
-\subsection{Low tangential frequencies}\label{ss:low}
-
-Use independent \(\Theta\) and \(Y\) temporarily, replacing \(\partial_Y\) by \(\partial_\Theta+\partial_Y\), with the second summand now a slow derivative at fixed \(\Theta\). The coefficient exponentials remain functions of the slow variables \(Y,\sigma\). Conjugate the equation by \(e^{\alpha L}\). The fast operator
+A zero requires \(|\zeta|\le\beta\) and
 \[
- \mathcal B_\alpha=-(\partial_L+\alpha)^2-\partial_\Theta^2
+        B_\beta(k,\lambda,\varpi)
+           :=k^2+\lambda^2+\varpi^2/(4\beta^2)-\beta^2=0 .
 \]
-has a bounded inverse from fast \(L^p_{\rm uloc}\) to \(W^{2,p}_{\rm uloc}\) on the full line times a circle. Its constant harmonic has the causal kernel \(-L e^{-\alpha L}\mathbf1_{L>0}\). On every nonzero harmonic the Green kernel has absolute value \(e^{-\alpha L-|j||L|}/(2|j|)\). The unit-interval argument for \eqref{eq:D3} applies. In these fast norms also take the supremum over the slow variables \(Y,\xi,w\), outside the fast norms. This inverse acts at fixed slow variables, so the estimate is unchanged.
-
-The input \(e^{-\alpha L}\Pi_{\mathrm{lo}} F_*\) is constant in \(\Theta\), bounded in this input norm by \(C_{\eta_1}\mathcal F\) by \eqref{eq:E1}, with the indicated small frequency supports. The remainder after subtracting \(\mathcal B_\alpha\) consists of
+Choose a smooth cutoff \(0\le\rho_*\le1\), equal to one for \(|v|\le .005\), zero for \(|v|\ge .01\). Define
 \[
- -2\partial_\Theta\partial_Y-\partial_Y^2-\Delta_\Sigma+\partial_w
+ \chi_2=\sum_{\ell\in\mathbb Z}\rho_*(B_{\beta_1}(k+\ell,\lambda,\varpi)),
+ \qquad \chi_1=1-\chi_2 .
 \]
-and the lifted, conjugated perturbation. For a field supported at slow frequencies \(|k|,\lambda\le 2\eta_1,\ |\varpi|\le 2\eta_1^2\), the first four terms cost \(C\eta_1\) times its fast \(W^{2,p}\) norm, by the Bernstein bounds. A coefficient term of the perturbation costs at most \(C\|d_{ab}\|\) times this same norm. For lower order terms this uses fast \(W^{2,p}\) embedding into \(C^1\) on smaller boxes. A multiplication shifts the slow angular frequency by \(a/s\), the slow time frequency by \(2\pi b r^2/(\tau s^2)\), and leaves the sphere degree unchanged. In particular the estimate also holds for a single shifted output \emph{before} taking any further derivative of it.
+On the support of \(\chi_j\),
+\begin{equation}\label{eq:avoid}
+ \big|B_{\beta_j}(k+\ell,\lambda,\varpi)\big|\ge .005
+                         \quad\text{for every }\ell\in\mathbb Z .
+\end{equation}
+Indeed a contributing translate for \(\chi_2\) has \(|k+\ell|<.17\), hence is unique. There \(B_{\beta_1}-B_{\beta_2}\ge3/64\), and all other translates have \(|k+\ell|>.83\). The assertion for \(\chi_1\) follows from the cutoff. Both multipliers act boundedly on \(L^p_{\rm uloc}\). In fact \(\chi_2\) is periodic of period one in \(k\), smooth, compactly supported in \((\lambda,\varpi)\) and even in \(\lambda\). Its Fourier series in \(k\) acts by translations by \(2\pi\) times integers in \(Y\), with multipliers in the other two variables whose smooth seminorms decrease faster than any power of the index. Apply the preceding bounds and sum.
 
-We sum the successive corrections without applying a sharp frequency projection. Starting with the fast inverse of the input, expand by successive applications of minus the inverse times one remainder term. Keep a term of this expansion as long as the cumulative sum of \(|a|+|b|\) on its branch is at most \(\eta_1 s/2\). The four unshifted differential terms cost zero in this count. Every retained branch has the above frequency bounds once \(s\) is large, since \(\tau\) has already been fixed.
-
-At each generation sum the norms of the branches multiplied by \(e^{a_1\sum(|a|+|b|)}\). The new total is at most \(C_p(\eta_1+\epsilon)\) times the preceding one. First choose \(\eta_1\) and then \(\epsilon\) to make this less than \(1/2\). This proves absolute convergence in the fast solution norm. Applied to the sum, the lifted operator gives the input plus the first omitted terms of each branch, without a final inverse on the omitted terms. Their combined fast input norm is at most
+Take \(\psi_\beta\) smooth, one near all zeros of \(P_\beta\), supported where \(|B_\beta|<.002,\ |\zeta|<1\), even in \(\lambda\) and invariant under simultaneous reversal of signed frequencies. On the full line in \(L\) use \(R_\beta\) with symbol
 \[
-                    C e^{-a_1\eta_1 s/2}\mathcal F .
+                           (1-\psi_\beta)/P_\beta ,
 \]
-The same estimate with the exponent halved holds for one extra slow \(Y\) derivative on the errors. Indeed it either acts on a retained factor of bounded frequency or costs \(|a|/s\) on the last exponential. The spare weight absorbs this cost. The retained sum itself allows any fixed number of additional slow derivatives by Bernstein. The proof uses no derivatives of \(d_{ab}\) in the fast variables.
+extended by zero near the zeros. This maps inputs supported on the finite strip with local \(L^p\) bound to \(W^{2,1}_{p,\rm uloc}\), with uniform norm. To see the bound without derivatives, use a compact smooth cutoff at low frequencies and a smooth dyadic partition at parabolic scales \(K=2^j\) above it. On each high shell write the frequencies as \((K\zeta',Kk',K\lambda',K^2\varpi')\). The rescaled leading symbol \((\zeta')^2+(k')^2+(\lambda')^2+i\varpi'\) is bounded away from zero on the fixed annulus. The rescaled multiplier therefore has every fixed seminorm \(O(K^{-2})\). The resulting bounds are summable. For derivatives use the equation with right side \((1-\psi_\beta)F\) and the local estimate \eqref{eq:L1}, undoing conjugation on an enlarged unit box relative to its center. The sphere charts and time periods are uniform at large \(s\). This reasoning applies first to smooth normal data with compact support and finite tangential expansions. At fixed scales approximate the input in global \(L^p\) and \(L^2\) by such data, by smoothing and polynomial and trigonometric approximation on compact sets. The kernel bounds and \eqref{eq:L1} for differences give the claim and the equation in the limit. The \(L^2\) multiplier identity follows also by ordinary Fourier inversion on the line, first for smooth data.
 
-For restriction to \(\Theta=Y\bmod 2\pi\), on a unit interval in \(Y\) the diagonal \(L^p\) norm of a field is bounded by \(C\) times the joint \(L^p\) norms of the field and one slow \(Y\) derivative on that interval times \(S^1_\Theta\). Indeed at fixed \(\Theta\) take the one-dimensional Sobolev supremum in the slow variable, then integrate in the fast angle. This works also on the fast second derivatives and on the error. Approximation in these norms gives the diagonal differentiation rule. Multiplication by the lifted coefficients agrees with multiplication of the restrictions, by the same argument on finite sums and the fast product bounds.
+\paragraph{The perturbation series.}
+Extend \(F\) by zero. In part \(j\), take \(\beta=\beta_j\), start with \(f_0=e^{-\beta L}\chi_j F\), and apply \(R_\beta\). Then iterate
+\[
+ f_{\rm next}=-e^{-\beta L}\mathcal D e^{\beta L}R_\beta f_{\rm current}
+\]
+expanding each multiplication by its slow indices \((a,b)\). Every input is supported on the strip. Its descendants are indexed by the successive choices of slow indices. The initial local norm is at most \(C\|F\|_F\) by \eqref{eq:E2}. The sum of operator bounds at each step, weighted by \(e^{a_1(|a|+|b|)}\), is at most \(C\epsilon\). Indeed conjugation just replaces \(\partial_L\) by \(\partial_L+\beta\). For lower order terms use the uniform embedding into bounded functions with bounded spatial gradient and the local \(L^p\) coefficient bound after periodic repetition in \(Y\). Choose \(C\epsilon<1/2\).
 
-Multiply the restricted sum by \(e^{\alpha L}\) to obtain \(v_L\). It has the first bound of \eqref{eq:E2} since \(\gamma<\alpha\), and the residual on the strip has the second if
+Retain only strings of indices satisfying
+\[
+                     \sum(|a|+|b|)\le s/1000 .
+\]
+A fast coefficient preserves \(k\bmod1,\lambda,\varpi\). For the first assertion use the finite cyclic group generated by translation by \(2\pi\) on the circle of length \(2\pi s\). Its character projections are finite sums, so multiplication by a fast periodic function preserves each class even for rough coefficients. The spherical operator involved is the Laplacian and the coefficients are independent of the sphere point. All support assertions can be checked in \(L^2\) at fixed scales. In particular lower order coefficients can first be truncated and then multiplied against bounded fields on the finite strip, with convergence in \(L^2\). The inverse step and differentiation in \(L\) do not change the tangential support.
+
+The slow factors shift \(k,\varpi\) by \(a/s,2\pi b r^2/(\tau s^2)\). For \(s\ge 2\pi r^2/\tau\) the total absolute shift is at most \(.001\). In the region \(|B_\beta|\le .005\), both partial derivatives in \(k,\varpi\) have absolute value below 2. By \eqref{eq:avoid} no retained input can meet \(|B_\beta|<.002\), even after any integer translations in \(k\). Thus \(P_\beta R_\beta\) acts as the identity on each retained input.
+
+Sum \(R_\beta\) applied to these inputs, undo conjugation and sum over \(j\) to obtain \(\mathcal J_0 F\). The series converges absolutely with \(\|\mathcal J_0 F\|_Z\le C\|F\|_F\), since \(w_Z(L)e^{\beta L}\le1\). In the equation the only errors come from the first discarded descendants. Before undoing conjugation their total local norm is at most \(Ce^{-a_1s/1000}\|F\|_F\), by the weighted geometric series. Returning to the source norm costs at most \(e^{N/4}\). Impose
 \begin{equation}\label{eq:E3}
-(\alpha+\gamma)D<a_1\eta_1/8.
+                              D/4<a_1/1000 .
 \end{equation}
-Finally take \(v=v_H+v_L\). This proves \eqref{eq:E2}. There is no need for either output to stay inside the support of the cutoff used on its input.
-
-\subsection{A vanishing error at fixed thickness}\label{ss:frozen}
-
-In \eqref{eq:E2} the factor \(C\epsilon\) is not enough to ensure arbitrary terminal accuracy for a fixed tube. We improve this for the particular \(\mathcal M\) used below. Suppose that in ordinary physical scaled coordinates on the diagonal
-\begin{equation}\label{eq:F1}
-\mathcal M=-\partial_L^2-\partial_Y^2-a\Delta_\Sigma+b\partial_w+\mathcal D_s ,
-\end{equation}
-where \(a,b\) are \(c_\Sigma,c_t\) of \eqref{eq:A1} evaluated at \(x=L,\ y=Y\), and \(\mathcal D_s\) has ordinary scaled \(L^\infty\) norm \(o_s(1)\) for its principal and time coefficients and \(L^p_{\rm uloc}\) norm \(o_s(1)\) for its lower coefficients. Use the small analytic coefficient bound in Section~\ref{ss:strip} on \(\mathcal M-\mathcal H\) as well. Then the last line of \eqref{eq:E2} can be replaced by
-\begin{equation}\label{eq:F2}
-\|e^{\gamma |L|}(\mathcal M \mathcal J F_*-F_*)\|_{L^p_{\rm uloc}}
-                       \le o_s(1)\mathcal F .
-\end{equation}
-
-Indeed retain the low part unchanged. For the high part form the family \(v_H(A_1,A_2)\) by the formula of Section~\ref{ss:high} with
-\(\Lambda=\sqrt{k^2+A_1\lambda^2+iA_2\varpi}\), for \((A_1,A_2)\in[1/2,2]^2\). Take \(\gamma\) small uniformly on this square. All the scaled kernel bounds persist after any fixed number of parameter derivatives because the symbol estimates on compact dyadic shells do. The local \(W^{2,1}_p\) bounds for parameter derivatives follow by induction from the differentiated constant parameter equation, whose additional terms use only second spatial or first time derivatives of lower parameter orders. The estimates also justify differentiability by differences, or by differentiating the distributional kernels first. In particular these bounds hold for the sup over parameters \emph{inside} the unit-box integrals, by Sobolev embedding on the parameter square with two extra derivatives. The high output on the strip is now
-\[
-                 v_H(a(L,Y,w),b(L,Y,w)).
-\]
-The parameters are independent of \(\Sigma\) and their first spatial, second spatial and first \(w\) derivatives are \(o_s(1)\) by \eqref{eq:A1}. Applying the operator with parameters held fixed gives exactly \((1-\Pi_{\mathrm{lo}})F_*\), independent of the parameters. Every chain rule term contains at least one small parameter derivative. All remaining factors are covered by the preceding bounds. This computation is justified locally by smoothing in the physical variables, using convergence in the same box norms with the extra parameter derivatives. Finally \(\mathcal D_s v_H\) costs \(o_s(1)\mathcal F\) by embedding. This proves \eqref{eq:F2} without changing the cutoff or producing a jump at zero.
-
-For \eqref{eq:F2} the parameter derivatives of \(v_H(A_1,A_2)\) through order four more than suffice. Indeed two derivatives can occur in the composite operator and the Sobolev estimate in the parameter square costs at most two more. The evaluation identity for the constant parameter equation holds simultaneously for every parameter outside one null set by this continuity and a countable dense subset. Smooth approximation then justifies the composite chain rule.
+Then \(\|\mathcal M\mathcal J_0-I\|_{F\to F}<1/2\) for large \(s\). Composing \(\mathcal J_0\) on the right with the inverse of \(\mathcal M\mathcal J_0\) by a norm convergent series proves \eqref{eq:F2}. Take the real part on real data. The output is a single Sobolev function across \(L=0\).
+\end{proof}
 
 \section{The nonlinear equation in the new coordinates}\label{sec:nonlinear}
 
@@ -587,7 +715,7 @@ In particular the coordinates are unchanged through \(L=1\). At zero base displa
 Denote the transformed residual of the normalized physical equation by \(R(v,e)\), with the factor \(\rho^2/s^2\) as in \eqref{eq:A1}, \emph{without} division by \(e^L\). Take as the differential contribution to \(\mathcal M\) the linearization at \(v=0,e=0\) of the transformed differential part alone, including the geometric coefficients. Include also the linear variation of the reaction coefficient on \(L\ge2\), explicitly computed below. For negative \(L\) use the undeformed \(\mathcal P\). We claim the following estimates. Write \(\|\cdot\|_+\) for the growing interior solution norm of \eqref{eq:E2}, \(\|\cdot\|_F\) for the interior source norm there, and \(\|\cdot\|_{\rm lay}\) for unweighted \(W^{2,1}_{p,\rm uloc}\) on the extension layer. For \(\|v\|_+\le b_*\) with \(b_*>0\) sufficiently small and \(\|e\|_{\rm lay}\le1\), put \(\mathcal N(v,e)=R(v,e)-\mathcal M v\). Then
 \begin{equation}\label{eq:F4}
 \begin{split}
- &\|\mathcal N(0,0)\|_F=o_s(1),\\
+ &\|\mathcal N(0,0)\|_F\le C\epsilon_s+o_s(1),\\
  &\|\mathcal N(v,e)-\mathcal N(\tilde v,\tilde e)\|_F
  \le C(b_*+o_s(1))\|v-\tilde v\|_+
                    + C\|e-\tilde e\|_{\rm lay}.
@@ -595,7 +723,7 @@ Denote the transformed residual of the normalized physical equation by \(R(v,e)\
 \end{equation}
 In these estimates \(o_s(1)\) can depend on \(A,\tau\) and the reaction on any fixed compact interval. The other constants need not.
 
-Moreover \(\mathcal M\) satisfies the coefficient assumptions of Lemma~\ref{lem:strip} and the decomposition \eqref{eq:F1}, so \eqref{eq:F2} applies to it.
+Moreover \(\mathcal M\) satisfies the assumptions of Lemma~\ref{lem:strip} for small \(r,D,\epsilon_s\), so \eqref{eq:F2} applies to it.
 
 \subsection{The linearized coefficients}\label{ss:coeff}
 
@@ -620,18 +748,18 @@ The remaining contributions from \(B,\mathsf G,p_0\) use at most first derivativ
 
 Thus the leading coefficients are small perturbations of the undeformed ones. The lower order coefficients contain at most a single second spatial or first time derivative of the base displacement.
 
-After multiplication of these factors by the state derivatives, costing \(O(e^{L_0})\) at the base, the linearized coefficients differ from those at zero base displacement by \(o_s(1)\) in their respective norms. The same bounds hold with the analytic coefficient sums in Section~\ref{ss:strip} by Section~\ref{ss:project}, the fast Sobolev embedding there, and the convergent rational and geometric series.
+After multiplication of these factors by the state derivatives, costing \(O(e^{L_0})\) at the base, the linearized coefficients differ from those at zero base displacement by \(O(\epsilon_s)\) in their respective norms. The same bounds hold with the analytic coefficient sums in Section~\ref{ss:strip} by Section~\ref{ss:project}, the fast Sobolev embedding there, and the convergent rational and geometric series.
 
-At zero base displacement the leading linearization is the undeformed operator, by the variation identity after \eqref{eq:F3}. Displacement of the point of evaluation also differentiates the undeformed residual \(\mathcal P(e^L\cos Y)\), whose scaled first spatial derivatives are \(O((h+h/\tau)e^L)\), since the two flat spatial derivatives cancel. The resulting zeroth order term is \(o_s(1)\). Thus \eqref{eq:F1} holds. The slow analytic coefficient norm of \(\mathcal M-\mathcal H\) is \(O_d(r+D)+o_s(1)\), by the explicit formulas for \(c_\Sigma,c_t\). Choose \(r,D\) sufficiently small for Lemma~\ref{lem:strip}. Neither choice depends on \(\tau\). These computations apply with the cutoffs in \eqref{eq:F3}, including where both terms of the variation contribute.
+At zero base displacement the leading linearization is the undeformed operator, by the variation identity after \eqref{eq:F3}. Displacement of the point of evaluation also differentiates the undeformed residual \(\mathcal P(e^L\cos Y)\), whose scaled first spatial derivatives are \(O((h+h/\tau)e^L)\), since the two flat spatial derivatives cancel. The resulting zeroth order term is \(o_s(1)\). The slow analytic coefficient norm of \(\mathcal M-\mathcal H\) is \(O_d(r+D+\epsilon_s)\), by the explicit formulas for \(c_\Sigma,c_t\). Choose \(r,D,\epsilon_s\) sufficiently small for Lemma~\ref{lem:strip}. The implied constants and the smallness thresholds are independent of \(\tau\). The quantity \(\epsilon_s\) includes \(1/(s\tau)\), so \(s\) is chosen after \(\tau\). These computations apply with the cutoffs in \eqref{eq:F3}, including where both terms of the variation contribute.
 
 \subsection{The remainder}
 
-The residual at zero is covered by Section~\ref{ss:project} and \eqref{eq:D6} on \(L\ge3\) and by \eqref{eq:D2} and the cutoff bounds on smaller \(L\). The second order remainder of the differential part on a unit slab has difference bounded in \(L^p\) by
+The residual at zero is covered by Section~\ref{ss:project} and \eqref{eq:D6} on \(L\ge3\) and by \eqref{eq:D2} and the cutoff bounds on smaller \(L\), where the error is \(O(\epsilon_s)\). The second order remainder of the differential part on a unit slab has difference bounded in \(L^p\) by
 \[
  C e^{-L_0}(\|v\|_{\rm loc}+\|\tilde v\|_{\rm loc})
                    \|v-\tilde v\|_{\rm loc}
 \]
-where local norms are on slightly enlarged boxes. Each term after two variations has two factors from the variations, with at most one at top derivative order. The estimate follows by the spatial gradient embedding and the inverse matrix bounds. It also applies in the transition layer by boundedness of \(e^{L_0}\) there. This costs \(C b_*\) in \eqref{eq:F4} since \(2\alpha+\gamma<1\). The extension \(e\) contributes just the undeformed differential operator on its support.
+where local norms are on slightly enlarged boxes. Each term after two variations has two factors from the variations, with at most one at top derivative order. The estimate follows by the spatial gradient embedding and the inverse matrix bounds. It also applies in the transition layer by boundedness of \(e^{L_0}\) there. This costs \(C b_*\) in \eqref{eq:F4} since \(2\alpha<1\). The extension \(e\) contributes just the undeformed differential operator on its support.
 
 For \(L\ge2\), the reaction enters \(R\) as
 \[
@@ -643,17 +771,17 @@ Here \(\rho_0\) is computed with the base displacement \(H_0\). The first variat
  -2h\rho_0^2\,\zeta\,\cos Y\, b_s(L,Y).
 \]
 
-We included it in \(\mathcal M\) because even a small multiple of the growing \(v\) need not decay. Its weighted coefficient bound follows from \eqref{eq:D2}, since \(b_s\) depends only on the fast variables. The resulting remainder in the reaction term is \(O(h^2\mu_s e^{-L}|v|^2)\), with difference bounded by \(C h^2\mu_s e^{-L}(|v|+|\tilde v|)|v-\tilde v|\). For \(0\le L\le2\) the arguments of \(f\) stay in a fixed compact interval once \(A\) is chosen. Thus the reaction on that layer costs at most \(C_{A,f}s^{-2}\) in the Lipschitz estimate. This proves \eqref{eq:F4}.
+We included it in \(\mathcal M\) because even a small multiple of the growing \(v\) need not stay bounded. Its weighted coefficient bound follows from \eqref{eq:D2}, since \(b_s\) depends only on the fast variables. The resulting remainder in the reaction term is \(O(h^2\mu_s e^{-L}|v|^2)\), with difference bounded by \(C h^2\mu_s e^{-L}(|v|+|\tilde v|)|v-\tilde v|\). For \(0\le L\le2\) the arguments of \(f\) stay in a fixed compact interval once \(A\) is chosen. Thus the reaction on that layer costs at most \(C_{A,f}s^{-2}\) in the Lipschitz estimate. This proves \eqref{eq:F4}.
 
-For each fixed \(s\) these pullbacks have their ordinary weak derivative meaning. On compact boxes the spatial map is \(C^1\) at each time with derivative within \(o_s(1)+C b_*\) of the identity, and time derivatives are in \(L^p\). One can smooth all fields, retaining the derivative bound, and use the classical formulas. Convergence of the compositions of the highest derivatives in \(L^p\) follows by first approximating a fixed \(L^p\) factor by continuous functions and using the uniform Jacobian bounds. Hence the physical field obtained by inversion is locally \(W^{2,1}_p\). The map at each sphere point is injective on the periodic strip by lifting to its convex universal cover and the gradient bound. It fixes \(L=0\), and its range includes \(0\le x\le 3N/4\) for large \(s\) since the total displacement is \(o_s(s)+O(b_*)\). This follows also by extending the displacement by its endpoint values and solving the inverse by a contraction on the full plane.
+For each fixed \(s\) these pullbacks have their ordinary weak derivative meaning. On compact boxes the spatial map is \(C^1\) at each time with derivative within \(C(\epsilon_s+b_*)\) of the identity, and time derivatives are in \(L^p\). One can smooth all fields, retaining the derivative bound, and use the classical formulas. Convergence of the compositions of the highest derivatives in \(L^p\) follows by first approximating a fixed \(L^p\) factor by continuous functions and using the uniform Jacobian bounds. Hence the physical field obtained by inversion is locally \(W^{2,1}_p\). The map at each sphere point is injective on the periodic strip by lifting to its convex universal cover and the gradient bound. It fixes \(L=0\), and its range includes \(0\le x\le 3N/4\) for large \(s\) since the displacement vanishes at zero and its normal derivative has norm less than \(1/8\), giving total displacement at most \(N/8\). This follows also by extending the displacement by its endpoint values and solving the inverse by a contraction on the full plane.
 
 \section{Matching to the exterior and completing the addition}\label{sec:glue}
 
 \subsection{The exterior Dirichlet problem}\label{ss:outside}
 
-The correction just estimated is defined on both sides of \(L=0\). We use its negative side as part of the exterior state and compute the rest by a Dirichlet problem. The solution of this problem will prescribe the extension \(e\) in \eqref{eq:F3}.
+On \(L<0\) the correction supplies part of the exterior state. We find the rest by solving a Dirichlet problem whose solution also determines the extension \(e\) in \eqref{eq:F3}.
 
-Here \(\|F_*\|_F=\mathcal F\) uses the interior norm in Section~\ref{ss:strip}, with the zero extension in \(L\). Write \(\mathcal T_a=\{X:\rho<a\}\) for the tube about the chosen sphere (one component in dimension two). Our exterior is \(D(t)=\Omega\setminus\overline{\mathcal T_{a(t)}}\). All spatial cutoff operations below take place a fixed distance from the true boundary. Take \(v=\mathcal J F_*\) from \eqref{eq:F2}, with \(\|F_*\|_F\le B\), where \(B>0\) is small and fixed. Choose a smooth cutoff \(\lambda(t)\) that is one where \(m(t)\ge-D/11\) and zero where \(m(t)\le-D/10\), with derivative \(O(1/\tau)\). Take \(\chi_-(x/N)\) equal to one for \(x\ge-N/3\), zero for \(x\le-2N/3\), smooth on the line. On \(D(t)\) put
+Here \(\|F_*\|_F\) uses the interior norm in Section~\ref{ss:strip}, with the zero extension in \(L\). Write \(\mathcal T_a=\{X:\rho<a\}\) for the tube about the chosen sphere (one component in dimension two). Our exterior is \(D(t)=\Omega\setminus\overline{\mathcal T_{a(t)}}\). All spatial cutoff operations below take place a fixed distance from the true boundary. Take \(v=\mathcal J F_*\) from \eqref{eq:F2}, with \(\|F_*\|_F\le B\), where \(B>0\) is small and fixed. Choose a smooth cutoff \(\lambda(t)\) that is one where \(m(t)\ge-D/11\) and zero where \(m(t)\le-D/10\), with derivative \(O(1/\tau)\). Take \(\chi_-(x/N)\) equal to one for \(x\ge-N/3\), zero for \(x\le-2N/3\), smooth on the line. On \(D(t)\) put
 \[
  Q=\lambda(t)\chi_-(x/N)(e^x\cos y+v(x,y,\xi,w)).
 \]
@@ -664,32 +792,27 @@ In this exterior solve
 PE=\frac{1}{A} f(A(E+Q))-P Q,\qquad
  E|_{\rho=a(t)}=G/A,\quad E|_{\partial\Omega}=0,\quad E(0)=g/A .
 \end{equation}
-Here \(P\) acts on the original space and time. We write \(\tilde Q,\tilde E\) for the fields associated with a second input \(\tilde F_*\). The equation is chosen so that \(A(E+Q)\) is an exact solution in the exterior, including the transition of \(Q\). The \(P Q\) term need only have \(L^p\) regularity. Write \(\|\cdot\|_-\) for the negative strip with local scaled \(L^p\) norm weighted by \(e^{-\gamma x}\). We have
+Here \(P\) acts on the original space and time. We write \(\tilde Q,\tilde E\) for the fields associated with a second input \(\tilde F_*\). The equation is chosen so that \(A(E+Q)\) is an exact solution in the exterior, including the transition of \(Q\). Write \(\|\cdot\|_-\) for the negative strip with sup norm weighted by \(e^{-\gamma x}\), \(\gamma=1/10\). We have
 \begin{equation}\label{eq:G2}
 \|(\rho^2/s^2)P Q\|_-\le o_s(1)(1+B),\qquad
  \|(\rho^2/s^2)P(Q-\tilde Q)\|_-\le o_s(1)\|F_*-\tilde F_*\|_F.
 \end{equation}
-Indeed \eqref{eq:F2} applies there with zero input and undeformed operator. The harmonic \(e^x\cos y\) costs \(O(h+h/\tau)e^x\). The time and space cutoffs introduce \(O(h^2/\tau+1/N)\) terms times the first derivative and function norms in \eqref{eq:E2}.
+Indeed \eqref{eq:F2} gives \(\mathcal P v=0\) on the negative side, and \(v\) and its first spatial derivatives there are bounded by \(C B e^{x/8}\) by embedding. The bare harmonic costs \(O(h+h/\tau)e^x\) under \(\mathcal P\). Commutators with the cutoffs use only first spatial derivatives and values, with coefficients \(O(h^2/\tau+1/N)\). The same argument on the difference cancels the bare harmonic.
 
 \subsection{A bound independent of the frequency}\label{ss:extbound}
 
-The factor \(s^{-2}\) in \eqref{eq:G2} is important. An ordinary bound by elapsed time times the physical source norm would lose two powers of \(s\). The source is concentrated within a distance of order \(s^{-1}\) of a Dirichlet boundary, which recovers those powers.
+The physical forcing in \eqref{eq:G2} carries a factor of order \(s^2\). Its concentration next to a Dirichlet boundary allows a barrier estimate without this factor.
 
-If a physical source \(S\) supported in the indicated outer collar has \(\|(\rho^2/s^2)S\|_-\le b\), its zero initial, zero Dirichlet solution has sup norm at most \(Cb\), for each fixed \(0<\tau\le1\) and \(s\ge s_0(\tau)\), with \(C\) independent of both. In physical coordinates scaled isotropically by \(s/r\) in space and \(s^2/r^2\) in time, the equation is the ordinary heat equation. The rescaled source has local \(L^p\) norm bounded by \(Cb\exp(-c d)\) on unit boxes, with \(d\) here denoting the distance to the moving boundary of the tube in those units. Indeed on the collar \(d=(sa(t)/r)(e^{-x/s}-1)\asymp |x|\), the spatial coordinates are uniformly comparable in the two scalings, and the velocity of the scaled surface is bounded by \(C r |a'|/s=o_s(1)\).
-
-Extend the absolute source by zero in space and before time zero. Convolve it with the positive kernel \(\mathbf1_{v>0}e^{-v}(4\pi v)^{-d_{\rm sp}/2}e^{-|Z|^2/(4v)}\), with \(d_{\rm sp}\) the space dimension, to get \(W\). Then
+Let \(S_0\) be supported in \(-2N/3\le x\le0\) in the exterior, with
+\(\|(\rho^2/s^2)S_0\|_-\le b\). Its heat solution with zero initial and boundary data satisfies
 \[
- 0\le W\le C b e^{-c' d},\qquad (\partial_w-\Delta)W=|S_{\rm scaled}|-W.
+                       \|P^{-1}S_0\|_\infty\le C b
 \]
-For the bound use \(|d(Z,w)-d(Z',w-v)|\le |Z-Z'|+v\) for large \(s\). The exponential with a small \(c'>0\) can be put on the kernel. Hölder on the near boxes uses \(p>(d_{\rm sp}+2)/2\), and the remaining box bounds sum by space and time exponential decay. Distance here is to the artificial boundary at the current time, including outside the collar.
-
-For a sufficiently small fixed \(k>0\), add \(C b(1-e^{k x})\) on the collar to absorb \(W\). Indeed \eqref{eq:A1} on a function of \(x\) gives in isotropic scaled units
+for \(0<\tau\le1\) and \(s\) sufficiently large depending on \(\tau\). Indeed fix \(0<k<\gamma\). On \(-3N/4\le x\le0\),
 \[
- (\partial_w-\Delta)(1-e^{k x})\ge c k^2 e^{k x}
+       (\rho^2/s^2)P(1-e^{kx})\ge (k^2/2)e^{kx}
 \]
-for large \(s\). Choose \(k\) so that this dominates a fixed multiple of \(e^{-c'd}\) on \(-3N/4\le x\le0\). Cut \(e^{kx}\) off smoothly toward more negative \(x\), using a function of \(x/N\) zero for \(x\le-N\). There the cutoff error and \(W\) are \(O(b e^{-c''s})\) for some \(c''>0\), since the scaled distance is at least a positive multiple of \(s\). Finally add \(C b e^{-c''s}(1+w)\) throughout the exterior, still bounded by \(Cb\) over \(0\le w\le\tau s^2/r^2\). This nonnegative supersolution and comparison with both signs prove the estimate.
-
-Here the damped Gaussian comparison function is locally strong by applying the constant coefficient full-space estimate to smooth approximations with zero extension to earlier times. Equivalently the Gaussian directly solves the damped equation in distributions, and the local estimates for smooth approximations pass to the limit in \(W^{2,1}_p\). On the finite scaled time interval the source is compactly supported in space and has finite global \(L^p\) norm.
+by \eqref{eq:A1}, since the drift tends to zero. Multiply \(e^{kx}\) by a smooth cutoff in \(x/N\) between zero and one, one on this range and zero near and below \(-N\). Extend the resulting barrier by one on the rest of the exterior. Its physical heat residual in the transition is bounded by \(C s^2 e^{-3kN/4}\) in absolute value. Thus a sufficiently large fixed multiple of \(b\) times the barrier plus \(C'b s^2 e^{-3kN/4}t\) dominates both signs by comparison. All constants are uniform once the geometry is fixed.
 
 \subsection{The data supplied by the exterior}\label{ss:layer}
 
@@ -722,24 +845,28 @@ Only the time interval between the actual endpoints is used to differentiate \(e
 
 Work on the closed ball of radius \(B\) in the interior source norm, with sources extended by zero outside \(0<L<N\). With \(v=\mathcal J F_*\) and \(e=e(F_*)\), recall that \(\mathcal N(v,e)=R(v,e)-\mathcal Mv\). Use the map
 \begin{equation}\label{eq:G5}
-F_*\longmapsto F_*-\mathcal M\mathcal J F_*-\mathcal N(v,e)
-                  \quad\text{on }0<L<N.
+                F_*\longmapsto -\mathcal N(\mathcal J F_*,e(F_*))
+                        \quad\text{on }0<L<N .
 \end{equation}
 
-All fields are real, choosing even real frequency cutoffs with conjugacy symmetry. First fix \(\beta,\eta\) in Section~\ref{ss:fast} and the low frequency width \(\eta_1\) and decay rate \(\gamma\) in Section~\ref{sec:inverse}. Take \(r,D\) small enough for \eqref{eq:D6}, \eqref{eq:E3}, the radius condition \(D\beta<a_0/2\), and the smallness needed in Section~\ref{ss:coeff}. These choices depend only on dimension with \(p\) fixed accordingly.
+Here is the order of choices. Fix \(p,a_0,\beta,\eta\) as in Section~\ref{ss:fast}, with \(a_1=a_0/4\). Take \(r,D\) small enough for \eqref{eq:D6}, \eqref{eq:E3}, \(D\beta<a_0/2\) and the small geometry terms in Section~\ref{ss:coeff}. Obtain uniform bounds for the inverses and for \eqref{eq:F4} by initially imposing a sufficiently small ceiling on \(\epsilon_s\). These choices depend only on the dimension.
 
-Next choose \(b_*\) and \(B\) small enough to have \(C B\le b_*\) and all quadratic Lipschitz contributions in \eqref{eq:F4} after composing with \(\mathcal J\) below \(1/8\). Take \(A\) large to make the first term of \eqref{eq:G4}, times the operator constant in \eqref{eq:F4}, less than \(B/8\). For this fixed \(A\) take \(\tau>0\) as small as needed, and then \(s\) large enough.
+Take \(b_*\) small, then \(B\) small with \(C B\le b_*\), so that the contribution of \(Cb_*\) in \eqref{eq:F4} after composing with \(\mathcal J\) is below \(1/8\). Lower the ceiling on \(\epsilon_s\) to some \(\epsilon_*>0\) so that \(C\epsilon_*<B/8\) in its first line. Fix
+\[
+                     \kappa_d=\epsilon_* /(2D^2).
+\]
+For \(\Lambda(f)<\kappa_d\), \eqref{eq:D2} ensures \(\epsilon_s\le\epsilon_*\) for all sufficiently large \(s\) at every fixed \(A,\tau\).
 
-Equations \eqref{eq:F2}, \eqref{eq:F4} and \eqref{eq:G4} give Lipschitz constant at most \(1/2\) and norm at zero less than \(B/2\). Thus \eqref{eq:G5} has a fixed point, and its defining identity is precisely \(R(v,e)=0\) on the entire inner strip. The auxiliary time periodicity affects the choice of inverse only.
+Now take \(A\) large enough for the first term in \eqref{eq:G4}, times its constant in \eqref{eq:F4}, to be below \(B/8\). Take \(\tau\) sufficiently short and finally \(s\) large. By \eqref{eq:F2}, \eqref{eq:F4} and \eqref{eq:G4} the map has Lipschitz constant at most \(1/2\) and norm at zero less than \(B/2\). These estimates also ensure \(\|e\|_{\rm lay}\le1\). The closed ball is complete. The fixed point satisfies \(R(v,e)=0\) on the entire inner strip by \eqref{eq:F2}. The extension \(e\) is differentiated only on the actual time interval. The resulting source can be used on the time circle, splitting any box crossing the seam into two one-sided boxes.
 
 Where \(\lambda=1\), \eqref{eq:F3} at \(L=0\) equals \(e^x\cos y+v+E\) at \(x=0\) in both value and normal derivative. The spatial coordinates are undeformed there. Thus the state across the interface has no surface measure in its time or second spatial derivatives. This follows by integration by parts on the two moving domains, or by the common traces in a flattened coordinate chart. Where \(\lambda\ne1\), the entire interface lies strictly inside \(\rho<r e^{-D/11}\). We will use no matching there.
 
 \subsection{The physical control}\label{ss:finish}
 
-\begin{proof}[Completion of the proof of Proposition~\ref{prop:add}]
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:add} for \(d\ge2\)]
 We return to the physical state \(y(t,X)\).
 
-Use a fixed smooth spatial cutoff \(\chi_{\rm act}\) that is zero for \(\rho\le r e^{-D/16}\), one for \(\rho\ge r e^{-D/18}\) and one beyond this collar. In particular \(R_0+r e^{-D/18}<1\). In the region where it is positive take \(y_{\rm aux}\) to be \(A(E+Q)\) in the exterior and the physical state of \eqref{eq:F3} multiplied by \(A\) on the interior. The interior is used only where \(\lambda=1\) and where \(x\le (1/8+1/16)N\), within the range of the inverse map in Section~\ref{sec:nonlinear}. Set
+Use a fixed smooth spatial cutoff \(\chi_{\rm act}\) that is zero for \(\rho\le r e^{-D/16}\), one for \(\rho\ge r e^{-D/18}\) and one beyond this collar. In particular \(R_0+r e^{-D/18}<1\). On the open set \(\rho>r e^{-D/14}\), including the exterior beyond the collar, define \(y_{\rm aux}\) to be \(A(E+Q)\) in the exterior and the physical state of \eqref{eq:F3} multiplied by \(A\) on the interior. The interior is used only where \(m(t)>-D/14>-D/11\), hence \(\lambda=1\), and where \(x\le (1/8+1/14)N<3N/4\), within the range of the inverse map in Section~\ref{sec:nonlinear}. Set
 \[
                   y=\chi_{\rm act} y_{\rm aux}+(1-\chi_{\rm act})g .
 \]
@@ -751,9 +878,16 @@ For a terminal estimate take any \(\varepsilon_0>0\), choose \(g_*\in C^2(\overl
  \le 2\varepsilon_0+C(A,f,g_*,F)\tau+o_s(1).
 \]
 
-The last term tends to zero by \eqref{eq:F2} for fixed \(A,\tau\). We can first make \(\varepsilon_0\) small, next take \(\tau\) arbitrarily short and finally increase \(s\).
+The last term tends to zero by \eqref{eq:G2} and the barrier for fixed \(A,\tau\). We can first make \(\varepsilon_0\) small, next take \(\tau\) arbitrarily short and finally increase \(s\).
 
-The residual \(P y-f(y)\) is supported in a compact subset of the original unit ball and is bounded for each fixed construction. In the transition collar use \(P y_{\rm aux}=f(y_{\rm aux})\), the product rule with \(\chi_{\rm act}\) and the bounded spatial gradient of \(y_{\rm aux}\). Near the initial edge subtract \(g\) in a fixed neighborhood of the transition and use the local zero-start estimate. Next to the moving surface use the matching and the layer estimate following \eqref{eq:G3} in Section~\ref{ss:layer}. In the omitted core \(g\) is \(C^2\). Elsewhere the residual is zero. The residual is therefore an admissible bounded force.
+The residual \(P y-f(y)\) is supported in a compact subset of the original unit ball and is bounded for each fixed construction. Indeed in the transition collar put \(\chi=\chi_{\rm act}\). Since \(P y_{\rm aux}=f(y_{\rm aux})\), we have
+\[
+\begin{aligned}
+  Py-f(y)={}&\chi f(y_{\rm aux})-(1-\chi)\Delta g-f(y)\\
+             &-2\nabla\chi\cdot\nabla(y_{\rm aux}-g)-(\Delta\chi)(y_{\rm aux}-g).
+\end{aligned}
+\]
+It suffices to bound the spatial gradient of \(y_{\rm aux}\) there. Near the initial edge subtract \(g\) in a fixed neighborhood of the transition and use the local zero-start estimate. Next to the moving surface use the matching and the layer estimate following \eqref{eq:G3} in Section~\ref{ss:layer}. In the omitted core \(g\) is \(C^2\). Elsewhere the residual is zero. The residual is therefore an admissible bounded force.
 
 The trajectory is bounded for the entire pulse, with a bound allowed to depend on \(s\). Local regularity, the exterior Dirichlet equation and the spatial and temporal traces give the energy solution. The heat representation gives continuity into \(\mathcal C\). Taking the residual as the force proves the assertion for a single patch. The finite partition in Section~\ref{ss:swept}, with the total time and error divided among the patches, proves the proposition.
 \end{proof}
@@ -764,7 +898,7 @@ The trajectory is bounded for the entire pulse, with a bound allowed to depend o
 
 On a smooth bounded domain the Dirichlet heat semigroup is strongly continuous on \(L^2\) and on \(\mathcal C\). Its kernel is continuous up to the sides at positive times and dominated by the free Gaussian, see \cite[Chapters 3--5]{Arendt}. We use the usual energy solution for \(L^2\) data and \(L^2\) forcing, with or without a bounded real potential. The form on \(H^1_0\) is coercive after adding \(1+\|V\|_\infty\) to the operator for a right-hand potential \(V\), so the form theorem recalled in \cite[Theorem 1.1]{Lions} applies.
 
-The \(j\)-th coefficient against the \(L^2\)-normalized Dirichlet eigenfunction \(\phi_j\) of \(-\Delta\) with eigenvalue \(\lambda_j\) satisfies \(y_j'+\lambda_j y_j=F_j\), where \(F_j\) is the coefficient of the full right-hand side, including \(Vy\) if present. The equation integrated with factor \(e^{\lambda_j t}\) identifies every coefficient at every time. The same tests give \(\sum_j\lambda_j|y_j|^2=\|\nabla y\|_2^2\) for \(y\in H^1_0\) by the form representation. Testing by the solution gives the energy estimate, also for a bounded real potential times the state on the right, by Cauchy--Schwarz and Gronwall. Consequently bounded initial \(L^2\) norms and bounded spacetime \(L^2\) source norms give relative compactness in spacetime \(L^2\). The tail above mode \(m\) has squared integral at most \(\lambda_{m+1}^{-1}\int\|\nabla y\|_2^2\), and each fixed coefficient has an \(H^1\) time bound.
+For the Dirichlet eigenbasis see \cite[Theorems 1.4.8, 3.1.4 and Corollary 4.2.5]{Arendt}. The \(j\)-th coefficient against the \(L^2\)-normalized Dirichlet eigenfunction \(\phi_j\) of \(-\Delta\) with eigenvalue \(\lambda_j\) satisfies \(y_j'+\lambda_j y_j=F_j\), where \(F_j\) is the coefficient of the full right-hand side, including \(Vy\) if present. The equation integrated with factor \(e^{\lambda_j t}\) identifies every coefficient at every time. In the \(H^1_0\) inner product including the \(L^2\) term, pairing with \(\phi_j\) gives \((1+\lambda_j)y_j\). Thus the eigenfunctions are orthogonal and complete also for this inner product. Subtracting the \(L^2\) Parseval identity gives \(\sum_j\lambda_j|y_j|^2=\|\nabla y\|_2^2\). Testing by the solution gives the energy estimate, also for a bounded real potential times the state on the right, by Cauchy--Schwarz and Gronwall. Consequently bounded initial \(L^2\) norms and bounded spacetime \(L^2\) source norms give relative compactness in spacetime \(L^2\). The tail above mode \(m\) has squared integral at most \(\lambda_{m+1}^{-1}\int\|\nabla y\|_2^2\), and each fixed coefficient has an \(H^1\) time bound.
 
 Comparison for ordered sub- and supersolutions with ordered boundary traces follows by testing their difference with its positive part. For a difference \(z\) whose boundary trace is nonpositive and whose source on \(z>0\) is at most \(Cz\), this gives
 \[
@@ -815,9 +949,10 @@ For smooth data this argument applies to spectral waves by approximation with pa
 The kernel support statement follows by testing against pairs of smooth functions with supports at distance greater than the wave time. In the Fourier cutoff argument the small-time and tail multipliers are smooth and rapidly decreasing in the spectral variables, so the resulting localized kernels are continuous. This proves the off-diagonal bound without a dimensional constant growing with sphere radius. Intrinsic balls on the sphere have volume at most \(C_q\) times their radius to the power \(q\), by polar integration with \(\sin r\le r\).
 
 \section*{AI assistance}
-OpenAI Codex developed the mathematical argument, carried out exploratory calculations, drafted the manuscript and checked the proof and exposition.
+OpenAI Codex developed the mathematical argument, drafted the manuscript and checked the proof and exposition.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 
 \bibitem{Arendt}
 W.~Arendt,
@@ -843,6 +978,11 @@ E.~Fernández-Cara and E.~Zuazua,
 K.~Jin,
 \href{https://github.com/yuiyuiui/AIM/blob/ec166ae791d22ebe5defefc970c293f324e09ac0/research/solutions/140-global-cubic-heat-null-control/main.pdf}{Global approximate and null controllability of the focusing cubic heat equation},
 manuscript, December 22, 2026.
+
+\bibitem{LT}
+K.~Jin,
+\href{https://hexagonmath.org/2612.07583v1}{Global exact controllability to trajectories for semilinear heat equations under subcritical logarithmic growth},
+Hexagon:2612.07583v1, December 25, 2026.
 
 \bibitem{LB20}
 K.~Le Balc'h,
