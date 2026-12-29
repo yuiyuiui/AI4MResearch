@@ -86,7 +86,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Uniqueness of the Brownian coagulation similarity profile and weak convergence of the rescaled mass](papers/brownian-coagulation-profile-and-convergence/) | [2026-12-29](papers/brownian-coagulation-profile-and-convergence/#public-record) | 6.3 Astra | — | Posted |
+| [Uniqueness of the Brownian coagulation similarity profile and weak convergence of the rescaled mass](papers/brownian-coagulation-profile-and-convergence/) · AIM 163 | [2026-12-29](papers/brownian-coagulation-profile-and-convergence/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/324) |
 | [A counterexample to Silvestre’s nonlocal kinetic Krylov–Safonov conjecture](papers/nonlocal-kinetic-krylov-safonov/) · AIM 365 | [2026-12-29](papers/nonlocal-kinetic-krylov-safonov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/323) |
 | [Selection by vanishing viscosity and separation of conservative approximations for the fractional stochastic Burgers equation](papers/selection-conservative-fractional-burgers/) | [2026-12-28](papers/selection-conservative-fractional-burgers/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09626v1](https://hexagonmath.org/2612.09626v1) |
 | [Nonuniqueness of the invariant law for a stochastic one-dimensional compressible fluid](papers/nonuniqueness-compressible-fluid/) · AIM 1001 | [2026-12-27](papers/nonuniqueness-compressible-fluid/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/312) |
