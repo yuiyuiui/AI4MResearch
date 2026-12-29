@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-224 problems · 225 papers · 2 Lean 4 proofs
+225 problems · 226 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -12,6 +12,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Algebraic tests for the three-dimensional elastic G-closure of two isotropic phases](papers/elastic-g-closure-two-isotropic-phases/) | [2026-12-30](papers/elastic-g-closure-two-isotropic-phases/#public-record) | 6.3 Astra | — | Posted |
 | [Gabor orthonormal bases from sets that do not tile](papers/gabor-bases-and-tiling/) · AIM 104 | [2026-12-20](papers/gabor-bases-and-tiling/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/246) |
 | [No uniform polynomial bound for three commuting contractions](papers/three-commuting-contractions/) · AIM 045 | [2026-12-20](papers/three-commuting-contractions/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/253) |
 | [Whitney extension with test size 2ᴰ and a single-exponential bound](papers/whitney-extension/) · AIM 518 | [2026-12-20](papers/whitney-extension/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/242) |

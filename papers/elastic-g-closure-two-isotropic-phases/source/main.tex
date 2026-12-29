@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Algebraic tests for the three-dimensional elastic G-closure of two isotropic phases},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Algebraic tests for the three-dimensional elastic \(G\)-closure of two isotropic phases}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the three-dimensional elastic \(G\)-closure of two
+strictly ordered, positive definite isotropic phases at fixed volume
+fraction. For arbitrary measurable periodic mixtures, the closure of
+the full effective tensors is a countable intersection of explicitly
+generated compact semialgebraic sets. A tensor outside the closure
+fails a test at a finite level. A second finite test gives a sufficient condition for the
+Hausdorff error of the current outer approximation to fall below
+a prescribed tolerance. It succeeds eventually for every positive
+tolerance.
+These assertions use exact polynomial signs in the input data.
+The proof couples six strains and stresses through a common phase
+choice. A Jensen inequality with a variance margin on one finite
+Fourier grid implies the required inequality at all frequencies.
+We construct enough such lower bounds to recover the joint energy
+exactly in the limit. The grid sizes are very large, and the tests
+give no general finite stopping rule for exact membership.
+\end{abstract}
+
+\section{Introduction}
+
+When a periodic composite is tested under different loads, the strain
+fields change but the two phases occupy the same regions. This
+distinction matters for the \(G\)-closure problem. Even a sharp bound
+for every single loading leaves the question of whether one mixture,
+or a single sequence of mixtures, can produce all the columns of a
+proposed stiffness tensor together.
+
+For ordered isotropic phases in three dimensions, Burazin, Crnjac
+and Vrdoljak \cite[pp.~6034--6035]{BCV} describe this problem and
+derive explicit Hashin--Shtrikman bounds for selected energies.
+Kern \cite{Kern} studies bounds on pairs of bulk and shear moduli
+for isotropic effective materials. Here the effective tensor can
+be anisotropic. The bulk and shear moduli of each constituent are finite
+and strictly positive.
+
+Joint tests by elastic energies and complementary energies are
+known. In elasticity, Milton, Briane and Harutyunyan
+\cite[Sec.~3, (3-19)--(3-20)]{MBH} describe the set through minima
+of linear combinations of entries of the effective tensor and of
+its inverse, with positive semidefinite weights of orthogonal
+ranges. These support values are themselves defined by optimization
+over the \(G\)-closure. For systems with full gradients, Miettinen
+and Raitums \cite[p.~205, (2)--(3)]{MR} use paired fields with one
+coefficient distribution and study the regularity of the resulting
+functions. Elastic strains here are symmetric gradients.
+
+Our aim is to remove all unknown material optima from the conditions
+on a proposed tensor. Theorem~\ref{thm:main} gives a sequence of tests,
+each involving finitely many polynomial signs after real quantifier
+elimination. Their intersection gives necessary and sufficient
+conditions at any fixed phase fraction strictly between zero and one.
+For approximation of the entire set we also give a sufficient
+stopping condition at the end of Section~\ref{sec:finite}.
+
+The proof first expresses feasibility by the vanishing of an energy
+gap. The phase choice is shared by the six basis loads, and a scalar
+coordinate keeps track of the prescribed volume. A correction on a
+set of small strain energy gives a bound on the distance to the
+closure in terms of the gap (Section~\ref{sec:gap}).
+
+Restricting the fields in the energy infimum to finitely many Fourier
+modes gives upper bounds. To obtain lower bounds, we test functions
+below the two phase costs for a Jensen inequality along the admissible
+fields. Section~\ref{sec:minorants} constructs sufficiently accurate
+minorants for which the increase in the average is bounded below by a
+strictly positive multiple of the variance. Section~\ref{sec:finite}
+uses this margin to control the errors in passing from one finite
+grid to all frequencies. After removing a small fraction of the
+Fourier energy, we can test one band at a time by rescaling it to
+a fixed range of frequencies. The error in summing these tests is
+controlled by the total variance, independently of the number of
+bands.
+
+\section{The membership tests}\label{sec:tests}
+
+\subsection{Cell problem and joint loading}
+
+Let \(S=\operatorname{Sym}(3)\) with the Frobenius inner product, denoted by a colon.
+Use the orthonormal basis \(D_1,\ldots,D_6\) corresponding to
+\(11,22,33,12,13,23\), with the two entries of each off-diagonal basis
+matrix equal to \(1/\sqrt2\). We use the operator norm for maps on \(S\)
+and the Frobenius norm \(\|\cdot\|_F\) of their six-by-six matrices for
+distances. The candidate stiffness \(C\) is a real self-adjoint map on \(S\).
+
+Fix two isotropic phases
+\[
+ C_i E=2\mu_i E+\lambda_i\operatorname{tr}(E)I,\qquad
+ \mu_i>0,\quad 3\lambda_i+2\mu_i>0,\quad C_2-C_1>0 ,
+\]
+where \(I\) is the spatial identity and the last comparison is in the sense
+of quadratic forms. Write \(\mathbb T^3=(\mathbb R/\mathbb Z)^3\), with
+Lebesgue measure of total mass one. For \(0<\theta<1\), let \(\chi\) range
+over all measurable periodic indicators of integral \(\theta\), and put
+\(C_\chi=\chi C_1+(1-\chi)C_2\). Write \(H_\chi\) for the effective tensor,
+defined by
+\[
+ E:H_\chi E=\inf_{\varphi\in H^1_{\rm per}(\mathbb T^3;\mathbb R^3)}
+ \int_{\mathbb T^3}(E+e(\varphi)):C_\chi(E+e(\varphi)),
+ \qquad e(\varphi)=\frac{\nabla\varphi+\nabla\varphi^T}{2}.
+\]
+The displacement and its weak first derivatives are square integrable.
+We seek the closed set
+\[
+ G=G_\theta(C_1,C_2)=\overline{\{H_\chi:\ \textstyle\int\chi=\theta\}}.
+\]
+
+The two eigenvalues of \(C_i\) on the scalar and trace-free parts of \(S\)
+are \(3\lambda_i+2\mu_i\) and \(2\mu_i\).
+Let \(\alpha\) and \(\beta\) be the least and greatest of all four numbers.
+The proof only uses the bounds \(0<\alpha I_S\le C_i\le\beta I_S\) and
+the common orthogonal splitting, where \(I_S\) is the identity on \(S\).
+In particular \(\lambda_i\) may be negative. The first condition is
+\[
+ C\in{\cal B}=\{H=H^*:\alpha I_S\le H\le\beta I_S\}.
+\]
+
+To test all columns of \(C\) together, pair each strain \(D_j\) with the
+stress \(CD_j\). A further scalar records the volume fraction. Put
+\[
+ Z=\mathbb R\oplus(S\oplus S)^6,\quad z=(t,(E_j,J_j)_{j=1}^6),
+ \qquad a_C=(\theta,(D_j,CD_j)_{j=1}^6).
+\]
+Thus \(Z\) has dimension \(1+6(6+6)=73\). Write \(I_Z\) for the identity
+on \(Z\) and use the Euclidean norm in these coordinates. With \(b_1=1,\ b_2=0\), put
+\[
+ g_i(z)=(t-b_i)^2+\sum_j (E_j:C_i E_j+J_j:C_i^{-1}J_j),
+ \quad g=\min(g_1,g_2),\qquad b(C)=2\operatorname{tr}_S C.
+\]
+Here \(\operatorname{tr}_S\) is the trace of the six-by-six matrix on \(S\).
+The test uses the smaller of the two \emph{total} costs at each point.
+Indeed, \(g_i(z)-2\sum_j E_j:J_j\) is a sum of squares that vanishes
+precisely when \(t=b_i\) and \(J_j=C_iE_j\) for all six indices.
+We will recover this same pairing after averaging over the cell.
+
+\subsection{A finite family of frequencies}
+
+Our fluctuations in strain must be symmetric gradients, and those in stress
+must have zero divergence. For a unit vector \(u\) put \(B_u=I-uu^T\).
+Let \(P(u)\) act on \(Z\) by leaving the scalar fixed and mapping each
+pair by
+\[
+ (E,J)\longmapsto (E-B_u E B_u,\ B_u J B_u).
+\]
+This projects onto the allowable amplitudes in direction \(u\), as we
+verify in Section~\ref{sec:gap}. Write
+\(v_k=\int_{\mathbb T^3}v(y)e^{-2\pi i k\cdot y}\,dy\),
+with the positive sign in the synthesis exponent.
+Let \(\mathcal V\) consist of the real \(L^2(\mathbb T^3;Z)\) fields with
+\[
+ v_0=0,\qquad v_k=P(k/|k|)v_k\quad(k\in\mathbb Z^3\setminus\{0\}),
+\]
+using complex-linear extension on the coefficients. For an integer \(N\ge1\)
+let \(\mathcal V_N\) consist of the trigonometric polynomials in
+\(\mathcal V\) supported in the Euclidean ball \(|k|\le N\). For a positive
+integer \(m\) write
+\[
+ A_m f=m^{-3}\sum_{r\in\{0,\ldots,m-1\}^3}f(r/m).
+\]
+
+We will use lower bounds \(F\le g\) for which averaging \(F(x+v)\)
+cannot decrease \(F(x)\) when \(v\in\mathcal V\). The purpose of the
+positive term in (3) below is to infer this inequality for \emph{all}
+frequencies from a test on \(\mathcal V_N\). We take \(F\) quadratic
+outside a cube so that it can be described by finitely many real
+coefficients with a global bound on its second derivative.
+
+Use a fixed piecewise polynomial \(\omega(x)\) equal to 1 on \(|x|\le1\), zero on \(|x|\ge2\), and \(1-10y^3+15y^4-6y^5\) with \(y=|x|-1\) in between. For integers \(R\ge1\) put \(\psi_R(z)=\prod_{\ell=1}^{73}\omega(z_\ell/R)\). The first two derivatives of the transition vanish at its ends. The functions below are therefore \(C^2\).
+
+For level \(n\ge8\), take all functions
+\[
+ F(z)=c_0+c_1|z|^2+\psi_R(z)p(z),\qquad 1\le R\le n,\quad \deg p\le n,
+\]
+with real coefficients, \(R\) integral and total degree used. Keep those for which there are a real \(D\ge0\) and an integer \(8\le s\le n\) with the following properties.
+\[
+ F\le g_i\ (i=1,2),\qquad -D I_Z\le D^2 F\le D I_Z\qquad\hbox{on }Z.
+ \tag{1}
+\]
+The comparison in (1) bounds the operator norm of the Hessian \(D^2 F\)
+by the scalar \(D\). The Hessian is given by polynomial differentiation
+on each piece, with agreeing values at the joins. For this \(s\), form the integers
+\[
+ M=2^{3s},\quad K=4s,\quad B=K2^{2s},\quad N=2M2^B,\quad m=2^sN .
+ \tag{2}
+\]
+The additional requirement is
+\[
+ A_m F(x+v)\ \ge\ F(x)+64D\,2^{-s} A_m |v|^2
+ \quad(x\in Z,\ v\in\mathcal V_N).
+ \tag{3}
+\]
+Here \(F(x+v)\) denotes the function \(y\mapsto F(x+v(y))\).
+Write \(L_n(a)=\sup F(a)\) over the functions retained at level \(n\).
+The zero function is allowed with \(D=0\), so \(0\le L_n\le g\).
+
+\begin{theorem}\label{thm:main}
+For every pair of phases and volume fraction as above, a real elasticity
+tensor \(C\) belongs to \(G_\theta(C_1,C_2)\) if and only if it belongs to
+\(\mathcal B\) and, at every integer level \(n\ge8\),
+\[
+ F(a_C)\le b(C)\quad\hbox{for every retained }F.
+ \tag{4}
+\]
+For each \(n\) the box and (4) reduce to a finite Boolean combination
+of polynomial sign conditions on the input data.
+The resulting compact sets
+\(\mathcal K_n=\{C\in\mathcal B:L_n(a_C)\le b(C)\}\)
+decrease to \(G\). For every positive tolerance, a finite search using
+real polynomial signs gives a level with Hausdorff error below that
+tolerance in Frobenius distance.
+\end{theorem}
+
+In particular a tensor outside the closure fails a finite test. The
+frequency bound in (2) makes the test extremely large. There is no claim
+that the search is practical or that membership can always be decided
+after finitely many levels.
+
+\paragraph{Reduction to polynomial signs.}
+In (3) take real and imaginary parts of the coefficients with \(v_{-k}=\overline{v_k}\). Only \(kk^T/|k|^2\) occurs in the projection. For \(m>2\), the root of \(w^m=1\) of greatest real part among those with positive imaginary part is uniquely \(\exp(2\pi i/m)\), since cosine decreases on \([0,\pi]\). Its defining property uses two real coordinates and polynomial comparisons, and its powers supply the full grid. Square roots such as \(\sqrt 2\) use the positive root, and matrix inverses use multiplication to the identity, uniquely solvable here. Use finite cases for \(\omega\), eigenvalue extrema and integer choices, and quantify the real coefficients, arguments, and directions in quadratic-form comparisons. Clearing rational constants and applying Tarski's quantifier elimination theorem \cite[Definition~30 and Theorem~31]{Tarski} eliminates all quantified variables at each level, giving a Boolean combination of polynomial sign tests on the input alone. Supremum comparisons, if used, can be expanded as a bound and the least such bound.
+The theorem used here replaces any first-order formula of elementary
+real algebra by an equivalent quantifier-free formula with no new free
+variables. At fixed \(n\) only the entries of \(C\), the Lam\'e parameters
+and \(\theta\) need remain free.
+
+\section{A joint energy gap and the distance to the closure}\label{sec:gap}
+
+\subsection{Compatibility and equilibrium}
+
+We identify fields equal almost everywhere, use normalized volume on
+the torus and impose differential constraints in distributions.
+We use the integral and \(L^p\) results of \cite[Chs.~3, 5 and 7]{Axler},
+in particular Fubini's theorem for absolutely integrable functions,
+H\"older's inequality and completeness. In product integrals one can
+take Borel representatives by replacing the countably many level sets
+of dyadic simple approximations by Borel representatives before taking
+the limit. We use invariance of integration under periodic translations
+and ordinary orthogonal changes of coordinates. For the former one
+splits the interval at the cut. For the latter, affine changes of one
+coordinate scale length by the absolute slope, as follows by transforming
+interval covers in both directions. Iteration first on indicators, then
+by simple approximation and monotone convergence, gives the determinant
+factor by row reduction, since shears preserve each translated slice.
+
+We recall the Fourier conventions behind the projections.
+By \cite[11.4, 11.5 and 11.30]{Axler}, with normalized angular measure, \(t\mapsto e^{2\pi it}\) on \([0,1)\) identifies the one-dimensional exponentials with an orthonormal basis. Indeed splitting the interval at \(1/2\) and scaling by \(2\pi\) gives precisely normalized angular length, and on the Borel models of the interval and circle the map has a Borel inverse. Hence a function whose coefficients vanish is zero. In higher dimensions integrate a function orthogonal to all product exponentials against each exponential in the last variable. These coefficient functions are in \(L^2\) by Cauchy--Schwarz and Tonelli, and all their coefficients vanish by Fubini. Induct and discard a countable union of exceptional sets, then use the one-dimensional conclusion on each remaining slice. Orthogonality of product modes follows by integration. Finite orthogonal sums of Fourier terms have squared norm bounded by the function's squared norm by expansion of the squared error, so they converge in \(L^2\) over expanding balls by completeness. The error has zero coefficients and vanishes. This proves Parseval and density in dimensions one through three. Conversely any square summable coefficients give such a sum by completeness, with the prescribed coefficients by Cauchy--Schwarz. Inner products use conjugation in the second slot.
+
+For smooth periodic functions the derivative multiplies by \(2\pi i k_j\) by integration by parts. This calculation applies also to continuously differentiable periodic functions. The same identity follows for weak derivatives by testing against exponentials. Conversely if these multiplied coefficients are square summable, pass from finite sums and their derivatives to the distributional identity against each smooth test by Cauchy--Schwarz.
+
+Write \(\mathrm{sym}(A)=(A+A^T)/2\). The symmetric matrices \(B_u E B_u\) form the subspace of matrices killing \(u\), and the operation is an orthogonal projection by symmetry and idempotence. Its complement consists of \(\mathrm{sym}(u\otimes h)\) for \(h\in\mathbb R^3\), as seen in coordinates starting with \(u\). The squared norm there is \((|h|^2+|u\cdot h|^2)/2\), also for complex \(h\). For \(u=k/|k|\), the change \(k\mapsto-k\) changes the sign of the vector \(h\) used to represent the same matrix. Thus the first matrix slots in \({\cal V}\) are exactly periodic symmetric gradients. For each nonzero \(k\) recover the displacement coefficient by dividing the unique \(h\) by \(2\pi i |k|\). These give conjugate symmetry and summable squared first derivatives by that norm identity. The second slots are mean-zero symmetric stresses with zero distributional divergence by the derivative identity (or orthogonality to all symmetric gradients). In particular adding means gives
+\[
+ \int E_j:J_j=\overline E_j:\overline J_j,\qquad \overline E_j=\int E_j,\quad \overline J_j=\int J_j .
+ \tag{5}
+\]
+Here bars on fields indicate means.
+
+The orthogonal projection \(\Pi\) onto \({\cal V}\) is zero at frequency zero and \(P(k/|k|)\) elsewhere, by Parseval. The same construction works on the strain slots alone. Finally
+\[
+ \|P(u)-P(w)\|_{\rm op}\le 4 |u-w|
+ \tag{6}
+\]
+for unit \(u,w\), by expanding the two outer products, bounding \(\|B_u-B_w\|_{\rm op}\le2|u-w|\), and changing one \(B\) at a time. The norm of the direct sum uses the largest block bound.
+
+\subsection{Energy minimization}
+
+For an integrand \(f\) below write
+\[
+ Qf(a)=\inf_{v\in{\cal V}}\int_{\mathbb T^3} f(a+v).
+\]
+We will relate \(Qg(a_C)\) to the distance of \(C\) from \(G\).
+The same elementary minimization will also be useful when an extra
+quadratic is introduced in Section~\ref{sec:minorants}.
+
+On a closed field subspace \(V\) with orthogonal projection \(\Pi_V\) as above, fix the mean \(a\) and minimize the integral of
+\[
+ z\cdot A(y)z-2l(y)\cdot z+c(y),\quad z=a+v,\quad v\in V,
+\]
+where the coefficients are measurable, \(0<dI\le A=A^*\le H I\), \(l\) bounded and \(c\) integrable. For all applications the pointwise matrices are diagonal in fixed orthogonal coordinates (including the scalar and deviatoric splitting). Starting from zero, iterate
+\[
+ v\ \longmapsto\ \Pi_V[(I-A/H)v+(l-Aa)/H] .
+ \tag{7}
+\]
+Its norm of differences in \(L^2\) contracts by at most \(q=1-d/H<1\). Successive differences are bounded by \(q^j\) times the first difference after \(j\) steps. The limit exists by the geometric sum and completeness, is the unique fixed point, and is within \(q^j/(1-q)\) times the first difference of the \(j\)-th iterate. At the fixed point \(\Pi_V[A(a+v)-l]=0\), so a further increment \(w\in V\) costs precisely \(\int w\cdot Aw\ge d\|w\|_2^2\). This proves existence and uniqueness of the field minimizer.
+
+For any measurable binary \(\chi\), apply (7) to a single strain with mean \(E\), \(A=C_\chi\), zero linear and constant terms. Denote the optimum field by \(E^\chi\) and the mean of \(C_\chi E^\chi\) by \(H_\chi E\). The flux is orthogonal to strain fluctuations and the field depends linearly on \(E\) by uniqueness. For another loading \(F\),
+\(F:H_\chi E=\int F^\chi:C_\chi E^\chi\).
+Thus \(H_\chi\) is self-adjoint and is the exact cell tensor by the description of the strain subspace. The zero trial fluctuation and \(\int|E^\chi|^2\ge |E|^2\) give the box bounds. Consequently the closure \(G\) is compact, and nonempty by the indicator of the slab \(0\le y_1<\theta\).
+
+\begin{proposition}\label{prop:distance}
+Set
+\[
+ r(C)=Qg(a_C)-b(C),\quad h=\min(\theta,1-\theta),
+\]
+\[
+ W(u)=(1+\beta/\alpha)\left(\sqrt{\beta u}
+ +\beta\sqrt{\frac{\sqrt u\,(12\beta+u)}{\alpha h}}\right)\quad(u\ge0).
+\]
+For \(C\in{\cal B}\), writing \(d_G(C)=\inf_{H\in G}\|C-H\|_F\), one has
+\[
+ 0\le r(C)\le d_G(C)^2/\alpha,\qquad d_G(C)\le W(r(C)).
+ \tag{8}
+\]
+\end{proposition}
+
+\begin{proof}
+For any field in \(a_C+\mathcal V\), select the smaller \(g_i\) pointwise, breaking ties in favor of 1, and let \(\chi\) indicate that label. Completing the square and using (5), the integral minus \(b(C)\) is
+\[
+ u=\int (t-\chi)^2+\int\sum_j R_j:C_\chi^{-1}R_j,\qquad R_j=J_j-C_\chi E_j.
+ \tag{9}
+\]
+In particular it is nonnegative.
+
+For an indicator of the exact fraction, take \(t=\chi\), corrector strains with means \(D_j\) and exact stresses shifted by the constant \((C-H_\chi)D_j\). Using this chosen label gives an upper bound for the minimum, costing at most \(\|C-H_\chi\|_F^2/\alpha\) above the pairing. Infimizing over the generating family gives the first bound since the norm is continuous.
+
+Conversely, write \(R=(R_j)_j\) and likewise for \(E,J\), taking the
+sum of the six squared norms in each squared \(L^2\) norm. By (9) and
+the prescribed mean of \(t\),
+\[
+ \|R\|_2\le\sqrt{\beta u},\qquad
+ e=\left|\int\chi-\theta\right|\le\sqrt u .
+\]
+The total strain square integral \(T_0=\int\sum_j |E_j|^2\) satisfies
+\(\alpha T_0\le b(C)+u\le12\beta+u\) by the energy and the box.
+
+For \(e>0\) the phase in surplus has measure at least \(e+h\). Where the strain square sum exceeds \(T_0/h\) the measure is at most \(h\) by integration (also true if \(T_0=0\)). Flip labels on a subset of measure \(e\) of the remaining surplus phase. Such a subset exists by cutting with \(y_1<c\), since the volume function is 1-Lipschitz and runs from zero to the full subset volume. If \(e=0\) change nothing. The new indicator \(\hat\chi\) has the required fraction. With \(A=C_{\hat\chi}\), the unchanged fields have residual
+\[
+ \|J-AE\|_2\le\sqrt{\beta u}+\beta\sqrt{eT_0/h}.
+\]
+Indeed \(\|C_2-C_1\|_{\rm op}\le\beta\) on the two eigenspaces.
+
+Subtract the exact strains of \(\hat\chi\) from these strains, obtaining a zero-mean strain fluctuation \(w\). Both the trial stresses and exact fluxes are orthogonal to \(w\). Consequently
+\[
+ \alpha\|w\|_2^2
+ \le \int\sum_j w_j:A w_j
+ =-\int\sum_j w_j:(J_j-A E_j)
+ \le \|J-AE\|_2\|w\|_2 .
+\]
+The means of \(J\) and \(A(E-w)\) are the six columns of \(C\) and
+\(H_{\hat\chi}\), respectively. Thus
+\[
+ \|C-H_{\hat\chi}\|_F\le\|J-AE\|_2+\beta\|w\|_2
+ \le (1+\beta/\alpha)\|J-AE\|_2 .
+\]
+This also holds if \(w=0\). Let \(u\) decrease to its infimum, using continuity of \(W\), to obtain (8).
+\end{proof}
+
+
+\section{Approximation by strict minorants}\label{sec:minorants}
+
+The lower tests will be complete if they recover \(Qg(a)\) at every
+mean \(a\). There are two difficulties. A function of the form used in
+(1) agrees with a single quadratic outside a cube, whereas the smaller
+of the two constitutive energies can switch branches arbitrarily far
+from the origin. Also, a minorant needs a strictly positive margin to
+pass (3). We first deal with the behavior at infinity.
+
+\subsection{An auxiliary quadratic}
+
+Fix a positive \(\gamma\) such that \(2\gamma\le\min(1/2,\alpha,1/\beta)\). Then \(g\ge2\gamma |z|^2-1\) by \((t-b_i)^2\ge t^2/2-1\). For positive integers \(j\) set
+\[
+ f_j(z)=\min\{g(z),j+\gamma|z|^2\}.
+\]
+The additional quadratic is used only in the lower approximation. We show for each fixed \(a\) that
+\[
+ Q f_j(a)\uparrow Qg(a).
+ \tag{10}
+\]
+To see the issue with (10), a minimizing sequence could put a substantial
+proportion of its squared norm where the third branch is active, even
+though that branch costs at least \(j\) per unit volume. We will
+reoptimize after fixing the active branches.
+
+\begin{lemma}\label{lem:projection}
+The joint Fourier projection \(\Pi\) is bounded on \(L^4(\mathbb T^3;Z)\).
+\end{lemma}
+
+\begin{proof}
+Trigonometric polynomials are dense in \(L^4\) on the torus. Truncate a function at height \(L\), with convergence by dominated convergence applied to fourth powers. For bounded functions convolve with the product in three coordinates of
+\(p_m(t)=m^{-1}|\sum_{\ell=0}^{m-1}e^{2\pi i\ell t}|^2\).
+This kernel is nonnegative of mass one by orthogonality. Its coefficients are \((1-|k|/m)_+\) in one dimension, so the convolution, a polynomial by finite expansion and translation, converges in \(L^2\) by Parseval (first a finite set, then its small square-summable tail). It is bounded by the same sup bound, so the fourth power error integral is bounded by the square of twice this bound times the squared \(L^2\) error.
+
+For a real mean-zero trigonometric polynomial \(w\) take the multiplier \(H_y\) with symbol \(-i\,\mathrm{sign}(k\cdot y)\), \(y\) in the Euclidean unit ball in three dimensions, sign zero at zero. Except for a finite union of null planes for this polynomial, \(w+iH_yw\) has frequencies only in \(k\cdot y>0\). Each plane is null by slicing. Hence the fourth power has zero integral. Taking real parts, since \(H_y w\) is real,
+\[
+ \int (H_y w)^4+\int w^4=6\int w^2(H_yw)^2,
+ \qquad \|H_y w\|_4\le\sqrt6\|w\|_4
+\]
+by Cauchy--Schwarz, including the zero case.
+
+For \(k\ne0\), the ball integral of \(y\,\mathrm{sign}(k\cdot y)\) is \(c k/|k|\) with \(c=\int_{\rm ball}|y_1|\,dy>0\), by orthogonal change of variables and reflection. Thus the multipliers \(-ik_\ell/|k|\) at nonzero modes, zero at zero, are bounded on these polynomials in \(L^4\) by integrating \(y_\ell H_y/c\). This is a finite linear combination for each polynomial up to a null set, partitioning the ball by the finitely many signs, and the triangle bound is independent of the polynomial. Subtracting the mean costs at most a factor two.
+
+Recall that for \(u=k/|k|\) the nonzero-mode stress projection is
+\(J\mapsto B_u J B_u\) with \(B_u=I-uu^T\), and the strain projection
+is the complementary map. Expanding gives only degrees zero, two
+and four in \(u\). Thus \(\Pi\) is a finite matrix of sums of compositions
+of these multipliers, with mean removal for the constant terms. This gives the claimed \(L^4\) bound by density and completeness. It agrees with the original operator since \(L^4\) convergence implies \(L^2\) convergence here.
+\end{proof}
+
+\begin{proof}[Proof of (10)]
+For each \(j\) take a field within \(1/j\) of \(Q f_j(a)\), then fix its measurable minimizing labels among the three quadratics and minimize over fields again with those labels frozen. Denote the new field by \(Z_j\) and the set with third label by \(S_j\). The labels are kept fixed even if a different branch would now cost less at some points. The frozen cost lies between \(Q f_j(a)\) and \(Q f_j(a)+1/j\), in particular at most \(Qg(a)+1/j\), and all terms are nonnegative, so \(|S_j|\le (Qg(a)+1)/j\).
+
+In (7) the coefficient bounds \(d,H\) and the bound on \(l\) are independent of the labels and of \(j\), since \(j\) enters only the additive constant. Writing \(v^{(k)}\) for the iterates starting at zero in (7), we see that for each fixed \(k\) the fields \(a+v^{(k)}\) are uniformly bounded in \(L^4\), by induction using the projection bound and bounded coefficients. Their \(L^2\) errors from \(Z_j\) are at most \(c_a q^k\), uniformly in \(j\), with \(c_a\) finite by the first-step bound. Therefore
+\[
+ \|1_{S_j} Z_j\|_2\le c_a q^k+ c_{a,k}|S_j|^{1/4},
+\]
+by H\"older's inequality. Taking the upper limit in \(j\) and only then sending \(k\) to infinity proves \(\|1_{S_j}Z_j\|_2\to0\). Off \(S_j\), \(g(Z_j)\) is no larger than the frozen cost density. On \(S_j\) it is bounded by \(c(1+|Z_j|^2)\) for a fixed \(c\). Hence \(Qg(a)\le Q f_j(a)+1/j+o(1)\). Monotonicity and \(f_j\le g\) prove (10).
+\end{proof}
+
+\subsection{The integral inequality for the envelope}
+
+Consider the following Jensen inequality for a continuous function of at most quadratic growth,
+\[
+ \int F(a+v)\ge F(a)\quad(a\in Z,\ v\in{\cal V}).
+ \tag{11}
+\]
+Both \(f=f_j\) and \(f=g\) obey
+\[
+ |f(z)-f(w)|\le [2+H_0(|z|+|w|)]|z-w|,
+ \quad H_0=\max(1,\beta,1/\alpha).
+ \tag{12}
+\]
+Indeed each quadratic does, by a difference of quadratic forms, and taking a minimum preserves the estimate. This gives continuity of the integral under \(L^2\) convergence by Cauchy--Schwarz.
+
+The functions \(Q f_j,Qg\) are locally Lipschitz. For means in a bounded ball the zero trial gives a uniform upper bound. The bound \(f\ge\gamma |z|^2-1\) gives a uniform \(L^2\) bound on fields within one unit of the infimum. Shift the mean of such a field, use (12) and Cauchy--Schwarz, take the infimum and reverse the roles. Each envelope is nonnegative and bounded above by the original integrand.
+
+Fix \(j\) and abbreviate \(f=f_j\), \(Q=Q f_j\). For \(a\) sufficiently large in norm we have
+\[
+ Q(a)=j+\gamma |a|^2 .
+ \tag{13}
+\]
+The affine tangent \(j+2\gamma a\cdot z-\gamma |a|^2\) is below the third quadratic. Subtracting it from \(2\gamma |z|^2-1\) gives \(2\gamma|z-a/2|^2+\gamma |a|^2/2-1-j\), nonnegative for \(\gamma |a|^2\ge2(j+1)\). Integrate the tangent on any field and compare with the zero fluctuation.
+
+\begin{lemma}\label{lem:envelope}
+For each \(j\), the envelope \(Q f_j\) satisfies (11).
+\end{lemma}
+
+\begin{proof}
+We insert a rapidly oscillating fluctuation on each cube of a fixed partition. The resulting field may fail the differential constraints across the faces. We project it back onto \(\mathcal V\) before using it in the infimum.
+
+First let \(v\) be a trigonometric polynomial in the constrained class. Partition the unit cube into equal cubes with side \(1/p\), using a point of each cube to approximate \(a+v\) by a constant \(a_i\) on that cube \(I_i\). Take a trigonometric polynomial fluctuation \(w_i\) with \(\int f(a_i+w_i)\le Q(a_i)+1/p\), possible by density in \({\cal V}\) and (12). The \(L^2\) norms of the \(w_i\) have a common bound independent of \(p,i\) by coercivity. For positive integers \(l\) divisible by \(p\) put
+\(W_l(y)=\sum_i 1_{I_i}(y)w_i(ly)\).
+The integral of each \(f(a_i+w_i(ly))\) over \(I_i\) is its whole-period average times \(|I_i|\), by the integral number of periods in each direction. The same holds for the squares, giving a uniform \(L^2\) bound on \(W_l\).
+For fixed \(p\),
+\[
+ \|(I-\Pi)W_l\|_2\to0 .
+\]
+Approximate each indicator in \(L^2\) by a trigonometric polynomial. The resulting field error is bounded by the sum of these errors times the respective finite sup norms of \(w_i\), independently of \(l\). For the polynomial products each term has frequency \(b+lk\) for fixed \(b,k\), \(k\ne0\), with coefficient in the range of \(P(k/|k|)\). For large \(l\) it is nonzero in frequency and its projection error tends to zero by (6). Sum finitely many terms, then let the indicator errors tend to zero, using the contraction of \(I-\Pi\).
+
+In the definition of \(Q(a)\) use \(v+\Pi W_l\), remove the projection at cost tending to zero by (12), then replace \(a+v\) by the chosen constants with error bounded by a fixed multiple of the maximum cell oscillation by (12) and the uniform bounds. Thus \(Q(a)\le\sum_i |I_i| Q(a_i)+1/p+o_{p\to\infty}(1)\). This proves (11) on sending \(p\to\infty\), by continuity.
+
+For general \(v\), approximation by trigonometric polynomials suffices. Indeed (13) and local Lipschitz continuity show that \(Q-(j+\gamma|\cdot|^2)\) is globally Lipschitz. On a ball containing its support and a unit neighborhood use the local ball bound already proved, and for a point outside the ball compare via the segment's exit point. This gives integral continuity by Cauchy--Schwarz.
+\end{proof}
+
+\subsection{Strict inequality and polynomial approximation}
+
+\begin{proposition}\label{prop:strict}
+For every \(a\) and every \(\epsilon>0\) there exists a function \(F=c_0+c_1|\cdot|^2+\psi_R p\) with \(R\) a positive integer and \(p\) a polynomial, satisfying the minorant and Hessian bounds (1) for some finite \(D>0\) and
+\[
+ F(a)>Qg(a)-\epsilon,\qquad
+ \int F(x+v)\ge F(x)+\sigma\|v\|_2^2
+ \quad(x\in Z,\ v\in{\cal V})
+ \tag{14}
+\]
+for some \(\sigma>0\).
+\end{proposition}
+
+\begin{proof}
+Take \(j\) giving error below \(\epsilon/4\) in (10). Smooth \(Q\) by averaging \(Q(x-w)\) against a nonnegative even \(C^2\) kernel of mass one supported in \(|w|\le r\), for instance the normalization of \((r^2-|w|^2)_+^3\), where \(q_+=\max(q,0)\). Write the result as \(Q_r\). It satisfies (11) by product integration since the uniform growth on these translates is at most a constant times \(1+|x+v|^2\). Writing the kernel on the translated variable shows \(Q_r\) is \(C^2\) by differentiating the compact kernel on bounded neighborhoods, with uniformly converging difference quotients there.
+
+It is a constant plus \(\gamma|x|^2\) outside a ball by (13) and evenness. Also \(Q_r\le g_i+H_0r^2\) for each \(i\), by averaging the quadratics. Choose \(r>0\) small so \(Q_r(a)-H_0r^2>Q(a)-\epsilon/4\).
+For \(0<\eta<1\) take
+\[
+ F_0=(1-\eta)(Q_r-H_0r^2)+\eta(\gamma |x|^2-2).
+\]
+It is below \(g-\eta\), has the strict Jensen inequality with coefficient \(\eta\gamma\) by zero mean, and differs from \(Q_r-H_0r^2\) at \(a\) by less than \(\epsilon/4\) for sufficiently small \(\eta\).
+
+Write \(F_0=q+u\) with \(q=c_0+c_1|x|^2\) the outer quadratic and \(u\in C^2\) supported inside \((-R,R)^{73}\) for an integer \(R\). Approximate \(u\) on \([-2R,2R]^{73}\) together with all derivatives through order two by polynomials. To see this, extend it periodically from \([-3R,3R]^{73}\) and convolve in period coordinates with products of the one-dimensional Fej\'er kernels \(p_m(t)=m^{-1}|\sum_{\ell=0}^{m-1} e^{2\pi i\ell t}|^2\). Derivatives through order two commute with this averaging by uniform difference quotients. Each convolution converges uniformly to the corresponding function by uniform continuity, since for periodic distance \(\ge\delta>0\) from zero in a coordinate the one-dimensional kernel is \(\le1/(m\sin^2(\pi\delta))\) for \(0<\delta<1/2\) by the geometric sum. Sum these tail masses over coordinates. The resulting trigonometric polynomials can be replaced on the compact cube by real polynomials by Taylor expansion of each sine and cosine with its first two derivatives (factorial tail on bounded arguments).
+
+Multiplication by \(\psi_R\) preserves convergence in value and derivatives globally since \(\psi_R u=u\) and all cutoff derivatives through order two are bounded. Take \(F=q+\psi_R p\) with uniform error below \(\min(\eta/2,\epsilon/4)\) in value and below \(\eta\gamma\) in Hessian operator norm. Indeed entrywise error can be taken arbitrarily small in a fixed finite dimension. The reason for approximating two derivatives is that the error in the Jensen inequality must be small even for arbitrarily small fluctuations. The Hessian error costs at most \(\eta\gamma\|v\|_2^2/2\) in the Jensen difference by the line segment Taylor formula, the linear term integrating to zero. Thus (14) holds with \(\sigma=\eta\gamma/2\). A finite \(D>0\) in (1) exists by the quadratic tail.
+\end{proof}
+
+
+\section{From one grid to all frequencies}\label{sec:finite}
+
+We next show why the finite condition (3) suffices. A polynomial can
+involve many different scales. We rescale one band at a time, treating
+the lower frequencies as a slowly varying center in the Jensen
+inequality. Two errors need separate estimates. Rescaling can destroy
+periodicity, and freezing the center can change the integral. Averaging
+over translations controls the former. Gaps between bands control the
+latter.
+
+\begin{proposition}\label{prop:finite}
+Let \(F\) be a real \(C^2\) function on \(Z\) with Hessian bounded in
+operator norm by \(D\). Fix an integer \(s\ge8\), put \(\rho=2^{-s}\),
+and use
+\[
+ M=2^{3s},\qquad K=4s,\qquad B=K2^{2s},\qquad N=2M2^B,\qquad m=2^sN.
+\]
+Suppose the grid inequality (3) holds, that is,
+\[
+ A_m F(x+v)\ge F(x)+64D\rho\,A_m |v|^2
+ \qquad(x\in Z,\ v\in\mathcal V_N).
+\]
+Then \(\int F(x+v)\ge F(x)\) for every \(x\in Z\) and
+\(v\in\mathcal V\), as in (11). Conversely, the integral inequality with the margin
+\(\sigma\|v\|_2^2\) in (14) implies (3) whenever \(76D\rho\le\sigma\).
+\end{proposition}
+
+\begin{proof}
+\textit{Grid averages.}
+On any probability space use \(\langle\cdot\rangle\) for averaging. For square-integrable fields \(X,U,V\), integrating the derivative along the segment from \(V\) to \(U\) and using the \(D\)-Lipschitz bound on \(DF\) gives
+\[
+ \left|\left\langle F(X+U)-F(X+V)-DF(X)\cdot(U-V)\right\rangle\right|
+ \le \tfrac{D}{2}(\|U\|_2+\|V\|_2)\|U-V\|_2 .
+ \tag{15}
+\]
+Indeed the derivative difference has pointwise bound \(D[(1-t)|V|+t|U|]\) at segment parameter \(t\). Use Cauchy--Schwarz. Likewise
+\[
+ |[F(X+U)-F(X)]-[F(Y+U)-F(Y)]|
+ \le D |X-Y||U|
+ \tag{16}
+\]
+pointwise. The Hessian bound ensures at most quadratic growth of \(F\) and linear growth of its derivative, so all integrals used in these comparisons exist.
+
+For \(v\in{\cal V}_N\) the mean and squared norm on each translated \(m^3\) grid are exact by geometric sums, since \(m>2N\). For a shift \(t\in[0,1/m]^3\) the grid norm of the difference \(v(\cdot+t)-v\) equals the torus norm and is at most \(2\pi\sqrt3 (N/m)\|v\|_2\) by its Fourier coefficients. By (15) with constant base and zero average difference, averaging translations over this cube yields
+\[
+ \left|A_m F(x+v)-\int F(x+v)\right|
+ \le12D\,2^{-s}\|v\|_2^2.
+ \tag{17}
+\]
+In particular (14) implies (3) when \(76D2^{-s}\le\sigma\). Conversely (3) implies an integral margin of \(52D2^{-s}\) on these polynomials.
+
+\medskip
+\noindent\textit{Rescaling one band.}
+Let \(V\in\mathcal V\) be a trigonometric polynomial whose frequencies satisfy \(\lambda\le|n|<2^B\lambda\), with any \(\lambda>0\). On the product of the torus in \(y\) and the unit cube in \(t\), put \(h_0=M/\lambda\),
+\[
+ W(y,t)=V(y+h_0t).
+\]
+For each \(y\), regard \(W\) as an \(L^2\) function on a period in \(t\), allowing a jump across the cut. Let \(U\) be its orthogonal projection in \(t\) onto \({\cal V}_N\). We have
+\[
+ \|W\|_{2,y,t}=\|V\|_2,\qquad
+ \|U\|_{2,y,t}\le\|V\|_2,\qquad
+ \|W-U\|_{2,y,t}\le9\rho\|V\|_2.
+ \tag{18}
+\]
+For the last estimate let \(P_k=P(k/|k|)\) on the nonzero ball through \(N\) and zero otherwise. Orthogonality first in \(y\), then Parseval in \(t\), gives the squared error
+\[
+ \sum_n\sum_{k\in\mathbb Z^3}
+ |(I-P_k)V_n|^2
+ \prod_{\ell=1}^3\operatorname{sinc}^2(\pi(h_0 n_\ell-k_\ell)),
+ \quad \operatorname{sinc} a=\sin(a)/a,\quad\operatorname{sinc}0=1 ,
+\]
+where \(V_n\) is the Fourier coefficient. Indeed the modulus of the integral of an exponential of real frequency \(b\) on \([0,1]\) is \(|\operatorname{sinc}(\pi b)|\). The weights for each \(n\) sum to one.
+
+Within \(|k-h_0 n|\le\rho M\), \(k\ne0\), \(|k|\le N\) by (2), and \(\left|k/|k|-n/|n|\right|\le2\rho\) by adding and subtracting \(k/|h_0 n|\). Thus (6) bounds the coefficient error by \(8\rho |V_n|\).
+
+Outside, use \(|V_n|\). For \(R'\ge1\) the one-dimensional weight at distances greater than \(R'\) from any real center has total at most
+\[
+ \frac{2}{\pi^2}\sum_{j\ge0}(R'+j)^{-2}
+ \le \frac{4}{\pi^2 R'}\le1/R'
+\]
+by grouping on each side and integral comparison. Taking \(R'=\rho M/\sqrt3\ge1\) and summing over three possible coordinates gives at most \(6/(\rho M)=6\rho^2\) for the far weight. Thus the total squared loss factor is at most \(70\rho^2\), proving (18).
+
+\medskip
+\noindent\textit{Freezing the low frequencies.}
+Let \(L\) be a constrained polynomial consisting of earlier, lower frequencies. Write the increment
+\(\int [F(x+L+V)-F(x+L)]\)
+using the translated argument \(y+h_0t\) for both fields and average over \(y,t\). This does not change the integral by torus translation. Freeze the base at \(X=x+L(y)\). By (16) the cost is at most
+\[
+ \sqrt3 D h_0 \|\nabla L\|_2\|V\|_2 ,
+\]
+since the norm of a translate difference of \(L\) is at most the shift length times \(\|\nabla L\|_2\), by Fourier expansion.
+
+Replace \(W\) by \(U\) at this base. The nonlinear error after removing the linear term costs at most \(9 D\rho\|V\|_2^2\) by (15),(18).
+
+The linear part requires more care, since \(W\) may have a nonzero mean in \(t\). The linear term containing \(U\) vanishes by zero mean in \(t\). For the other term we have
+\[
+ \left|\int\!\!\int DF(x+L(y))\cdot W(y,t)\,dy\,dt\right|
+ \le\frac{D}{2\pi\lambda}\|\nabla L\|_2\|V\|_2.
+\]
+Indeed for each \(t\), \(W(\cdot,t)\) has \(y\)-frequencies of length at least \(\lambda\), and the \(L^2\) norm of that tail of \(DF(x+L(y))\) is at most \((2\pi\lambda)^{-1}\|\nabla(DF(x+L))\|_2\) by Parseval and the derivative rule. By the chain rule and the assumed Hessian bound, the last derivative norm is at most \(D\|\nabla L\|_2\).
+
+Apply (17) and (3) to \(U(y,\cdot)\) at the constant \(X\) for each \(y\).
+
+By (18) and orthogonality,
+\(\|U\|_{2,y,t}^2\ge(1-81\rho^2)\|V\|_2^2\).
+Hence the increment is bounded below as follows.
+\[
+ \begin{aligned}
+ \int [F(x+L+V)-F(x+L)]
+ &\ge 40D\rho\|V\|_2^2\\
+ &\quad
+ - (2\pi\sqrt3 M+1)D\,
+ \frac{\|\nabla L\|_2}{2\pi\lambda}\|V\|_2 .
+ \end{aligned}
+ \tag{19}
+\]
+Here \(s\ge8\) gives \(52(1-81\rho^2)-9\ge52(1-81/65536)-9>40\). This argument also covers \(D=0\).
+
+\medskip
+\noindent\textit{Summing over bands.}
+For any constrained trigonometric polynomial \(v\), set \(p_*=B+K\). For a shift \(r\in\{0,\ldots,p_*-1\}\) retain the bands
+\[
+ \lambda_i=2^{r+ip_*},\qquad \lambda_i\le |k|<2^B\lambda_i,\quad i\in\mathbb Z .
+\]
+Each frequency falls into a gap for exactly \(K\) shifts, by its integer dyadic exponent. Thus some shift deletes at most \(K/p_*\le\rho^2\) of the squared norm. Let \(V_i\) be the retained bands, \(v'=\sum_i V_i\), and \(L_i=\sum_{j<i}V_j\). There are only finitely many nonzero bands. The definition allows scales below one. For the sum of the errors in (19), Parseval gives
+\[
+ \sum_i\left(\frac{\|\nabla L_i\|_2}{2\pi\lambda_i}\right)^2
+ \le\frac{2^{-2K}}{1-2^{-2p_*}}\sum_j\|V_j\|_2^2 .
+\]
+Indeed a mode from band \(j\) contributes only for \(i>j\), with \(|k|/\lambda_i\le2^{-K-(i-j-1)p_*}\). By Cauchy--Schwarz the total subtracted in (19) is at most \(24DM2^{-K}\|v'\|_2^2=24D\rho\|v'\|_2^2\), using \(2\pi\sqrt3<11\), \(M\ge1\) and \((1-2^{-2p_*})^{-1/2}\le2\).
+
+Telescope (19) for the nonzero bands in increasing order. This leaves
+\(16D\rho\|v'\|_2^2\) above \(F(x)\). By (15) at \(X=x\) the cost of restoring the deleted modes is at most \(D\rho\|v\|_2^2\), since means vanish. The remaining lower bound for the original difference is
+\(D\rho[16(1-\rho^2)-1]\|v\|_2^2\ge0\).
+This proves (11) for polynomials and hence for all fluctuations by Fourier density and (15) at the constant base.
+\end{proof}
+
+\subsection{Proof of the characterization and the stopping test}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every \(F\) retained at level \(n\), Proposition~\ref{prop:finite} and (1) give \(F(a)\le Qg(a)\). Given \(a,\epsilon\), take the function from Proposition~\ref{prop:strict}, its finite Hessian bound \(D\), and choose \(s\ge8\) with \(76D2^{-s}\le \sigma\). It is retained by (17) at all \(n\) at least the largest of \(s,R,\deg p\). Thus
+\[
+ L_n(a)\uparrow Qg(a).
+ \tag{20}
+\]
+For \(C\) in the box, (4) at all levels is therefore equivalent to
+\(Qg(a_C)\le b(C)\). By (8) the nonnegative gap \(r(C)\) vanishes
+exactly on \(G\). This proves the characterization.
+
+For a two-sided error check on the entire box, recall the constant
+\(H_0=\max(1,\beta,1/\alpha)\) from (12). For each integer \(l\ge8\)
+take \(m_l=l^5\) and set
+\[
+ T_l(a)=\min_{\substack{v\in{\cal V}_l\\ \|v\|_2\le l}}
+ A_{m_l} g(a+v)
+ +[2+2H_0(|a|+l)]\,12 l^2/m_l,\qquad
+ U_n(a)=\min_{8\le l\le n}T_l(a).
+ \tag{21}
+\]
+The added error is outside the minimum. We use \(m_l>2l\) and in this upper test the same notation \(A_m\) for averaging as before. The coefficient ball is compact by Parseval in finite dimension and the grid expression continuous. Compare a grid with its translates as in (17), now by (12) and Cauchy--Schwarz, with difference norm at most \(12 l^2/m_l\) and field norms at most \(|a|+l\). This proves that the absolute discrepancy from the integral for each trial is at most the added error. It tends to zero for each \(a\). Thus \(U_n\ge Qg\), and evaluating on any fixed constrained polynomial for all sufficiently large \(l\), then using density and (12), gives \(U_n(a)\downarrow Qg(a)\).
+
+Comparisons of \(U_n\) and \(L_n\) are finite real algebraic tests as before. For each fixed \(n\), \(U_n\) is continuous by the uniform bound from (12) on bounded sets of means with the indicated trial norm bound. \(L_n\) need only be lower semicontinuous, since it is a supremum of continuous functions over a family independent of \(a\) at fixed phases. Explicitly, \(\{L_n>c\}\) is the union of the open sets \(\{F>c\}\) over the retained family.
+
+Consequently for every positive rational \(\tau\) the finite test
+\[
+ U_n(a_C)-L_n(a_C)<\tau\quad\hbox{for every } C\in{\cal B}
+ \tag{22}
+\]
+eventually holds. The sets of \(C\) where the strict inequality holds are relatively open, increasing, and cover the compact box by (20)--(21). The sets
+\[
+ {\cal K}_n=\{ C\in{\cal B}: L_n(a_C)\le b(C)\}
+\]
+are nested decreasing, compact and contain \(G\), by (4) and (20). Recall that the distance bound \(W\) from Proposition~\ref{prop:distance}
+is increasing and continuous with \(W(0)=0\), directly from its formula.
+When (22) holds, every \(C\in\mathcal K_n\) satisfies
+\(r(C)=Qg(a_C)-b(C)\le U_n(a_C)-L_n(a_C)<\tau\).
+Thus by (8) the Hausdorff distance from \(\mathcal K_n\) to \(G\), here
+just \(\sup_{C\in\mathcal K_n}d_G(C)\), is at most \(W(\tau)\).
+
+For a positive tolerance start at \(\tau=1\) and halve it until \(W(\tau)\) is smaller than the tolerance, possible by continuity at zero. Then test successive \(n\) starting at eight. We use (22) only as a sufficient condition for stopping. All these comparisons reduce to finite polynomial signs by quantifier elimination, including (22) by the definitions of least upper and greatest lower bounds. For algebraic input data specified by integer polynomials and rational isolating intervals they are decidable by quantifying the unique roots. For arbitrary reals this assertion uses exact sign tests on the given data. The search terminates for every positive tolerance.
+\end{proof}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the mathematical argument, drafted the manuscript
+and checked the proof using a structured natural-language review.
+
+\begin{thebibliography}{9}
+
+\bibitem{Axler}
+S.~Axler,
+\emph{Measure, Integration \& Real Analysis},
+Graduate Texts in Mathematics 282, Springer, 2020.
+\href{https://measure.axler.net/MIRA.pdf}{Author's online edition},
+14 December 2026.
+
+\bibitem{BCV}
+K.~Burazin, I.~Crnjac and M.~Vrdoljak,
+\href{https://doi.org/10.2298/FIL2417033B}{Explicit Hashin--Shtrikman bounds in 3D linearized elasticity},
+\emph{Filomat} \textbf{38} (2024), 6033--6048.
+
+\bibitem{Kern}
+C.~Kern,
+\emph{Limits to the elastic moduli of three-dimensional composites},
+\href{https://arxiv.org/abs/2612.35862v1}{arXiv:2612.35862v1}, 2026.
+
+\bibitem{MR}
+M.~Miettinen and U.~Raitums,
+\href{https://ems.press/content/serial-article-files/35169}{On \(C^1\)-regularity of functions that define \(G\)-closure},
+\emph{Z. Anal. Anwend.} \textbf{20} (2001), 203--214.
+
+\bibitem{MBH}
+G.~W.~Milton, M.~Briane and D.~Harutyunyan,
+\href{https://doi.org/10.2140/memocs.2017.5.41}{On the possible effective elasticity tensors of 2-dimensional and 3-dimensional printed materials},
+\emph{Math. Mech. Complex Syst.} \textbf{5} (2017), 41--94.
+
+\bibitem{Tarski}
+A.~Tarski, \emph{A Decision Method for Elementary Algebra and Geometry},
+2nd ed., RAND, R-109, 1957.
+
+\end{thebibliography}
+\end{document}
