@@ -1,0 +1,720 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mean-square displacement in the three-dimensional Anderson model at fixed uniform disorder},pdfauthor={Kaiwen Jin}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\numberwithin{equation}{section}
+\title{Mean-square displacement in the three-dimensional Anderson model at fixed uniform disorder}
+\author{Kaiwen Jin\\\normalsize\texttt{yui.ui.siki@gmail.com}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\hyphenpenalty=10000
+For the Anderson model on the cubic lattice with independent uniform site potentials, we prove that the disorder-averaged mean-square displacement from a single site is at most linear in time at every fixed positive disorder strength. This gives the positive-time upper bound in Simon's \emph{Diffusive Bound on “Transport” in Random Potentials} for this model. The proof controls the squared resolvent with a spatial weight by removing auxiliary absorptions on successively larger cubes. A weighted estimate on at most three boundary variables controls the cost of removal. Together with a shell estimate of Bassett, the bound gives two-sided linear growth at every sufficiently late time for weak fixed disorder. For Simon's \emph{Quantum diffusion} problem this gives the order of growth of the averaged mean-square displacement in dimension three at weak uniform disorder. We do not prove that the ratio of mean-square displacement to time converges.
+\end{abstract}
+
+\section{Introduction}
+
+A particle initially at a single lattice site spreads under the unitary evolution of a random Hamiltonian. How fast does its mean-square distance from that site grow? A positive fraction of the mass at distances of order $\sqrt t$ gives a linear lower bound at time $t$. For the upper bound even a small fraction of the mass matters if it travels much farther. We study this second moment for a single, fixed distribution of the site energies as time tends to infinity.
+
+Let $(V_x)_{x\in\Z^3}$ be independent uniform variables on $[-\sqrt3,\sqrt3]$. On complex $\ell^2(\Z^3)$ set
+\[
+ (H_\lambda u)(x)=\sum_{|y-x|_1=1}u(y)+\lambda V_x u(x),\qquad
+ M_\lambda(t)=\EE\sum_{x\in\Z^3}|x|^2
+  |\langle\delta_x,e^{-itH_\lambda}\delta_0\rangle|^2 .
+\]
+Here $|\cdot|_1$ is the sum of absolute coordinates, $|\cdot|$ is Euclidean length and $\delta_x$ is the unit vector at $x$. The expectation is over the static potential. We use neither an energy filter on $\delta_0$ nor a time average in the conclusion.
+
+\begin{theorem}\label{thm:main}
+For every $\lambda>0$ there is a finite $C_\lambda$ such that $M_\lambda(t)\le C_\lambda t$ for every real $t>0$. There is a $\lambda_0>0$ such that for every $0<\lambda<\lambda_0$ there are $0<c_\lambda\le C_\lambda<\infty$ and $t_\lambda<\infty$ with
+\[
+ c_\lambda t\le M_\lambda(t)\le C_\lambda t\qquad(t\ge t_\lambda).
+\]
+\end{theorem}
+
+Simon asked for a linear upper bound on the expected second moment for the Anderson model and more general random potentials \cite[Problem~12B, p.~444]{Simon84}. The first assertion gives that bound at positive times for the three-dimensional uniform model. In his later Problem~3 \cite[Example~2.1 and Problem~3]{Simon00}, Simon asks about growth as a constant times $t$ in the regime of absolutely continuous spectrum in dimension at least three, leaving the averaging unspecified. Theorem~\ref{thm:main} makes no spectral assumption. It gives the order of the averaged moment for weak disorder in dimension three and leaves open a limiting diffusion coefficient. We make no assertion about individual realizations or a Brownian limit.
+
+\paragraph{Related results.}
+Erd\H{o}s, Salmhofer and Yau \cite{ESY} obtained a heat equation for the averaged Wigner distribution in a scaling limit in which the coupling tends to zero. At fixed weak coupling, Gao \cite{Gao} proposes a diffusion result for initial data filtered to a spectral interval in dimension three. Our upper estimate needs control over the whole energy range, including the spectral edges.
+
+For the unfiltered initial state, Bassett \cite[Appendix~G]{Bassett} gives a lower bound on the mass in a diffusive shell. We use this preprint result for the lower estimate in Theorem~\ref{thm:main}. Henriksson \cite[Corollary~13]{Henriksson} also obtains a linear lower bound for compactly supported bounded densities at weak coupling. His positive limiting slope result \cite[Theorem~15]{Henriksson} concerns densities proportional to $\exp(-(1+v^2)^p)$ for $0<p<1/6$. The uniform distribution has a hard cutoff, and the corresponding upper estimate is left open in \cite[Section~17]{Henriksson}.
+
+\paragraph{The upper bound.}
+We integrate the squared resolvent at imaginary part $\tau>0$ against the square of the distance. A trace per site converts a bound at $\tau=1/t$ into a bound at the prescribed time. The main work is to control this spatial weight uniformly for energies in compact subintervals of the interior of the band.
+
+We use the absorption method developed for the planar Anderson model in \cite{Planar}. Its scattering matrices, resonant profiles, transmission comparisons, hierarchy of cubes and local observation argument are the basis of our proof. We give the arguments in the form needed here. There is permanent absorption $\tau$ at every site. Additional absorptions at rare, suitably chosen sites allow us to control the mean cost of transport, measured by a sum of squared distances weighted by transmission probabilities. To recover the original dynamics we must remove these extra absorptions. Each removal restores the true value of the potential at the same site.
+
+In the planar construction of \cite{Planar}, the coupling to the interior misses one direction in each triple of corner sites. In our cubic geometry, three rows couple to six sites at a vertex, leaving three directions invisible to the interior. Moreover, the exceptional boundary configurations on which a comparison of transmissions might fail could carry most of the incoming signal. Our estimate tests one boundary row at a time, hence at most three variables. It bounds the exceptional weight relative to the total squared signal, uniformly in the exterior matrix and in the incoming vector. This permits a comparison between open sites at two successive scales. Although the comparison loses a large factor, only its logarithm enters the cost of removal.
+
+Section~\ref{sec:time} gives the time criterion, the lower estimate and the spectral edge bounds. Section~\ref{sec:port} introduces the scattering cost and the law of a resonant cube. We prove the weighted boundary estimate in Section~\ref{sec:weight} and use it for the local transmission bounds in Section~\ref{sec:transfer}. Section~\ref{sec:thin} controls the cost of removing the extra absorptions, conditional only on an initial cost bound proved in Section~\ref{sec:screen}. Section~\ref{sec:limit} removes the last scale and the finite volume.
+
+\section{From times to energies}\label{sec:time}
+Write $v_x=\lambda V_x$ and $h=\sqrt3\lambda$. The $v_x$ are independent uniforms on $[-h,h]$. Abbreviate $H=H_\lambda$, $M=M_\lambda$ and $U_s=e^{-isH}$. We write $x\sim y$ for $|x-y|_1=1$ and $|x|_\infty$ for maximum norm. We use counting measure on the lattice and the scalar product conjugate-linear on the left. Write $D=6+h$. Thus $\|H\|\le D$ by absolute row and column sums, $H$ is self-adjoint on the entire space and $U_s$ is unitary by the exponential series. Norms of operators are induced by the Euclidean or square-sum norm unless otherwise specified. Constants $c,C>0$ can change and may depend on $h$. No uniformity as $h$ decreases to zero is intended.
+
+All site averages use probability measure. We use Tonelli for nonnegative integrands, Fubini under absolute bounds and dominated convergence as in \cite[5.28, 5.32 and 3.31]{Axler}. The measures are sigma finite. The finite matrix operations on nonsingular sets and the countable limits below are measurable. Conditioning in the finite constructions can be read throughout as iterated integration over independent variables.
+
+\subsection{The lower bound}
+The result of Bassett \cite[Appendix G, Theorem III, (G1)]{Bassett} used here is the following. In integer dimension $d\ge3$, write $\widetilde H_\eta$ for the operator with positive unit nearest-neighbor hopping and i.i.d. uniform variables on $[-1,1]$ multiplied by $\eta$. There exist $0<a<A<\infty$, $p>0$ and $\eta_*>0$ depending only on $d$ such that for $0<\eta<\eta_*$ and real $s\ge41\eta^{-8}$,
+\[
+ \EE\sum_{a\sqrt s/\eta<|x|\le A\sqrt s/\eta}
+ |\langle\delta_x,e^{-is\widetilde H_\eta}\delta_0\rangle|^2\ge p .
+\]
+We use the theorem as stated in that preprint. In dimension three take $\eta=h$, since $v_x/h$ are independent uniforms on precisely that interval. Thus $\widetilde H_h$ has the law of $H_\lambda$. Each summand on the shell acquires a factor at least $a^2s/h^2$ in the moment. Consequently $M(s)\ge pa^2s/h^2$ on the stated time range.
+
+\subsection{A criterion for the upper bound}
+For $E\in\R$, $\tau>0$ define
+\[
+ G(E,\tau)=(H-E-i\tau)^{-1},\qquad
+ K(E,\tau)=\tau^2\EE\sum_x |x|^2 |G(E,\tau)_{x0}|^2 .
+\]
+The inverse has norm at most $1/\tau$ by taking imaginary parts against a vector, with existence also following from
+\[
+ G(E,\tau)=i\int_0^\infty e^{(iE-\tau)s} U_s\,ds .
+\]
+Indeed integration on bounded intervals and differentiation of the exponential give the inverse identity on both sides with an endpoint error of norm $e^{-\tau s}$. Each entry is measurable by the series and the integral. Scalar Plancherel \cite[11.47, 11.82]{Axler} for the entries of $\mathbf{1}_{s\ge0}e^{-\tau s} U_s$, in both $L^1$ and $L^2$ by unitarity, at frequency $-E/(2\pi)$ gives by nonnegative integration
+\begin{equation}\label{eq:plan}
+ \int_\R K(E,\tau)\,dE=2\pi\tau^2\int_0^\infty e^{-2\tau s} M(s)\,ds .
+\end{equation}
+
+To recover fixed times, use the functional $\varphi(B)=\EE B(0,0)$ on translation-covariant random matrices of uniformly bounded operator norm. Covariance means that shifting both indices is the same as shifting the potential by that vector. Products and adjoints preserve it. For such matrices $\varphi(BC)=\varphi(CB)$, since
+$\EE B(0,x)C(x,0)=\EE C(0,-x)B(-x,0)$ by invariance of the product law under shifts, with absolute sums bounded by the product of the two uniform operator bounds. The shift invariance follows on finite-coordinate events from identical factors and extends by approximation. Indeed events approximable by finite-coordinate events in the sum of the two measures form a sigma algebra, by first truncating countable unions to finite ones.
+
+For $1\le j\le3$ let
+\[
+ D_j(s)_{xy}=(x_j-y_j)U_s(x,y).
+\]
+These matrices are covariant and bounded. In the series the $k$th power of $H$ has range $k$ and absolute row and column sums at most $D^k$, giving the summable bound $kD^k |s|^k/k!$ after entrywise multiplication by $x_j-y_j$. This avoids any domain assumption on the position operator. Splitting $x_j-y_j$ at the intermediate site gives
+$D_j(r+s)=D_j(r)U_s+U_rD_j(s)$, with absolute convergence by Cauchy--Schwarz. The squared norm $\sum_j\varphi(D_j(s)^*D_j(s))$ equals $M(s)$, an ordinary mean-square column norm. Both left and right multiplication by a covariant unitary preserve it by traciality. The triangle inequality therefore makes $\sqrt{M}$ subadditive. For $t>0$ square the estimate at $s,t-s$ and integrate to obtain
+\begin{equation}\label{eq:point}
+ t M(t)\le4\int_0^t M(s)\,ds .
+\end{equation}
+A uniform bound for \eqref{eq:plan} at all sufficiently small $\tau>0$ gives $M(t)\le Ct$ for large $t$ by setting $\tau=1/t$ and using $e^{-2s/t}\ge e^{-2}$ on $[0,t]$. The series estimate gives $M(t)=O(t^2)$ on bounded time intervals.
+
+\paragraph{Reduction to the interior.}
+For $|E|\ge 2D$ the geometric series gives
+$|G_{x0}|\le(2/|E|)(D/|E|)^{|x|_1}$, hence $K(E,\tau)\le C |E|^{-2}$ for $0<\tau\le1$. We next prove a uniform bound for $|E|\ge D-\kappa$ for some $\kappa>0$. It will then suffice to bound $K$ uniformly on any compact subinterval of $(-D,D)$ as $\tau$ goes to zero.
+
+\subsection{The two spectral edges}\label{sec:edges}
+We treat the edges by a finite-volume fractional moment argument. For a finite $\Omega\subset\Z^3$ use the Dirichlet restriction (extend by zero) with inverse $G_\Omega$ at $E+i\tau$. Fix $s=1/8$. We will prove
+\begin{equation}\label{eq:edge}
+ \EE |G_\Omega(x,y)|^s\le C e^{-c|x-y|_\infty}\quad(x,y\in\Omega,\ |E|\ge D-\kappa,\ 0<\tau\le1)
+\end{equation}
+uniformly in the shape.
+
+\paragraph{Two integrations.}
+For $0<p<1$ the uniform average on $[-h,h]$ of $|a v+b|^{-p}$ is at most $C_p\max(|a|,|b|)^{-p}$ for complex coefficients, with constants allowed to depend on $h$. If $|b|>2h|a|$ use the reverse triangle inequality. Otherwise divide by $|a|$ and integrate the power singularity at the real part of the zero. We allow an infinite bound for the zero polynomial. For a polynomial of degree at most one in each of two variables, apply this twice, retaining after the first step the affine coefficient containing a largest coefficient. This gives the same bound using the largest coefficient in modulus.
+
+Eliminating the other sites gives a diagonal entry $1/(v-a)$ and for distinct endpoints gives the off-diagonal entry
+\[
+ -c_0/((v-a)(w-b)-c_0^2)
+\]
+with all parameters independent of these endpoints. The eliminated blocks are invertible by the imaginary part. The denominator has coefficient maximum $D_0=\max(1,|a|,|b|,|ab-c_0^2|)$, so $|c_0|^2\le D_0^2+D_0$. Thus the conditional $2s$ moment is uniformly bounded. Also, in any one physical diagonal variable each inverse entry is a quotient $P/Q$ of affine polynomials, by cofactors. Its $2s$ moment to the power $1/2$ is at most $C$ times its $s$ moment. Indeed normalize each nonzero polynomial by its own maximum coefficient. The numerator then has bounded supremum and a strictly positive lower bound for the integral of its absolute $s$ power by compactness, continuity and nonvanishing as a polynomial. The denominator has bounded supremum and the required negative moment. Scaling back proves the comparison, also trivial for zero numerator.
+
+\paragraph{A double cut.}
+Take $A=\Omega\cap\{z: |z-x|_\infty\le R\}$ and $O=\Omega\setminus A$ with $y\in O$. Use ordered cut bonds $(u,v)$ with $u\in A,v\in O$. Subtract inverses with and without cut bonds in the two orders to get
+\[
+ G_\Omega(x,y)=-\sum_{u,v}G_A(x,u)G_\Omega(v,y),\qquad
+ G_\Omega(v,y)=G_O(v,y)-\sum_{u',v'}G_\Omega(v,u')G_O(v',y).
+\]
+Take the $s$ power of absolute values term by term, using $(a+b)^s\le a^s+b^s$ for $a,b\ge0$ by differentiation. In the double sum integrate first in the two independent variables at $v,u'$. Apply Cauchy--Schwarz to the middle factor and the product of the two outer factors. The middle $2s$ moment is bounded as above. The left factor uses only $u'$ of these variables and the right only $v$. The one-variable comparisons followed by independence of the restrictions therefore give
+\begin{equation}\label{eq:cut}
+ \EE|G_\Omega(x,y)|^s\le C(R+1)^4
+ \max_{(u,v)}\EE|G_A(x,u)|^s \max_{(u',v')}\EE|G_O(v',y)|^s .
+\end{equation}
+This includes the single sum by independence and the $O((R+1)^2)$ bond count. With no cut bond the left side is zero.
+
+\paragraph{Choosing the length.}
+For large odd $r$ set $2R+1=r^{12}$ and tile that cube by cubes of side $r$. Except on an event of probability at most $r^{33}2^{-r^3}$ every small cube contains a site outside $A$ or a site in $A$ with $v_z\le0$. Select one such site in each small cube. For $u$ extended by zero, the form of $D-H_A$ equals
+\[
+ \sum_{\{z,z'\}:z\sim z'} |u_z-u_{z'}|^2+
+ \sum_{z\in A}(h-v_z)|u_z|^2
+\]
+with unordered edges. From any site use a path of length at most $3r$ in its cube to the selected site. The squared value is bounded by twice the selected squared value plus $6r$ times the sum of squared differences along the path. Sum over at most $r^3$ sites per cube. This proves $D-H_A\ge \Delta I$ with $\Delta=c_h r^{-4}\le1$, since a selected nonzero value costs at least $h$ in the second sum.
+
+For $E\ge D-\Delta/2$ on the event that every small cube has such a selected site the inverse norm is at most $2/\Delta$ by real parts. Conjugating the operator by the diagonal $e^{a|z-x|_\infty}$ changes it by norm at most $6(e^a-1)$ by row and column sums. Take $a=c\Delta$ with this bound at most $\Delta/4$. Inverting by a geometric series and using symmetry yields $|G_A(x,u)|\le (4/\Delta)e^{-aR}$ at cut endpoints. On failure use Cauchy--Schwarz with the uniform $2s$ moment. Consequently the coefficient of the last maximum in \eqref{eq:cut} is at most
+\[
+ C(R+1)^4\left[(4/\Delta)^s e^{-saR}+ r^{33/2}2^{-r^3/2}\right].
+\]
+Fix $r$ so large that this is below $1/2$ and set $\kappa=\Delta/2$. Each iteration moves the first point by at most $R+1$, in a new deterministic restriction, until its distance to $y$ is at most $R$ or no coupling remains. The uniform moment bound at termination gives \eqref{eq:edge}. Alternating parity multiplication reverses the hopping and the law of $v$ is symmetric, so negation and complex conjugation give the opposite edge.
+
+For fixed $\tau>0$ exhaust the lattice by finite cubes. The evolution entries converge by the exponential series since every fixed power eventually agrees and the tails at fixed time are bounded by those of $e^{D|t|}$. Unitarity and the integrable exponential in the inverse formula then give entry convergence. The bound $1/\tau$ permits passage through expectation. Since $\tau^2 |G_{x0}|^2\le\tau^s |G_{x0}|^s$, summing \eqref{eq:edge} against $|x|^2$ proves the required edge bound.
+
+\section{Absorption on a torus}\label{sec:port}
+We adapt the resonant cells, scattering comparison, thinning and local observations of the planar argument in \cite{Planar}. Our objective is a bound on the expected cost per unit volume, with the distance represented by chords on the torus. Throughout the finite system there is permanent positive absorption, even when every auxiliary absorption has been removed.
+
+\subsection{Transmission probabilities and cost}
+On the discrete torus $(\Z/N\Z)^3$ let $H^\#$ have unit nearest-neighbor hopping and real site values, possibly changed from the true ones at certain sites. A port $a$ at $x_a$ of strength $\sigma_a>0$ means a column $\sqrt{\sigma_a}e_{x_a}$ of a real matrix $Y$. There is one permanent port of strength $\tau\in(0,1]$ at every site and at most one extra port of strength at most one there. In this finite setting write
+\[
+ G=(H^\#-E-iYY^\top)^{-1},\qquad S=I+2iY^\top GY .
+\]
+The superscripts $\top,*$ denote transpose and conjugate transpose. Put $\Im L=(L-L^*)/(2i)$. If $-\Im L>0$ call $L$ strictly dissipative. Such a matrix is invertible and
+\begin{equation}\label{eq:ward}
+ \Im L^{-1}=(L^{-1})^*(-\Im L)L^{-1}
+\end{equation}
+by subtraction. The same formula applies to any invertible $L$. Schur complements preserve strict dissipativity, by testing on the extension of a vector that solves the eliminated rows with zero right hand side. Symmetry under transpose is preserved as well. Thus $S^\top=S$, and expansion using \eqref{eq:ward} gives $S^*S=I$.
+
+For a real vector $f$ assigned to each site, use $f_a=f(x_a)$ and put
+\[
+ M_a=\sum_j |S_{ja}|^2 |f_j-f_a|^2,\qquad
+ \mathcal Q=\tfrac12\sum_a M_a .
+\]
+For the application take the six components given by the three pairs
+\[
+ \frac{N}{2\pi}\big(\cos(2\pi x_k/N),\sin(2\pi x_k/N)\big),\quad 1\le k\le3 .
+\]
+For Euclidean distance $d_N$ using shortest coordinate representatives,
+$(2/\pi)d_N(x,y)\le |f(x)-f(y)|\le d_N(x,y)$ by the chord formula and the bounds on sine on $[0,\pi/2]$. With only the permanent ports and true potentials, the off-diagonal probabilities are $4\tau^2|G_{xy}|^2$. Thus the expected cost divided by volume controls the periodic analogue of $K(E,\tau)$ by translation invariance. We return to this relation in Section~\ref{sec:limit}.
+
+\subsection{Removal at a single site}
+Closing an extra port $a$ means dropping its column and replacing a reference value by its true value, a real increment $\delta$. Let $\sigma$ be its strength and $x$ its site. In retained and removed order set
+\[
+ S=\begin{pmatrix}A&u\\u^\top& b\end{pmatrix},\qquad
+ b=1+2ig,\quad g=\sigma G_{xx}.
+\]
+We have $|b|<1$, since $\Im G_{xx}>0$ and the permanent port at $x$ has nonzero transmission from $a$. The site matrix changes by $(\delta+i\sigma)e_x e_x^\top$. Subtracting
+$(\delta+i\sigma)G e_xe_x^\top G/(1+(\delta+i\sigma)G_{xx})$ from $G$ gives the new inverse by multiplication. The retained scattering matrix becomes $A+\gamma uu^\top$ with
+\[
+ z=(\delta+i\sigma)/(\delta-i\sigma),\qquad
+ \gamma=\frac{z}{1-zb}.
+\]
+For scalar data subtract $f_a$ and put $F=\diag(f_j-f_a)_{j\ne a}$. Since the squared moduli of $S$ sum to one in each row and column, the old cost is $\Tr(F^2-FAFA^*)$. Substitution gives
+\[
+ \mathcal Q_{\rm new}-\mathcal Q
+ =-2\Re(\gamma u^\top F A^*F u)-|\gamma|^2(u^*F u)^2 .
+\]
+Since $\|A\|\le1$, the coefficient of $\gamma$ inside the real part has modulus at most $\|Fu\|^2=M_a$. Summing over components and averaging only the hidden shift, with the open system fixed, gives
+\begin{equation}\label{eq:close}
+ \EE_\delta \mathcal Q_{\rm new}\le\mathcal Q+2|\mu| M_a,\qquad \mu=\EE_\delta\gamma .
+\end{equation}
+
+A Cauchy law of scale $\sigma$ would make the mean $\mu$ vanish. To stay inside the allowed interval of site values we need a truncated law. Fix a Lipschitz cutoff $0\le\chi\le1$ equal to one near zero and zero outside a fixed neighborhood of zero, for instance piecewise linear. Use the probability density proportional to
+$\chi(\delta)\sigma/(\pi(\delta^2+\sigma^2))$. For all small $\sigma$,
+\begin{equation}\label{eq:mu}
+ |\mu|\le C,\qquad |\mu|\le C\sqrt\sigma\quad\text{if }|g|>\sqrt\sigma .
+\end{equation}
+Indeed, under the uncut density the substitution $\delta=\sigma\cot(t/2)$ gives $z=e^{it}$ uniform on the circle. The geometric series in $bz$ has zero average after multiplication by $z$. The deleted density $d(t)=1-\chi(\sigma\cot(t/2))$ relative to circle probability is supported within $C\sigma$ of zero, bounded by one and Lipschitz with constant $C/\sigma$, since in the transition region $|t|$ is comparable to $\sigma$ modulo $2\pi$. Thus the normalizing integral is $1-O(\sigma)$ and we need only bound the integral against $d$. On its support $|1-bz|\ge2|g|-C\sigma$, proving the second bound. For the first we may suppose $1/2<|b|=r<1$. Use $\gamma=b^{-1}((1-bz)^{-1}-1)$ and recenter at the angle $-\arg b$. The real part of $(1-re^{it})^{-1}$ is positive of mean one by the geometric series. The imaginary part is odd and bounded by $C/|t|$ for $0<|t|\le\pi$ by the formula $r\sin t/((1-r)^2+2r(1-\cos t))$. If the translated support is at distance at least $\sigma$ from zero, integrate absolutely. Otherwise it is in a symmetric interval of length $O(\sigma)$ about zero. Subtract the translated density's value at zero there, using oddness and the Lipschitz bound. Both estimates are uniform.
+
+\paragraph{Two matrix facts.}
+For a complex symmetric strictly dissipative matrix with a real variable $v$ added at coordinate $j$, the $jj$ entry of its inverse is $(v-a)^{-1}$ with $\Im a>0$, by the scalar Schur complement. Its imaginary part integrates to $\pi$ on the real line by the arctangent formula. With the opposite sign of dissipation the opposite imaginary part does so.
+
+For a complex symmetric strictly dissipative $L(r)$ of size $n$ whose entries are rational functions without poles on a compact real interval, we will use
+\begin{equation}\label{eq:phase}
+ \left|\int \Im\Tr(L(r)^{-1}L'(r))\,dr\right|\le n\pi .
+\end{equation}
+Successive scalar Schur complements factor the determinant into $n$ pivots in the lower half-plane. The pivots are rational without poles on the interval, and their arguments are continuously differentiable since they lie in the open lower half-plane. The sum of their arguments chosen in $(-\pi,0)$ has derivative equal to the integrand by logarithmic differentiation. The bound follows by endpoints.
+
+\subsection{A resonant cube}\label{sec:cell}
+We construct a distribution of true site values in a cube, called the branch law. It will be the conditional law in a cube accepted in the sampling procedure of Section~\ref{sec:thin}. The center of the cube will carry an extra port. A reference potential at that site tunes the cube to energy $E$ before coupling to the exterior. Its true value differs by the random shift in the removal formula.
+
+We work locally in energy. Around any $E_0\in(-6-h,6+h)$ choose $\theta$ a rational multiple of $\pi$ with $|E_0-6\cos\theta|<h$, by continuity and density. On a neighborhood of $E_0$ we have $|E-6\cos\theta|\le h-5a$ for some $a>0$. A phase $\phi$ may be chosen with $\inf_{k\in\Z}|\cos(\theta k+\phi)|>0$, by periodicity and avoidance of finitely many zeros. Constants below can depend on these choices but are uniform on the neighborhood. Use a cutoff in \eqref{eq:mu} supported on $[-a,a]$.
+
+\paragraph{The two boundary layers.}
+A tile is a cube of odd side $b=2L+7$ with center denoted by $0$ in local coordinates, $L$ sufficiently large. Take the cube $|x|_\infty\le L-1$ and adjoin its exterior nearest neighbors $Z$ to form $V$. Let $J=V\setminus\{0\}$, let $B$ be the exterior nearest neighbors of $V$, and set $Z^+$ equal to $Z$ together with its neighbors in $J$.
+
+Write $P_+$ for coordinate projection onto $Z^+$, extended by zero on other coordinates. Put $p_x=\mathbf{1}_{x\sim0}$ on $J$ and $M_{xy}=\mathbf{1}_{x\sim y}$ for $x\in J,\ y\in B$. Only the $Z$ rows of $M$ are nonzero. Each $z\in Z$ has one coordinate of modulus $L$ and the others of modulus at most $L-1$. Moving the first coordinate out gives a private column. Moving another out can give at most two further columns, each shared by two rows, with two coordinates of modulus $L$. These are all possibilities. Thus on rows $Z$
+\begin{equation}\label{eq:inc}
+ I\le MM^\top\le6I
+\end{equation}
+by the private columns and row and column sums. Denote by $P$ both the real orthogonal projection onto the row space in the $B$ coordinates and its range, complexified for the equations. Use real orthonormal bases. Then $M$ restricted to $P$ has minimum singular value at least one. All $V\cup B$ are inside the tile.
+
+\paragraph{A profile with a gap on the punctured set.}
+Let $c_k=\cos(\theta k+\phi)$ and define the real sequence $l_k$ by $l_0=0$ and $l_k+l_{k+1}=\operatorname{sign}(c_k c_{k+1})$ in both directions. Then $|l_k|\le|k|$. Write $s_x=x_1+x_2+x_3$ and define the profile on $V\cup B$, with the tuned site values needed only on $V$, by
+\[
+ \psi_x=e^{-\nu |x|_\infty+u l_{s_x}}c_{s_x}/c_0,\qquad
+ v_x^0=E-\sum_{y\sim x}\psi_y/\psi_x\quad (x\in V).
+\]
+At $u=\nu=0$ the neighbor ratio sum is $6\cos\theta$. For fixed sufficiently small $\nu>0$ and $|u|\le c/L$ with $c>0$ sufficiently small, each neighbor ratio is changed by at most $a/6$, since $|l_{s_x}|+|l_{s_y}|\le 6(L+1)$ on the edges used. Thus $|v_x^0|\le h-4a$ and $|\psi_x|$ is comparable to $e^{-\nu|x|_\infty}$.
+
+Let $A^0$ be the Dirichlet hopping on $J$ plus $\diag_J(v^0-E)$, and $\Psi=\diag_J\psi$. For $Q=-\Psi A^0\Psi$ the real quadratic form on $w$ is the sum of
+$\psi_x\psi_y(w_x-w_y)^2$ over unordered edges meeting $J$, with $w=0$ off $J$. Its derivative in $u$ replaces each weight by $|\psi_x\psi_y|$ by the recursion. Put $W=\Psi^2$. Along a path from $x$ to zero decreasing absolute coordinates, of length at most $3L$, all absolute edge weights are at least $c'|\psi_x|^2$ (start by moving inward from $Z$). Thus Cauchy--Schwarz along each path and summation over $O(L^3)$ starting points give
+\[
+ Q'\ge c' L^{-4} W,\qquad -CLW\le W'\le CLW .
+\]
+Throughout the parameter interval the $W$ are comparable by diagonal entries. Hence for $q=L^{-10}$ and $u_2-u_1>C q L^4$,
+$Q(u_2)-qW(u_2)>Q(u_1)+qW(u_1)$ as forms. By congruence this means that the number of eigenvalues of $-A^0(u_2)$ strictly above $q$ is at least the number of eigenvalues of $-A^0(u_1)$ at least $-q$. For each index in decreasing order the set where the eigenvalue is in $[-q,q]$ has diameter at most $CqL^4$. The union has length $O(L^3 q L^4)=o(L^{-1})$. Fix $u$ outside it. The choice can be independent of $E$ in this neighborhood because $v^0-E$ is. We have $\|(A^0)^{-1}\|\le L^{10}$.
+
+\paragraph{Random perturbations and root calibration.}
+Use
+\[
+ \epsilon=e^{-\nu L},\qquad \sigma=\epsilon^2,\qquad d=\lfloor D_2\log L\rfloor .
+\]
+Choose $D_1=14$, later $D_2$ sufficiently large, and finally $D_3> D_1+\nu D_2+10$ sufficiently large. The scale $\epsilon$ is the size of the profile at the boundary. We will use $\sigma$ for the extra absorption and $d$ for the depth needed to transmit a signal to this profile.
+
+Recall that $Z^+$ consists of $Z$ and its neighbors in $J$. Perturb $v^0$ on $J$ by a common uniform $r\in[-L^{-D_1},L^{-D_1}]$ on $Z^+$ and by independent centered uniform variables at every site of $J$, also independent of $r$. Their half-width is $L^{-D_3}$ in the shell $L-|x|_\infty\le d+5$ and $\epsilon L^{-D_3}$ elsewhere. Let $A$ be $A^0$ with these diagonal changes. The statements here also hold with the individual perturbations set to zero.
+Throughout the proof a polynomial bound means at most $C L^C$ and an inverse polynomial lower bound means at least $C^{-1}L^{-C}$ for large $L$. Neither depends on the exterior, $\tau$, or torus size. With constants fixed before $D_2,D_3$,
+\begin{equation}\label{eq:profile}
+ \|A^{-1}\|\le 2L^{10},\qquad
+ \|A^{-1}p+\psi|_J\|\le C L^C\epsilon,\qquad
+ \|P_+ A^{-1}p\|\le C L^C\epsilon .
+\end{equation}
+Indeed the inverse follows by a geometric series. The unperturbed residual $A^0\psi|_J+p$ is $-M\psi|_B$, since $\psi_0=1$. On $B$ and $Z^+$ the profile is $O(\epsilon)$, on the shell it is $O(\epsilon L^{\nu D_2})$, and elsewhere bounded. Multiplying the changes by these sizes bounds the residual by $C L^{3/2}\epsilon$ in norm. Applying $A^{-1}$ proves the estimates.
+
+Use reference value $v_{\rm ref}=E+p^\top A^{-1}p$ at the root. It differs from $v_0^0=E-p^\top\psi|_J$ by at most $CL^C\epsilon$. The true value is $v_{\rm ref}+\delta$. Independently of the other choices, draw $\delta$ from the truncated Cauchy law in \eqref{eq:mu}, with scale $\sigma$ and cutoff supported on $[-a,a]$. When open, use the reference value and an extra port of strength $\sigma$. The $B$ variables are untouched i.i.d. uniforms on $[-h,h]$. This defines the branch law of true variables on $V$ and specifies the open system from them alone, since $v_{\rm ref}$ uses the actual diagonal on $J$. The law is inside the original support and has a density relative to the original product bounded by
+\begin{equation}\label{eq:lik}
+ \exp(C L^4+C L^3\log L).
+\end{equation}
+In fact for each fixed $r$ the $|J|$ individual densities cost at most $C L^{D_3}/\epsilon$ apiece and the root at most $C/\sigma$. Averaging $r$ preserves the bound. All potential changes in an open configuration are confined to the extra port sites.
+
+\section{A weighted estimate from sparse rows}\label{sec:weight}
+The boundary of Section~\ref{sec:cell} has triples of rows at a corner involving six columns. Instead of eliminating the three missing directions explicitly, we test one row at a time. We must control a bad set under a weight that can itself peak near a singular matrix.
+
+\begin{lemma}\label{lem:weight}
+Let $P$ be any real orthogonal projection in a finite coordinate space. Let $T$ be complex symmetric with $-\Im T>0$, $k$ any complex vector, and $b$ a real unit vector in $P$ supported on at most three coordinates, with support $S_0$. Add independent uniforms $v_i$ on $[-h,h]$ there, any other fixed real entries being included in $T$. For $0<t<1$ put
+\[
+ G_t=(T+\diag_{S_0}v-itP)^{-1},\qquad G=G_1,\quad
+ f=PGk,\qquad \rho=\|f\|^2 .
+\]
+Here $\diag_{S_0}$ is zero outside $S_0$. For $0<\alpha<1$ we have
+\begin{equation}\label{eq:weight}
+ \EE[\rho\,\mathbf{1}_{\mathcal A}]\le C\alpha^{-C} t^{1/5}\EE\rho,\qquad
+ \mathcal A=\{t\Im(b^\top G_t b)\ge\alpha\}.
+\end{equation}
+The constants depend only on $h$.
+\end{lemma}
+
+The test in $\mathcal A$ uses absorption $t$ on $P$, while the weight measures the response at unit absorption. In the application $k$ is an exterior source and $\rho$ is the weight against which we must compare two transmissions. In this section a polynomial cost means $C\alpha^{-C}$. In particular we require no lower bound on the dissipation margin.
+
+\begin{proof}
+We first locate a minimal group of coordinates whose replacement makes the response to $b$ small. This will set a separate scale for each variable. On the resulting rectangle we bound the volume of the exceptional set and then control the concentration of the weight on that set.
+
+\paragraph{Replacing a minimal set.}
+For $w=tG_t b$, \eqref{eq:ward} gives $\|Pw\|^2\le\Im(b^\top w)\le\|Pw\|$, $\|PGP\|\le1$ (test any unit vector of $P$), and
+\[
+ |w_i|^2\le t\,\Im (G_t)_{ii}.
+\]
+For the last estimate use transpose symmetry and $b\in P$ in the $i$th column. Since $w=G(tb-i(1-t)Pw)$ and the input on the right has norm at most one in $P$, transpose symmetry and the reality of $P$ give $|b^\top w|\le\|PG b\|$. Thus $\|PG b\|\ge\alpha$ on $\mathcal A$.
+
+Independently sample reference values $v'_i$ uniformly on $[R,2R]$, with $R>2h+1$ sufficiently large at polynomial cost. Write $G^I$ for $G$ with precisely $I\subseteq S_0$ replaced, and $a_I=\|PG^I b\|$. At each fixed original point with probability at least $1/2$,
+\begin{equation}\label{eq:ref}
+ a_{S_0}<\alpha/1000,\qquad
+ |(G^I)_{ii}|\le1\quad(i\in I\subseteq S_0).
+\end{equation}
+Indeed by \eqref{eq:ward} and Cauchy--Schwarz, $a_{S_0}^2\le\sum_{i\in S_0}\Im(G^{S_0})_{ii}$, whose average is at most $3\pi/R$. For each of at most twelve diagonal tests the bad interval has length at most two by the scalar inverse formula. Use the bounds on the mean and the union bound.
+
+On $\mathcal A$ and \eqref{eq:ref}, choose a set $I$ of minimum size $m$ such that $a_I<\alpha 10^{-m}$. Break ties in a fixed order. Then $1\le m\le3$ and
+\begin{equation}\label{eq:minimal}
+ a_J\ge\alpha 10^{-|J|}\quad(J\subsetneq I).
+\end{equation}
+For each choice fix all references and all original variables outside $I$. We bound the integral on this event slice by a small multiple of the weight integral on the entire slice of the physical box. Assume the event slice nonempty.
+
+\paragraph{Rescaling the restored variables.}
+Let $E_I$ denote inclusion of the $I$ coordinates. Put
+\[
+ D=E_I^\top G^I E_I,\quad U=PG^I E_I,\quad
+ d_i=\Im D_{ii}\in(0,1],\quad s_i=(v_i-v'_i)^{-1}.
+\]
+Here $\Im D\ge U^*U$. Restoring a set of entries subtracts from $G^I$ the product of its corresponding columns, the inverse of the corresponding principal block of $D+\diag s$, and its corresponding rows. This follows by multiplication, with invertibility by strict positivity of the imaginary part. Restoring only $i$ changes $PG^I b$ by $-U_i U_i^\top b/(s_i+D_{ii})$, with $U_i$ a column. Thus on the event, by \eqref{eq:minimal},
+\[
+ \frac{\|U_i\|^2}{|s_i+D_{ii}|}\ge\delta:=9\alpha 10^{-m},
+ \qquad \sqrt{\delta d_i}\le\|U_i\|\le\sqrt{d_i}.
+\]
+Write $D_s=\diag(d_i^{-1/2})$, $U'=U D_s$ and
+\[
+ x_i=(s_i+\Re D_{ii})/d_i,\qquad B(x)=D_s(D+\diag s)D_s .
+\]
+Its $j$th diagonal is $x_j+i$, $\Im B\ge (U')^* U'$, and $|x_i|\le\delta^{-1}$ on the event. Its off-diagonals have polynomial bounds as well. For $|B_{ij}|>8/\delta+4$ the two-by-two block has inverse of norm at most $2/|B_{ij}|$ at an event point, by a geometric series about its off-diagonal part. Restoring this pair changes $PG^I b$ by at most $4/|B_{ij}|$ since the two normalized columns have norms at most one. This contradicts \eqref{eq:minimal} for $I\setminus\{i,j\}$. The off-diagonals are fixed across the slice.
+
+Intersect each transformed physical interval with $[-1-\delta^{-1},1+\delta^{-1}]$ to form a rectangle $Q$. Each original image has length at least $2h/(9R^2 d_i)$ by differentiation. As an event point is present, each truncated length is at least $\min(1,2h/(9R^2))$. The absolute Jacobian from $x$ to $v$ is $\prod_i d_i |v_i-v'_i|^2$ and varies by a bounded factor there, since $R/2\le |v_i-v'_i|\le3R$. In particular the ratio of the largest to the smallest Jacobian on this rectangle is bounded independently of the $d_i$.
+
+\paragraph{Volume and weight.}
+The identity
+\[
+ Pw=PG^I(tb-i(1-t)Pw)-\sum_{i\in I}U_i(v_i-v'_i)w_i
+\]
+paired with $b$ gives $\sum_i\sqrt{d_i}|v_i-v'_i|\,|w_i|\ge\alpha-a_I$ on the event. With the other coordinates fixed,
+\[
+ \int d_i|v_i-v'_i|^2|w_i|^2\,dx_i
+ =\int |w_i|^2\,dv_i\le\pi t
+\]
+on the corresponding intervals, by the diagonal integral and the bound for $w_i$. Squaring the sum, using $m\le3$ and integrating on $Q$ shows that the event slice has volume at most $C\alpha^{-C}t$ in these coordinates.
+
+On the whole rectangle we have
+\[
+ f=f_0-U' B^{-1}q,\quad f_0=PG^I k,\qquad q=D_s E_I^\top G^I k .
+\]
+We first show
+\begin{equation}\label{eq:extract}
+ \|f_0\|^2+\|q\|^2\le C\alpha^{-C}\int_Q\|f\|^2\,dx .
+\end{equation}
+The polynomial $f\det B$ is affine in each variable. Its full multilinear coefficient is $f_0$ and the one missing only $x_j$ is $i f_0-U'_j q_j$, by cofactors. All coefficients in norm are bounded by the rectangle $L^2$ norm of this polynomial at polynomial cost. Indeed rescale to a unit cube, where the scalar estimate follows by taking the positive minimum of the integral of the square on the coefficient unit sphere. A nonzero polynomial cannot vanish on the open cube by successive one-variable restriction. Sum squared estimates over output coordinates and undo the affine substitutions, whose endpoints and reciprocal lengths are polynomially bounded. Since $|\det B|$ is polynomially bounded on $Q$ and $\|U'_j\|\ge\sqrt\delta$, this proves \eqref{eq:extract}.
+
+By \eqref{eq:ward} with the sign reversed,
+\[
+ \rho\le2\|f_0\|^2+2\|q\|^2\sum_j -\Im(B^{-1})_{jj}.
+\]
+Indeed $(U'B^{-1})^*(U'B^{-1})\le-\Im B^{-1}$ and its norm is bounded by the larger matrix's trace. Each scalar summand integrates to at most $\pi$ in $x_j$. Write $C_0$ for the block deleting $j$ and $p_0$ for its coupling column. The scalar Schur denominator $x_j+i-p_0^\top C_0^{-1}p_0$ has imaginary part at least
+\[
+ \|U'_j-U'_{-j}C_0^{-1}p_0\|^2,
+\]
+by testing on $(1,-C_0^{-1}p_0)$ in the indicated order. Multiply the vector inside by $\det C_0$. This polynomial in at most two other variables has full multilinear coefficient $U'_j$. For $0<\beta<1$ its norm can be below $\beta$ only on a set of those variables of volume at most $C\alpha^{-C}\sqrt\beta$. In fact project onto the unit direction of $U'_j$ and take real parts. With two variables the slope in the first is affine in the second with derivative at least $\sqrt\delta$. Slopes smaller in modulus than $\sqrt\beta$ occupy length at most $2\sqrt{\beta/\delta}$. All other slices cost length at most $2\sqrt\beta$. With one variable use slope at least $\sqrt\delta$, and with zero variables use the constant norm bound from below, taking empty determinant one.
+
+Off these exceptional slices the scalar inverse has modulus at most $C\alpha^{-C}\beta^{-2}$ since $|\det C_0|$ is polynomially bounded. On the exceptional slices use the full one-variable integral bound. The integral of $\rho$ over the event slice is therefore at most
+\[
+ C\alpha^{-C}(\sqrt\beta+t+t\beta^{-2})(\|f_0\|^2+\|q\|^2).
+\]
+Set $\beta=t^{2/5}$, use \eqref{eq:extract} and Jacobian comparability, and enlarge the weight integral on the right to the full physical box of the $I$ variables. Sum over $I$ and integrate the remaining data. By \eqref{eq:ref} we lose at most a further factor two, proving \eqref{eq:weight}.
+\end{proof}
+
+\paragraph{Consequence for the boundary.}
+Take now the row space $P$ of the incidence matrix $M$ of Section~\ref{sec:cell}, with $T,k$ as in Lemma~\ref{lem:weight}, $\mathcal T=T+\diag_B v$ with independent uniform variables on $B$, and $\rho=\|P(\mathcal T-iP)^{-1}k\|^2$. There is a fixed exponent $A_1$ such that
+\begin{equation}\label{eq:goodB}
+ \EE_B[\rho\,\mathbf{1}_{\{\|P\mathcal T^{-1}P\|\le L^{A_1}\}}]\ge\tfrac12\EE_B\rho .
+\end{equation}
+Indeed if $\|P\mathcal T^{-1}P\|>1/t$, the inverse identity forces $\|P(\mathcal T-itP)^{-1}P\|>1/(2t)$, since the first matrix equals the second minus $it$ times their product. Recall that $M$ has $|Z|=O(L^2)$ nonzero rows, each with at most three entries equal to one and the rest zero. The normalized nonzero rows $b$ of $M$ obey $\sum_b b b^\top\ge P/3$ by \eqref{eq:inc}. Applying \eqref{eq:ward} and taking the trace on $P$ gives
+$\sum_b t\Im(b^\top(\mathcal T-itP)^{-1}b)\ge1/12$.
+Use \eqref{eq:weight} conditioned off each row support with $\alpha=1/(13|Z|)$. The sum of the bounds is polynomial in $L$ times $t^{1/5}\EE_B\rho$. Take $t=L^{-A_1}$ with $A_1$ sufficiently large.
+
+\section{Comparison at the boundary of a tile}\label{sec:transfer}
+Recall the sets from Section~\ref{sec:cell}. The center $0$ and punctured set $J$ form $V$, whose outer layer $Z$ couples to the exterior neighbor set $B$ through $M$. The projection $P$ retains the row space of $M$. The projection $P_+$ on $J$ retains $Z$ and its neighbors in $J$.
+
+Fix all data outside $V\cup B$ and a source port $j$ there. Assume there are no extra ports on $B$. Eliminate the exterior sites from the equations with source column $Y_j$. There is no direct coupling from these sites to $V$. The resulting $B$ block is $\mathcal T=T+\diag_B v$, where $T$ is complex symmetric strictly dissipative, including permanent absorption. The resulting source is a vector $k$ on $B$, including the input multiplier. Both are fixed by the exterior. Eliminate the orthogonal complement of $P$ on $B$, which does not couple to $V$. The new block and source, and a useful normalization, are
+\begin{equation}\label{eq:source}
+ \widehat T=(P\mathcal T^{-1}P|_P)^{-1},\quad
+ \widehat k=\widehat T P\mathcal T^{-1}k,\quad
+ k_*=(\widehat T-iI)^{-1}\widehat k,\quad \rho=\|k_*\|^2.
+\end{equation}
+Indeed solving the $B$ equations with and without an input from $V$ gives these formulas, and adding $-iP$ before elimination gives $k_*=P(\mathcal T-iP)^{-1}k$. The Schur complement is strictly dissipative, so $\|(\widehat T-iI)^{-1}\|\le1$. Below $M$ is restricted to $P$ and given an additional zero row at the root when used on $V$.
+
+For the branch law of Section~\ref{sec:cell}, with $\epsilon=e^{-\nu L}$ and $\sigma=\epsilon^2$, keep the root port $a$ open and use $G$ for the reduced inverse on $V\oplus P$. Define
+\[
+ u=\epsilon G e_0,\qquad g=\sigma G_{00},\qquad T_j=\widehat k^\top u_P .
+\]
+Reciprocity by transpose symmetry gives $|S_{ja}|^2=4|T_j|^2$. Fix $c_*>2\nu$. For $0<\tau\le e^{-c_*L}$ we will prove
+\begin{align}
+ \EE |T_j|^2 &\ge e^{-C(\log L)^2}\EE_B\rho,\label{eq:low}\\
+ \EE (|\mu|\,|T_j|^2)&\le e^{-c' L}\EE |T_j|^2.\label{eq:relative}
+\end{align}
+Here and in these two estimates we average the branch on $V$ and the true product law on $B$, with $\mu$ the conditional mean in \eqref{eq:close}. No constant uses a bound on $T$ or $k$. The lower estimate will let us compare contributions from two different scales. The relative estimate makes the error from truncating the Cauchy law small compared with the transmission itself. Section~\ref{sec:envelope} gives the complementary upper estimate when the interior is allowed to vary.
+
+\subsection{Transmission from a regular boundary}\label{sec:regular}
+By \eqref{eq:goodB} it suffices for \eqref{eq:low} to work with $\|\widehat T^{-1}\|\le L^{A_1}$. Recall that $A$ is the perturbed real operator on $J$ with $E$ subtracted and that $r$ is its common shift on $Z^+$, uniform on $[-L^{-D_1},L^{-D_1}]$. By \eqref{eq:source} the regularity condition is on $P\mathcal T^{-1}P$ alone. Fix such boundary data with $\rho>0$. If $\rho=0$, then $\widehat k=0$ and the lower bound costs nothing.
+
+First switch off all individual perturbations on $J$, keeping $r$. For
+$\mathcal B=\widehat T-M^\top A^{-1}M$,
+\[
+ \mathcal B'=M^\top A^{-1}P_+ A^{-1}M\ge c'I_P.
+\]
+Indeed for $w=A^{-1}Mx$ the $Z$ rows of $Aw=Mx$ use only $P_+ w$ and have bounded operator norm, so $\|P_+w\|\ge c'\|x\|$ by \eqref{eq:inc}. Here $A$ is real symmetric. For $\xi>0$ let $K_\xi=(\mathcal B-i\xi I)^{-1}$. If $\|\mathcal B^{-1}\|>\xi^{-1}$ then $\|K_\xi\|\ge1/(2\xi)$ by the inverse identity, so $\xi\Tr\Im K_\xi\ge1/4$ by \eqref{eq:ward}. The matrix $\mathcal B-i\xi I$ is strictly dissipative and rational in $r$ without poles on the closed interval, since $A$ is affine there with inverse bounded by \eqref{eq:profile} and $M^\top A^{-1} M$ is real symmetric. Since $\Im\Tr(K_\xi\mathcal B')\ge c'\Tr\Im K_\xi$, \eqref{eq:phase} bounds the length of this bad set by $C\xi\dim P$. Taking for instance $\xi=L^{-D_1-6}$ leaves at least half the uniform $r$ mass with polynomially bounded $\|\mathcal B^{-1}\|$. These bounds are fixed before $D_2,D_3$.
+
+Fix such an $r$, still with all individual perturbations set to zero. Omit the root and temporarily omit the permanent absorption on $J$ only. With $p$ the column of adjacencies from the root to $J$, put
+\[
+ R=\begin{pmatrix}A&M\\ M^\top&\widehat T\end{pmatrix}^{-1},
+ \quad \Gamma=R_{JJ},\quad z=R_{JP}\widehat k,\quad U=\Gamma p/\epsilon .
+\]
+Eliminating $J$ gives $R_{PP}=\mathcal B^{-1}$, $R_{JP}=-A^{-1}M\mathcal B^{-1}$ and
+\[
+ \Gamma=A^{-1}+A^{-1}M\mathcal B^{-1}M^\top A^{-1},\qquad
+ \Gamma^{-1}=A-M\widehat T^{-1}M^\top .
+\]
+The last formula eliminates $P$ instead. Thus $R$ and $\Gamma^{-1}$ have polynomial bounds. To compare source sizes put $\Delta=iI-M^\top A^{-1}M$ and $b_0=\mathcal B^{-1}\widehat k$. Then
+\[
+ b_0=(I-\mathcal B^{-1}\Delta)k_*,\qquad
+ k_*=(I+(\widehat T-iI)^{-1}\Delta)b_0 .
+\]
+It follows that $\|b_0\|$ is between inverse polynomial and polynomial multiples of $\sqrt\rho$, and $\|z\|\le C L^C\sqrt\rho$. From $Az=-Mb_0$ the $Z$ rows again give $\|P_+ z\|\ge c'\|b_0\|$. Thus some $j_0\in Z^+$ has $|z_{j_0}|\ge C^{-1} L^{-C}\sqrt\rho$.
+
+On the other hand,
+\[
+ U=\frac{A^{-1}p}{\epsilon}
+    +A^{-1}M\mathcal B^{-1}\frac{M^\top A^{-1}p}{\epsilon}.
+\]
+By \eqref{eq:profile} this differs from $-\psi|_J/\epsilon$ by at most a polynomial in norm with exponent independent of $D_2,D_3$. At depth $d=\lfloor D_2\log L\rfloor$, the profile satisfies $|\psi_i|/\epsilon\ge c'e^{\nu d}$. Fix $D_2$ so large that $c'e^{\nu d}\ge c''L^{\nu D_2}$ dominates this polynomial with a positive power to spare. Thus $|U_i|\ge2$ at every site of depth $L-|i|_\infty=d$ for large $L$.
+
+\subsection{Passing a signal through the shell}\label{sec:path}
+The incoming vector $z$ has a large component near $Z$, whereas $U$ has large components at depth $d$. We connect these sites by entries of $\Gamma$, so that changing one site value after another carries a lower bound from one end to the other.
+
+Join $j_0$ to depth $d$ by decreasing absolute coordinates that exceed $L-d$, moving first off $Z$ if needed. There are at most $3d$ steps, all in $J$, with every vertex after the first outside $Z$. For a step $y,j'$ let $B_0=\Gamma^{-1}$, so $(B_0)_{yj'}=1$ since the $j'$ row of $M$ is zero. Write $S_y,S_{j'}$ for the supports of those columns of $B_0$ and
+$\delta_0'=(2|J|\max(1,\|B_0\|)^2)^{-1}$. Form a graph on their union by joining $a\in S_y$ to $b\in S_{j'}$ if $|\Gamma_{ab}|\ge\delta_0'$. The endpoints $y,j'$ lie in the union and are connected. Otherwise, for the diagonal indicator $F$ of the component of $y$, extended by zero,
+\[
+ 1=|[F,B_0]_{yj'}|=|(B_0[F,\Gamma]B_0)_{yj'}|
+ \le \delta_0' |J|\,\|B_0\|^2\le\tfrac12 .
+\]
+Here $[F,B_0]=-B_0[F,\Gamma]B_0$ and only pairs separated by $F$ enter. Each column has sum of absolute values at most $\sqrt{|J|}\|B_0\|$. The at most seven sites of $S_{j'}$ meet every graph edge, so a simple connecting path has at most fourteen edges. Both supports lie within the shell, since outside $Z$ only nearest-neighbor and diagonal entries occur, and the dense correction is supported on $Z\times Z$. Concatenate the paths and erase loops. This yields distinct sites $j_0,\ldots,j_m$, $m\le C\log L$, ending at depth $d$ and joined by inverse polynomial entries of $\Gamma$. Choose ties in fixed order, before using the individual perturbations.
+
+Keeping the chosen $r$ and path fixed, choose $D_3$ sufficiently large to restore the individual perturbations. All the bounds needed on this path persist with constant-factor slack for every allowed perturbation or partial perturbation. In detail, for the diagonal perturbation $D'$ on $J$, $\|D'\|\le L^{-D_3}$, and the geometric series for $R$ gives $\|R_{\rm new}-R\|\le2\|R\|^2 L^{-D_3}$. This retains the edge lower bounds, the $PP$ inverse bound on $\mathcal B_{\rm new}^{-1}$ and the norm bound on $R$. Also $z_{\rm new}-z=-\Gamma_{\rm new}D'z$, preserving the initial component bound up to a factor two. The formula for $U$ and \eqref{eq:profile} still give $|U_{j_m}|\ge1$, using the same polynomial exponents. This last step uses the profile estimate even for perturbed data, to avoid an error of size $L^{-D_3}/\epsilon$.
+
+Expose the nonpath variables first. Set $w=L^{-D_3}$ and successively expose the uniform changes $\zeta\in[-w,w]$ at the path sites. With symbols now denoting their current values, the change at $j_l$ replaces $z_{j_{l+1}}$ by
+\[
+ z_{j_{l+1}}-\Gamma_{j_{l+1}j_l} z_{j_l}
+                  \frac{\zeta}{1+\Gamma_{j_l j_l}\zeta}.
+\]
+This is the rank-one inverse identity. The denominators have moduli between $1/2$ and $3/2$ by the choice of $D_3$. Values on $[-w,-w/2]$ and $[w/2,w]$ are separated by at least $c'w|\Gamma_{j_{l+1}j_l} z_{j_l}|$ by subtracting the fractions. Thus on at least one of these intervals the modulus is at least a quarter of this bound, with conditional probability at least $1/4$. At the terminal site the same argument applies to $p^\top z/\epsilon$ with coefficient $U_{j_m}z_{j_m}$. By independence, multiplying these probabilities and inverse polynomial gains gives
+\begin{equation}\label{eq:pathgain}
+ \PP\{|p^\top z/\epsilon|\ge e^{-C(\log L)^2}\sqrt\rho\}\ge e^{-C(1+\log L)} .
+\end{equation}
+Only the next component is needed after each update.
+
+\paragraph{Putting the root back.}
+Restore $-i\tau$ on $J$ and denote the resulting blocks and response by $\Gamma_\tau,z_\tau$. The same inverse identity yields
+$\|\Gamma_\tau-\Gamma\|\le C L^C\tau$ and
+$\|z_\tau-z\|\le C L^C\tau\sqrt\rho$. After restoring the open root, transpose symmetry identifies $T_j$ with $\epsilon$ times the response at the root to the source $\widehat k$. Eliminating $J\oplus P$ gives $T_j=-\epsilon p^\top z_\tau/D_a$ with the scalar Schur complement $D_a$ below. Using $\sigma=\epsilon^2$, we write this as
+\[
+ T_j=-\frac{p^\top z_\tau/\epsilon}{D_a/\sigma},
+ \qquad D_a=v_{\rm ref}-E-i\sigma-i\tau-p^\top\Gamma_\tau p.
+\]
+The denominator satisfies $-\Im D_a\ge\sigma$ by the inverse identity \eqref{eq:ward}. Its normalized modulus is at most a polynomial because
+\[
+ v_{\rm ref}-E-p^\top\Gamma p
+ =-p^\top A^{-1}M\mathcal B^{-1}M^\top A^{-1}p,
+ \qquad \|M^\top A^{-1}p\|\le C L^C\epsilon .
+\]
+The errors after normalization in denominator and numerator are at most $C L^C\tau/\sigma$ and $C L^C\tau\sqrt\rho/\epsilon$ respectively. Since $c_*>2\nu$, the latter is smaller than half the threshold in \eqref{eq:pathgain} for large $L$. Squaring, including the success probability and the half of the $r$ interval, then averaging by \eqref{eq:goodB}, proves \eqref{eq:low}.
+
+\subsection{Relative cost of a closure}\label{sec:relative}
+Recall $u=\epsilon G e_0$ and $g=\sigma G_{00}$ for the reduced inverse with the root open. The stronger bound in \eqref{eq:mu} leaves the region $|g|\le\sqrt\sigma=\epsilon$ to be treated. Varying the common shift estimates the response at $Z^+$ even on this exceptional set.
+
+With boundary and individual perturbations fixed, vary $r$ over its full interval. Keep the root open and all permanent absorptions present. From the real calibration and inverse differentiation,
+\[
+ v_{\rm ref}'=-\|P_+ A^{-1}p\|^2,\qquad
+ g'=-u^\top P_+u-(v_{\rm ref}'/\sigma)g^2 .
+\]
+Thus $|v_{\rm ref}'|/\sigma\le C L^C$ by \eqref{eq:profile}. With $D'=-\Im G^{-1}$, \eqref{eq:ward} gives $|g|^2\le u^*D'u=\Im g\le1$, using the root absorption and $\Im g\le |g|$. Here $G^{-1}$ is strictly dissipative and its entries are affine in $r$ except for the calibrated root, which is rational without poles because \eqref{eq:profile} holds on the full closed interval for every fixed individual perturbation. Applying \eqref{eq:phase} to $G^{-1}$, whose determinant phase derivative is
+$\Tr(P_+\Im G P_+)+(v_{\rm ref}'/\sigma)\Im g$, gives
+\[
+ \int \Tr(P_+\Im G P_+)\,dr\le C L^C .
+\]
+By symmetry $\Im u=G^*D'u$ for the entrywise imaginary part, so Cauchy--Schwarz in the positive form $D'$ yields
+\[
+ \|P_+\Im u\|^2\le(\Im g)\Tr(P_+\Im G P_+).
+\]
+On $\Omega=\{r:|g|\le\epsilon\}$ this gains a factor $\epsilon$ after integration. The set consists of polynomially many intervals and points. Indeed $v_{\rm ref}$ is rational with denominator $\det A$ of degree at most $|J|$ and the entries of $G^{-1}$ otherwise affine or constant in $r$. Clearing denominators in the cofactors of size $O(L^3)$ gives polynomial degrees bounded by $C L^6$, with no poles on the interval. The real polynomial inequality for $|g|^2\le\epsilon^2$ therefore has polynomially many components, including the possibility of an identically zero polynomial. Integrate $\Re g'$ on each interval using $|\Re g|\le\epsilon$ at both endpoints. The other derivative term has modulus at most $C L^C\epsilon^2$ there. Since
+$\|P_+u\|^2=\Re(u^\top P_+u)+2\|P_+\Im u\|^2$, dividing by the interval length $2L^{-D_1}$ gives
+\[
+ \EE_r \mathbf{1}_\Omega\|P_+u\|^2\le C L^C\epsilon .
+\]
+In the $Z$ rows of $G^{-1}u=\epsilon e_0$, the internal terms involve only $P_+u$. By \eqref{eq:inc}, and then the $P$ rows, we have
+$\|u_P\|+\|\widehat T u_P\|\le C\|P_+u\|$. Thus
+\[
+ |T_j|=|k_*^\top(\widehat T-iI)u_P|\le C\sqrt\rho\,\|P_+u\|.
+\]
+Use \eqref{eq:mu} separately on $\Omega$ and its complement to get
+\[
+ \EE(|\mu|\,|T_j|^2)\le C L^C\epsilon\,\EE_B\rho+C\epsilon\,\EE|T_j|^2 .
+\]
+This proves \eqref{eq:relative} by \eqref{eq:low} since $\epsilon=e^{-\nu L}$.
+
+\subsection{A bound for arbitrary internal choices}\label{sec:envelope}
+With the same exterior and boundary, allow an arbitrary subset $D_0\subset V$ of extra port sites, strengths in $[e^{-C_0L},1]$, and real reference values bounded by $C_0$, where $C_0$ is fixed. Elsewhere on $V$ the real values must be true. All choices can depend on the true interior values. We claim a common nonnegative upper bound on $\sum_{a\in D_0}|S_{ja}|^2$, as a function of the true $V$ values for fixed exterior and boundary, whose true product expectation is at most
+\begin{equation}\label{eq:env}
+ e^{C L^C}\rho .
+\end{equation}
+For fixed $D_0$, write $E_0$ for its coordinate inclusion. Replace these strengths by one and the references by true values. For the original reduced inverse $G$ and replacement $G'$,
+$(G')^{-1}=G^{-1}+E_0\Delta E_0^\top$ with $\|\Delta\|\le C$.
+By \eqref{eq:ward}, $\|E_0^\top G E_0\|\le e^{C_0L}$, using the minimum absorption on these sites as in Section~\ref{sec:weight}. Hence
+\[
+ E_0^\top G=(I+E_0^\top G E_0\Delta) E_0^\top G',
+ \quad
+ \sum_{a\in D_0}|S_{ja}|^2\le e^{C L}\|E_0^\top G'_{VP}\widehat k\|^2 ,
+\]
+where the same inclusion is used into $V$ when appropriate.
+
+Write $\|\cdot\|_{\rm HS}$ for the square root of the sum of squared entry moduli. By symmetry and \eqref{eq:ward},
+$X=\|G'_{VV} E_0\|_{\rm HS}^2\le\Tr\Im G'_{VV}$. Each summand of the trace has integral at most $\pi/(2h)$ against its own true variable by the scalar inverse formula, since $D_0$ is fixed in this calculation. If $H'_V$ is the $VV$ block of $(G')^{-1}$, then $\|H'_V\|\le C$ and
+\[
+ M G'_{PV} E_0=E_0-H'_V G'_{VV} E_0,\qquad
+ G'_{VP}\widehat k=-G'_{VV}M k_*-iG'_{VP} k_* .
+\]
+The first formula and \eqref{eq:inc} give $\|G'_{PV}E_0\|_{\rm HS}^2\le C(|D_0|+X)$. Therefore the second and symmetry give $\|E_0^\top G'_{VP}\widehat k\|^2\le C\rho (|D_0|+X)$. Summing these upper bounds including $e^{CL}$ over the $2^{|V|}$ fixed subsets gives a single function with \eqref{eq:env} even for adaptive choices.
+
+\section{Removing auxiliary absorptions}\label{sec:thin}
+We use a finite hierarchy as in \cite{Planar}. The boundary coordinates in the present construction always have their true product law in a branch. This will allow a comparison with the same exterior in two different configurations.
+
+The roles of the two scales are different. We close the sites at one level by independent thinning, keeping any open sites at larger levels. As the proportion remaining at the current level decreases, a bound using only \eqref{eq:relative} would have a nonintegrable factor. We will compare with the cost already contributed in expectation by the next level.
+
+Take side $N$ a power of three and levels $n\le l\le m$ with $b_l=3^l$, $b_m\le N/3$. Partition the torus into nested coordinate tiles of these sides, each parent consisting of $27$ children. Take $n$ sufficiently large throughout, write $L_l=(b_l-7)/2$, and assume
+\begin{equation}\label{eq:admissible}
+ 0<\tau\le e^{-c_* L_m}.
+\end{equation}
+All local laws and bounds above apply at each level with $L=L_l$.
+
+\paragraph{Sampling.}
+Start with true independent potentials on the entire torus. Each tile at level $l$ has an independent selector with probability $q_l=\exp(-b_l^6)$, independent of the potentials. A tile is eligible if its selector is present and no strict ancestor has a selector. Descendants of a selected tile are excluded even if that tile is ineligible or subsequently rejected. Eligible tiles are disjoint. In an eligible tile use a fresh independent uniform on $[0,1]$ to accept with probability
+$p_l$ times the branch density ratio of \eqref{eq:lik} at the true $V$ values, where $p_l=q_l$. This is at most one for $n$ large. Open the root exactly at accepted tiles. Do not change any true variables in the underlying sample.
+
+Given the selectors, in each eligible tile the joint measure of acceptance and the true variables is $p_l$ times the branch law on $V$ times the original law elsewhere in the tile. This follows by integrating the auxiliary uniform. The choices on disjoint tiles are independent. In particular, when a root is open, we can condition on acceptance, the other potentials, and the necessary choices outside the tile, leaving the independent increment $\delta$ with the specified cutoff density. We do not condition on the numerical value of its acceptance uniform or any unused descendant test. The reference and all open-system entries are fixed in this conditioning. This remains true when disjoint roots have been closed using their true values.
+
+\paragraph{Expected cost during a level.}
+Starting with all accepted roots open, process levels $n,\ldots,m-1$ in increasing order. During level $l$ keep each accepted root of this level independently with probability $\theta\in[0,1]$, closing the others as in \eqref{eq:close}. Higher levels stay open if accepted. Previously closed ports stay closed, and there is no new eligibility test. Let $F_l(\theta)=\EE\mathcal Q$ for the chord data of Section~\ref{sec:port}, and let
+\[
+ B_l=q_lp_l (N/b_l)^3\,3 b_{l+1}^2,\qquad
+ Z_l(\theta)=\EE\sum_{a}\sum_{x_j\notin D(a)}
+              |S_{ja}|^2|f_j-f_a|^2 ,
+\]
+where $a$ ranges over the surviving level-$l$ extra ports and $D(a)$ is the parent tile. We have $Z_l\le2F_l$ and
+\begin{equation}\label{eq:thin1}
+ -F_l'(\theta)\le C B_l+C e^{-c'L_l} Z_l(\theta)/\theta,\qquad 0<\theta\le1 .
+\end{equation}
+Indeed attach survival marks to every level-$l$ tile. Differentiating the finite product probability gives for the negative derivative the sum of the mean differences of cost with one mark forced off versus on, all other marks unchanged. Each term vanishes unless the tile is accepted. Equivalently take the expectation of the sum over survivors of the differences from closing each separately, divided by $\theta$. This is a polynomial differentiation at fixed finite volume with bounded costs by unitarity. Conditional on acceptance as above, \eqref{eq:close} bounds each mean increase.
+
+Inside the parent, the squared oscillation is at most $3 b_{l+1}^2$, and each row has mass one. By \eqref{eq:mu} and acceptance probability at most $q_lp_l$ this gives the first term.
+
+For each $j$ outside the parent, condition on the selectors with the tile eligible, acceptance and survival there, and all exterior data off the tile, including other marks. The branch law on $V$ and the true law on $B$ remain, independently of the exterior. Hence \eqref{eq:relative} applies to this pair, with deterministic distance weight. Sum to obtain \eqref{eq:thin1}.
+
+\paragraph{Comparison with the alternative of an open parent.}
+For $K_l=\exp(C b_{l+1}^{C_1})$ with constants large enough,
+\begin{equation}\label{eq:cap}
+ Z_l(\theta)\le \theta K_l F_l(\theta)+C\theta B_l .
+\end{equation}
+Replace $f_a$ by the value at the parent center $x_D$ in the distance weight, using
+$|f_j-f_a|^2\le2|f_j-f(x_D)|^2+2|f(x_D)-f_a|^2$.
+The second term costs at most $2\theta B_l$ by the same count. For the first, group by parent $D$ and work with that parent's sets $V,B$. If any strict ancestor of $D$ is selected there are no child contributions. Otherwise condition on this absence, on the true values outside $V\cup B$, and on the randomness determining choices in tiles disjoint from $D$. Leave the parent's own selector and all choices inside it free. All exterior ports and references are fixed, since a change there could only come from a disjoint tile or a strict ancestor and the latter are excluded. No center of a child is outside $V$ for large $n$, since each coordinate offset is at most $b_{l+1}/3$. Lower levels have already been closed. Thus there are no extra ports on $B$ and changes inside $D$ affect only $V$.
+
+For each fixed $j$ outside $D$, form the same $T,k$ in \eqref{eq:source} for all remaining alternatives. Child survivors require at least one of the $27$ survival marks to be on. These marks are independent of the potentials and the pointwise upper bound in \eqref{eq:env}. That bound applies since all active strengths inside the parent are between $e^{-C_0 L_{l+1}}$ and one for a fixed $C_0$, and references are bounded. Dropping all other restrictions on child contributions thus gives the conditional estimate
+\[
+ \EE\sum_{a\text{ surviving child of }D}|S_{ja}|^2
+ \le 27\theta\, e^{C b_{l+1}^{C_1}}\EE_B\rho .
+\]
+Under the same conditioning the parent itself is selected and accepted with probability $q_{l+1}p_{l+1}$. Its root $a_D$ is then open, all children excluded, and the conditional law is the parent branch with the same untouched $B$ law. Hence by \eqref{eq:low}
+\[
+ \EE[\mathbf{1}_{D\text{ accepted}}|S_{j a_D}|^2]
+ \ge 4 q_{l+1}p_{l+1} e^{-C(\log L_{l+1})^2}\EE_B\rho ,
+\]
+where the summand is defined as zero if absent. Multiply by the centered weight and compare, absorbing the reciprocal probability in $K_l$ by increasing $C,C_1$. The sum of these parent contributions in the original law is bounded by $2 F_l$, because a parent is counted only when its root is actually open. This proves \eqref{eq:cap}.
+
+\paragraph{Integration.}
+Use both bounds on $Z_l$ in \eqref{eq:thin1}, obtaining
+\[
+ -F_l'(\theta)\le C B_l+C e^{-c'L_l}\min(2/\theta,K_l) F_l(\theta).
+\]
+The integral of the minimum on $[0,1]$ is at most $2+2\log K_l$ by splitting at $2/K_l$ for $K_l\ge2$. Integrate from any $\theta$ to one, and concatenate using $F_l(0)=F_{l+1}(1)$, where $F_m(1)$ denotes the final value. The largest cost expectation $F_*$ along this finite interpolation obeys
+\[
+ F_*\le F_n(1)+C\sum_{l=n}^{m-1}B_l+
+ C F_* \sum_{l=n}^{m-1} e^{-c' L_l}(1+\log K_l).
+\]
+The last coefficient is less than $1/2$ by fixing $n$ large, since the logarithm grows at most polynomially in $b_l$. The sum of the $B_l$ is at most $C N^3$ by $p_l=q_l=e^{-b_l^6}$. It remains to prove $F_n(1)\le C_n N^3$.
+
+\section{The initial cost}\label{sec:screen}
+Keep $n$ fixed at the value just chosen. We prove $F_n(1)\le C_n N^3$ for all sufficiently large $N$, uniformly in $m$ and the indicated energy neighborhood. Constants here may depend arbitrarily on $n$. This step adapts the observation argument of \cite{Planar} to volume growth of order three.
+
+\subsection{A local observation inequality}\label{sec:observe}
+We first locate many open roots. We then show that for a typical local potential the values at such a set of roots and the residual in the equation control the solution on a smaller cube.
+
+Choose a large fixed power of three $Q$ with $Q^{1/12}\ge b_n$, and partition the torus into cores of side $Q$. We take $N\ge 100Q$. Write $\Lambda_r(z)$ for the max-norm ball about a core center $z$. In $\Lambda_{3Q}(z)$ test level-$n$ centers for prospective acceptance by ignoring ancestor selectors of side greater than $Q^{1/12}$. Each candidate succeeds with probability at least
+$q_np_n(1-\sum_{l>n}q_l)>0$ by independence and the density rule. Candidates separated by more than $C Q^{1/12}$ have independent tests, since each test reads only the candidate tile and selectors of containing tiles of side at most $Q^{1/12}$.
+
+Cover $\Lambda_{2Q}(z)$ by at most $C Q^{12/5}$ mesh cubes with side comparable to $Q^{1/5}$ inside $\Lambda_{3Q}(z)$. Each contains at least $c Q^{3(1/5-1/12)}=c Q^{7/20}$ independent candidates for large $Q$ at fixed $n$, by spacing points of the $b_n$ grid by a multiple of $b_n$ just above $C Q^{1/12}$. Hence with failure probability at most
+\[
+ C Q^{12/5} \exp(-c_n Q^{7/20})
+\]
+the successful centers are a graph-distance $\ell$-net of $\Lambda_{2Q}(z)$, meaning that every site has one within $\ell=\lceil C'Q^{1/5}\rceil$ steps for a fixed sufficiently large $C'$.
+
+For every such net $\mathcal O\subset\Lambda_{3Q}(z)$ we need the bound
+\begin{equation}\label{eq:observe}
+ \|u|_{\rm core}\|\le C_{\rm obs}\left(
+ \|(H-E)u|_{\Lambda_{3Q}(z)}\|+\|u|_{\mathcal O}\|\right)
+\end{equation}
+for all vectors on $\Lambda_{3Q+1}(z)$, with the \emph{true} hopping and potentials. At each $E$ this holds almost surely with a finite random constant for all nets simultaneously. To prove this, it suffices that a vector killing both right-hand terms vanishes on the core. Indeed restriction then factors linearly through the map to the two right-hand vectors and a linear map in finite dimension is bounded. We can take the vector real by using real or imaginary parts.
+
+Fix a support pattern $\mathcal P$ meeting the core. For any fixed small $c_0>0$ there is an integer $r\in[Q,2Q]$ with
+\[
+ |\mathcal P\cap(\Lambda_{r+1}\setminus\Lambda_{r-\ell})|
+ \le c_0\ell^{-3}|\mathcal P\cap\Lambda_{r-\ell}|,
+\]
+where centers are suppressed. Otherwise at radii separated by $\ell+1$ the count starting from at least one would grow by a factor exceeding $1+c_0\ell^{-3}$ at each step. The final count would be at least $\exp(c Q/\ell^4)$ for some $c>0$, exceeding $C Q^3$ for large $Q$. Write $d_0,p,m_0$ for the support counts at radii $r-\ell,r,r+1$.
+
+From each of the $d_0$ deep support sites follow a path of length at most $\ell$ to an observed zero. The first site off the support lies in $\Lambda_r$ and has at least one support neighbor. There the equation is a nontrivial linear constraint on the $m_0$ support values without a diagonal term. From these missing sites select a maximal family of pairwise distances greater than two. The resulting $k$ constraints are independent by disjoint neighbor sets. Every deep site is within distance $\ell+2$ of a selected site, so $k\ge c\ell^{-3}d_0$ by the volume bound. Choose $c_0<c$ to obtain $m_0-k<p$.
+
+At the $p$ nonzero sites of $\Lambda_r$ the potentials must equal
+$E-\sum_{y\sim x}u_y/u_x$. The $m_0$ admissible support values belong to a linear space of dimension at most $m_0-k$. On bounded parts where all these denominators are bounded away from zero the displayed map is Lipschitz by subtraction of quotients. In orthonormal coordinates each bounded part can be covered by $O(\delta^{-(m_0-k)})$ cubes of side $\delta$. The image is covered by boxes of total $p$-volume $O(\delta^{p-(m_0-k)})$, hence is null. Countably many such parts suffice. The $p$ true potentials have a joint density. A finite union over radii, supports and nets proves the assertion, even for nets depending on those potentials.
+
+For fixed $Q$ take a deterministic $C_{\rm obs}$ so high that the probability of failure for any net is as small as desired, uniformly over the bounded energy neighborhood. Indeed failure for a given constant is measurable by testing rational real and imaginary coordinates, and depends only on the vector of $v_x-E$ on the tested cube. These vectors have uniform densities on translated boxes of the same size. The probability of any given measurable event changes under an energy shift $s$ by at most $C_{Q,h}|s|$ by the volume of the symmetric difference. A finite grid and almost sure finiteness at each grid point give the uniform choice. This is a probability bound at each energy.
+
+\subsection{Paths of good cores}\label{sec:paths}
+Call a core locally bad if the prospective net or the deterministic observation bound fails. Its probability can be made arbitrarily small by first choosing $Q$ and then $C_{\rm obs}$. Tests on cores with centers more than $10Q$ apart in max distance are jointly independent. Also mark every core for which $\Lambda_{4Q}$ meets a selected tile of side $b_l>Q^{1/12}$. Call unmarked, locally successful cores good. In those cores all prospective observations are actual open roots. Every change in the tested rows is at an extra port of side at most $Q^{1/12}$, of strength bounded below by a positive constant depending only on $Q$ and the fixed parameters.
+
+We give a uniform bound on paths of cores, using nearest-neighbor adjacency of cores. Fix a simple path of $s$ distinct cores. The chance that at least $s/8$ are locally bad is at most $2^s p_{\rm bad}^{s/(8C)}$, where $p_{\rm bad}$ bounds the local failure probability and $C$ is absolute. Indeed greedy separation loses at most the bounded number of core centers within $10Q$ of each choice, then one sums over subsets. For marks, a tile of side $b$ can affect at most $C(1+b/Q)^3$ cores. At most $Cs(1+Q/b)^3$ tiles of this side can affect the path. By independence of the selectors, if $X$ counts marked cores on the path, then for any fixed $A>0$,
+\[
+ \EE e^{A X}\le
+ \exp\left(Cs\sum_{b_l>Q^{1/12}}
+ (1+Q/b_l)^3\exp[-b_l^6+CA(1+b_l/Q)^3]\right).
+\]
+Indeed overcount each selected tile by its full possible incidence and use $1+x\le e^x$. For fixed $A$ the coefficient of $s$ tends to zero as $Q$ increases, since $(1+Q/b_l)^3\le (1+Q)^3$ and the exponent is at most $-b_l^6/2$ for large $Q$. In particular $\PP(X\ge s/8)\le e^{s-As/8}$ for large $Q$.
+
+Take $A$ large and then $Q,C_{\rm obs}$ large so each probability is at most $e^{-5s}$. There are at most $6^{s-1}$ simple paths with $s$ vertices from a fixed core. Consequently except on an event of probability $C e^{-c s_0}$, every such path of $s\ge s_0$ vertices from this core has at most $s/4$ nongood cores.
+
+Assign cost one to a physical nearest-neighbor bond when both endpoints lie in good cores, zero otherwise. Write $d_g$ for minimum path cost. For a path of sites starting at a fixed $x$ and ending at $y$, project to cores, dropping repetitions and erasing loops. Each edge of this simple path represents an actual crossing. If $d_N(x,y)\ge r$ its number of vertices is at least $r/(C Q)$ since every core has diameter at most $\sqrt3 Q$ and successive centers are separated by $Q$. On the preceding high probability event with $s_0=\lfloor r/(C Q)\rfloor$, the number of good-to-good crossings is at least $s-1-2(s/4)$. Thus for $r$ sufficiently large in units of $Q$, except with probability at most $C_n e^{-c_n r}$,
+\begin{equation}\label{eq:metric}
+ d_g(x,y)\ge c_n r\quad\text{for all }y\text{ with }d_N(x,y)\ge r .
+\end{equation}
+This uses no independence between the two kinds of failure.
+
+\subsection{A projected inverse bound}\label{sec:projected}
+Use the initial system, with the inclusion $J_g$ of all sites of good cores and $\Pi=[J_g\ \ Y]$. Write $u=G\Pi w$, $A_0=\|J_g^\top u\|$, $B_0=\|Y^\top u\|$, and $W=\|w\|$. On the observed neighborhoods the true residual is
+\[
+ (H-E)u=\Pi w+(H-H^\#)u+iYY^\top u .
+\]
+The real changes and observed values are controlled in norm by port coordinates times a fixed constant, since all relevant extra strengths have the lower bound just proved. Each site is in at most a fixed number of tested neighborhoods, and $\|Y\|\le\sqrt2$. Squaring \eqref{eq:observe} and summing over good cores yields $A_0\le C_n(W+B_0)$. Taking the imaginary part against $u$ gives $B_0^2\le (A_0+B_0)W$. Solving these inequalities, including $W=0$, gives
+\[
+ \|\Pi^\top G\Pi\|\le C_n .
+\]
+
+For a fixed site $x$ multiply site coordinates by $e^{a d_g(x,\cdot)}$ and port coordinates by the same values at their sites. Conjugating $G^{-1}$ changes only hopping entries on good-to-good bonds and adds $J_g D_0 J_g^\top$ with $\|D_0\|\le6(e^a-1)$ by row and column sums. With fixed $a>0$ small depending on $n$, the projected inverse of the conjugated matrix has norm at most $2C_n$. Indeed the new projected matrix $R'$ satisfies
+$R'=R-R\diag(D_0,0)R'$ with $R=\Pi^\top G\Pi$, so use a geometric series. This is also the conjugation of $R$ by the corresponding diagonal on the two groups of columns. On its port block we therefore have, for a source $b$ at $x$, a bound $1+4C_n$ for the norm of the column of $S$ after the same weighting. The assertion holds for every present source at that site.
+
+Together with \eqref{eq:metric} and unitarity on the exceptional event, the expected sum of $|S_{jb}|^2$ over $j$ at distance at least $r$ is at most $C_n e^{-c_n r}$, increasing constants for bounded $r$. For an optional source this denotes the expectation with the sum set to zero when absent, without conditioning on presence. The oscillation of the chord data is at most the distance. Summing the tail bound over shells $k\le d_N<k+1$ with weight $(k+1)^2$ gives a bounded expected cost per possible source. At most two per site are possible, so $F_n(1)\le C_n N^3$ as required.
+
+\section{Removing the finite volume and finishing the proof}\label{sec:limit}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Fix the energy neighborhood of Section~\ref{sec:cell} and all its choices including $n,Q$. For sufficiently small $\tau>0$ choose the least power of three $N\ge\tau^{-3}$ and the largest level $m$ with $c_* L_m\le\log(1/\tau)$, using $c_*>2\nu$ fixed. Then $m>n$, $b_m$ is comparable to $\log(1/\tau)$, $b_m\le N/3$, $N\ge100Q$, and \eqref{eq:admissible} holds. By Sections~\ref{sec:thin} and \ref{sec:screen} the final expected cost is at most $C N^3$.
+
+The chance of any selector at level $m$ is at most $N^3 e^{-b_m^6}$. In its absence the final system has true site values everywhere and only the permanent ports. Compare pointwise on the same true sample with the system of permanent ports alone. Its cost is bounded by $C N^5$ even on the exceptional event by unitarity and the diameter bound. Thus its expected cost divided by $N^3$ is bounded by $C+C N^5 e^{-b_m^6}\le C'$ uniformly. With $G_N$ the true periodic inverse, its off-diagonal squared scattering moduli are $4\tau^2 |G_N(x,y)|^2$. Translation invariance of the true product law and the chord comparison give
+\begin{equation}\label{eq:tor}
+ \tau^2\sum_{x}d_N(0,x)^2\EE|G_N(x,0)|^2\le C .
+\end{equation}
+
+Represent the torus by its centered cube in $\Z^3$ with the same true potentials there. Both its inverse and the infinite inverse satisfy
+\[
+ |G(x,0)|\le(2/\tau)e^{-c\tau |x|_\infty}
+\]
+in their respective coordinates. Indeed conjugate by the exponential of $c\tau$ times max distance to zero truncated at any height. The conjugator is bounded and invertible, and the perturbation has norm at most $6(e^{c\tau}-1)\le\tau/2$ for small fixed $c$, so inversion by series gives the bound on letting the truncation grow. Max distance on the torus uses shortest coordinate representatives. The same argument applies to the Dirichlet cube.
+
+Restrict the infinite column to the cube. It and the periodic column solve the Dirichlet equation there with right hand side $\delta_0$ plus boundary errors from the omitted outside or wrapping bonds. These errors have norm at most $C N\tau^{-1}e^{-c'\tau N}$ because there are $O(N^2)$ boundary sites and all the neighboring values used have max distance at least $(N-1)/2$. The difference of the two restricted columns has norm at most $C N\tau^{-2}e^{-c'\tau N}$ by the Dirichlet inverse bound. Its weighted norm after multiplication by $\tau|x|$ tends uniformly to zero. Outside the cube the squared weighted norm of the infinite column is bounded by $C\sum_{k\ge (N-1)/2}(1+k)^4 e^{-2c\tau k}$, tending to zero since this is at most $C'\tau^{-5} e^{-c\tau (N-1)/2}$ by grouping into intervals of length $\lceil1/\tau\rceil$. Here $\tau N\ge\tau^{-2}$. Thus \eqref{eq:tor} bounds $K(E,\tau)$ uniformly on the neighborhood.
+
+Cover $[-D+\kappa,D-\kappa]$ by finitely many such neighborhoods and take the smallest of their positive damping thresholds. Combining with Section~\ref{sec:edges} and the integrable tail of Section~\ref{sec:time} gives $\sup_{0<\tau\le\tau_0}\int K(E,\tau)\,dE<\infty$ for some $\tau_0>0$ depending only on $h$. For large $t$ set $\tau=1/t$ in \eqref{eq:plan} and apply \eqref{eq:point}. On bounded time intervals we have $M(t)=O(t^2)$ by the series estimate in Section~\ref{sec:time}. This proves the upper bound at every positive time for each fixed $h>0$.
+
+Finally set $\lambda_0=\eta_*/\sqrt3$ and $h=\sqrt3\lambda$. For each $0<\lambda<\lambda_0$ take $t_\lambda=41h^{-8}$, $c_\lambda=pa^2/h^2$ using the constants of the shell theorem in Section~\ref{sec:time}, and increase the finite upper constant if necessary to be at least $c_\lambda$. For every real $t\ge t_\lambda$ this gives $c_\lambda t\le M(t)\le C_\lambda t$ with the specified infinite lattice, fixed coupling and unfiltered initial state $\delta_0$.
+\end{proof}
+
+\paragraph{AI disclosure.}
+OpenAI Codex developed the argument, drafted the manuscript and checked the mathematical reasoning.
+
+\begin{thebibliography}{9}
+
+\bibitem{Axler}
+S.~Axler, \emph{Measure, Integration \& Real Analysis}, Graduate Texts in Mathematics 282, Springer, 2020. \href{https://measure.axler.net/MIRA.pdf}{Author's edition}.
+
+\bibitem{Bassett}
+B.~A.~Bassett, \emph{What Does It Mean for a Quantum Particle to Escape?}, preprint, 2026, \href{https://hexagonmath.org/2612.05921v1}{Hexagon 2612.05921v1}.
+
+\bibitem{ESY}
+L.~Erd\H{o}s, M.~Salmhofer and H.-T.~Yau, \emph{Quantum diffusion for the Anderson model in the scaling limit}, Ann. Henri Poincar\'e \textbf{8} (2007), 621--685. \href{https://arxiv.org/abs/math-ph/0502025v5}{arXiv:math-ph/0502025v5}.
+
+\bibitem{Gao}
+Y.~Gao, \emph{Quantum diffusion at fixed weak disorder in the three-dimensional Anderson model}, preprint, 2026, \href{https://arxiv.org/abs/2612.44282v1}{arXiv:2612.44282v1}.
+
+\bibitem{Henriksson}
+A.~Henriksson, \emph{Quantum particles in the Anderson model are shown to diffuse in certain random lattices at weak disorder}, preprint, 2026, \href{https://hexagonmath.org/2612.05808v3}{Hexagon 2612.05808v3}.
+
+\bibitem{Planar}
+OpenAI, \emph{Pure-Point Spectrum for the Two-Dimensional Anderson Model at Every Positive Disorder}, preprint, September 23, 2026. \href{https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026/build/sections}{Manuscript sections}.
+
+\bibitem{Simon84}
+B.~Simon, \emph{Fifteen problems in mathematical physics}, in \emph{Perspectives in Mathematics}, Birkh\"auser, Basel, 1984, pp.~423--454. \href{https://math.caltech.edu/SimonPapers/R27.pdf}{Author's copy}.
+
+\bibitem{Simon00}
+B.~Simon, \emph{Schr\"odinger operators in the twenty-first century}, in \emph{Mathematical Physics 2000}, Imperial College Press, London, 2000, pp.~283--288. \href{https://math.caltech.edu/papers/bsimon/r40.pdf}{Author's manuscript}.
+
+\end{thebibliography}
+\end{document}
