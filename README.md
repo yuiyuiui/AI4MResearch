@@ -86,7 +86,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [A counterexample to Silvestre’s nonlocal kinetic Krylov–Safonov conjecture](papers/nonlocal-kinetic-krylov-safonov/) | [2026-12-29](papers/nonlocal-kinetic-krylov-safonov/#public-record) | 6.3 Astra | — | Posted |
+| [A counterexample to Silvestre’s nonlocal kinetic Krylov–Safonov conjecture](papers/nonlocal-kinetic-krylov-safonov/) · AIM 365 | [2026-12-29](papers/nonlocal-kinetic-krylov-safonov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/323) |
 | [Selection by vanishing viscosity and separation of conservative approximations for the fractional stochastic Burgers equation](papers/selection-conservative-fractional-burgers/) | [2026-12-28](papers/selection-conservative-fractional-burgers/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09626v1](https://hexagonmath.org/2612.09626v1) |
 | [Nonuniqueness of the invariant law for a stochastic one-dimensional compressible fluid](papers/nonuniqueness-compressible-fluid/) · AIM 1001 | [2026-12-27](papers/nonuniqueness-compressible-fluid/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/312) |
 | [Nonuniqueness in law for stationary Markov solutions of the fractional stochastic Burgers equation](papers/nonuniqueness-stationary-fractional-burgers/) · AIM 999 | [2026-12-26](papers/nonuniqueness-stationary-fractional-burgers/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09625v1](https://hexagonmath.org/2612.09625v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/304) |
