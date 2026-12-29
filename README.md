@@ -156,7 +156,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Mean-square displacement in the three-dimensional Anderson model at fixed uniform disorder](papers/anderson-fixed-uniform-disorder/) | [2026-12-30](papers/anderson-fixed-uniform-disorder/#public-record) | 6.3 Astra | — | Posted |
+| [Mean-square displacement in the three-dimensional Anderson model at fixed uniform disorder](papers/anderson-fixed-uniform-disorder/) · AIM 303 | [2026-12-30](papers/anderson-fixed-uniform-disorder/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/325) |
 | [A logarithmic saving in the fractal Weyl bound for a family of cusped hyperbolic surfaces](papers/logarithmic-saving-fractal-weyl-hecke-double-covers/) | [2026-12-27](papers/logarithmic-saving-fractal-weyl-hecke-double-covers/#public-record) | 6.3 Astra | — | Posted |
 | [A counterexample to universal invertibility of the Pestov–Uhlmann reconstruction operator](papers/pestov-uhlmann-reconstruction-counterexample/) · AIM 061 | [2026-12-27](papers/pestov-uhlmann-reconstruction-counterexample/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/313) |
 | [Holomorphic convexity of transport twistor spaces of Anosov surfaces](papers/anosov-transport-twistor-convexity/) · AIM 387 | [2026-12-26](papers/anosov-transport-twistor-convexity/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/285) |
