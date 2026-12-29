@@ -12,7 +12,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Algebraic tests for the three-dimensional elastic G-closure of two isotropic phases](papers/elastic-g-closure-two-isotropic-phases/) | [2026-12-30](papers/elastic-g-closure-two-isotropic-phases/#public-record) | 6.3 Astra | — | Posted |
+| [Algebraic tests for the three-dimensional elastic G-closure of two isotropic phases](papers/elastic-g-closure-two-isotropic-phases/) · AIM 233 | [2026-12-30](papers/elastic-g-closure-two-isotropic-phases/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/326) |
 | [Gabor orthonormal bases from sets that do not tile](papers/gabor-bases-and-tiling/) · AIM 104 | [2026-12-20](papers/gabor-bases-and-tiling/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/246) |
 | [No uniform polynomial bound for three commuting contractions](papers/three-commuting-contractions/) · AIM 045 | [2026-12-20](papers/three-commuting-contractions/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/253) |
 | [Whitney extension with test size 2ᴰ and a single-exponential bound](papers/whitney-extension/) · AIM 518 | [2026-12-20](papers/whitney-extension/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/242) |
