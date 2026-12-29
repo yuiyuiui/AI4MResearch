@@ -1,0 +1,529 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Kaiwen Jin},pdftitle={Uniqueness for transport by divergence-free vector fields of bounded deformation}}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Uniqueness for transport by divergence-free vector fields of bounded deformation}
+\author{Kaiwen Jin\\{\small\texttt{yui.ui.siki@gmail.com}}}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove uniqueness for the transport equation with bounded divergence-free velocities of locally bounded deformation in every dimension $d\ge2$. The solutions are bounded distributional solutions with uniformly bounded spatial $L^1$ norm. We assume that the total variation of the symmetric spatial gradient on each ball is integrable over the full time interval, allowing a Cantor part and requiring no time derivative of the velocity. Solutions may change sign and the initial datum is imposed weakly. This answers the divergence-free uniqueness case of Ambrosio's question on extending transport theory to vector fields of bounded deformation. The case of nonzero divergence is left open here. We approximate the overlap of two densities by a minimum over weights at several radii. To bound its variation, we use the compatibility of the strain to replace integrals along short chords by integrals on coordinate lines through one endpoint.
+\end{abstract}
+
+\section{Introduction}
+
+For a smooth bounded incompressible velocity, the difference of two integrable transported densities is itself transported, and its absolute mass is conserved. For a bounded velocity the weak equation alone does not allow us to take the absolute value of a solution. We ask how much spatial information on the velocity suffices to justify this step. The symmetric part of its derivative measures stretching along lines. A rigid rotation contributes nothing to that stretching. Can one prove uniqueness from a measure bound on the stretching alone?
+
+Write $D b=(\partial_j b_i)_{ij}$ for the distributional derivative in space and $E b=(D b+(D b)^T)/2$ for the strain. A locally integrable vector field is locally of bounded deformation (BD) if its strain is a locally finite matrix-valued Radon measure. The following theorem treats the entire strain measure, including its Cantor part.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, $T>0$, and let $b\colon(0,T)\times\R^d\to\R^d$ be bounded and Borel with $\operatorname{div}_x b=0$ in distributions. Assume $b_t=b(t,\cdot)$ is locally of bounded deformation for almost every $t$ and
+\[
+ \int_0^T |E b_t|(B_R)\,dt<\infty\qquad\text{for every }R>0.
+\]
+For every real $u_0\in L^1(\R^d)\cap L^\infty(\R^d)$ there is at most one real
+\[
+ u\in L^\infty\big((0,T);L^1(\R^d)\cap L^\infty(\R^d)\big)
+\]
+up to equality almost everywhere in space-time such that
+\[
+ \int_0^T\!\int_{\R^d}u(\partial_t\varphi+b\cdot\nabla\varphi)\,dx\,dt
+ +\int_{\R^d}u_0(x)\varphi(0,x)\,dx=0
+ \quad\text{for all }\varphi\in C_c^\infty([0,T)\times\R^d).
+\]
+\end{theorem}
+
+We use the displayed solution space in the sense of jointly measurable functions with both spatial norms essentially bounded in time. The initial term is the only trace assumption. We impose no renormalization condition or representation by a flow. The velocity is prescribed and has no time regularity assumption beyond measurability and the stated bounds.
+
+\paragraph{Relation to previous work.}
+Ambrosio asked about extending the theory of the continuity equation to BD vector fields \cite[Sections 1--2]{Amb}. His discussion includes more general divergence conditions. Theorem~\ref{thm:main} concerns uniqueness in the divergence-free case. For fields of bounded variation (BV), the full spatial derivative is a measure. The anisotropic smoothing argument in the BV theory uses information about that full derivative \cite[Theorem 2.2 and its proof sketch]{BV}. In BD one has a measure only for the symmetric part. The special class SBD excludes the Cantor part of this measure. Ambrosio, Crippa and Maniglia \cite[Section 5]{ACM} studied transport for this class using traces. The result for nonnegative solutions of Ambrosio, Bianchini, Renzi and Vitillaro \cite[Theorem 5.1]{ABRV} assumes both spatial SBD and a measure bound on the time derivative. In a different direction, Inversi's energy conservation theorem for BD solutions of the Euler equations \cite[Theorem 1.2 and Section 2.3]{Inv} uses the Euler nonlinearity, which is absent for a passive scalar.
+
+\paragraph{The argument.}
+Let $w$ be a difference of solutions scaled so that $|w|\le1$. The overlap of the two nonnegative densities $1+w$ and $1-w$ is their pointwise minimum $1-|w|$. We localize both densities by the same cutoff. Section~\ref{sec:overlap} approximates the integral of their minimum by optimizing two Lipschitz tests together. We adapt the weighted minima and common comparison point from Leccese's work on mixing by BV flows \cite[Sections 3.1--4.1 and 4.5]{Lec}. We use a linear penalty with a cap for possibly overlapping densities and vary the weights in the weak equation. This produces longitudinal velocity differences at many radii. One endpoint of each difference has a density bound independent of the penalty parameter. The other endpoint can concentrate as the parameter grows.
+
+Section~\ref{sec:strain} estimates these differences. After smoothing at a fixed fraction of a radius, regions where the strain has nearly constant matrix direction reduce to a compatibility calculation. In suitable coordinates, a rank-two direction leaves two one-dimensional profiles and a transverse affine term. Each profile can be integrated along a coordinate line through the endpoint with the better density bound. A transverse component of the displacement remains as a factor. The common comparison point controls the sum of these factors over the radii. Only after averaging over arbitrarily many radii do we remove the smoothing and increase the penalty. The estimate is qualitative and gives no quantitative mixing rate. Section~\ref{sec:time} implements this argument at almost every time and recovers the absolute mass identity across the initial time.
+
+\paragraph{Conventions.}
+Balls are open, $B_R=B_R(0)$, and spatial integrals without a domain are over $\R^d$. We use Euclidean and Frobenius norms and the corresponding total variation for measures. Constants $C_d$ may change and depend only on $d$ and a fixed radial kernel in that dimension. We take Borel representatives, changing functions on null sets as needed. We use ordinary measure theory, in particular differentiation of primitives, product integration and the Radon--Nikodym theorem \cite[Chapters 3--5 and Theorem 9.36]{Ax}. For a matrix measure $E$ with variation $\mu$ this last theorem applies entrywise on bounded sets, giving $E=H\mu$ with $|H|=1$ $\mu$-almost everywhere. Indeed the variation of $H\mu$ is $|H|\mu$, first for simple matrices by their level partitions and then by local $L^1(\mu)$ approximation.
+
+\section{Measuring the overlap of two densities}\label{sec:overlap}
+
+We shall apply the construction below to localizations of $1+w$ and $1-w$, where $w$ is a normalized difference of solutions. For now, let $f,g$ be any two bounded nonnegative densities supported on a compact set $K\subset\R^d$. The quantity to approximate is
+\[
+ \int\min(f,g)\,dx .
+\]
+Pointwise minimization would allow us to choose the cheaper of $f$ and $g$ independently at every point. To obtain Lipschitz tests for the equation, we charge a quadratic cost for looking at a nearby point. We use the weighted minima of Leccese \cite[Sections 3.1--4.1]{Lec}, with a linear penalty up to a common cap.
+
+\subsection{The minimum and its limit}
+Take $N\ge1$ an integer, $\Lambda\ge1$, and $r_i=2^{-i}$ for $1\le i\le N$. Choose a nonincreasing $C^1$ function $\psi\colon [0,\infty)\to[0,1]$ equal to one on $[0,1]$ and zero on $[4,\infty)$. For example, on the intervening interval take $\psi(v)=1-3s^2+2s^3$ with $s=(v-1)/3$.
+For bounded nonnegative continuous weights $a_i$ on $\R^d$, put
+\[
+ v_i(x)=\min\left\{4,\inf_y\left(\frac{|x-y|^2}{r_i^2}+a_i(y)\right)\right\},
+\]
+\[
+ A(x)=\frac1N\sum_i\psi(v_i(x)),\qquad
+ B(y)=\min\left\{1,\frac{\Lambda}{N}\sum_i a_i(y)\right\},\qquad
+ \mathcal E_{N,\Lambda}(f,g)=\inf_{(a_i)}\int(Af+Bg)\,dx .
+\]
+A large weight near $x$ can suppress a term of $A(x)$. The price is paid against $g$, and all radii share the cap in $B$.
+
+\begin{lemma}\label{lem:limit}
+The minimum is attained with $0\le a_i\le4$ and $\operatorname{Lip}(a_i)\le4/r_i$. For any admissible weights, $A+B\ge1$ pointwise. For every fixed $\Lambda\ge1$,
+\begin{equation}\label{eq:limit}
+ \lim_{N\to\infty}\mathcal E_{N,\Lambda}(f,g)=\int\min(f,g)\,dx .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each capped quadratic has Lipschitz constant at most $4/r_i$, hence so does $v_i$. Replacing $a_i$ by
+\[
+ \widetilde a_i(y)=\sup_x [v_i(x)-|x-y|^2/r_i^2]_+,\qquad [s]_+=\max(0,s),
+\]
+gives the asserted bounds by the same slope estimate. Indeed $\widetilde a_i\le a_i$, yet each new cost is still at least $v_i(x)$. Thus $v_i$ is unchanged and $B$ can only decrease. The resulting minimizing sequence has a locally uniformly convergent subsequence by equicontinuity and a diagonal extraction on balls. Only $|x-y|\le 2r_i$ can affect the capped minimum. This gives uniform convergence of the tests on $K$ and proves attainment. We call weights with the two stated bounds normalized. Variations at a normalized minimum are allowed in the original, larger class.
+
+If $B(x)<1$, every index with $\psi(v_i(x))<1$ has $a_i(x)>1$ by the competitor $y=x$. Their fraction is at most $\sum_i a_i(x)/N\le B(x)$. Together with the case $B(x)=1$ this gives $A+B\ge1$ and $Af+Bg\ge\min(f,g)$.
+
+Choose disjoint compact subsets of $\{f>g\}\cap K$ and $\{f\le g\}\cap K$ leaving arbitrarily little $(f+g)\,dx$ mass uncovered. Take all the weights equal to a continuous function with values in $[0,4]$, equal to four in a neighborhood of the first compact and zero on the second. One can use distances to these separated sets, or a constant if one set is empty. On the first compact $B=1$ and $v_i=4$ for all sufficiently large $i$, uniformly since the neighborhood contains a fixed thickening. On the second $A=1$ and $B=0$. The finitely many coarse terms contribute a vanishing fraction, and the omitted set costs at most its $(f+g)\,dx$ mass. This proves \eqref{eq:limit}.
+\end{proof}
+
+\subsection{Two variations of the weights}
+
+Fix a normalized optimizer. On $1<v_i(x)<4$ the minimum defining $v_i$ is attained. At points where the coordinate derivatives exist, every minimizing quadratic touches $v_i$ from above. Comparing along each coordinate line gives
+\[
+ \nabla v_i(x)=2(x-y)/r_i^2 .
+\]
+These partials exist almost everywhere and are the weak partials, by one-dimensional Lipschitz calculus on lines and Fubini. Thus the minimizer $Y_i(x)$ is unique there and measurable by the formula. Set $Y_i(x)=x$ elsewhere. The measure
+\[
+ d\pi_i(x,y)=-\psi'(v_i(x))f(x)\,dx\,\delta_{Y_i(x)}(dy)
+\]
+only sees the region where the minimizing quadratic matters, since $\psi'$ vanishes outside $(1,4)$. Its first marginal is bounded by $\|\psi'\|_\infty f\,dx$. For $\pi_i$-almost every pair, $|x-y|\le2r_i$ and
+\begin{equation}\label{eq:comp}
+ \frac{|x-y|^2}{r_i^2}+a_i(y)
+ \le \frac{|x-p|^2}{r_i^2}+a_i(p)\qquad\text{for every }p\in\R^d.
+\end{equation}
+
+\begin{lemma}\label{lem:variation}
+The second marginal $\mu_i$ of $\pi_i$ satisfies
+\begin{equation}\label{eq:marginal}
+ \mu_i\le\Lambda\,1_{\{B<1\}}g\,dy .
+\end{equation}
+For every bounded Borel vector field $b$,
+\begin{equation}\label{eq:velocity}
+ \int (f b\cdot\nabla A+g b\cdot\nabla B)\,dx
+   =\frac2N\sum_i\int\frac{(x-y)\cdot(b(y)-b(x))}{r_i^2}\,d\pi_i(x,y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Increase $a_i$ by $s h$, where $s>0$ and $h$ is continuous, nonnegative and compactly supported. At a point with $1<v_i(x)<4$ and unique minimizer $y$, the perturbed minimizers $y_s$ tend to $y$ by compactness and uniform convergence of costs. The cap stays inactive for small $s$. Testing the two minima against each other's minimizers gives
+\[
+ h(y_s)\le\frac{v_i^{(s)}(x)-v_i(x)}s\le h(y).
+\]
+Where $\psi'=0$, the composite has derivative zero since $v_i$ changes by at most $s\|h\|_\infty$. The right derivative of $B$ is $(\Lambda/N)h\,1_{\{B<1\}}$, zero also at the cap. The quotients are bounded, so dominated convergence and optimality give
+\[
+ 0\le-\int h\,d\mu_i+\Lambda\int_{\{B<1\}}hg\,dy .
+\]
+Approximation of indicators by continuous cutoffs for the sum of the two finite measures proves \eqref{eq:marginal}.
+
+To pair the two gradient terms, move all the weights by the same change of variables. Fix a coordinate vector $e_j$ and $\phi\in C_c^\infty(\R^d)$. Replace $a_i$ by $a_i\circ F_s$ with $F_s(y)=y+s\phi(y)e_j$. For either sign of $s$ with $|s|\operatorname{Lip}(\phi)<1$, this map is strictly increasing and onto on each line parallel to $e_j$. Since the displacement is at most $|s|\|\phi\|_\infty$,
+\[
+ F_s^{-1}(p)=p-s\phi(p)e_j+O(s^2)
+\]
+uniformly. The new penalty is $B\circ F_s$, whose derivative at zero is $\phi\partial_j B$ almost everywhere. In the minimum change the variable to $p=F_s(y)$. The cost becomes $|x-F_s^{-1}(p)|^2/r_i^2+a_i(p)$. Its expansion is uniform on the bounded region of relevant $p$ about $x$ at fixed $i$. At a unique active minimum the same two comparisons as above, with reversed inequalities for negative $s$, give the derivative
+\[
+ \frac{2}{r_i^2}(x-Y_i(x))\cdot e_j\,\phi(Y_i(x)).
+\]
+In the original variables the envelope changes by at most $|s|\operatorname{Lip}(a_i)\|\phi\|_\infty$, and $B$ has a corresponding Lipschitz bound. We may therefore differentiate both integrals. The derivative of the objective vanishes, giving
+\[
+ \int g\,\phi\,\partial_j B\,dy
+   =\frac2N\sum_i\int \frac{(x-y)\cdot e_j}{r_i^2}\,\phi(y)\,d\pi_i .
+\]
+Both sides are continuous in the $L^1(K)$ norm of $\phi$ by \eqref{eq:marginal} and $|x-y|\le2r_i$ at these finitely many scales. Smooth approximation thus permits $\phi=b_j$. Summing and using the formula for $\nabla v_i$ in the first term gives \eqref{eq:velocity}.
+\end{proof}
+
+\subsection{A common competitor at all radii}
+
+The factor $\Lambda$ in \eqref{eq:marginal} makes estimates by the second marginal expensive. We use the cap in a different way, following the common nearest point argument of \cite[Section 4.5]{Lec}. All second endpoints belong, up to null sets, to
+\[
+ P_*=\left\{p:\sum_i a_i(p)\le N/\Lambda\right\}.
+\]
+If this set is empty all the plans vanish and we put $q_i=0$ below. Otherwise let $D(z)=\operatorname{dist}(z,P_*)$ and $\zeta(s)=\max(0,\min(1,3-s))$ for $s\ge0$. Define
+\[
+ q_i(z)=\zeta(D(z)/r_i)
+ \left[\min\left\{1,\inf_{p\in P_*}\left(a_i(p)+5\frac{|z-p|}{r_i}\right)\right\}\right]^{1/2}.
+\]
+The infimum lets us move the point $z$ a little while keeping control of the cost. We will need this freedom when smoothing the strain.
+
+\begin{lemma}\label{lem:axes}
+The functions $0\le q_i\le1$ satisfy
+\begin{equation}\label{eq:sum}
+ |q_i(z)-q_i(w)|\le C\sqrt{|z-w|/r_i},\qquad
+ \frac1N\sum_i q_i(z)\le C/N+\Lambda^{-1/2}.
+\end{equation}
+For $\pi_i$-almost every pair put $\nu=(x-y)/r_i$. For every unit vector $e$ and every $z$ on the segment from $x$ to $x-((x-y)\cdot e)e$,
+\begin{equation}\label{eq:axis}
+ |\nu-(\nu\cdot e)e|\le 2q_i(z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The infimum is $5/r_i$-Lipschitz, and $D$ is 1-Lipschitz. The modulus follows from boundedness and $|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$. For the sum choose one nearest point $p\in P_*$ at $z$, which exists by closedness and a bounded minimizing sequence. Use this $p$ at every radius. Cauchy--Schwarz gives $\sum_i\sqrt{a_i(p)}\le N/\sqrt\Lambda$. The remaining terms $\sqrt{5D(z)/r_i}$ occur only for $D(z)\le3r_i$ and add to a bounded geometric series, or vanish at distance zero.
+
+For \eqref{eq:axis}, $|z-y|\le2r_i$ so $\zeta=1$. The saving in squared distance obtained by replacing $y$ by $z$ is at least the squared transverse displacement. Indeed, compare $y$ with $p\in P_*$ satisfying $|p-z|\le r_i$ in \eqref{eq:comp}. Dropping the nonnegative term $a_i(y)$ gives
+\[
+ |\nu-(\nu\cdot e)e|^2
+ \le\frac{|x-y|^2-|x-z|^2}{r_i^2}
+ \le a_i(p)+\frac{2|x-z||z-p|+|z-p|^2}{r_i^2}
+ \le a_i(p)+5\frac{|z-p|}{r_i}.
+\]
+For larger distances the last expression already exceeds four. Take the infimum and use $|\nu|\le2$ when the cap is reached.
+\end{proof}
+
+\section{A spatial estimate in terms of strain}\label{sec:strain}
+
+Fix a bounded divergence-free field $b$ on $\R^d$ with locally finite symmetric gradient $Eb$. Write $\mu=|Eb|$. Let $K\subset B_R$ and take a sequence of the preceding optimizers, one for each $N$, with $\Lambda$ fixed. Only the pair geometry \eqref{eq:sum}--\eqref{eq:axis}, $|x-y|\le2r_i$ and the following marginal bounds will enter. The marginals are concentrated in $K$ and bounded respectively by $L\,dx$ and $\Lambda L\,dy$, where $L\ge1$ is independent of $N$. Define
+\[
+ J_i=\int\frac{|(x-y)\cdot(b(x)-b(y))|}{r_i^2}\,d\pi_i,\qquad V=\mu(B_{R+25}).
+\]
+
+\begin{proposition}\label{prop:strain}
+For each $N$, the average $N^{-1}\sum_i J_i$ is bounded by $C_d L(1+\Lambda)V$. Moreover,
+\[
+ \limsup_{N\to\infty}\frac1N\sum_i J_i\le C_d L\Lambda^{-1/2}V .
+\]
+The constant in this last estimate is independent of $\Lambda$.
+\end{proposition}
+
+For a smooth velocity the integrand in $J_i$ is the absolute value of
+\[
+ \int_0^1 \nu^T Eb(x-sr_i\nu)\nu\,ds,\qquad \nu=(x-y)/r_i.
+\]
+The skew part cancels. The difficulty is that the chords may concentrate near $y$, precisely where the second marginal bound is large. We will replace integrals on these chords by integrals on coordinate lines through $x$. The factor lost in projecting a chord onto a coordinate line is controlled by \eqref{eq:axis}. The choice of coordinates will depend on the local direction of $Eb$.
+
+
+\subsection{Smoothing the velocity}
+
+Fix a nonnegative smooth radial kernel $\rho$ supported in $B_1$ with integral one, set $\rho_s(h)=s^{-d}\rho(h/s)$ and write $b_s=\rho_s*b$. We choose one such kernel for each dimension. We have for $0<s<1$
+\begin{equation}\label{eq:smooth}
+ \int_{B_R}|b-b_s|\,dx\le C_d s\,\mu(B_{R+2}),\qquad
+ E b_s=\rho_s*E b,\qquad |E b_s|\le\rho_s*\mu .
+\end{equation}
+The last two assertions follow by distributional differentiation and the variation bound. To see why scalar smoothing has the first bound, start with a smooth divergence-free $b$. Integration by parts gives
+\[
+ L_s(h)=-h\otimes\nabla\rho_s(h),\qquad \int L_s(h)\,dh=I,\qquad
+ \int L_s(h)b(x-h)\,dh=b_s(x).
+\]
+In fact the $i$th component of the last integral is $(b_s)_i(x)-\int h_i\rho_s(h)\operatorname{div} b(x-h)\,dh$. Since $\nabla\rho_s(h)$ is parallel to $h$ for $h\ne0$, the fundamental theorem of calculus on the segment gives
+\[
+ |L_s(h)(b(x)-b(x-h))|
+ \le |h|^2|\nabla\rho_s(h)|\int_0^1 |E b(x-\tau h)|\,d\tau .
+\]
+Integrate in $x\in B_R$ and $h$, using $\int |h|^2|\nabla\rho_s(h)|\,dh=C_d s$. The right side costs at most $C_ds\int_{B_{R+1}}|E b|$. For general $b$ apply this argument to $b_\delta$ with $0<\delta<1$. It is divergence free and $\int_{B_{R+1}}|E b_\delta|\le\mu(B_{R+2})$. Let $\delta\downarrow0$ using local $L^1$ convergence, which also gives convergence after convolution at the fixed radius $s$.
+
+\subsection{Strains with a fixed matrix direction}
+
+The next argument takes place on balls of fixed size after rescaling a single radius to one. Call a symmetric $C^2$ matrix field $F$ compatible if
+\begin{equation}\label{eq:compat}
+ \partial_{kl}F_{ij}+\partial_{ij}F_{kl}
+       -\partial_{il}F_{kj}-\partial_{kj}F_{il}=0
+ \qquad\text{for all }i,j,k,l .
+\end{equation}
+Here $\partial_{ij}=\partial_i\partial_j$. Substituting a smooth symmetric gradient gives zero by cancellation of mixed derivatives. These identities pass to local $C^2$ limits and hold in any orthonormal coordinates, since each index transforms by the same orthogonal change of basis.
+
+Consider a compatible field $F=mH$ on $B_{16}$, where $m\ge0$ is $C^2$ and $H$ is a constant symmetric trace-free matrix of norm one. We describe $m$ in coordinates adapted to $H$. The rank-two description is closely related to the rigidity arguments of Rindler \cite[Section 4, Lemmas 4.4 and 4.5]{Rin}. In particular we must allow an affine term transverse to the two distinguished directions.
+
+\paragraph{Rank at least three.}
+In an orthonormal eigenbasis with eigenvalues $\lambda_i$, set $j=i$ in \eqref{eq:compat}. For distinct $i,k,l$ we get $\lambda_i\partial_{kl}m=0$. For each distinct $k,l$ there is an available $i$ with nonzero eigenvalue. For $i\ne k$ we also obtain
+\[
+ \lambda_i\partial_{kk}m+\lambda_k\partial_{ii}m=0 .
+\]
+The ratios $\partial_{ii}m/\lambda_i$ for nonzero eigenvalues are pairwise opposites. Three of them force all to vanish, and the same equation then gives $\partial_{kk}m=0$ for the remaining indices. Thus $m$ is affine. Nonnegativity in the direction opposite to its gradient at radius eight implies $8|\nabla m|\le m(0)$, so $\tfrac12m(0)\le m\le 2m(0)$ on $B_3$, including when $m(0)=0$.
+
+We now choose an orthonormal basis in which $H$ has zero diagonal. For a nonzero trace-free symmetric matrix, combine a positive and a negative unit eigenvector with squared coefficients inversely proportional to the absolute eigenvalues. The resulting unit direction has zero quadratic form. The compression to its orthogonal complement still has trace zero. Iterate this construction, taking any basis on a zero compression.
+
+\paragraph{Rank two.}
+The nonzero eigenvalues are opposite. Taking the sum and the difference of the associated unit eigenvectors, positive eigenvalue first, and dividing by $\sqrt2$ gives coordinates in which $H_{12}=H_{21}=1/\sqrt2$ are the only nonzero entries. Insert $(1,1,2,2)$ in \eqref{eq:compat} to get $\partial_{12}m=0$. The indices $(1,1,2,k)$ and $(2,2,1,k)$ give $\partial_{1k}m=\partial_{2k}m=0$ for $k\ge3$. Finally $(1,2,k,l)$ gives $\partial_{kl}m=0$ for $k,l\ge3$, including $k=l$.
+
+Write $Z'=(Z_3,\ldots,Z_d)$. On the product $|Z_1|,|Z_2|\le4$, $|Z'|\le8$, contained in $B_{16}$, we obtain
+\[
+ m(Z)=F_1(Z_1)+F_2(Z_2)+c\cdot Z'.
+\]
+Indeed the derivatives in $Z'$ are constant, and at $Z'=0$ integration of $\partial_{12}m$ over rectangles separates the first two variables. In dimension two the last term is absent. Nonnegativity on the transverse ball gives $F_1+F_2\ge 8|c|$. Subtract the minimum of $F_1$ on $[-4,4]$ from $F_1$ and add it to $F_2$, so both are nonnegative. On $B_3$ we have
+\begin{equation}\label{eq:profiles}
+ \tfrac12(F_1+F_2)\le m\le 2(F_1+F_2).
+\end{equation}
+These two rank cases exhaust all possibilities by the trace and norm conditions.
+
+\subsection{Integrating along coordinate lines}
+
+Let $\sigma$ be a positive measure on pairs $(X,Y)$, concentrated on $X\in B_1$ and $|\nu|\le2$, where now $\nu=X-Y$. Its first marginal is bounded by $L\,dX$. Let $0\le q\le1$ be continuous and assume that for $\sigma$-almost every pair, for every unit $e$ and $0\le s\le1$,
+\[
+ |\nu-(\nu\cdot e)e|\le 2q(X-s(\nu\cdot e)e).
+\]
+This is \eqref{eq:axis} at unit radius. Put
+\[
+ \mathcal J(F,\sigma)=\int\left|\int_0^1\nu^T F(X-s\nu)\nu\,ds\right|\,d\sigma(X,Y).
+\]
+
+\begin{lemma}\label{lem:lines}
+For $F=mH$ compatible on $B_{16}$ as above,
+\begin{equation}\label{eq:lines}
+ \mathcal J(F,\sigma)\le C_d L\int_{B_3}q(Z)m(Z)\,dZ .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the basis with zero diagonal just chosen in each case, and write $\nu_j=\nu\cdot e_j$. In rank at least three the row norms give
+\[
+ |\nu^TH\nu|\le\sum_j|\nu_j||\nu-\nu_j e_j|.
+\]
+Every point on the chord and on the coordinate segments lies in $B_3$. Thus $m(X-s\nu)\le4m(X-s\nu_j e_j)$ for every $j$ by the affine bounds.
+
+In rank two $|\nu^TH\nu|=\sqrt2|\nu_1\nu_2|$. Use \eqref{eq:profiles} first on the chord, then on each coordinate segment. We get
+\[
+ m(X-s\nu)\le 2\sum_{j=1}^2F_j(X_j-s\nu_j),\qquad
+ F_j(X_j-s\nu_j)\le 2m(X-s\nu_j e_j).
+\]
+For either $j=1,2$ the product $|\nu_1\nu_2|$ is at most $|\nu_j||\nu-\nu_j e_j|$. In both ranks the hypothesis on $q$ now bounds the absolute value inside the outer integral by
+\[
+ C_d\sum_j|\nu_j|\int_0^1(qm)(X-s\nu_j e_j)\,ds .
+\]
+A zero component contributes zero. For each other component change to arclength and enlarge the integral to the whole slice of $B_3$ on the line through $X$ parallel to $e_j$. This enlarged integral depends only on the coordinates of $X$ other than $X_j$. Integrate against the first marginal and then in $X_j$ over an interval of length at most two in $B_1$. Fubini gives \eqref{eq:lines}.
+\end{proof}
+
+The estimate uses only the first marginal. This is why the large factor in the second marginal will disappear from the limiting bound.
+
+
+\subsection{Nearly constant matrix directions}
+
+We will smooth at a small fixed fraction $\eta$ of the radius. The resulting error estimate must keep the coefficient of $\int qm$ independent of $\eta$.
+
+\begin{lemma}\label{lem:perturb}
+Let $0<\eta<1$ and let $M$ be a probability measure on $B_{18}$. Let $H(W)$ be an $M$-measurable function with values in the set $\mathcal H$ of symmetric trace-free matrices of norm one. Suppose that on $B_{16}$
+\[
+ F=\rho_\eta*(H M),\qquad m=\rho_\eta*M,
+\]
+and $F$ is compatible. Take $\sigma,q$ as in Lemma~\ref{lem:lines} with $L=1$. For every $\epsilon>0$ there is $\delta>0$ depending only on $d,\eta,\epsilon$ such that
+\begin{equation}\label{eq:small}
+ \inf_{H_0\in\mathcal H}\int|H-H_0|\,dM\le\delta
+\end{equation}
+implies
+\begin{equation}\label{eq:perturb}
+ \mathcal J(F,\sigma)\le C_d\int_{B_3}q\,m\,dZ+\epsilon
+\end{equation}
+with the constant of \eqref{eq:lines}.
+\end{lemma}
+
+\begin{proof}
+Otherwise take a sequence violating \eqref{eq:perturb} for which the oscillation in \eqref{eq:small} tends to zero. By compactness of $\mathcal H$, pass to a subsequence along which the approximating constant matrices tend to $H_0\in\mathcal H$. Thus $\int|H-H_0|\,dM$ tends to zero along that sequence. Each derivative of $m$ through order three is bounded by the supremum of the corresponding kernel derivative at fixed $\eta$. By equicontinuity and diagonal extraction, a further subsequence converges locally in $C^2(B_{16})$ to $m_*\ge0$. Each derivative through order two of $F-H_0m$ is bounded by the corresponding kernel derivative supremum times $\int|H-H_0|\,dM$. Hence $F$ converges locally in $C^2$ to $H_0m_*$ and the limit satisfies \eqref{eq:compat}.
+
+Apply \eqref{eq:lines} to the limiting field using each member's own $\sigma,q$. On the left, replacing $H_0m_*$ by $F$ costs at most $4|B_1|\sup_{\overline B_3}|F-H_0m_*|$, by the first marginal and $|\nu|\le2$. On the right the change is bounded by $C_d |B_3|\sup_{\overline B_3}|m-m_*|$. Both errors tend to zero, a contradiction.
+\end{proof}
+
+For any oscillation we have the rough bound
+$\mathcal J(F,\sigma)\le4|B_1|\|\rho_\eta\|_\infty$
+under the remaining hypotheses of Lemma~\ref{lem:perturb}. This bound can depend on $\eta$.
+
+\subsection{Returning to the original measure}
+
+Write $E b=H\mu$ by polar decomposition. Here $H\in\mathcal H$ $\mu$-almost everywhere, since the trace is the distributional divergence, which vanishes. For $0<r\le1$ use centers $c$ on the lattice $(r/\sqrt d)\mathbb Z^d$ for which $B_r(c)$ meets $B_R$. This finite family covers $B_R$ by rounding each coordinate to the nearest grid point. Even the balls $U_c=B_{18r}(c)$ have overlap bounded in terms of $d$, by counting centers in a box, and they lie in $B_{R+25}$. Put
+\[
+ m_c=\mu(U_c),\qquad
+ d_r(c)=\inf_{H_0\in\mathcal H}\int_{U_c}|H-H_0|\,d\mu.
+\]
+We claim that
+\begin{equation}\label{eq:osc}
+ \lim_{r\downarrow0}\sum_c d_r(c)=0 .
+\end{equation}
+Approximate $H$ in $L^1(\mu|_{B_{R+25}})$ by a continuous compactly supported matrix field $G$, using regularity of the finite measure. At $G(c)$ choose a nearest matrix $H_c\in\mathcal H$, possible by compactness and $d\ge2$. For $\mu$-almost every $w\in U_c$ we have
+\[
+ |H(w)-H_c|\le 2|H(w)-G(c)|
+ \le 2|H(w)-G(w)|+2\omega_G(18r)
+\]
+with $\omega_G$ the uniform modulus of continuity. Integrate and sum by bounded overlap. Let $r$ tend to zero, then let the approximation error tend to zero. This proves \eqref{eq:osc} without a doubling assumption on the strain measure.
+
+\begin{proof}[Proof of Proposition~\ref{prop:strain}]
+Let $J_i^\eta$ denote $J_i$ with $b_{\eta r_i}$ in place of $b$. Write $r=r_i$. The absolute value in this integral is that of the chord integral of $\nu^T(E b_{\eta r})\nu$ given at the start of Section~\ref{sec:strain}. Bound the integral from above by the sum of its restrictions to $x\in B_r(c)$. If $m_c=0$ the corresponding contribution vanishes by \eqref{eq:smooth}. Otherwise let $M$ be the image of $\mu|_{U_c}/m_c$ under $w\mapsto W=(w-c)/r$, with matrix direction $H(c+rW)$. Let $\sigma$ be the image of the restricted plan divided by $Lr^d$ under
+\[
+ X=(x-c)/r,\qquad Y=(y-c)/r .
+\]
+The first marginal is at most $dX$, and \eqref{eq:axis} gives the hypothesis on $q(Z)=q_i(c+rZ)$. The fields of Lemma~\ref{lem:perturb} on $B_{16}$ are
+\[
+ F(Z)=\frac{r^d}{m_c} E b_{\eta r}(c+rZ),\qquad
+ m(Z)=\frac{r^d}{m_c}(\rho_{\eta r}*\mu)(c+rZ).
+\]
+Indeed the kernel in these coordinates has radius $\eta<1$, so it never samples outside $B_{18}$. In particular $F$ is compatible. The restricted contribution to $J_i^\eta$ is $L m_c\,\mathcal J(F,\sigma)$.
+
+Use \eqref{eq:perturb} when $d_r(c)\le\delta m_c$. The integrals of $qm$ return to integrals on $B_{3r}(c)\subset B_{R+5}$ with bounded overlap, and $\sum_c m_c\le C_d V$. On the other balls use the rough bound, with total mass at most $\delta^{-1}\sum_c d_r(c)$. This gives
+\begin{equation}\label{eq:spatial}
+ J_i^\eta\le C_d L\int_{B_{R+5}} q_i\,(\rho_{\eta r}*\mu)\,dz
+      +C_d L\epsilon V + C_{d,\eta} L\delta^{-1}\sum_c d_r(c).
+\end{equation}
+Using only the rough bound gives $J_i^\eta\le C_{d,\eta} L V$.
+
+To use the sum in \eqref{eq:sum} we need a single measure at every radius. For $r=r_i$ the bound $|q_i(z)-q_i(w)|\le C\sqrt{|z-w|/r}$ in \eqref{eq:sum} gives, by Fubini,
+\[
+ \int_{B_{R+5}} q_i(z)(\rho_{\eta r}*\mu)(z)\,dz
+ \le \int_{B_{R+25}} q_i\,d\mu+C\sqrt{\eta}\,V .
+\]
+Indeed the kernel has mass one and samples only $|z-w|\le\eta r$. Finally the marginal bounds ensure that both $J_i$ and $J_i^\eta$ are independent of representatives. Using them at the two endpoints and $|\nu|\le2$, we get
+\begin{equation}\label{eq:endpoints}
+ |J_i-J_i^\eta|\le\frac{2L(1+\Lambda)}{r}\|b-b_{\eta r}\|_{L^1(B_R)}\le C_d L(1+\Lambda)\eta V .
+\end{equation}
+
+The factor $\eta r$ from \eqref{eq:smooth} cancels the inverse radius and leaves the factor $\eta$.
+
+Keep $\Lambda,\eta,\epsilon$ fixed and average \eqref{eq:spatial} and \eqref{eq:endpoints} over $1\le i\le N$. The arithmetic means of $\sum_c d_{r_i}(c)$ tend to zero by \eqref{eq:osc}. These sums depend only on $b,R,d,i$, even when all the plans and weights change with $N$. By \eqref{eq:sum} we obtain
+\[
+ \limsup_{N\to\infty}\frac1N\sum_i J_i
+ \le C_d L\big(\Lambda^{-1/2}+\sqrt\eta+\epsilon+(1+\Lambda)\eta\big)V .
+\]
+Let $\epsilon\downarrow0$ at fixed $\eta$ and then $\eta\downarrow0$. Thus
+\begin{equation}\label{eq:finalspace}
+ \limsup_{N\to\infty}\frac1N\sum_i J_i\le C_d L\Lambda^{-1/2}V .
+\end{equation}
+For the bound at every $N$ use the rough estimate at $\eta=1/2$ and \eqref{eq:endpoints}. Both conclusions include stages at which all plans vanish.
+\end{proof}
+
+
+\section{Uniqueness for the weak equation}\label{sec:time}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $u_1,u_2$ be two solutions for the same datum and set
+\[
+ w=\frac{u_1-u_2}{1+\|u_1-u_2\|_{L^\infty_{t,x}}}.
+\]
+Extend $b,w$ by zero to negative times on $I=(-1,T)$. We have $|w|\le1$ almost everywhere, $\operatorname{ess\,sup}_{t\in I}\|w_t\|_1<\infty$ and
+\[
+ \partial_t w+\operatorname{div}_x(bw)=0,\qquad \operatorname{div}_x b=0
+ \quad\text{on } I\times\R^d
+\]
+in distributions. For the first identity restrict tests on the larger interval to $[0,T)$ and subtract the two weak formulations. Their initial terms cancel. For the second, almost every original slice is divergence free. Indeed, test the original divergence identity with products of time tests and members of a countable family dense among spatial smooth compactly supported tests in $W^{1,1}$. Each spatial pairing vanishes at almost every time. Boundedness of $b$ extends this to all spatial tests on one full set of times. This proves the extended divergence identity by integration. The assumptions on the strain and its time integral carry over to the extension.
+
+\paragraph{Localization.}
+Fix $0\le\theta\le1$ smooth and compactly supported in $B_R$. Put $\chi=\theta^2$, $K=\operatorname{supp}\theta$ and
+\[
+ a_+=1+w,\quad a_-=1-w,\quad m_0=\min(a_+,a_-)=1-|w|,
+ \qquad f=\chi a_+,\quad g=\chi a_-,\quad S=b\cdot\nabla\chi .
+\]
+The constant function $1$ solves the equation by incompressibility. The product rule with smooth tests gives
+\[
+ \partial_t f+\operatorname{div}_x(b f)=S a_+,\qquad
+ \partial_t g+\operatorname{div}_x(b g)=S a_- .
+\]
+The two densities, their fluxes and their sources are bounded and supported in space in $K$. The plans of Section~\ref{sec:overlap} at almost every time satisfy the bounds in Proposition~\ref{prop:strain} with $L=\max(2,2\|\psi'\|_\infty)$ by \eqref{eq:marginal} and the first marginal formula. Also $V(t)=|E b_t|(B_{R+25})$ is integrable on $I$.
+
+\paragraph{A common set of differentiation times.}
+For every pair of bounded Lipschitz functions $U,W$ on $\R^d$, the function $\int(Uf+Wg)\,dx$ has a Lipschitz representative on $I$ with derivative
+\begin{equation}\label{eq:weak}
+ D_t(U,W)=\int(f b\cdot\nabla U+g b\cdot\nabla W)\,dx
+               +\int S(a_+U+a_-W)\,dx
+\end{equation}
+almost everywhere. We need a single full set of times on which the representative equals the actual integral and has this derivative for \emph{every} such pair.
+
+Multiply the tests by a common smooth compact cutoff equal to one near $K$. For smooth tests the identity follows in distributions from the two localized equations, and subtracting a primitive of the bounded right side gives the representative. Both the original integral and the right side of \eqref{eq:weak} are bounded by a constant times the sum of the $W^{1,1}$ norms of the cutoff tests, uniformly outside a common null set of times. Take a countable dense family of smooth pairs with support in a fixed larger ball. Such a family exists by separability of the finite product of $L^1$ spaces containing the tests and their first derivatives. It approximates the cutoff Lipschitz pairs as well, by mollification of the tests and their weak derivatives.
+
+Intersect the full sets for the values and derivatives of these countably many representatives. For any desired pair the approximating representatives converge uniformly, by the bound on their values on this dense set of times and continuity. Moreover the Lipschitz constant of a difference is controlled by the same norm bound on the difference of the tests, by integration of the derivative. The limit therefore has the required values, and its difference quotients differ from those of an approximant by a bound tending to zero uniformly in the nonzero time increment. The right sides of \eqref{eq:weak} converge at each of the chosen times by the norm bound. This proves the simultaneous assertion.
+
+\paragraph{Differentiating the minimum.}
+At fixed $N,\Lambda$ put $E_N(t)=\mathcal E_{N,\Lambda}(f_t,g_t)$ on this full set. The normalized weights from Lemma~\ref{lem:limit} give common Lipschitz bounds on $A,B$ at fixed parameters. Hence the corresponding objectives have a common time Lipschitz bound by \eqref{eq:weak}, and their infimum extends to a Lipschitz function on $I$. At a time in the full set where $E_N$ is differentiable, fix any normalized optimizer at that time. The objective with these tests held fixed dominates $E_N$ everywhere by continuity and agrees with it at the chosen time. Their derivatives agree there. By \eqref{eq:velocity},
+\begin{equation}\label{eq:opt}
+ E_N'(t)=\frac2N\sum_i\int\frac{(x-y)\cdot(b_t(y)-b_t(x))}{r_i^2}\,d\pi_i
+                  +\int S(a_+A+a_-B)\,dx .
+\end{equation}
+Intersect the full sets for all $N$ and all positive integer $\Lambda$ with the set of admissible slices. We use the optimizers only at individual times.
+
+\paragraph{The source at the cutoff.}
+Recall that $m_0=1-|w|$ and $S=b\cdot\nabla\chi$. Set $I_0(t)=\int\chi m_0\,dx$ and $D_0(t)=\int S m_0\,dx$. Both are measurable. The excess $e=a_+A+a_-B-m_0$ satisfies $0\le e\le2$ by $A+B\ge1$ and $a_++a_-=2$. Since $\int\chi e\,dx=E_N-I_0$ and $\chi=\theta^2$,
+\begin{equation}\label{eq:source}
+ \begin{aligned}
+ \left|\int S e\,dx\right|
+ &\le 2\|b\|_\infty\left(\int\chi e\,dx\right)^{1/2}
+                  \left(\int|\nabla\theta|^2e\,dx\right)^{1/2}\\
+ &\le 2\sqrt2\|b\|_\infty\|\nabla\theta\|_2\sqrt{E_N-I_0}.
+ \end{aligned}
+\end{equation}
+This bound tends to zero on the full set at fixed $\Lambda$ by \eqref{eq:limit}, uniformly over the choice of optimizer.
+
+\paragraph{Removing the scales and the penalty.}
+By \eqref{eq:finalspace}, \eqref{eq:opt} and \eqref{eq:source}, for fixed positive integer $\Lambda$,
+\[
+ \limsup_{N\to\infty}|E_N'(t)-D_0(t)|\le C_d L\Lambda^{-1/2}V(t)
+ \quad\text{for almost every }t\in I.
+\]
+The functions on the left before taking the upper limit are measurable. By the finite-$N$ bound of Proposition~\ref{prop:strain} and $e\le2$, they are bounded by $C_d L(1+\Lambda)V(t)$ plus a constant depending on $b,\theta$, integrable on $I$. Thus no time measurability of the plans is needed. For $\xi\in C_c^\infty(I)$ integrate by parts in time. We have $0\le E_N\le2\int\chi\,dx$ and $E_N\to I_0$ almost everywhere. By dominated convergence for $E_N$ and for the decreasing tail suprema of $|\xi||E_N'-D_0|$,
+\[
+ \left|-\int_I\xi'I_0\,dt-\int_I\xi D_0\,dt\right|
+ \le C_d L\Lambda^{-1/2}\int_I|\xi| V\,dt .
+\]
+The left side is independent of $\Lambda$. Sending $\Lambda$ to infinity through the integers gives $\partial_t I_0=D_0$. Since $\int S\,dx=0$ for almost every $t$ by the divergence condition, subtraction from the constant identity for $\int\chi\,dx$ yields
+\begin{equation}\label{eq:absolute}
+ \partial_t\int\chi |w|\,dx=\int|w|\,b\cdot\nabla\chi\,dx
+ \quad\text{in distributions on }I .
+\end{equation}
+
+\paragraph{Removing the spatial cutoff.}
+Choose one smooth compactly supported $0\le\theta\le1$ equal to one on $B_1$. Apply \eqref{eq:absolute} with $\chi_n(x)=\theta(x/n)^2$ for each positive integer $n$. The right side is bounded in absolute value by
+\[
+ \frac{2}{n}\|b\|_\infty\|\nabla\theta\|_\infty
+ \operatorname{ess\,sup}_{t\in I}\|w_t\|_1 .
+\]
+For each $n$ we needed only local strain bounds, with the penalty already removed. On the left we can pass to the limit against time test derivatives since $|w|$ is integrable on $I\times\R^d$. Thus $\int |w_t|\,dx$ has zero distributional derivative on $I$. It is constant almost everywhere and vanishes at negative times. It follows that $w=0$ almost everywhere, which proves uniqueness.
+\end{proof}
+
+
+\paragraph{Disclosure.}
+OpenAI Codex developed the mathematical argument, drafted the manuscript and checked the proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem{BV}
+L.~Ambrosio, \emph{Transport equation and Cauchy problem for BV vector fields and applications},
+Journ\'ees \'Equations aux d\'eriv\'ees partielles (2004), Exp.~I, 1--11.
+\href{https://doi.org/10.5802/jedp.1}{doi:10.5802/jedp.1}.
+
+\bibitem{Amb}
+L.~Ambrosio, \emph{The flow associated to weakly differentiable vector fields: recent results and open problems}, in Nonlinear Conservation Laws and Applications, IMA Volumes in Mathematics and its Applications \textbf{153} (2011), 181--193.
+\href{https://cvgmt.sns.it/media/doc/paper/1217/Ima_proc.pdf}{Author's version}, pp.~1--3.
+
+\bibitem{ABRV}
+L.~Ambrosio, S.~Bianchini, F.~Renzi and F.~Vitillaro,
+\emph{Non-branching properties of Regular Lagrangian Flows and well posedness of the continuity equation in the class of nonnegative solutions},
+\href{https://arxiv.org/abs/2610.17129v1}{arXiv:2610.17129v1} (2026).
+
+\bibitem{ACM}
+L.~Ambrosio, G.~Crippa and S.~Maniglia,
+\emph{Traces and fine properties of a BD class of vector fields and applications},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{14} (2005), 527--561.
+\href{https://cvgmt.sns.it/media/doc/paper/266/cbvfields.pdf}{Author version}.
+
+\bibitem{Ax}
+S.~Axler, \emph{Measure, Integration \& Real Analysis}, Graduate Texts in Mathematics \textbf{282}, Springer, 2020.
+\href{https://measure.axler.net/MIRA.pdf}{Author's corrected text}.
+
+\bibitem{Inv}
+M.~Inversi, \emph{Fine dissipative properties of Euler solutions with measure first derivatives},
+\href{https://arxiv.org/abs/2510.10704v4}{arXiv:2510.10704v4} (2026).
+
+\bibitem{Lec}
+G.~M.~Leccese, \emph{Mixing estimates beyond Bressan's conjecture},
+\href{https://arxiv.org/abs/2612.11075v1}{arXiv:2612.11075v1} (2026).
+
+\bibitem{Rin}
+F.~Rindler, \emph{Lower semicontinuity for integral functionals in the space of functions of bounded deformation via rigidity and Young measures},
+\href{https://arxiv.org/abs/1008.2089v2}{arXiv:1008.2089v2} (2011).
+
+\end{thebibliography}
+\end{document}
+

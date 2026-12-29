@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-225 problems · 226 papers · 2 Lean 4 proofs
+226 problems · 227 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -87,6 +87,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Uniqueness for transport by divergence-free vector fields of bounded deformation](papers/divergence-free-transport-bounded-deformation/) | [2026-12-30](papers/divergence-free-transport-bounded-deformation/#public-record) | 6.3 Astra | — | Posted |
 | [Uniqueness of the Brownian coagulation similarity profile and weak convergence of the rescaled mass](papers/brownian-coagulation-profile-and-convergence/) · AIM 163 | [2026-12-29](papers/brownian-coagulation-profile-and-convergence/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/324) |
 | [A counterexample to Silvestre’s nonlocal kinetic Krylov–Safonov conjecture](papers/nonlocal-kinetic-krylov-safonov/) · AIM 365 | [2026-12-29](papers/nonlocal-kinetic-krylov-safonov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/323) |
 | [Selection by vanishing viscosity and separation of conservative approximations for the fractional stochastic Burgers equation](papers/selection-conservative-fractional-burgers/) | [2026-12-28](papers/selection-conservative-fractional-burgers/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09626v1](https://hexagonmath.org/2612.09626v1) |
