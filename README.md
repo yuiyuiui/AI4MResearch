@@ -159,7 +159,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [Solution of the three-dimensional lattice-periodic Kelvin problem](papers/three-dimensional-lattice-periodic-kelvin-problem/) | [2026-12-31](papers/three-dimensional-lattice-periodic-kelvin-problem/#public-record) | 6.3 Astra | — | Posted |
+| [Solution of the three-dimensional lattice-periodic Kelvin problem](papers/three-dimensional-lattice-periodic-kelvin-problem/) · AIM 084 | [2026-12-31](papers/three-dimensional-lattice-periodic-kelvin-problem/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/329) |
 | [Mean-square displacement in the three-dimensional Anderson model at fixed uniform disorder](papers/anderson-fixed-uniform-disorder/) · AIM 303 | [2026-12-30](papers/anderson-fixed-uniform-disorder/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/325) |
 | [A logarithmic saving in the fractal Weyl bound for a family of cusped hyperbolic surfaces](papers/logarithmic-saving-fractal-weyl-hecke-double-covers/) | [2026-12-27](papers/logarithmic-saving-fractal-weyl-hecke-double-covers/#public-record) | 6.3 Astra | — | Posted |
 | [A counterexample to universal invertibility of the Pestov–Uhlmann reconstruction operator](papers/pestov-uhlmann-reconstruction-counterexample/) · AIM 061 | [2026-12-27](papers/pestov-uhlmann-reconstruction-counterexample/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/313) |
