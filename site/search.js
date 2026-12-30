@@ -18,15 +18,39 @@
     .replace(/(\d)\.(\d)/g, "$1point$2").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const numberKey = s => /^\d+$/.test(s) ? s.replace(/^0+(?=\d)/, "") : s;
   const platforms = new Set();
-  const rows = [...document.querySelectorAll(".list li")].map(el => {
-    const refs = JSON.parse(el.dataset.refs || "[]").map(([name, id]) => {
+  function searchEntry(el, work = null) {
+    const raw = JSON.parse(el.dataset.refs || "[]");
+    const refs = raw.map(([name, id]) => {
       const platform = norm(name);
       platforms.add(platform);
       return [platform, numberKey(norm(id))];
     });
-    const index = norm([el.textContent, el.dataset.search, ...refs.map(ref => ref.join(" "))].join(" "));
+    const shared = work ? [work.querySelector("h2").textContent, work.dataset.area, ...raw.flat()] : [];
+    // Index the same text as an ordinary listing. Part titles already occur in data-search.
+    let content = el;
+    if (el.querySelector(".featured")) {
+      content = el.cloneNode(true);
+      const lean = content.querySelector(".part-title .lean");
+      if (lean) (content.querySelector(".category") || content).append(lean);
+      content.querySelectorAll(".featured, .part-title").forEach(node => node.remove());
+    }
+    const index = norm([content.textContent, ...shared, el.dataset.search, ...refs.map(ref => ref.join(" "))].join(" "));
     return { el, refs, index, merged: index.replaceAll(" ", "") };
+  }
+
+  const list = document.querySelector(".list");
+  const rows = [...list.children].map(el => {
+    const parts = [...el.querySelectorAll(".paper-row[data-search]")].map(part => ({
+      ...searchEntry(part, el), badge: part.querySelector(".featured")
+    }));
+    return { ...searchEntry(el), parts, pinned: el.hasAttribute("data-position") };
   });
+  // The static page already puts featured papers first. Recover the catalogue
+  // order once so a match on another part can return to its usual position.
+  const original = rows.filter(row => !row.pinned);
+  for (const row of rows) {
+    if (row.pinned) original.splice(Number(row.el.dataset.position), 0, row);
+  }
 
   // Keep each catalogue paired with its own number, including on multipart pages.
   function referenceFilter(q) {
@@ -53,15 +77,31 @@
     const q = norm(query.value);
     const matchesRef = referenceFilter(q);
     const tokens = q.split(" ").filter(Boolean);
-    let found = 0;
-    for (const {el, refs, index, merged} of rows) {
+    function matches({el, refs, index, merged}) {
       const d = el.dataset;
-      const hit = matchesRef ? refs.some(matchesRef) :
+      if (model.value && !d.model.split(" / ").includes(model.value)) return false;
+      if (proof.value && d.lean !== "1") return false;
+      return matchesRef ? refs.some(matchesRef) :
         tokens.every(t => index.includes(t) || (t.length >= 5 && merged.includes(t)));
-      el.hidden = !hit || (area.value && d.area !== area.value) ||
-        (model.value && !d.model.split(" / ").includes(model.value)) ||
-        (proof.value && d.lean !== "1");
-      if (!el.hidden) found++;
+    }
+    let found = 0;
+    let reorder = false;
+    for (const row of rows) {
+      const { el, parts } = row;
+      el.hidden = (area.value && el.dataset.area !== area.value) || !matches(row);
+      if (el.hidden) continue;
+      found++;
+      if (!parts.length) continue;
+      for (const part of parts) part.badge.hidden = !matches(part);
+      const pinned = parts.some(part => !part.badge.hidden);
+      if (pinned !== row.pinned) {
+        row.pinned = pinned;
+        reorder = true;
+      }
+    }
+    if (reorder) {
+      const ordered = [...original].sort((a, b) => b.pinned - a.pinned);
+      list.append(...ordered.map(row => row.el));
     }
     byId("total").textContent = found + (found === 1 ? " problem" : " problems");
     byId("empty").hidden = found > 0;

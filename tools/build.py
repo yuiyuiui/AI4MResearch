@@ -219,12 +219,14 @@ def check_history_files(p, path):
 def check(w, directory):
     require(SLUG.fullmatch(directory.name), 'Use a permanent lowercase slug')
     require('status' not in w, 'Set the status on each paper’s platform record')
+    require('featured' not in w, 'Set featured on individual papers only')
     require(w['area'].strip() and w['papers'], 'Missing subject or manuscript')
     multi = len(w['papers']) > 1
     require(not multi or w.get('title'), 'A collection needs a title')
     folders = set()
     check_platforms(w['papers'])
     for p in w['papers']:
+        require(isinstance(p.get('featured', False), bool), 'Use true or false for featured')
         part = p.get('part', '')
         require((multi and SLUG.fullmatch(part)) or (not multi and not part), 'Invalid part')
         require(part not in folders, 'Duplicate part')
@@ -558,14 +560,36 @@ def collection(w):
     return page(path, title(w), ' '.join(p['question'] for p in w['papers']), body), '\n\n'.join(mdparts) + '\n'
 
 
-def paper_row(p, state):
+def search_fields(papers):
+    model = ' / '.join(unique(p['model'] for p in papers))
+    lean = any(p.get('lean') for p in papers)
+    refs = unique(ref for p in papers for ref in problem_refs(p))
+    encoded = esc(json.dumps(refs, ensure_ascii=False, separators=(',', ':')))
+    hint = ' '.join(' '.join([p['title'], p['question'], *p['keywords'], plain(p['abstract']),
+                              p.get('qualification', ''), *(state for state, _, _ in ranked_records(p)),
+                              p.get('note', ''), aim_report(p['aim'])[0].replace('#', '') if p.get('aim') else 'PR ']) for p in papers)
+    return f'data-model="{esc(model)}" data-refs="{encoded}" data-search="{esc(hint)}" data-lean="{int(lean)}"'
+
+
+FEATURED = '<span class="featured"><span aria-hidden="true">★</span> Featured</span> '
+LEAN = '<span class="lean">✓ Lean 4</span>'
+
+
+def paper_row(p, state, show_title=False):
+    fields = heading = ''
+    if show_title:
+        marked = p.get('featured') is True
+        if marked:
+            fields = ' ' + search_fields([p])
+        badge = LEAN if p.get('lean') else ''
+        heading = f'<div class="part-title">{FEATURED if marked else ""}{esc(p["title"])}{badge}</div>'
     qualifier = ''
     if p.get('qualification'):
         full = p['qualification']
         short = 'Conditional' if full.startswith('Conditional ') else full
         qualifier = f'<span class="qualification" title="{esc(full)}">{esc(short)}</span>'
     color = ' green' if state.endswith('-Solved') else ''
-    return f'''<div class="paper-row">
+    return f'''<div class="paper-row"{fields}>{heading}
 <div class="meta"><time>{first(p)}</time><span>{esc(p["model"])}</span></div>
 <div><span class="state{color}">{esc(state)}</span>{qualifier}</div></div>'''
 
@@ -574,25 +598,26 @@ def home(works, counts, areas, models):
     def select(id_, label, options):
         opts = ''.join(f'<option>{esc(v)}</option>' for v in options)
         return f'<select id="{id_}" aria-label="{label}"><option value="">{label}</option>{opts}</select>'
-    rows = []
-    for w in works:
+    featured, regular = [], []
+    for position, w in enumerate(works):
         papers = w['papers']
         path = paths(w)
-        model = ' / '.join(unique(p['model'] for p in papers))
+        marked = any(p.get('featured') is True for p in papers)
+        parts = marked and len(papers) > 1
         lean = any(p.get('lean') for p in papers)
         refs = unique(ref for p in papers for ref in problem_refs(p))
-        encoded = esc(json.dumps(refs, ensure_ascii=False, separators=(',', ':')))
         caption = ' · '.join([' '.join(ref).rstrip() for ref in refs] + [w['area']])
         tags = [next(ranked_records(p))[0] for p in papers]
         labels = ' / '.join(tags)
-        details = ''.join(paper_row(p, state) for p, state in zip(papers, tags))
-        hint = ' '.join(' '.join([p['title'], p['question'], *p['keywords'], plain(p['abstract']),
-                                  p.get('qualification', ''), *(state for state, _, _ in ranked_records(p)),
-                                  p.get('note', ''), aim_report(p['aim'])[0].replace('#', '') if p.get('aim') else 'PR ']) for p in papers)
-        badge = '<span class="lean">✓ Lean 4</span>' if lean else ''
+        details = ''.join(paper_row(p, state, parts) for p, state in zip(papers, tags))
+        badge = LEAN if lean and not parts else ''
         plural = f'<span class="group">{len(papers)} papers</span>' if len(papers) > 1 else ''
-        rows.append(f'''<li data-area="{esc(w["area"])}" data-model="{esc(model)}" data-refs="{encoded}" data-search="{esc(hint)}" data-lean="{int(lean)}" data-status="{esc(labels)}">
-<a href="{path}"><div><h2>{esc(title(w))}{plural}</h2>
+        extra = f' data-position="{position}"' if marked else ''
+        if parts:
+            extra += ' class="parts"'
+        rows = featured if marked else regular
+        rows.append(f'''<li data-area="{esc(w["area"])}" {search_fields(papers)} data-status="{esc(labels)}"{extra}>
+<a href="{path}"><div><h2>{FEATURED if marked and not parts else ""}{esc(title(w))}{plural}</h2>
 <div class="category">{esc(caption)}{badge}</div></div>
 <div class="paper-rows">{details}</div><span class="arrow" aria-hidden="true">↗</span></a></li>''')
     body = f'''<main class="wrap">
@@ -606,7 +631,7 @@ def home(works, counts, areas, models):
 </form>
 <div class="list-head"><h2 id="total" aria-live="polite">{len(works)} problems</h2>
 <button type="reset" form="filters" hidden id="clear">Clear filters</button><span>First public</span><span>Record</span></div>
-<ol class="list">{"".join(rows)}</ol>
+<ol class="list">{"".join(featured + regular)}</ol>
 <p id="empty" hidden>No papers match these filters. Try a shorter phrase or the original problem number.</p>
 <p class="fine">Dates refer to the earliest public versions documented here, in UTC+8. Search a problem number across all catalogues or add the catalogue name to narrow the results. Open submissions await review.</p>
 </main>'''

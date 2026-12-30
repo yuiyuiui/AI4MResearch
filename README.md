@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-226 problems · 227 papers · 2 Lean 4 proofs
+227 problems · 228 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -158,6 +158,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Solution of the three-dimensional lattice-periodic Kelvin problem](papers/three-dimensional-lattice-periodic-kelvin-problem/) | [2026-12-31](papers/three-dimensional-lattice-periodic-kelvin-problem/#public-record) | 6.3 Astra | — | Posted |
 | [Mean-square displacement in the three-dimensional Anderson model at fixed uniform disorder](papers/anderson-fixed-uniform-disorder/) · AIM 303 | [2026-12-30](papers/anderson-fixed-uniform-disorder/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/325) |
 | [A logarithmic saving in the fractal Weyl bound for a family of cusped hyperbolic surfaces](papers/logarithmic-saving-fractal-weyl-hecke-double-covers/) | [2026-12-27](papers/logarithmic-saving-fractal-weyl-hecke-double-covers/#public-record) | 6.3 Astra | — | Posted |
 | [A counterexample to universal invertibility of the Pestov–Uhlmann reconstruction operator](papers/pestov-uhlmann-reconstruction-counterexample/) · AIM 061 | [2026-12-27](papers/pestov-uhlmann-reconstruction-counterexample/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/313) |
