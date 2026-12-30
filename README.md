@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-227 problems · 228 papers · 2 Lean 4 proofs
+228 problems · 229 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -123,6 +123,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Nonlinear Landau damping and scattering near a Maxwellian in ℝ³](papers/maxwellian-landau-damping-scattering/) · AIM 382 | [2026-12-31](papers/maxwellian-landau-damping-scattering/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/328) |
 | [Nonconvergence of axial rotation for thin straight rods in Stokes flow](papers/axial-rotation-thin-straight-rods/) · AIM 1051 | [2026-12-26](papers/axial-rotation-thin-straight-rods/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/307) |
 | [Global classical solutions for two-dimensional compressible Euler equations with critical spatial damping](papers/critical-spatial-damping-planar-euler/) · AIM 1065 | [2026-12-26](papers/critical-spatial-damping-planar-euler/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/308) |
 | [Global weak solutions of the periodic HIZ equation with a momentum bound](papers/periodic-hiz-equation-momentum-bound/) · AIM 1042 | [2026-12-26](papers/periodic-hiz-equation-momentum-bound/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/303) |
