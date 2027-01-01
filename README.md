@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-229 problems · 230 papers · 2 Lean 4 proofs
+230 problems · 231 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -88,6 +88,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Diffusion Order and the Critical Ellipticity Ratio in Silvestre’s Nonlocal Kinetic Krylov–Safonov Conjecture](papers/critical-ellipticity-ratio-kinetic-krylov-safonov/) | [2027-01-02](papers/critical-ellipticity-ratio-kinetic-krylov-safonov/#public-record) | 6.3 Astra | — | Posted |
 | [The continuity equation for vector fields of bounded deformation](papers/divergence-free-transport-bounded-deformation/) · AIM 405 | [2026-12-30](papers/divergence-free-transport-bounded-deformation/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/327) |
 | [Uniqueness of the Brownian coagulation similarity profile and weak convergence of the rescaled mass](papers/brownian-coagulation-profile-and-convergence/) · AIM 163 | [2026-12-29](papers/brownian-coagulation-profile-and-convergence/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/324) |
 | [A counterexample to Silvestre’s nonlocal kinetic Krylov–Safonov conjecture](papers/nonlocal-kinetic-krylov-safonov/) · AIM 365 | [2026-12-29](papers/nonlocal-kinetic-krylov-safonov/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/323) |
