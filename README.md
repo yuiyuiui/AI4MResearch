@@ -150,7 +150,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
-| [The vortex filament conjecture for Euler flows: Existence along smooth embedded closed curves](papers/aim-167-vortex-filament-conjecture/) | [2027-01-02](papers/aim-167-vortex-filament-conjecture/#public-record) | 6.3 Astra | — | Posted |
+| [The vortex filament conjecture for Euler flows: Existence along smooth embedded closed curves](papers/aim-167-vortex-filament-conjecture/) · AIM 167 | [2027-01-02](papers/aim-167-vortex-filament-conjecture/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/338) |
 | [Nonexistence of classical solutions near a critical nonisentropic vortex sheet](papers/critical-nonisentropic-vortex-sheet/) · AIM 942 | [2026-12-26](papers/critical-nonisentropic-vortex-sheet/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/306) |
 | [Uniqueness of a self-similar hydraulic fracture profile with positive toughness](papers/hydraulic-fracture-profile-uniqueness/) · AIM 755 | [2026-12-26](papers/hydraulic-fracture-profile-uniqueness/#public-record) | 6.3 Astra | — | [AIM-Submitted](https://github.com/MColbrook/AIM/pull/299) |
 | [A bounded-slope singularity for the two-phase Muskat problem on the whole plane](papers/muskat-bounded-slope-singularity/) · AIM 369 | [2026-12-26](papers/muskat-bounded-slope-singularity/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.08662v1](https://hexagonmath.org/2612.08662v1) · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/283) |

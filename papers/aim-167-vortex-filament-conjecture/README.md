@@ -1,6 +1,6 @@
 # The vortex filament conjecture for Euler flows: Existence along smooth embedded closed curves
 
-Kaiwen Jin · 6.3 Astra · Posted
+Kaiwen Jin · 6.3 Astra · [AIM-Submitted](https://github.com/MColbrook/AIM/pull/338)
 
 [Full abstract and public record](https://yuiyuiui.github.io/AI4MResearch/papers/aim-167-vortex-filament-conjecture/) · [Paper](paper.pdf) · [Source](source/) · [BibTeX](citation.bib)
 
@@ -11,6 +11,8 @@ Can smooth finite-energy three-dimensional Euler flows concentrate along every p
 The proposed proof concerns existence. The initial data may depend on the full prescribed curve evolution. Stability for arbitrary initial vortex tubes remains outside the result. Independent verification is pending.
 
 ## Public record
+
+[AIM 167](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/167-vortex-filament-binormal.md) · [AIM-Submitted · PR #338](https://github.com/MColbrook/AIM/pull/338)
 
 - 2027-01-02 · First manuscript · [Original](https://github.com/yuiyuiui/AI4MResearch/commits/main/papers/aim-167-vortex-filament-conjecture/paper.pdf)
 
