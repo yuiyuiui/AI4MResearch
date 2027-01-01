@@ -4,7 +4,7 @@ I developed Azusa, a research agent for applied and computational mathematics, a
 
 **Kaiwen Jin** · [Search the collection](https://yuiyuiui.github.io/AI4MResearch/) · [Add a paper](CONTRIBUTING.md)
 
-227 problems · 228 papers · 2 Lean 4 proofs
+228 problems · 229 papers · 2 Lean 4 proofs
 
 Titles open the files in this repository. First public dates link to version records and use UTC+8. The model column gives the principal research model for each paper. A check mark links to a complete Lean 4 proof of the main result. The [record](CONTRIBUTING.md#status-rules) lists journal, preprint and problem platform updates in that order. A preprint does not imply peer review.
 
@@ -36,6 +36,7 @@ Titles open the files in this repository. First public dates link to version rec
 
 | Problem or paper | First public | Research model | Lean 4 | Record |
 |:--|:--|:--|:--:|:--|
+| [Global null controllability of polynomial heat cascades with one internal control](papers/polynomial-heat-cascades-one-internal-control/) | [2027-01-02](papers/polynomial-heat-cascades-one-internal-control/#public-record) | 6.3 Astra | — | Posted |
 | [Optimal Null-Control Costs for Nonlinear Partial Differential Equations](papers/optimal-null-control-costs-nonlinear-pdes/) | [2026-12-29](papers/optimal-null-control-costs-nonlinear-pdes/#public-record) | 6.3 Astra | — | Posted |
 | [Global exact controllability to trajectories for the three-dimensional Boussinesq system by a localized heat source](papers/boussinesq-trajectory-control-localized-heat/) | [2026-12-27](papers/boussinesq-trajectory-control-localized-heat/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09225v1](https://hexagonmath.org/2612.09225v1) |
 | [Global exact controllability to trajectories for heat equations with polynomial reactions of odd degree and positive leading coefficient](papers/odd-polynomial-heat-trajectory-control/) | [2026-12-27](papers/odd-polynomial-heat-trajectory-control/#public-record) | 6.3 Astra | — | [Preprint · Hexagon 2612.09067v1](https://hexagonmath.org/2612.09067v1) |

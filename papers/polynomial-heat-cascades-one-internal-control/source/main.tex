@@ -1,0 +1,805 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[a4paper,margin=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath,microtype}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={Global null controllability of polynomial heat cascades with one internal control},pdfauthor={Kaiwen Jin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\lap}{\Delta_D}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\title{Global null controllability of polynomial heat cascades with one internal control}
+\author{Kaiwen Jin\thanks{\texttt{yui.ui.siki@gmail.com}}}
+\date{January 2, 2027}
+\maketitle
+
+\begin{abstract}
+We consider a finite chain of Dirichlet heat equations in which only the first equation is controlled. Each reaction vanishes at zero and is either linear or a polynomial of odd degree with positive leading coefficient. Each equation after the first receives a multiple of a positive integer power of the preceding state. We prove that all bounded initial states can be driven simultaneously to zero in any positive time if and only if every coupling coefficient is nonzero and every coupling power is odd. The result holds in every dimension for arbitrary positive diffusivities and every nonempty open control region in a smooth bounded connected domain. The control and all states remain bounded. To handle possible blow-up during the control, we construct auxiliary trajectories on the same time interval and remove their controls in reverse order. Near zero, cancellation on small space-time cells gives the quantitative estimates needed for exact control.
+\end{abstract}
+
+\section{One control for a chain of heat equations}\label{intro}
+
+Consider the system
+\begin{equation}\label{double}
+ u_t-\Delta u=u^3+\1_\omega h,\qquad
+ v_t-\Delta v=v^3+u^3 .
+\end{equation}
+The quantity \(u^3\) has two roles. It can cause blow-up of \(u\), and it transmits the effect of the control to the second state. Even if \(u\) can be driven to zero in a short time, one must keep \(v\) bounded while doing so. The size of the entire trajectory of \(u\) matters for this question. Near zero there is a different difficulty. Linearization at zero removes the coupling altogether.
+
+Let \(\Omega\subset\R^d\) be a bounded connected domain with smooth boundary, \(d\ge1\), let \(\omega\subset\Omega\) be nonempty and open, and fix \(T>0\). Write \(D_i=\partial_t-d_i\Delta\), where \(d_i>0\). For any finite \(n\ge2\) we consider
+\begin{equation}\label{sys}
+\begin{aligned}
+ D_1 y_1 &= P_1(y_1)+\1_\omega h,\\
+ D_i y_i &= P_i(y_i)+c_{i-1}y_{i-1}^{m_{i-1}},\qquad 2\le i\le n,\\
+ y_i|_{\partial\Omega}&=0,\qquad y_i(0)=y_i^0,\qquad 1\le i\le n .
+\end{aligned}
+\end{equation}
+Here \(c_j\in\R\), \(m_j\) is a positive integer, and \(P_i(0)=0\). Each \(P_i\) is either linear, including the zero polynomial, or has odd degree at least three and positive leading coefficient. In the latter case the lower terms may include even powers.
+
+We use real states and controls. A bounded solution satisfies the equations in distributions, with
+\begin{equation}\label{class}
+ \begin{gathered}
+ y_i\in L^\infty((0,T)\times\Omega)\cap C([0,T];L^2(\Omega))
+                \cap L^2(0,T;H^1_0(\Omega)),\\
+ \partial_t y_i\in L^2(0,T;H^{-1}(\Omega)).
+ \end{gathered}
+\end{equation}
+The endpoint conditions are in \(L^2(\Omega)\).
+
+\begin{theorem}\label{thm}
+For each choice of the domain, control region, time and coefficients above, the following statements are equivalent.
+\begin{enumerate}
+\item For every \(y^0\in L^\infty(\Omega)^n\), there is a control
+\(h\in L^\infty((0,T)\times\omega)\) for which \eqref{sys} has a bounded solution with \(y(T)=0\).
+\item For \(1\le j<n\), one has \(c_j\ne0\) and \(m_j\) odd.
+\end{enumerate}
+\end{theorem}
+
+The bounds on the control and on the solution may depend on all the data. No sign constraint is imposed.
+
+\subsection{Two applications and related results}
+
+Le Balc'h and Takahashi \cite[Theorem~1.1]{LT} studied the pair of equations with reactions \(a_{11}u^{N_1},a_{22}v^{N_3}\) and coupling \(a_{21}u^{N_2}\). They obtained local null controllability for a nonzero coupling of odd degree. They raised the question of global null controllability in the discussion following their theorem and gave the sign obstruction for a missing or even coupling. Theorem~\ref{thm} gives global null controllability for the part of their family with the diagonal reactions specified above. In particular, taking all three powers equal to three and all coefficients and diffusivities equal to one gives the following result.
+
+\begin{corollary}\label{cubic}
+For every bounded pair of initial data, a single bounded internal control drives both states in \eqref{double} to zero at time \(T\), with a bounded solution throughout.
+\end{corollary}
+
+When all \(P_i\) vanish, the number of components can still make control difficult. In the two-component case Le Balc'h \cite[Theorem~2.5 and Remark~2.7]{LB} proved global null controllability for an odd power, with bounded controls on smooth domains. Coron and Guilleron \cite[Theorem~1 and Remark~4]{CG} proved the three-component result for two cubic couplings and asked about replacing both cubes by arbitrary odd powers. The following specialization of Theorem~\ref{thm} gives the power chain in Le Balc'h's Open Problem~8.4.1 \cite[p.~84]{thesis} on the domains considered here.
+
+\begin{corollary}\label{pure}
+For \(d_i=1\), \(P_i=0\), \(c_j=1\) and \(m_j=2k_j+1\) with arbitrary nonnegative integers \(k_j\), the chain \eqref{sys} is globally null controllable in any positive time.
+\end{corollary}
+
+For three components, order the states starting with the controlled one, so that the two exponents in \cite[Remark~4]{CG} occur in reverse order. The proof of Corollary~\ref{pure} uses only linear scalar control and the constructions in Sections~\ref{reduction}--\ref{small}. The restriction to a power of \emph{one} preceding state is important for the converse. For instance, the last source \(wu^{k-1}\) in the system studied in \cite[Section~6]{cost} involves two different states, and its sign does not follow from the parity of \(k\).
+
+\subsection{How the control is constructed}
+
+Our starting point for the nonlinear reactions is the scalar result of \cite[Theorem~1]{scalar}. It gives a bounded trajectory from an arbitrary bounded datum to zero for the first equation of \eqref{sys}. Applying the same theorem successively would require control of a scalar equation with a prescribed source on the whole domain. The source in the second equation of \eqref{double}, for instance, is \(u^3\) even outside the control region.
+
+We give each component a temporary control, on successively larger balls inside \(\omega\). We choose the trajectories in order, all on the first half of the time interval. Outside the preceding ball, the earlier states solve a polynomial heat system without controls. This gives spatial analyticity precisely where we need to extend the local construction of \cite[Proposition~2]{scalar}. It allows a new component to stay bounded and end close to zero in the presence of the prescribed source.
+
+We then work backwards. In \eqref{double}, a temporary control \(k\) in the second equation could be removed by adding \((u^3+k)^{1/3}-u\) to \(u\). This correction need not be differentiable. A smooth approximation is enough to keep the final error small. For exact control we need an estimate on the cost of successive corrections. We obtain it by matching the integral of the desired source on each of a family of small space-time cells. The heat equation damps the error left within each cell.
+
+Section~\ref{reduction} reduces the theorem to the construction of the temporary trajectories and control near zero. Section~\ref{small} proves the latter result. Section~\ref{propagate} constructs the trajectories using a local increment in the presence of a source. Sections~\ref{incoming} and~\ref{outgoing} prove that increment by adapting the scalar argument of \cite{scalar}.
+
+\section{Reduction to two control problems}\label{reduction}
+
+Write \(E_i(t)=\exp(td_i\lap)\) for the Dirichlet heat semigroup. We use the essential supremum norm and write \(C_0(\Omega)\) for the continuous functions on \(\overline\Omega\) vanishing on the boundary. With bounded full right side \(b_i\), the formula
+\[
+ y_i(t)=E_i(t)y_i^0+\int_0^t E_i(t-s)b_i(s)\,ds
+\]
+gives the solution in \eqref{class}, by the energy theorem \cite[Theorem~1.1]{ADLO} and testing on Dirichlet eigenfunctions. The kernel is positive and dominated by the free heat kernel, and \(E_i(t)\) smooths bounded data into \(C_0(\Omega)\) for \(t>0\) \cite[Chapters~3--5]{Arendt}. The solution is continuous into this space at positive times. Indeed the last \(\delta\) units of the integral cost at most \(\delta\norm{b_i}\), and on the rest one uses strong continuity after smoothing. We require only \(L^2\) continuity at time zero.
+
+Fix a finite \(r>(d+2)/2\). On any bounded time interval starting at zero,
+\begin{equation}\label{heat}
+ \sup_t\norm{\int_0^t E_i(t-s)e(s)\,ds}\le C_r\|e\|_{L^r_{t,x}} .
+\end{equation}
+This follows from H\"older's inequality and the integrability of \(s^{-d/(2(r-1))}\) at zero. We will often clip the arguments of the polynomials to a fixed box. Successive short-time contractions then give existence on the entire interval. Gronwall's inequality gives uniqueness within any bounded range and, with \eqref{heat}, stability under small \(L^r\) changes in the source. When a bound strictly inside the box follows, this also proves existence for the original equations.
+
+\paragraph{Necessity.}
+If \(c_j=0\) or \(m_j\) is even, let \(\sigma\) be the sign of \(c_j\), taking \(\sigma=1\) for a missing coupling. Choose \(y_{j+1}^0=\sigma w_0\) for a nonzero nonnegative \(w_0\in C_c^\infty(\Omega)\), and set the other data to zero. Along any bounded solution \(w=\sigma y_{j+1}\) satisfies
+\[
+ D_{j+1}w=a w+\sigma c_j y_j^{m_j},\qquad
+ a=P_{j+1}(y_{j+1})/y_{j+1},
+\]
+with polynomial continuation at zero. The source is nonnegative. With \(M=\norm a\), the potential on the right for \(e^{Mt}w\) is also nonnegative. The positive Duhamel series converges since its iterates are bounded in operator norm by \((2MT)^k/k!\). Consequently \(w(T)\ge e^{-MT}E_{j+1}(T)w_0\), which cannot vanish by the eigenfunction expansion. Henceforth all couplings are nonzero and odd in the preceding state.
+
+\subsection{Two ingredients for sufficiency}
+
+Put \(S=T/2\), and define \(p_1=1\) and \(p_{i+1}=m_i p_i\). In the first part of the construction we allow a control \(k_i\) in each equation. We always extend controls by zero in space.
+
+\begin{proposition}\label{near}
+There is a number \(0<r_*<1\) such that if \(y_1(S)=0\) and
+\[
+ \rho=\max_{2\le i\le n}\norm{y_i(S)}^{1/p_i}\le r_* ,
+\]
+one bounded control in the first equation drives the system to zero at \(T\) with bounded states.
+\end{proposition}
+
+\begin{proposition}\label{many}
+Fix concentric open balls \(J_1\Subset\cdots\Subset J_n\Subset\omega\). For every bounded initial state and \(\eta>0\) there are bounded \(k_i\), zero off \(J_i\), and bounded trajectories on \([0,S]\) satisfying
+\[
+ D_iw_i=P_i(w_i)+H_i+k_i,\qquad w_i(0)=y_i^0,\qquad
+ H_1=0,\quad H_i=c_{i-1}w_{i-1}^{m_{i-1}}\quad(i\ge2),
+\]
+with zero boundary values, \(w_1(S)=0\) and \(\norm{w_i(S)}<\eta\) for \(i\ge2\).
+\end{proposition}
+
+We will use the following linear control estimate in both results. In any fixed nonempty interior open set \(J\), a bounded datum for \(D_i z=az+v\), \(a\) constant, can be driven to zero in \(0<q\le1\) by a control supported in \(J\) satisfying
+\begin{equation}\label{linear}
+ \norm v\le e^{C/q}\norm{z(0)} .
+\end{equation}
+Apply \cite[Theorem~3.1]{FCZ} in a ball compactly contained in \(J\), with time \(d_i q\), potential \(-a/d_i\) on the left and control \(v/d_i\), and bound the initial \(L^2\) norm by \(|\Omega|^{1/2}\norm{z(0)}\). For a longer interval one may evolve freely until the last unit.
+
+This already proves Proposition~\ref{many} for linear reactions. Null the first equation, then fix each preceding trajectory in turn. If \(P_i(s)=as\), evolve with source \(H_i\) until \(S-q\). On the last \(q\) units use \eqref{linear} for the state reached there, ignoring \(H_i\) in the choice of control. Its actual terminal contribution is at most \(qe^{|a|q}\norm{H_i}\), as small as desired. The nonlinear case is proved in Section~\ref{propagate}.
+
+\subsection{Removing the extra controls}\label{remove}
+
+We prove that the conclusion of Proposition~\ref{many} can be realized with the first control alone, at the cost of an arbitrarily small further error \(\zeta>0\) in components \(2,\ldots,n\). Write \(W_i=w_i+\psi_i\), with \(\psi_n=0\). For \(i=n,\ldots,2\) in that order, put
+\[
+ b_i=k_i+D_i\psi_i-[P_i(W_i)-P_i(w_i)] .
+\]
+It is bounded and vanishes off \((0,S)\times J_n\). Approximate the real function
+\begin{equation}\label{root}
+ (w_{i-1}^{m_{i-1}}+b_i/c_{i-1})^{1/m_{i-1}}-w_{i-1}
+\end{equation}
+in \(L^r\) by \(\psi_{i-1}\in C_c^\infty((0,S)\times J_n)\). Oddness makes the root single valued and the difference zero outside this cylinder. Interior cutoffs and positive mollifiers give a uniform bound by the norm of \eqref{root} plus one. Thus we may make
+\[
+ e_i=c_{i-1}(W_{i-1}^{m_{i-1}}-w_{i-1}^{m_{i-1}})-b_i
+\]
+arbitrarily small in \(L^r\). This procedure never differentiates the root. At the first component take
+\[
+ h=k_1+D_1\psi_1-[P_1(W_1)-P_1(w_1)] .
+\]
+Then \(y_1=W_1\), while \(D_iW_i=P_i(W_i)+c_{i-1}W_{i-1}^{m_{i-1}}-e_i\) for \(i\ge2\).
+
+The order of the error choices matters. At step \(i\), we already know the range of \(W_i\) and a bound for \(W_{i-1}\) independent of the new accuracy. On their unit enlargements, \eqref{heat} and Gronwall give
+\[
+ \norm{y_i-W_i}\le C_i(\|e_i\|_{L^r}+\norm{y_{i-1}-W_{i-1}}),
+\]
+where \(C_i\ge1\) is fixed before smoothing. Start with \(\beta_n=\min(\zeta/2,1/2)\). Choose \(\|e_i\|_{L^r}<\beta_i/(3C_i)\), set \(\beta_{i-1}=\min(\zeta/2,1/2,\beta_i/(3C_i))\), and retain the chosen approximation. Its derivatives enter only at the next step backwards. Forward induction for the clipped system now gives errors \(<\beta_i\), so clipping never acts. The corrections vanish at both endpoints.
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm} given the propositions]
+Fix \(r_*\) first and take both \(\eta\) and \(\zeta\) smaller than \(r_*^{p_n}/3\). The construction gives \(y_1(S)=0\) and \(\norm{y_i(S)}<r_*^{p_i}\) since \(p_i\le p_n\). Apply Proposition~\ref{near} and concatenate at the common trace. The resulting control and solution are bounded, and the mild formula gives \eqref{class}.
+\end{proof}
+
+\section{Exact control near zero}\label{small}
+
+The smooth approximations in Section~\ref{remove} could have arbitrarily large derivatives. To repeat a correction on shorter and shorter intervals, we need a cost bound. On each small rectangle in space and time we will match just one number, the integral of the desired change in the source.
+
+Fix an open cube \(J\Subset\omega\) of side \(l_J\). Write \(a_i=P_i'(0)\) and \(L_i=D_i-a_i\). We first retain only the linear part of each diagonal reaction.
+
+\begin{lemma}\label{model}
+Let \(0<s\le1\), \(0<\epsilon\le1\). For initial data of norm at most one in each component, with first component zero, one can choose \(v_1\in C_c^\infty((0,s)\times J)\) so that the solutions of
+\[
+ L_i v_i=c_{i-1}v_{i-1}^{m_{i-1}},\qquad 2\le i\le n,
+\]
+with these data and zero boundary values satisfy
+\begin{equation}\label{modelcost}
+ \max_i\norm{v_i}+\norm{D_1v_1}\le e^{C/s}\epsilon^{-M},
+ \qquad \max_i\norm{v_i(s)}\le e^{C/s}\epsilon .
+\end{equation}
+The constants depend only on the system and \(J\).
+\end{lemma}
+
+\begin{proof}
+\emph{Cancellation estimate.}
+For \(0<\delta\le\min(s,l_J,1)\) divide each side of \((0,s)\times J\) of length \(l\) into \(\lceil l/\delta\rceil\) equal parts. Suppose \(e\) is bounded, vanishes off this cylinder and has integral zero on each cell. Then
+\begin{equation}\label{cellheat}
+ \sup_{0<t\le s}\norm{\int_0^t e^{a_i(t-u)} E_i(t-u)e(u)\,du}
+ \le C\sqrt{\delta}\,\norm e .
+\end{equation}
+Indeed, the time rows meeting \([t-\sqrt\delta,t]\) cost at most \(C(\sqrt\delta+\delta)\norm e\). On each earlier cell \(B\) subtract the mean \(K_B\) of the kernel \(K\) in the integration variables \((u,z)\). Integrating differences successively along coordinate segments and averaging both endpoints yields
+\[
+ \int_B|K-K_B|\le C_d\delta\int_B|\nabla_{u,z}K|.
+\]
+At lag \(\ell=t-u\) the \(L^1(J)\) norms of the spatial gradient and time derivative are bounded by \(C\ell^{-1/2}\) and \(C(1+\ell^{-1})\), uniformly in the observation point \(x\).
+
+For these derivative bounds, remove \(e^{a_i\ell}\) and use symmetry to differentiate a caloric function of \((\ell,z)\). Use an interior cylinder about \(z\) of radius \(b\sqrt\ell\), with \(b\) fixed small enough to stay inside \(\Omega\) and above time \(\ell/2\). Scaling and Gaussian domination bound the derivatives of parabolic orders \(k=1,2\) by
+\[
+ C\ell^{-(d+k)/2}\exp(-|x-z|^2/(C\ell)).
+\]
+For the estimate on a unit cylinder, multiply by a cutoff equal to one near the point and zero near the initial and spatial boundaries. The commutator is a bounded coefficient times the function plus the divergence of another such product, supported away from the point. Convolution with the free kernel and integration by parts bound the derivatives there by a constant times the supremum. Integrating in \(z\) and restoring the exponential gives the claimed bounds. Thus the earlier rows cost at most
+\[
+ C\delta\norm e\int_{\sqrt\delta}^1 (1+\ell^{-1/2}+\ell^{-1})\,d\ell ,
+\]
+which proves \eqref{cellheat}.
+
+\emph{Trajectories with extra controls.}
+Set \(z_1=0\) and solve
+\[
+ L_i z_i=c_{i-1}z_{i-1}^{m_{i-1}}+k_i,\qquad i\ge2,
+\]
+from the given data. Give components \(2,\ldots,n\) consecutive intervals of length \(s/(n-1)\). Until its interval, each component evolves with its incoming source and no control of its own. At the start of its interval all earlier components have been brought to zero and stay there. Use \eqref{linear} in \(J\) on this interval and keep the component zero afterwards. The semigroup bound and finite induction bound every state and control by \(e^{C/s}\), increasing \(C\) as needed.
+
+\emph{Matching the means.}
+The exponent \(M_i\) will bound the cost of \(\psi_i\) and its derivatives in powers of \(\epsilon^{-1}\). We need a gain of \(\epsilon^{B_i}\) after heat smoothing at component \(i\), since each subsequent power can amplify that error. Set \(\psi_n=0\), \(M_n=0\). For \(i=n,\ldots,2\), define
+\begin{align*}
+ b_i&=k_i+L_i\psi_i, & B_i&=1+\sum_{j=i}^{n-1}(m_j-1)M_j,\\
+ \delta_{i-1}&=\min(1,l_J)s\epsilon^{2(M_i+B_i)}, &
+ M_{i-1}&=M_i+4(M_i+B_i).
+\end{align*}
+On each cell of the grid for \(\delta_{i-1}\), take \(\psi_{i-1}=A\chi\) where \(\chi\) is the rescaling of a fixed nonzero, nonnegative smooth bump compactly supported in the unit space-time cube. Choose the real constant \(A\) on that cell to give zero mean to
+\[
+ e_i=c_{i-1}\big[(z_{i-1}+\psi_{i-1})^{m_{i-1}}-z_{i-1}^{m_{i-1}}\big]-b_i .
+\]
+For odd \(m\), \((x+y)^m-x^m\) has the sign of \(y\) and magnitude at least \(2^{1-m}|y|^m\). Indeed the integral of \(m|t|^{m-1}\) on an interval of given length is minimized on the centered interval. The mean thus varies continuously and strictly monotonically through all real values. Since the average of \(\chi^m\) is fixed and positive, \(|A|\le C\norm{b_i}^{1/m_{i-1}}\), uniformly up to the end cells. The finite sum of the bumps extends smoothly by zero.
+
+Starting from \(i=n\) we obtain
+\[
+ \norm{\psi_i}+\norm{D_i\psi_i}\le e^{C/s}\epsilon^{-M_i},
+ \qquad \norm{e_i}\le e^{C/s}\epsilon^{-M_i}\quad(i\ge2).
+\]
+In fact \(\norm{b_i}\le e^{C/s}\epsilon^{-M_i}\). For the next derivative bound the amplitude costs a factor at most \(C\delta_{i-1}^{-2}\), giving \(M_{i-1}\), also for \(i-1=1\). In \(e_i\) the amplitude occurs only to powers at most \(m_{i-1}\) with no derivatives, giving the second bound. By \eqref{cellheat} its heat potential is at most \(e^{C/s}\epsilon^{B_i}\).
+
+\emph{Propagation of the errors.}
+Prescribe \(v_1=\psi_1\) and solve forward. The difference \(v_i-z_i-\psi_i\) is bounded by \(e^{C/s}\epsilon^{B_i}\) for \(i\ge2\). At \(i=2\) only the heat potential of \(e_2\) contributes. At each subsequent step the power difference multiplies the preceding error by at most \(e^{C/s}\epsilon^{-(m_{i-1}-1)M_{i-1}}\), and
+\[
+ B_{i-1}-(m_{i-1}-1)M_{i-1}=B_i .
+\]
+This proves the assertion by induction. All \(z_i\) and \(\psi_i\) vanish at \(s\), so \eqref{modelcost} follows with \(M=\max(1,\max_i M_i)\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{near}]
+Translate the start of a correction interval of length \(s\le1\) to time zero and use \(\rho\) of Proposition~\ref{near} there. If \(\rho=0\) keep all states zero. For \(0<\rho\le1\) apply Lemma~\ref{model} to the data divided by \(\rho^{p_i}\). Prescribe \(y_1=\rho v_1\) by
+\[
+ h=\rho D_1v_1-P_1(\rho v_1),
+\]
+which vanishes outside \(J\) because \(P_1(0)=0\). Write \(V_i=y_i/\rho^{p_i}\) and \(P_i(z)=\sum_{k\ge1}a_{ik}z^k\). The choice \(p_i=m_{i-1}p_{i-1}\) gives
+\[
+ L_i V_i=c_{i-1}V_{i-1}^{m_{i-1}}+
+              \sum_{k\ge2}a_{ik}\rho^{p_i(k-1)} V_i^k .
+\]
+Put \(H_*=e^{C/s}\epsilon^{-M}\) from \eqref{modelcost} and clip \(V_i\) in the sum to \([-H_*-1,H_*+1]\). The clipped equations have bounded solutions by induction. For \(F_i=\norm{V_i-v_i}\), we have \(F_1=0\) and, whenever \(F_{i-1}\le1\),
+\[
+ F_i\le C_i\big[(H_*+1)^{m_{i-1}-1} F_{i-1}+
+                  \rho(H_*+1)^{q_i}\big],\qquad q_i=\max(1,\deg P_i),
+\]
+where \(q_i=1\) for \(P_i=0\). Here we used the semigroup bound \(e^{|a_i|}\) on the interval. The finitely many majorants obtained by iterating this inequality are bounded by \(\rho e^{C'/s}\epsilon^{-M'}\) for fixed \(C',M'\).
+
+Choose \(0<\theta\le1/2\) with \(\theta\max(M,M')\le1/2\), and take \(\epsilon=\rho^\theta\). If \(e^{C'/s}\rho^{1/2}<1/2\), induction gives \(F_i<1/2\) and the clipping has no effect. By \eqref{modelcost}, \(\rho^{1/2}\le\rho^\theta\) and \(p_i\le p_n\), we have, with \(\gamma=\theta/p_n\),
+\begin{equation}\label{gain}
+ \begin{gathered}
+ y_1(s)=0,\qquad \rho_{\rm next}\le e^{C''/s}\rho^{1+\gamma},\\
+ \max_i\norm{y_i}+\norm{\rho D_1v_1}\le e^{C''/s}\rho^{1/2}.
+ \end{gathered}
+\end{equation}
+Take \(C''\ge C'\). Choose \(s_j=b/(j+1)^2\), \(j\ge0\), with \(0<b\le1\) and \(\sum s_j<T-S\). Fix \(D>0\) large enough that \(D(1+\gamma)^j/2>C''/s_j+\log 2\) for all \(j\), and set
+\[
+ r_*=\exp\left(-D-\sum_{j\ge0}\frac{C''}{s_j(1+\gamma)^{j+1}}\right).
+\]
+Starting with \(\rho_0\le r_*\), iteration of \eqref{gain} gives \(-\log\rho_j\ge D(1+\gamma)^j\) unless zero has already been reached. This follows by dividing the logarithmic inequality by \((1+\gamma)^{j+1}\) and summing, and justifies the smallness condition at each step. The states and control are uniformly bounded and tend uniformly to zero by \eqref{gain} and \(P_1(0)=0\). The mild formula on every finite concatenation extends in \(L^2\) to the accumulation time, since the right sides are bounded. Its trace is zero there. Continue by zero to time \(T\).
+\end{proof}
+
+\section{Simultaneous trajectories with temporary controls}\label{propagate}
+
+We now prove Proposition~\ref{many}. An incoming source \(H\) for a given equation is fixed in advance. Although we can choose the control in that equation, we cannot slow down or restart the trajectory producing \(H\).
+
+\subsection{A local increment}
+
+We say that \(H\) has a polynomial representation in an open space-time cylinder if there are finitely many bounded functions \(z_j\) there such that, in distributions,
+\begin{equation}\label{representation}
+ (\partial_t-\kappa_j\Delta)z_j=F_j(z_1,\ldots,z_j),\qquad
+ H=F(z_1,\ldots,z_N).
+\end{equation}
+Here \(\kappa_j>0\) and \(F_j,F\) are real polynomials with constant coefficients. In particular \(H=0\) is allowed.
+
+\begin{proposition}\label{inc}
+Let \(P\) be monic of odd degree \(p\ge3\). There is \(D_g>3\), depending only on \(d,p\), with the following property. Assume \(\overline{B(0,D_g)}\subset\Omega\). Let \(g\in C_0(\Omega)\), \(b>0\), and let \(H\) be bounded on \((0,b)\times\Omega\), with a polynomial representation on \((0,b)\) in a neighborhood of \(\overline{B(0,D_g)}\). For \(F_0\in C_c^\infty(B(0,2))\) and \(\eta>0\), there are \(0<s<b\) and a bounded control \(k\) supported in space in a compact subset of \(B(0,1)\) such that
+\[
+ (\partial_t-\Delta)y=P(y)+H+k,\qquad y(0)=g,\qquad y|_{\partial\Omega}=0
+\]
+has a bounded solution to time \(s\) with \(\norm{y(s)-g-F_0}<\eta\).
+\end{proposition}
+
+For \(H=0\) this is \cite[Proposition~2]{scalar}. The hypothesis on the source is local, whereas the approximation holds on all of \(\Omega\). We prove the proposition in Sections~\ref{incoming} and~\ref{outgoing}.
+
+\subsection{Adding increments away from the control}
+
+Consider a single equation with diffusivity \(d_*>0\), reaction \(P\) of odd degree \(p\ge3\) and leading coefficient \(a_p>0\), and control in a ball \(J\Subset\omega\). Let \(A\) be empty or the closure of a smaller concentric ball strictly inside \(J\). Suppose the bounded prescribed source \(H\) has a polynomial representation near every closed ball in \(\Omega\setminus A\) at positive times. We will use representations valid throughout the open time interval of the source, restricted as needed to smaller open intervals.
+
+Call an open set \(U\subset\Omega\) available if, from every \(C_0(\Omega)\) state and every starting time, one can add any \(F_0\in C_c^\infty(U)\) to that state with arbitrarily small uniform error in arbitrarily short positive time, by a bounded control in \(J\) with a bounded solution. Time budgets are always shorter than the time remaining for \(H\).
+
+The set \(J\) is available. Use \(F_0/l\) for time \(l\downarrow0\). Its heat integral has norm at most \(\norm{F_0}\) and tends to \(F_0\) at the endpoint by strong continuity. In a fixed box larger than the initial norm plus \(\norm{F_0}\), the other integrals are \(O(l)\), so the solution stays in the box for small \(l\). Unions of available sets are available by a finite partition of unity on the support and consecutive additions, dividing the allowed time and error between them.
+
+\paragraph{Simulating a source.}
+Suppose a bounded trajectory from a \(C_0\) state uses, besides \(H\), a bounded source \(k\) supported in space in a compact subset of an available set. We claim that we can approximate its endpoint in its duration plus arbitrarily little extra time. We assume that some time remains after the prescribed trajectory.
+
+Clip the reaction at two units above the trajectory bound. By \eqref{heat} and Gronwall we can first approximate \(k\) in \(L^r\) by a step function in time taking finitely many smooth values \(V\) compactly supported in the available set, with arbitrarily small trajectory error and at least one unit to spare. Subdivide its steps to mesh \(l\). On each subinterval of length \(q\le l\), omit \(V\) and add \(qV\) instantaneously at its end. Starting from the same state with the same \(H\), the error at the end is at most
+\[
+ q\sup_{0\le t\le l}\norm{E(t)V-V}+Cq^2\norm V ,
+ \qquad E(t)=\exp(td_*\lap).
+\]
+Indeed, the difference before adding \(qV\) is bounded by \(Cq\norm V\), so the difference in the reaction integrals costs \(Cq^2\norm V\). The sum of the displayed errors tends to zero by strong continuity for the finitely many \(V\). Propagation by Gronwall controls the error at the endpoints and between jumps.
+
+Fix this finite partition before replacing the jumps by actual additions. Use the state and starting time reached at each jump. If the total added time is at most \(\delta\), then after omitting the addition intervals from the comparison clock the source on the \(j\)-th remaining interval is \(H(\cdot+\sigma_j)\) with \(0\le\sigma_j\le\delta\). With \(N\) intervals the total discrepancy \(e\) satisfies
+\[
+ \|e\|_{L^r}\le N^{1/r}
+ \sup_{|\sigma|\le\delta}\|H(\cdot+\sigma)-H\|_{L^r}=o(1)
+ \qquad(\delta\downarrow0)
+\]
+by translation continuity, extending \(H\) by zero only for this estimate. For addition errors at most \(\eta_j\), Duhamel's formula on the successive intervals and Gronwall bound the discrepancy up to compressed time \(t\) by
+\[
+ e^{Lt}\left(C_r\|e\|_{L^r}+\sum_j\eta_j\right)
+\]
+with \(L\) the Lipschitz constant after clipping. Thus the portions without additions stay strictly inside the box. During each addition we use the actual equation, for which availability gives a finite bound of its own. The construction uses no common small bound during the additions.
+
+\paragraph{Enlargement.}
+If \(B(x_0,l)\) is available and \(\overline{B(x_0,D_gl)}\subset\Omega\setminus A\), then \(B(x_0,2l)\) is available. Indeed set
+\[
+ x=x_0+l x',\quad t=t_0+l^2t'/d_*,\quad Y=\lambda y,\qquad
+ \lambda=(a_p l^2/d_*)^{1/(p-1)} .
+\]
+The new polynomial \(\lambda l^2 P(Y/\lambda)/d_*\) is monic. The source and the desired increment acquire factors \(\lambda l^2/d_*\) and \(\lambda\), respectively, and \eqref{representation} retains positive diffusivities \(\kappa_j/d_*\). Apply Proposition~\ref{inc} with time to spare and simulate its control by the preceding argument.
+
+To reach a point outside \(J\), follow a path in \(\Omega\) from that point to the center of \(J\) until it first touches a sphere of radius strictly between the radii of \(A\) and \(J\) (take zero for the former if \(A\) is empty). This compact part of the path has positive distance from \(A\) and from \(\R^d\setminus\Omega\). Traverse it in reverse using a single sufficiently small \(l\) and steps shorter than \(l/2\), starting with a ball contained in \(J\). Repeated enlargement reaches the point. This argument works also on either side of an interval. By the union property, \(\Omega\) is available.
+
+\subsection{Keeping the common final time}
+
+\begin{proof}[Proof of Proposition~\ref{many} given Proposition~\ref{inc}]
+For the first nonlinear equation use \cite[Theorem~1]{scalar} on the horizon \(d_1S\) with reaction \(P_1/d_1\), control region \(J_1\) and zero reference trajectory. If \(v\) is the resulting control, take \(k_1(t,x)=d_1v(d_1t,x)\). The time change preserves the solution class. The linear case was handled in Section~\ref{reduction}.
+
+Having fixed \(w_1,\ldots,w_{i-1}\), use \(J=J_i\), \(A=\overline{J_{i-1}}\) and \(H=c_{i-1}w_{i-1}^{m_{i-1}}\). The preceding states solve \eqref{representation} outside \(A\). No regularity across the boundary of \(A\) is needed. For a linear equation use the last-interval construction of Section~\ref{reduction}. Otherwise first evolve without control for a sufficiently short positive time less than \(S/4\) to reach a \(C_0\) state. From any such state we can reach an arbitrarily small norm in arbitrarily little time by approximating its negative with a smooth compactly supported increment.
+
+Choose \(0<\varepsilon<\min(1,\eta)\) and put
+\[
+ R=\max\big(1,\norm H+\sup_{|z|\le2}|P_i(z)|\big).
+\]
+Free evolution from norm at most \(1/2\) for time at most \(1/(2R)\) stays below 2 by the mild estimate up to first exit. Divide the remaining time into finitely many equal intervals shorter than \(\min(1/(2R),\varepsilon/(3R))\). Within the first half of each, reduce the norm below \(\varepsilon/3\), then evolve freely to its fixed right endpoint. This gives norm below \(\varepsilon\) at each such endpoint. In particular \(w_i\) is bounded and ends as required at \(S\). Finite induction completes the construction.
+\end{proof}
+
+\section{The incoming oscillations with a prescribed source}\label{incoming}
+
+We begin the proof of Proposition~\ref{inc}. We use the construction in the proof of \cite[Proposition~2]{scalar} and its estimates. To make the dependence precise, all section numbers prefixed by \textup{S} below refer to that version of \cite{scalar}. The notation in the last two sections is local to the scalar problem. We write \(Q\) for the given source \(H\), \(F\) for the desired increment \(F_0\), and \(g_{\rm in}\) for the initial state \(g\) in Proposition~\ref{inc}.
+
+In the scalar construction a rapidly oscillating solution advances from a sphere inside the control ball. Near the end of its motion it changes into a bounded solution with the desired increment behind the advancing edge. One must construct the incoming solution, match it to the new solution, then let the thin layer remaining at the edge dissipate. The size of \(Q\) alone does not allow us to ignore it in any of these steps. In the first step we put it into the equation solved by the angular expansion. In the second we put the same source in both expansions at each physical point. In the third we subtract a background evolving with \(Q\).
+
+\subsection{The background on a fixed annulus}
+
+Use the radii of S3 and S23.1--S23.2, with \(r_s=1/2\) and \(r_f=5/2\) the initial and final radii. In particular, choose the outer radius \(r_o\) by the Gaussian separation bounds there, with \(0.28r_o>r_f+1\), and take \(D_g>r_o+1\). We use a fixed open annulus containing the radial interval \([r_s,0.9r_o]\) with closure inside \(B(0,D_g)\). Evolve freely with \(Q\) for a short time and call the solution \(G\). The additional heat integral is at most \(t\norm Q\). By strong continuity choose a positive time at which the error from \(g_{\rm in}\) is below \(\eta/4\), with a short interval of existence on both sides and more than half the time budget left. Set the new origin \(t=0\) there, translating \(Q\) as well.
+
+On a slightly enlarged annulus covering the region used in S23.1, the fields in \eqref{representation} together with \(G\) solve a triangular polynomial heat system. They have bounded derivatives of every fixed order on a smaller closed slab containing time zero in its interior. Indeed one can localize with nested cutoffs, differentiate once on the last heat kernel at cost \(O(t^{-1/2})\) in spatial \(L^1\), and transfer the earlier spatial derivatives to the polynomial. The gradient commutator can be written in divergence form with a zeroth order term. Derivatives falling on the kernels for the separated cutoff terms are integrable by Gaussian decay. Iterate in space, then use the equations for time derivatives.
+
+We need a spatial radius of analyticity fixed \emph{before} choosing the number of derivatives. On the enlarged smooth annulus pull back the joint solution by
+\[
+ x\longmapsto x+\theta_0(t)\chi_0(x)\xi
+\]
+with cutoffs zero near the initial slice and lateral boundary, respectively, and one on the smaller slab and annulus. For small complex \(\xi\), the transformed coefficients are holomorphic by matrix inversion near the identity and change by \(O(|\xi|)\) in parabolic \(C^\delta\), \(0<\delta<1\). As in S3.3, solve for the difference from the original solution with zero boundary and initial data. The linearization is triangular. Each diagonal operator \(\partial_t-\kappa_j\Delta-\partial_j F_j\), evaluated on the original solution, has a bounded inverse for compatible data from parabolic \(C^\delta\) to \(C^{2+\delta,1+\delta/2}\) by time scaling and \cite[Theorems~5.2.2 and 5.2.5]{Huang}. Each earlier component contributes a bounded term in the next source space. The independent term vanishes near the initial slice, ensuring compatibility, and has norm \(O(\delta_0)\) for \(|\xi|\le\delta_0\). On a ball of radius \(C\delta_0\) the perturbation and polynomial remainder after inversion have Lipschitz constant \(O(\delta_0)\). Choose \(C\) large and then \(\delta_0\) small. Contraction gives a holomorphic solution agreeing with the real pullbacks by uniqueness.
+
+Thus at real times the fields extend to a uniform complex spatial neighborhood. All fixed time derivatives are differential polynomials in spatial derivatives, so one shrinkage of this neighborhood suffices for all fixed orders by Cauchy's estimates. In particular \(Q(t,r\vartheta)\) for \(\vartheta\in\Sigma=S^{d-1}\) has a fixed complex radial neighborhood with exponential decay in harmonic degree there. Indeed one can also apply small complex rotations of \(\vartheta\). As in S3.3, Cauchy's estimate for an ordered word of \(j\) rotations on parameter circles of radius \(c/j\) gives a bound \(C_1(Cj)^j\). Apply this to the words of length \(2j\) in \(\Delta_\Sigma^j\), divide by \([l(l+d-2)]^j\) on degree \(l>0\) and take \(j=\lfloor c' l\rfloor\) with \(c'\) small. Fixed extra derivatives change the prefactor. Reserve a strictly smaller angular exponent for products. For \(d=1\) we use two rays and no angular derivatives. This argument uses only real time derivatives.
+
+\subsection{The normalized equation}\label{normaleq}
+
+Let \(p=2m+1\), \(a=1/m\), \(D=1+2a\), \(\kappa=a(1+a)\), and \(H_g=(d-1)/r\). For \(P(z)=z^p+a_{p-1}z^{p-1}+\cdots\), put \(c=-a_{p-1}/p\), so that \(P(c+v)=v^p+\sum_{i=0}^{p-2}p_i v^i\). Take \(K\to\infty\) on the sequence of S3.4. The auxiliary stationary solution there is regular at the left endpoint with slope of modulus one at the right endpoint. Its high zeros have bounded gaps and slopes separated from zero. This allows the upper walls of the subsequent equations to be placed at zeros on the scale \(K^\gamma\), \(0<\gamma<1\), with fixed-factor margins. Use the decaying radial solution of S3.2,
+\[
+ X_t=D X_{rr}+H_g X_r,\qquad
+ X(0,r)=K\sqrt{4\pi D}\,\1_{\{r<r_s\}},\qquad X(t_*,r_f)=1,
+\]
+where the last relation selects the small time \(t_*\). The new spatial label is \(T=X(t,r)\). Set
+\begin{equation}\label{scales}
+ \begin{gathered}
+ g=-X_r,\quad \Lambda=\log K,\quad M_0=\Lambda/D,\quad
+ u=t/t_*,\quad \tau=M_0\log u,\\
+ j=tg^2/M_0,\qquad \alpha=t/(M_0r^2).
+ \end{gathered}
+\end{equation}
+A \(\tau\) derivative holds \(T\) fixed unless otherwise indicated.
+
+Let \(B_e\) be the radial cutoff extension of \(G-c\) in S3.1, using the actual \(G\). Similarly extend \(Q\) to \(Q_e\), unchanged on the retained annulus and on the real range \(1\le T\le C K^\gamma\) with fixed-factor margins. For the periodic equations of S9.1 the coefficients are sampled at a smoothed reflection \(\tau_{\rm eff}(\tau)\), equal to \(\tau\) on the genuine interval. Put \(u_{\rm eff}=\exp(\tau_{\rm eff}/M_0)\). The upper extension of \(\tau\) is at most a small fixed multiple of \(\Lambda\) beyond the fixed top, so we may take \(0<t_*u_{\rm eff}\le2t_*\). By S3.2 the radii on this high range are above \(r_s\) and at most \(r_s+(r_f-r_s)\sqrt 2+o(1)<0.9r_o\), using the outermost label \(T=1\). The differential operator on the unknown always uses the original circle parameter. Extend by zero outside a slightly larger annulus. The Taylor expansions below stay away from the extension cutoffs. We always use \(Q\) itself on the physical domain.
+
+Write \(\Pc_0(Y)=(\partial_t-\Delta)Y-P(Y)\), \(\Pc_Q(Y)=\Pc_0(Y)-Q_e\), and \(F_e^0=\Pc_0(c+B_e)\), \(F_e^Q=F_e^0-Q_e\). Let \(\chi\) be the smooth cutoff of S3.1, one up to \(T=1\) and zero from \(T=2\) on, and put \(A_b=c+\chi B_e\). For clarity, the normalized operator of S3.1 computed with this extension is
+\begin{align*}
+ \Rc(U)&=U_\tau-j(U_{TT}-W_gU)-\alpha\Delta_\Sigma U\\
+ &\hspace{12mm}-\frac{t}{M_0}g^{-a}
+       [P(A_b+g^aU)-P(A_b)]-f_{\rm lift},\\
+ W_g&=\frac{\kappa g_T^2+2a^2g g_{TT}+aH_g'}{g^2},\qquad
+ f_{\rm lift}=-\frac{t}{M_0}g^{-a}[\Pc_0(A_b)-\chi F_e^0].
+\end{align*}
+Here \(H_g'\) is the radial derivative. Differentiating the equation for \(X\) and using \(g_r=-gg_T\) gives
+\[
+ g_t=Dg_{rr}+H_g g_r+H_g'g,\qquad
+ g^{-a}(\partial_t-\Delta)g^a=g^2 W_g .
+\]
+The mixed derivative of \(g^a U\), after division by \(g^a\), contributes \(2a g_r U_T\). This cancels the term from \(X_t-X_{rr}-H_g X_r=-2a g_r\). Since \(a(p-1)=2\), the resulting identity is
+\begin{equation}\label{forced}
+ \begin{aligned}
+ \Pc_Q(A_b+g^aU)&=\chi F_e^Q+(M_0/t)g^a\Rc_Q(U),\\
+ \Rc_Q(U)&=\Rc(U)-A,\\
+ A&=(t/M_0)g^{-a}(1-\chi(T)) Q_e(t,r(t,T)\vartheta).
+ \end{aligned}
+\end{equation}
+Indeed the two new terms in physical units are \(-\chi Q_e\) and \(-(1-\chi)Q_e\). In the retained region \(F_e^Q=0\). The lift difference in \(f_{\rm lift}\) is zero for \(T\le1\) even though \(F_e^0\) need not vanish. Thus no singular source is left at \(T=0\).
+
+Let \(x\) be the reference radial label before displacement. The corresponding physical point is \(r(t,x)\vartheta\). For \(2\le T\asymp x\) with \(T\le C K^\gamma\), S3.2 gives \(t_*\asymp\Lambda^{-1}\), \(g\asymp\Lambda x/\sqrt u\), \(j\asymp x^2\). We claim, for fixed \(i,h\ge0\),
+\begin{equation}\label{boundA}
+ \big|(T\partial_T)^i\partial_\tau^h A\big|
+ \le C_{ih}\Lambda^{-2-a-h}u^{1+a/2}x^{-a}
+\end{equation}
+also in the angular analytic norm specified below. Continue the high expression with \(1-\chi=1\) into disks of radius \(\delta T\) about the real label, keeping time real. The inversion in S3.2 gives displacement \(O(\sqrt u/\Lambda)\) in physical radius, since \((r-r_s)/\sqrt t\asymp\sqrt\Lambda\). On shrinking \(\delta\) the analytic branch of \(g\) remains comparable in modulus. The fixed \(t\partial_t|_T\) derivatives of \(r\) and relative derivatives of \(g\) are bounded there by the same geometric estimates. Apply the spatial extension above and \(\partial_\tau=(t/M_0)\partial_t|_T\), then Cauchy's estimate in \(T\). In particular \((T^q/q!)\partial_T^q\partial_\tau^h A\) satisfies \eqref{boundA} with constant \(C_h C^q\), also with fixed extra unit derivatives after a radius reduction. On the compact transition use ordinary derivatives with \(x\asymp1\). The smooth cutoff there is used in the additive chart only. In the periodic continuation of S9.1 one uses \(u_{\rm eff}\) in place of \(u\). The \(i\)-th \(\tau\) derivative of \(\tau_{\rm eff}\) is \(O(\Lambda^{1-i})\) for \(i\ge1\), preserving the gain \(\Lambda^{-h}\). All coefficient bounds below use \(u=u_{\rm eff}\) on the reflected part.
+
+\subsection{The angular equation}
+
+The stationary solution, pure history and radial approximation of S3.4--S9 and the radial linear inverse of S10 are auxiliary objects. Construct them with \(Q_e=B_e=0\), keeping the radial residual \(r_b\) and the high oscillator coefficients \(\lambda\) of S9. In particular the constant harmonic of \(A\) will enter together with the other harmonics at the first nonradial solve. The contact coordinates of S11 express the field and its derivative at a displaced radial point, using an independent angle through the turning points. The change of the residual is therefore \(-A\) evaluated at that displaced point.
+
+We check the source and difference estimates needed by S12. Use
+\[
+ b_0=\tfrac12\min(a,1/2),\qquad b_s=b_0/2,\qquad
+ c_*=a/16,\quad s_K=\Lambda^{-c_*},\quad w_M=u_{\rm eff}^{a/16}.
+\]
+For angular projection \(\Pi_l\) onto degree \(l\), the analytic norm sums the local parabolic H\"older norms of the \(\Pi_l\) components with values in \(L^2(\Sigma)\), with weights \(e^{r_a l}(1+l)^{s_a}\), \(s_a>d/2\). Take the supremum over boxes inside the sum, dividing first by the appropriate box weights. At a high reference radial label \(x\) the boxes have unit normal radius and time radius comparable to \(x^{-2}\). The source divisor is \(w_M D_l\), where
+\[
+ D_l=x^{-b_s}+\Lambda^{-1}+d_l^0,\qquad
+ d_l^0=\frac{r_s^2}{r(t,x)^2}
+       \operatorname{cap}\left(l(l+d-2)\frac{t}{M_0 r_s^2}\right).
+\]
+Here the smooth bounded truncation and its mask are those of S10.1, evaluated at \(T=x\) before displacement. On the two rays \(d_l^0=0\). We take \(r_a>0\) strictly below the common exponent obtained above. Exponential bounds then hold uniformly in all boxes before summation, with one extra rescaled derivative controlling the H\"older seminorms.
+
+At each degree S10.2 provides a uniform inverse, with zero side data and periodic time, for
+\[
+ b h_\tau-L_b h+b d_l^0 h=b f,\qquad b=1/j(T_b),
+\]
+where \(L_b\) is the radial linearization in the reference coordinates and \(T_b\) is the radial point at the prescribed phase in S9.6. There \(T_b\asymp x\) and
+\[
+ |T_b-x|\le C\Lambda^{-a/4}w_M x^{1-\min(a,1/2)}
+\]
+with the extra gain \(\Lambda^{-h}\) for \(h\) positive time derivatives. The further displacement \(\delta T\) in S12.3 is bounded by \(CY\) in the local analytic norm, where \(Y\) is the local size of the perturbation in the graph norm of S10.2, including \(w_M\). The same bound holds for differences with the difference norm. On the ball of radius \(C_0s_K\) for the unmasked variation in S12.4, S10.2 and S12.3 give \(Y\le C C_0s_K w_M\). Thus \(CY/x\le1/2\) for large \(K\). Expand \(A\) at \(T_b\) in powers of \(\delta T/T_b\). By \eqref{boundA} and the product estimate without rotations in S12.1--S12.2, term \(q\) costs at most
+\[
+ C\Lambda^{-2-a}u^{1+a/2}x^{-a}(CY/x)^q
+\]
+in the harmonic sum, including fixed unit derivatives. Fixed powers of \(q\) are absorbed by increasing \(C\). For a difference replace one factor by its variation and sum the differentiated geometric series. Since \(u^{1+a/2}/w_M\) is bounded and \(x^{-a}\le x^{-b_s}\) high, the constant term and Lipschitz norm both cost \(O(\Lambda^{-2-a})\) in the source norm. Before division by \(b\) the new residual is \(-bA\), so division restores exactly the units of \eqref{forced}. At low labels \(A=0\) near zero, and on the compact additive transition ordinary bounded evaluation suffices.
+
+Write \(\Lc_{\rm cap}\) for the left side of the scalar equation divided by \(b\), \(\widetilde y\) for the unmasked variation, and \(y=\chi^0\widetilde y\) for its angular truncation. With \(F_{\rm nl}^0\) the remainder of S12.4 using the actual background but omitting \(-A\), the equation becomes
+\[
+ \Lc_{\rm cap}\widetilde y
+ =-\Pi\{F_{\rm nl}^0(y)-A(\tau,T[y],\cdot)\},\qquad T[y]=T_b+\delta T .
+\]
+Here \(\Pi\) projects onto a finite set containing every degree used by the masks on the given circle. We form the sampled function \emph{before} projecting it. The small Lipschitz bound preserves contraction on the stated ball. The mask on the unknown is unchanged, since the new term contains no rotations of the unknown. For \(h\) time derivatives at fixed reference label, the highest graph derivative retains a small coefficient. Products of controlled lower derivatives with total order \(h\), including derivatives on the sampled coefficient, gain \(\Lambda^{-h}\) by \eqref{boundA}. This proves the differentiated bounds in S12.5 with the same derivative reserves.
+
+On the genuine time interval the uncovered degrees have the tail of S12.6--S12.7. Indeed the mask changes or vanishes only at degrees \(\gtrsim\Lambda/\sqrt u\), so the angular radius margin gives \(O(\exp(-c_b\Lambda/\sqrt u))\) in every reserved ordinary norm with the source weight. No degrees are omitted in dimension one. Choose \(c_b>0\) using the smaller common radius, then choose the finite number of corrections in S18.1. The radius is independent of those orders. It is the residual of \(\Rc_Q\) that has the small tail. The whole function \(A\) has only the bound \eqref{boundA}.
+
+\subsection{The linearized equation and the finite corrections}
+
+\paragraph{The measured pair.}
+In S12.8 and S14.1 the field and its normal derivative are expressed using the phase and frequency of the periodic orbit with coefficients frozen at the point of observation. At high labels set
+\[
+ P_\lambda(v)=v^p-W_g v+\sum_{i=0}^{p-2}p_i g^{-a(p-i)}v^i .
+\]
+In the equation \(U_{TT}+C U_T+P_\lambda(U)=F_{\rm pair}\) of S14.1, recording the residual \(r_m\) of \(\Rc_Q\) adds \(-\widehat b A\) to the right side, where \(\widehat b=1/j\) at the measured point. The sign follows by solving \(\Rc(U)=r_m+A\) for \(U_{TT}\). The cost in unit derivatives is
+\[
+ C\Lambda^{-2-a}u^{1+a/2}x^{-2-a}.
+\]
+With \(E=s_Kw_M\), this and its first normal derivative are \(O(E\Lambda^{-2}x^{-2})\) since \(a>c_*\). The first time derivative at the reference label gains another \(\Lambda^{-1}\) by \eqref{boundA} and the coordinate estimates. More explicitly, with \(\Theta=x^{-b_0}\), the bounds of S14.2 for both \(F_{\rm pair}\) and \(\partial_T F_{\rm pair}\) remain
+\[
+ \begin{aligned}
+ &O((\Theta+E/\Lambda^2)x^{-2}),\\
+ &O(E/(\Lambda x^2)) &&\text{after one time derivative},\\
+ &O(E/x^2) &&\text{in the difference from the radial field}.
+ \end{aligned}
+\]
+The translation column in S14.2 is \(U_T-\sum_l\lambda_{l,T}\partial_{\lambda_l}q_{\rm orb}\), where the derivatives of the measured orbit \(q_{\rm orb}\) hold phase and frequency fixed. Its differentiated equation uses \(\partial_T F_{\rm pair}\) with the same measured pair bounds, so the estimates on the column residual persist. At a fixed physical point the new term has zero derivative with respect to the field. The form estimate of S13, the rest of S14 and the terminal and inverse estimates of S15--S17 therefore apply with the same linear operators on fields satisfying the same measured bounds.
+
+\paragraph{Sampling the residual.}
+The distinction between a change of field and a change of point is important here. In S18.1 the expression to correct is
+\[
+ (\Rc_Q(U[y])-F_b^\sharp)(T[y]),
+\]
+where \(y\) is the contact variation, \(T[y]\) its evaluation point and \(F_b^\sharp\) the fixed target of that step. Write \(r_0\) for the residual at the base, with \(A\) subtracted. The linear term from sampling is \(\delta T_{\rm lin}\partial_T r_0\), so the derivative falls on the small full residual. The additional Taylor error, on the real segment from the base point to \(T[y]\), is bounded by
+\begin{equation}\label{real}
+ C\Lambda^{-2-a}u^{1+a/2}x^{-a}
+ \left(\frac{|\delta T-\delta T_{\rm lin}|}{x}
+                 +\frac{|\delta T|^2}{x^2}\right).
+\end{equation}
+For a variation of size \(a_i\) with time weight \(w\), growth exponent \(\rho\) and loss \(\nu\) in S17.1 and S18.1, the two contact rows and inversion for the action give
+\[
+ |\delta T|\lesssim a_i w x^\rho,\qquad
+ |\delta T-\delta T_{\rm lin}|\lesssim(a_i w x^{\rho-1+\nu})^2 .
+\]
+Indeed, in S18.1 the correction sizes are at most \(K^{-c'+o(1)}\) for \(0<c'<\min(1,c_b)\), with \(0<\rho<1/2\), \(\nu>0\) and \(\gamma(2\rho+2\nu)<c'/10\). As \(w\) is bounded and \(x\lesssim K^\gamma\), the relative displacement is uniformly small. In \eqref{real} the two powers beyond \((a_iw)^2\) are at most \(x^{2\rho-3+2\nu}\) and \(x^{2\rho-2}\) for \(x\ge1\). This fits the quadratic bound \(C(a_iw)^2 x^{2\rho+2\nu}\) of S18.1. The same segment formula, reserving two extra derivatives in \eqref{boundA}, gives the differentiated and difference bounds. On compact charts use bounded derivatives and near zero there is no sampling. This preserves the finite improvements of S18.1 to any fixed residual order.
+
+When comparing the two normal equations before and after correction in S18.2, the additional difference of \(j^{-1}A\) is bounded, through one unit derivative, by \(C x^{-2}\Lambda^{-2-a}u^{1+a/2}x^{-a}\) times the relative displacement and its unit variation. With \(t_0=K^{-c'+o(1)}w x^{\rho+\nu}\), the change of label is \(O(t_0)\) and the change of its \(x\) derivative is \(O(t_0/x)\) by the pair comparison of S18.2. The relative change and its unit derivative are therefore \(O(t_0/x)\). This gives the required \(O(t_0/x^2)\) bound for the change of \(F_{\rm pair}\) and \(\partial_T F_{\rm pair}\). Thus the root alignment and test multiplier of S18.2--S18.3 persist. Apply the localization and transfer of S18.4--S18.5 to the corrected \(\Rc_Q\). The fixed source denoted by \(F_0\) in those sections (distinct from the desired increment, now \(F\)) contains only the assigned part of the small residual. It vanishes on the retained physical region.
+
+\subsection{Passing to the incoming solution}\label{transfer-in}
+
+In S19--S20 now use \(\Rc_0=\Rc_Q-F_0\). Let \(U_s\) be the corrected field of S18, \(v_e\) the extended pure solution of S7, and put
+\[
+ F_{\rm pure}=\partial_\tau v_e-T^2(\partial_{TT}v_e+v_e^p)+\kappa v_e .
+\]
+Let \(\chi_l=\chi_{\rm late}\) be the cutoff of S19.1, one up to \(R_{\rm late}=\Lambda^{\xi_1}\) and zero from \(2R_{\rm late}\) on. With \(q\) the stationary pure solution and \(d_0=v_e-q\), the trial of S19.2--S19.3 is \(U_s+z\) where
+\[
+ z=\chi_l d_0+\chi_l' a q\psi+\tfrac12\chi_l(\chi_l-1)q''\psi^2,
+ \qquad \psi=\frac{q'd_0+q''d_0'}{q'^2+q''^2}
+\]
+and the last two terms are used only on the transition. Primes here denote label derivatives. The trial error is
+\begin{align*}
+ \Rc_0(U_s+z)-\chi_l F_{\rm pure}
+  ={}&\Rc_Q(U_s)-F_0\\
+     &+[\Rc_Q(U_s+z)-\Rc_Q(U_s)-\chi_l F_{\rm pure}] .
+\end{align*}
+The two occurrences of \(A\) in the bracket cancel at the same point. Above \(2R_{\rm late}\) the bracket vanishes, but the residual of the base is still included. The estimates on the corrected base therefore give the trial error bound of S19.3, with high part \(O(\Lambda^{-\delta_1}e^{(17D/4)s}T^{-5/4})\) for some \(\delta_1>0\), where \(s=\tau-S_0\le0\) is measured from the top of the interval. Here \(17D/4<5D\) and \(5/4<3/2\) as required there.
+
+The later change of contact coordinates in S20.1 differentiates the entire sampled trial error with both fixed sources subtracted. For its quadratic part use \eqref{real} with the decaying displacement of S19.4. The choices \(n_0=5/4,\ \nu=1/32,\ c_0=4D\) specific to this late estimate give the quadratic weight
+\[
+ e^{2c_0s}x^{-2n_0+2\nu}=e^{8Ds}x^{-39/16}.
+\]
+As \(39/16>21/10\) and \(8>29/4\), this suffices for the second estimate of S19.4. The compact transition costs only a fixed factor and the added term vanishes on the singular low part. In the subsequent additive corrections at fixed points the source cancels exactly. We obtain the incoming field of S20 with
+\begin{equation}\label{incoming-eq}
+ \Rc_Q(U_e)=F_0+\chi_{\rm late} F_{\rm pure}.
+\end{equation}
+In physical variables this means that the prescribed small forcing of that construction occurs \emph{in addition} to \(Q\). The linearized potential is still \(P'(Y)\).
+
+\section{Matching the departure and releasing the remaining layer}\label{outgoing}
+
+We finish the proof of Proposition~\ref{inc}. Starting from \(G(t_*)+F\) at time \(t_*\), let \(Y_+\) solve the forward Dirichlet equation with the same \(Q\) at the actual future times. The bounded data and source give a common positive existence time for large \(K\). All fixed physical derivatives on smaller annuli stay bounded up to this initial slice by the interior argument of Section~\ref{incoming} with the smooth local initial value. Near the front \(F\) vanishes, so the initial derivatives there agree with those of \(G\). On the separated exterior the difference is flat at \(t_*\) also by Gaussian domination, since its equation contains a bounded secant of \(P\) and no source.
+
+\subsection{Two expansions with the same forcing}
+
+At a center \(r_c\) as in S21.2 take \(L\asymp X(t_*,r_c)\), \(g_c\asymp\Lambda L\) fixed in angle and time. In the variables
+\[
+ y=g_c(r_c-r),\qquad s=g_c^2(t-t_*),\qquad U=g_c^{-a}(Y-c)
+\]
+the equation for both branches is
+\begin{equation}\label{cellforce}
+ \begin{aligned}
+ U_s-U_{yy}&=U^p-\frac{d-1}{g_c r}U_y+
+  \frac{\Delta_\Sigma U}{g_c^2 r^2}
+       +\sum_{l=0}^{p-2}p_l g_c^{-a(p-l)}U^l+Q_c+F_{\rm cell},\\
+ Q_c(s,y,\vartheta)&=g_c^{-2-a}Q(t_*+s/g_c^2,(r_c-y/g_c)\vartheta).
+ \end{aligned}
+\end{equation}
+In particular the extra forcing is separate from \(F_{\rm cell}\). For the incoming branch, \eqref{forced} and \eqref{incoming-eq} give
+\[
+ F_{\rm cell}=g_c^{-2}(g/g_c)^a(M_0/t)\chi_{\rm late}F_{\rm pure},
+\]
+since \(F_0\) vanishes on these boxes. For the future branch \(F_{\rm cell}=0\).
+
+For any fixed number of rotations and \(i,j\ge0\), the new term satisfies
+\begin{equation}\label{celljets}
+ |\partial_y^i\partial_s^j Q_c|\le C_{ij}g_c^{-2-a-i-2j}.
+\end{equation}
+Thus freezing the spatial equation at a stationary orbit in the wider boxes of S21.3 still costs \(O(L^{-\min(1,2/m)})\) at a time slice. The direct first time derivative bound \(O(L^{-1})\) follows from the measured incoming field as in S21.3. For the time induction there take \(T_0=L^{\xi_t}\) with \(\xi_t>0\) sufficiently small, and \(B_j=L^{-1}T_0^{-(j-1)/3}\), \(j\ge1\). Since \(L^{-2-a-2j}\le B_j/T_0\), cutting off on an interval of length \(O(T_0)\) gives \(L^2(dy)\) cost \(O(B_j/\sqrt{T_0})\) for the differentiated source extended by zero from this interval, uniformly at fixed time and angle, including any fixed number of applications of the stationary operator. The induction of S21.3 therefore gives the same \(O(L^{-b_*j})\) bounds for the \(j\)-th positive time derivatives with fixed spatial and angular derivatives, for \(b_*>0\) independent of the number of orders.
+
+\paragraph{Order of the new coefficients.}
+In the expansion of S21.4, assign the term \(y^i s^j\) of \(Q_c\) the grade
+\begin{equation}\label{grade}
+ h=p+m(i+2j)=1+m(i+2j+2).
+\end{equation}
+Its coefficient is
+\[
+ \frac{(-1)^i}{i!j!}\,g_c^{-2-a-i-2j}
+                 \partial_r^i\partial_t^j Q(t_*,r_c\vartheta).
+\]
+This is \(O(L^{-h/m})\) with the required rotations, hence admissible for \(\gamma_{\rm cell}=\min(b_*,1/m)\). To truncate at grade \(N\), take an ordinary Taylor polynomial of total degree larger than \(N\) plus the derivative reserve and discard terms of grade \(>N\). By the integral remainder and \eqref{celljets} the error through the fixed orders is
+\[
+ C_N L^{-\gamma_{\rm cell}(N+1)}(1+\log L)^{C_N}
+\]
+or smaller in absolute value on bounded spatial patches and \(|s|\le C\log L\), including derivatives at \(s=0\).
+
+The incoming spatial Cauchy recursion of S21.4 now has an extra known polynomial at each grade. Its time degree \(j\le h\) respects the downward recursion in powers of time. The central data are unchanged and the error equation acquires only the Taylor remainder just estimated. The new coefficients are constant in the fast periodic variable, hence belong to the full-period class used for mixed polynomials in S21.4. For the ordinary branch a term \(y^i s^{j+1}\) or \(y^{i+2}s^j\) of \(g_c^{-a}(Y_+-c)\) has grade \(1+m(i+2j+2)\). This is precisely \eqref{grade}. The future Taylor equation therefore contains the same \(Q_c\) grade by grade.
+
+\paragraph{The transition between branches.}
+The leading orbit and linear operator for the descending solution in S21.4 are unchanged since \eqref{grade} is positive and \(Q_c\) is independent of \(U\). Subtract the two forced formal asymptotes using the time cutoffs of that construction. At each end the new polynomial cancels identically against its occurrence in the corresponding asymptote's equation. On the intervening compact strip it is a smooth polynomial in \(y\) with bounded coefficients for the fixed finite list of orders. We give the rate argument, since the comparison in the next subsection needs the decay of the \emph{solution} after subtraction of its incoming polynomial.
+
+At grade \(h>0\), descend in the powers of \(y\) of the polynomial with periodic coefficients, as in S21.4. Write \(t'=k_c^2s+\sigma_c\), \(\phi=k_cy+\theta_c\) for the local time and phase of the leading profile \(u=Q_d(t',\phi)\) in that section. At a given power the periodic coefficient after subtraction solves
+\[
+ z_{t'}=(\partial_{\phi\phi}+p u^{p-1})z+f.
+\]
+After division by the grade factor \(L^{-\gamma_{\rm cell}h}\), the past forcing is bounded by \(C(1+|t'|)^M e^{\lambda_a t'}\) for some finite \(M\). Indeed the common source has canceled and the other terms contain a decaying difference from a lower grade or a higher spatial power already treated. The analogous future bound has the negative rate of the first nonconstant heat mode on the circle.
+
+By S21.1 the limiting past operator \(\partial_{\phi\phi}+p Q_{\rm osc}^{p-1}\), with \(Q_{\rm osc}\) the stationary wave, has two positive eigenvalues \(\lambda_+>\lambda_a>0\). On the nonpositive space integrate forward from \(-\infty\), and on the positive space backward from a fixed sufficiently negative \(t'_0\). The first semigroup costs \(C(1+t^{-1/2})\) from \(C^0\) to \(C^1\) in elapsed time \(t>0\), and the second costs \(Ce^{-\lambda_a t}\). The potential perturbation is \(O(e^{\lambda_a t'})\), so this gives a contraction on bounded functions for sufficiently negative \(t'_0\). The perturbation times the resulting bounded solution is now absorbed into the same forcing majorant. The forward integral preserves this majorant. For either positive eigenvalue \(\mu\) the backward integral satisfies
+\[
+ \int_{t'}^{t'_0}e^{\mu(t'-v)}(1+|v|)^M e^{\lambda_a v}\,dv
+ \le C(1+|t'|)^{M+1}e^{\lambda_a t'} .
+\]
+The top datum has at least this decay. Resonance at \(\mu=\lambda_a\) thus costs only a polynomial factor.
+
+The future potential and forcing are integrable, so the mean has a limit. The two homogeneous solutions of S21.1 allow two adjustments. First the positive solution \(v_+\) has strictly positive limiting mean, so its coefficient sets the limiting mean to zero. The mean then decays by its tail integral, and the remaining modes decay by the heat gap, up to polynomial factors. Second \(u_{t'}\) is anti-periodic under a half-period shift, has zero mean, and is nonzero at the designated positive turn at \(t'=\sigma_c\). Its coefficient sets the required peak height at this order. The current displacement of the turn makes no contribution to the current height because the leading slope vanishes. These two nonzero factors are unchanged by the new additive source, which affects only the right sides of the two conditions.
+
+The fixed derivative estimates follow on interior unit intervals from the equation and, for parameters, by the differentiations of the normalized maps in S21.4. Returning to \(s,y\) introduces at most fixed polynomial factors. Thus a grade-\(h\) term minus its incoming polynomial is bounded on the past side, with the required derivatives, by
+\begin{equation}\label{ray}
+ C_h L^{-\gamma_{\rm cell}h}(1+|s|+|y|)^{M_h}
+                   e^{\lambda_a(k_c^2s+\sigma_c)} .
+\end{equation}
+This closes the descending induction. The residual and positive peak errors on each patch have order \(O(L^{-\gamma_{\rm cell}(N+1)}(1+\log L)^{C_N})\) at truncation grade \(N\), as in S21.4.
+
+When two patches are expressed in one physical chart, both reconstructed residuals for \(\Pc_0\) are \(Q\) plus their small errors. Indeed \(g_c^{2+a}Q_c=Q\) at that point for either center. The remainders keep their order under bounded changes of scale and bounded center offsets. The source therefore adds no secant or commutator to S21.5. A partition of unity retains one copy of \(Q\). The phase, peak number and rate comparisons of S21.6--S21.8 use the same measured pair and the first time estimate above.
+
+\subsection{Relative error at the onset of departure}
+
+In the smaller annulus of S22.1--S22.2 we must pass from \(\Rc_0(U_e)=\chi_{\rm late}F_{\rm pure}\) to an approximation for \(\Rc_0(U)=0\). At the actual label \(T\) add \(v-v_e\) to \(U_e\), where \(v\) is the departing pure solution. Subtract the equation of \(U_e\) at that point and the pure difference equation. This removes \(A\) before any division by the small departure amplitude. The remaining prescribed force is \((\chi_{\rm late}-1)F_{\rm pure}=0\) here since the overlap exponent \(\xi\) below is chosen strictly smaller than \(\xi_1\). At low labels both the difference and the force vanish. The mobility, potential and reaction differences have the bound \(O(\Lambda^{-b'}(1+T)^{C'})\) of S22.2. For \(T\gtrsim\Lambda^\xi\) the patched expansion gives any fixed inverse power of \(T\) after paying the conversion losses. The incoming auxiliary force is zero or of that accuracy wherever the incoming field is used on this outer negative-time region. On the overlap \(L\asymp R=\Lambda^\xi\), the bound \eqref{celljets} is at most \(C\Lambda^{-2-a}L^{-2-a}\). The finitely many added Taylor coefficients satisfy this or a stronger bound. In the comparison with the pure data of S22.2 they cost \(O(\Lambda^{-b'}L^{C'})\) for some \(b'>0\). Indeed the finite coefficient maps use bounded inverses on compact nondegenerate parameter sets and polynomial factors on a logarithmic interval.
+
+We give the order of choices because the absolute error on this overlap must be small compared with the departure. In the notation of S22.3 let \(X\) now denote the high reference label, \(j_r(X,0)\) the value of \(j\) on the original radial chart at \(\tau=0\), \(\lambda\) the fixed pure dilation, and \(\lambda_a>0\) the rate of departure from the stationary orbit. Use
+\[
+ s_f=\lambda^2j_r(X,0)M_0(e^{\tau/M_0}-1),\qquad w_a=e^{\lambda_a s_f}.
+\]
+On the interval \(-C_-\log X/X^2\le\tau\le0\) take \(c_1,c_2>0\) bounding \(\lambda_a|s_f|/(X^2|\tau|)\) from below and above, using its continuous value \(\lambda_a\lambda^2 j_r(X,0)/X^2\) at zero. These bounds hold also on fixed multiples of the interval by S22.3. Choose in order
+\[
+ P_{\rm strip}>6,\qquad c_1 C_->P_{\rm strip}+3,\qquad
+ P_1>c_2 C_-+P_{\rm strip}+3,
+\]
+including the derivative margins in \(P_{\rm strip}\). On this interval \(w_a\ge X^{-c_2 C_-}\). Require the absolute orders of the Taylor, neighboring patch and pure comparisons, after all fixed conversion losses, to exceed \(P_1\). Then choose \(\xi>0\) so small that
+\[
+ \xi(C'+P_1+n_{\rm dec}+4)<b'/2
+\]
+for each remaining error \(O(\Lambda^{-b'}L^{C'})\), where \(n_{\rm dec}\) denotes the high decay exponent used in S22.2. The list is finite and includes \eqref{celljets}. This makes all these errors \(o(L^{-P_1})\) on the overlap. The approximation orders are fixed before \(K\).
+
+In \eqref{ray} the extra power \(L^{-\gamma_{\rm cell}h}\) absorbs logarithms. At the actual physical point the arguments of the leading profile differ from the common arguments \((s_f+\sigma_\delta,\psi_{\rm z})\) of S22.3 by \(O(X^{-b_4}(1+\log X))\), \(b_4>0\), including rotations and one microscopic time derivative \(X^{-2}\partial_\tau\). Apply the comparison along the segment between these arguments to the single difference \(Q_d-Q_{\rm osc}\) of the descending profile and the stationary wave. Its derivatives have the same past factor, comparable to \(w_a\) throughout the segment. The absolute remainders divided by \(w_a\) cost \(O(X^{-P_1+c_2 C_-})\). Thus the departing field minus the actual incoming field, in the common normalization, is
+\[
+ \lambda^a[Q_d(s_f+\sigma_\delta,\psi_{\rm z})-Q_{\rm osc}(\psi_{\rm z})]
+                    +O(X^{-b_5}w_a)
+\]
+for some \(b_5>0\), with the same derivatives. Before this interval the absolute estimates in S22.3 suffice. Since the potential remains \(P'(Y)\), the signed estimate for its change and the last inverse in S22.3--S22.5 apply. No estimate divides the source \eqref{cellforce} itself by an early exponential.
+
+\subsection{A control on the original domain}
+
+Set \(\Lc=\partial_t-\Delta\). In S23 use \(\Lc Y-P(Y)-Q\) as the residual of every whole physical state, including the approximate states \(V_\pm=A_b+g^a U_{\rm app}\) on the two sides of \(\tau=0\). Equations for differences are unchanged. We detail how this convention places the control inside the unit ball.
+
+Use the cutoffs in S23.1. The inner cutoff \(\theta\) rises from zero to one between \(r_{c0},r_{c1}\), with \(r_s<r_{c0}<r_{c1}<1\). As in S23.1 choose \(\gamma<1\) so close to one that \((r_f-r_s)\sqrt{1-\gamma}<r_{c0}-r_s\). The high walls then lie inside \(r_{c0}\) with room to spare. The outer cutoff \(\alpha\) now denotes a spatial cutoff falling from one to zero far beyond \(r_f\). The cutoff \(\beta\) rises from zero to one in a separated annulus between the front and the switch of \(\alpha\). The outer radius \(r_o\) and \(D_g>r_o+1\) are chosen by the Gaussian bounds of S23.1--S23.2, depending only on dimension and degree. The regularity constants of \(Q\) can affect how large \(K\) must be.
+
+Before \(t_*\), for the corrected inner field \(V_i\) of S23.2 put \(\widetilde V=G+\theta(V_i-G)\) and \(A_{\rm ext}=G+\alpha(\widetilde V-G)\). The source for the exterior correction is determined by
+\begin{align*}
+ H_\alpha={}&\alpha P(\widetilde V)+(1-\alpha)P(G)-P(A_{\rm ext})\\
+             &-2\nabla\alpha\cdot\nabla(\widetilde V-G)
+                    -(\Delta\alpha)(\widetilde V-G),
+\end{align*}
+since \(\alpha Q+(1-\alpha)Q-Q=0\). Thus the equation for the correction \(C_e\) from zero with zero boundary data is unchanged. Its right side is \(-H_\alpha\) plus \(C_e\) times the bounded secant of S23.2, equal on the support of \(\beta\) to
+\(\int_0^1 P'(A_{\rm ext}+\lambda\beta C_e)\,d\lambda\).
+This uses only boundedness where \(Q\) is merely measurable. All higher derivative estimates are on separated interior annuli covered by Section~\ref{incoming}. The exterior residual of \(Y^-=A_{\rm ext}+\beta C_e\) is therefore
+\[
+ \alpha(\Lc V_i-P(V_i)-Q)+[\Lc,\beta]C_e .
+\]
+The fixed point in S23.2, applied to the combined approximation of S22, gives on the retained annulus
+\[
+ \Lc V_i-P(V_i)-Q=(M_0/t)g^a F_0-[\Lc,\beta]C_e .
+\]
+Indeed the normalized commutator source for this fixed point is \(-(t/M_0)g^{-a}[\Lc,\beta]C_e\). Since \(\alpha\theta=1\) on the derivative support of \(\beta\) and \(F_0=0\) for \(r\ge r_{c0}\), the exterior residual vanishes. The resulting control is \(\Lc Y^--P(Y^-)-Q\) in a compact subset of the unit ball. At the reset time, for fixed \(K\), the low-label decay beats every inverse power of \(t\) on \(r\ge r_{c0}\). The field joins \(G(0)\) uniformly, with bounded control and the mild identity of S23.2.
+
+For \(0\le\tau\le h_*\), where \(h_*\) is the positive slice selected in S7, interpolate from \(G\) to \(Y_+\) by the smooth scalar coefficient of S23.3 to obtain \(I\). Put
+\[
+ Z=G+\alpha[I+\theta(V_+-I)-G].
+\]
+Choose smooth spatial cutoffs \(\vartheta_f,\eta_f\) supported compactly in the unit ball and equal to one on a neighborhood of \(\{\theta\ne1\}\). Use the control
+\[
+ \vartheta_f(\Lc Z-P(Z)-Q)-\eta_f[P(y)-P(Z)] .
+\]
+From the trace \(Y^-(t_*)\) the error satisfies
+\[
+ \Lc(y-Z)=(1-\eta_f)[P(y)-P(Z)]
+                  -(1-\vartheta_f)(\Lc Z-P(Z)-Q).
+\]
+To see the bounds used here, take \(W(T)\) smooth and positive, equal to \(T^{11/20}\) low and \(T^{-5}\) high, as in S23.1. The approximations on the two sides have the same trace at \(t_*\) before the negative-time correction. The resulting initial error is bounded by \(C(\Lambda^{-\delta}g^a W+K^{-2})\) on the collar for some \(\delta>0\), and by \(CK^{-2}\) outside. For \(0\le\tau\le h_*\) the matched residual and the decay of the positive-time cells give the two bounds of S23.1,
+\[
+ \frac{t}{M_0}|\Lc V_+-P(V_+)-Q|\le C\Lambda^{-\delta}g^a W,\qquad
+ \frac{t}{M_0}(1+|V_+|^{p-1})\le C_0+C_3 T^2 e^{-bT^2\tau}
+\]
+for \(b>0\). The remaining outer cutoff costs \(O(K^{-2})\) in physical units. Thus S23.3 bounds the absolute error by
+\[
+ C(K^{-1}+\Lambda^{-\delta}g^a W)
+    \exp\{C_1\tau+C_2(1-e^{-b_0 T^2\tau})\},\qquad 0<b_0\le b ,
+\]
+evaluating \(T,g\) at the smoothed radius of S23.3, constant near the center and outside the collar. Indeed \(jW^{p-1}\) is bounded there. One first chooses \(C_2\) to dominate the decaying term of the potential and then \(C_1\) for the spatial derivatives and bounded terms. At \(h_*\) the exponential factor is bounded independently of \(K\). Both controls are bounded for the chosen \(K\), and evaluation on the constructed solution produces an ordinary bounded control.
+
+\subsection{Dissipation of the remaining layer}
+
+At \(t_+=t_*e^{h_*/M_0}\) switch off the local control, keeping \(Q\). Let \(B=(M_0/t_*)^{1/2}\asymp\Lambda\), \(q=r-r_f\), and take a cutoff \(\chi_f(q)\) equal to one near zero in a fixed regular annulus disjoint from the support of \(F\). The switch estimate of S24.1 gives
+\[
+ y(t_+)=b_K+\chi_f(q) B^a U_*(Bq)+e_K,\qquad
+ b_K\longrightarrow G(0)+F\quad\text{in }C_0(\Omega),
+\]
+where \(U_*\) is the translated and reflected pure line profile there. Both \(\chi_f\) and \(e_K\) are supported on the same fixed regular annulus. As in S24.1 a further cutoff includes the uniformly vanishing exterior remainder in \(b_K\). The background limit uses strong continuity and the bound \(t\norm Q\) for the additional integral. For \(M(f)=\int\sup_\vartheta |f(r,\vartheta)|\,dr\) on this annulus, S24.1 gives
+\[
+ M(e_K)\le C B^{a-1-\epsilon},\qquad \norm{e_K}\le C B^{a-\epsilon}
+\]
+for some \(\epsilon>0\), with only the supremum bound weakened to \(CB\) in the cubic case.
+
+For \(p>3\), compare with the evolution from \(b_K\) driven by the actual \(Q\), uniformly bounded on a common short interval. The difference has only the secant of \(P\). If \(f=y(t_+)-b_K\), \(m_f=M(f)\), \(E_f=\norm f\), S24.2 gives \(m_f\to0\) and \(m_f E_f^{(p-3)/2}\) arbitrarily small by the choice of the pure solution. Indeed \(a-1+a(p-3)/2=0\). Since \(f\) is supported on the annulus, integrating the Gaussian in angle as in S24.2 gives the bound \(\min(E_f,Cm_f/\sqrt t)\) for the heat evolution of \(|f|\) throughout \(\Omega\). Its \((p-1)\)-st power integrates over positive times to \((1+2/(p-3))C^2 m_f^2 E_f^{p-3}\). As long as the time integral of the \((p-1)\)-st power of the supremum norm of the difference is at most one, comparison with the secant (whose supremum norm has bounded time integral) gives this heat bound up to a fixed factor. The small product makes the bound strict. At time \(m_f\) after the switch the difference tends uniformly to zero.
+
+For \(p=3\) the preceding integral is borderline. S24.3 first uses the signed line solution \(U\) from \(U_*\), which satisfies
+\[
+ \int_0^\infty\norm{U(s)}^2\,ds<\infty,\qquad
+ \|U(s)\|_1\le C(1+s)^{-1/2}.
+\]
+Measure physical time from \(t_+\) and let \(G_B\) evolve from \(b_K\) with the actual source. Set \(V_B=G_B+F_B\), \(F_B=\chi_f(q)B U(B^2t,Bq)\). Then, even distributionally off the collar,
+\[
+ \Lc V_B-P(V_B)-Q=
+ \Lc F_B-F_B^3-[P(G_B+F_B)-P(G_B)-F_B^3].
+\]
+Denote this residual by \(R_B\), set \(H_B=(1+\log B)^2\) and \(T_B=H_B/B^2\). Only a bound on \(G_B\) enters the polynomial difference. Curvature and the quadratic cross term cost \(O(B^2)\) in supremum and \(O(B)\) in mass by \(dr=dz/B\), where \(z=Bq\). Derivatives of \(\chi_f\) are in the rapidly decaying tail of the line profile. Thus, as in S24.3,
+\[
+ \norm{R_B}\le CB^2,\qquad
+ \int_0^{T_B}M(R_B(t))\,dt\le C H_B/B,\qquad
+ \int_0^{T_B}\norm{V_B(t)}^2\,dt\le C .
+\]
+Let \(D_B\) be the actual solution minus \(V_B\). Its initial value is \(e_K\). While \(\int_0^t\norm{D_B(v)}^2\,dv\le1\), comparison bounds \(|D_B|\) by a fixed multiple of the heat evolution of \(|e_K|\) plus the heat potential of \(|R_B|\), since the secant is bounded by \(C(1+|V_B|^2+|D_B|^2)\). With \(m_B=M(e_K)\), \(E_B=\norm{e_K}\), the integrals of the squared supremum norms of these two terms are bounded, respectively, by
+\[
+ C m_B^2\left(1+\log^+\frac{T_BE_B^2}{C^2 m_B^2}\right)=o(1),
+ \qquad C H_B^3/B^2=o(1).
+\]
+The first estimate follows by splitting at \((Cm_B/E_B)^2\), using \(m_B=O(B^{-\epsilon})\), \(E_B=O(B)\), with zero cost for zero data. The second integrates \((CB^2t)^2\). This improves the assumed bound and ensures continuation through \(T_B\).
+
+On a slightly larger regular annulus \(J'\), the estimate of S24.2 now gives
+\[
+ M_{J'}(D_B(T_B))+\|D_B(T_B)\|_{L^\infty(\Omega\setminus J')}
+       \le C(m_B+H_B/B),\qquad \norm{D_B(T_B)}\le CB ,
+\]
+where the subscript restricts the radial integral. Choose a smooth cutoff \(\zeta\) equal to one on \(J'\) and supported on a still larger regular annulus. The new background \(\widetilde b_B=G_B(T_B)+(1-\zeta)D_B(T_B)\) tends uniformly to \(G(0)+F\). The perturbation \(F_B(T_B)+\zeta D_B(T_B)\) has norm \(E'=O(B)\) and, by the line \(L^1\) decay, mass
+\[
+ m'=O(m_B+H_B/B+(1+H_B)^{-1/2})=o((\log B)^{-1/2}).
+\] Start the second comparison with the solution from \(\widetilde b_B\) using \(Q\) at the actual later time. It cancels from the difference equation, and for fixed small \(t_0>0\),
+\[
+ \int_0^{t_0}\min(E',Cm'/\sqrt t)^2\,dt
+ \le C(m')^2\left(1+\log^+\frac{t_0(E')^2}{C^2(m')^2}\right)\longrightarrow0 .
+\]
+The absolute comparison now gives a difference \(O(\sqrt{m'})\) after a further time \(m'\). In either case a zero perturbation allows any positive vanishing wait.
+
+All durations after the reset tend to zero. The heat evolution of the converging background data at such times tends to their common limit by contraction and strong continuity, and the bounded reaction and source integrals tend to zero. Choose \(K\) large enough for the time budget and an error below \(\eta/2\) from \(G(0)+F\). With the preliminary smoothing error this gives \(\norm{y(s)-g_{\rm in}-F}<\eta\) in total time \(s<b\), as asserted in Proposition~\ref{inc}. This completes its proof and hence the proof of Theorem~\ref{thm}.\hfill\(\square\)
+
+\section*{AI assistance}
+Under the author's direction, OpenAI Codex developed the mathematical argument, wrote the manuscript and carried out internal checks.
+
+\begin{thebibliography}{10}
+
+\bibitem{Arendt}
+W.~Arendt,
+\href{https://www.uni-ulm.de/fileadmin/website_uni_ulm/mawi.inst.020/arendt/downloads/internetseminar.pdf}{\emph{Heat Kernels}},
+Internet Seminar, 2005/06.
+
+\bibitem{ADLO}
+W.~Arendt, D.~Dier, H.~Laasri and E.~M.~Ouhabaz,
+Maximal regularity for evolution equations governed by non-autonomous forms,
+\href{https://arxiv.org/abs/1303.1166v2}{arXiv:1303.1166v2}.
+
+\bibitem{CG}
+J.-M.~Coron and J.-P.~Guilleron,
+Control of three heat equations coupled with two cubic nonlinearities,
+\href{https://arxiv.org/abs/1611.08158v1}{arXiv:1611.08158v1}, 2016.
+
+\bibitem{FCZ}
+E.~Fern\'andez-Cara and E.~Zuazua,
+\href{https://ems.press/content/serial-article-files/17284?nt=1}{Null and approximate controllability for weakly blowing up semilinear heat equations},
+\emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire} \textbf{17} (2000), 583--616.
+
+\bibitem{Huang}
+Z.~Huang,
+\href{https://zhongganpage.github.io/papers/PDE_IN_SUSTECH.pdf}{Graduate PDE notes}, lectures of X.~Wang, 2018--19.
+
+\bibitem{scalar}
+K.~Jin,
+\href{https://hexagonmath.org/pdf/2612.09067v1}{Global exact controllability to trajectories for heat equations with polynomial reactions of odd degree and positive leading coefficient},
+Hexagon 2612.09067v1, December 27, 2026.
+
+\bibitem{cost}
+K.~Jin,
+\href{https://hexagonmath.org/pdf/2612.10530v1}{Optimal null-control costs for nonlinear partial differential equations},
+Hexagon 2612.10530v1, 2026.
+
+\bibitem{LB}
+K.~Le Balc'h,
+Null-controllability of two species reaction-diffusion system with nonlinear coupling: A new duality method,
+\href{https://arxiv.org/abs/1802.09187}{arXiv:1802.09187}, 2018.
+
+\bibitem{thesis}
+K.~Le Balc'h,
+\href{https://theses.hal.science/tel-02276541/document}{\emph{Contr\^olabilit\'e de syst\`emes de r\'eaction-diffusion non lin\'eaires}},
+Ph.D. thesis, \'Ecole normale sup\'erieure de Rennes, 2019.
+
+\bibitem{LT}
+K.~Le Balc'h and T.~Takahashi,
+\href{https://doi.org/10.5802/ambp.430}{Null-controllability of cascade reaction-diffusion systems with odd coupling terms},
+\emph{Ann. Math. Blaise Pascal} \textbf{31} (2024), 239--271.
+
+\end{thebibliography}
+\end{document}
